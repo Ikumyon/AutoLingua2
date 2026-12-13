@@ -117,6 +117,15 @@ jobs:
             cargo build --locked --release -p $package
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Cache Linux Qt SDK and Fcitx source
+        if: runner.os == 'Linux'
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/linux-fcitx/sdk
+            build/linux-fcitx/source
+          key: linux-fcitx-${{ runner.os }}-${{ hashFiles('.github/linux_fcitx.py', 'pyproject.toml') }}
+          restore-keys: linux-fcitx-${{ runner.os }}-
       - name: Compile Qt resources and package Python application
         run: |
           $uic = (Get-Command pyside6-uic).Source

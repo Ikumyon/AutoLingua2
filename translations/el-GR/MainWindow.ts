@@ -55,8 +55,8 @@
       <translation>Μετάφραση AI settings</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Μετάφραση AI settings guide ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Μετάφραση AI settings guide</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Search is limited by the status filter. Replacement is available for a single co
       <translation>Μετάφραση Update notifications are unavailable in this environment.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Μετάφραση Guide for this screen ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Μετάφραση Guide for this screen</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Not set</translation>
       <translation>Άνοιγμα the online guide in your browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Μετάφραση Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Μετάφραση Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Not set</translation>
       <translation>Επιλογή a model</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Μετάφραση User guide ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Μετάφραση User guide</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Not set</translation>
       <translation>Μετάφραση Count</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Μετάφραση Creation guide ↗</translation>
+      <source>作成手順</source>
+      <translation>Μετάφραση Creation guide</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Άνοιγμα usage guide ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Άνοιγμα usage guide</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

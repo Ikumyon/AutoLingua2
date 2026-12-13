@@ -11,8 +11,8 @@
       <translation>Ersatte {count} förekomster</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Guide för denna flik ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Guide för denna flik</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Rad {line} av {total} · Kolumn {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Språkreferens ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Språkreferens</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

@@ -11,8 +11,8 @@
       <translation>{count}টি মিল প্রতিস্থাপিত</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>এই ট্যাবের নির্দেশিকা ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>এই ট্যাবের নির্দেশিকা</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>লাইন {line} / {total} · কলাম {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>ভাষার নির্দেশিকা ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>ভাষার নির্দেশিকা</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

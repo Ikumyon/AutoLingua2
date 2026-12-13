@@ -55,8 +55,8 @@
       <translation>Setări IA</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Ghidul setărilor IA ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Ghidul setărilor IA</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Căutarea respectă filtrul de stare. Înlocuirea cere o condiție unică fără
       <translation>Notificările de actualizare nu sunt disponibile aici.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Ghidul acestui ecran ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Ghidul acestui ecran</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Nesetată</translation>
       <translation>Deschide ghidul online în browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ghid ↗</translation>
+      <source>ガイド</source>
+      <translation>Ghid</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Nesetată</translation>
       <translation>Selectează modelul</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Ghid de utilizare ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Ghid de utilizare</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Nesetată</translation>
       <translation>Număr</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Ghid de creare ↗</translation>
+      <source>作成手順</source>
+      <translation>Ghid de creare</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Deschide ghidul de utilizare ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Deschide ghidul de utilizare</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

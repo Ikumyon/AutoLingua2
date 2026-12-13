@@ -31,8 +31,8 @@
       <translation>Vấn đề</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Hướng dẫn khắc phục ↗</translation>
+      <source>対処方法</source>
+      <translation>Hướng dẫn khắc phục</translation>
     </message>
     <message>
       <source>対象</source>

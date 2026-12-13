@@ -11,8 +11,8 @@
       <translation>Korvattu {count} esiintymää</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Tämän välilehden ohje ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Tämän välilehden ohje</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Rivi {line} / {total} · Sarake {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Kieliviite ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Kieliviite</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

@@ -55,8 +55,8 @@
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Panduan ↗</translation>
+      <source>ガイド</source>
+      <translation>Panduan</translation>
     </message>
     <message>
       <source>キャンセル</source>

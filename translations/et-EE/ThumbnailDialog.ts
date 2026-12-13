@@ -55,8 +55,8 @@
       <translation>Ava veebijuhend brauseris.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Juhend ↗</translation>
+      <source>ガイド</source>
+      <translation>Juhend</translation>
     </message>
     <message>
       <source>キャンセル</source>

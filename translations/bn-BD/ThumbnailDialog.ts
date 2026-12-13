@@ -55,8 +55,8 @@
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>নির্দেশিকা ↗</translation>
+      <source>ガイド</source>
+      <translation>নির্দেশিকা</translation>
     </message>
     <message>
       <source>キャンセル</source>

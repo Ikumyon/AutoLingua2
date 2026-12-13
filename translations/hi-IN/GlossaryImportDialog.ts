@@ -11,8 +11,8 @@
       <translation>ऑनलाइन मार्गदर्शिका ब्राउज़र में खोलें।</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>आयात मार्गदर्शिका ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>आयात मार्गदर्शिका</translation>
     </message>
     <message>
       <source>形式：</source>

@@ -31,8 +31,8 @@
       <translation>Probleme</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Ghid de depanare ↗</translation>
+      <source>対処方法</source>
+      <translation>Ghid de depanare</translation>
     </message>
     <message>
       <source>対象</source>

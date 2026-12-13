@@ -55,8 +55,8 @@
       <translation>Atvērt tiešsaistes ceļvedi pārlūkā.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ceļvedis ↗</translation>
+      <source>ガイド</source>
+      <translation>Ceļvedis</translation>
     </message>
     <message>
       <source>キャンセル</source>

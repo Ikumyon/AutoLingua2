@@ -37,8 +37,8 @@
       <translation>{name} (neregistruota / nepasiekiama)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Šios nuostatos vadovas ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Šios nuostatos vadovas</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Išoriniai MCP ryšiai</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Išorinių išteklių vadovas ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Išorinių išteklių vadovas</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

@@ -55,8 +55,8 @@
       <translation>Online-Anleitung im Browser öffnen.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Anleitung ↗</translation>
+      <source>ガイド</source>
+      <translation>Anleitung</translation>
     </message>
     <message>
       <source>キャンセル</source>

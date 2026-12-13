@@ -11,8 +11,8 @@
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>আমদানি নির্দেশিকা ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>আমদানি নির্দেশিকা</translation>
     </message>
     <message>
       <source>形式：</source>

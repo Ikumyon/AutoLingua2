@@ -37,8 +37,8 @@
       <translation>{name} (hindi rehistrado / hindi magagamit)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Gabay sa setting na ito ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Gabay sa setting na ito</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Mga panlabas na koneksyon ng MCP</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Gabay sa panlabas na sanggunian ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Gabay sa panlabas na sanggunian</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

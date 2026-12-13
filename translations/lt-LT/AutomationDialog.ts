@@ -11,8 +11,8 @@
       <translation>Pakeitimų: {count}</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Šios kortelės vadovas ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Šios kortelės vadovas</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Eilutė {line} iš {total} · Stulpelis {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Kalbos žinynas ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Kalbos žinynas</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

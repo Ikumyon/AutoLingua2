@@ -43,8 +43,8 @@
       <translation>Kunde inte söka efter uppdateringar</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Uppdateringar och felsökning ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Uppdateringar och felsökning</translation>
     </message>
     <message>
       <source>更新内容</source>

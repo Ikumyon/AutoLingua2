@@ -43,8 +43,8 @@
       <translation>Ажурирања се не могу проверити</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Ажурирања и решавање проблема ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Ажурирања и решавање проблема</translation>
     </message>
     <message>
       <source>更新内容</source>

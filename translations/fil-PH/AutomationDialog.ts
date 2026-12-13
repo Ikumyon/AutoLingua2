@@ -11,8 +11,8 @@
       <translation>Napalitan ang {count} tugma</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Gabay sa tab na ito ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Gabay sa tab na ito</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Hilera {line} sa {total} · Hanay {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Sanggunian ng wika ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Sanggunian ng wika</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

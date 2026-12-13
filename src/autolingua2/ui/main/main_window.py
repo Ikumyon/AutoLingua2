@@ -7,6 +7,7 @@ import json
 import os
 import re
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 import sys
 from typing import Callable
@@ -96,6 +97,11 @@ from autolingua2.ir.classification import ClassificationResult
 from autolingua2.ir.key_conflict import KeyConflict
 from autolingua2.ir.translation import ModelSelection
 from autolingua2.ui.dialogs.key_conflict import KeyConflictDialog
+from autolingua2.ui.components.text_presentation import (
+    DEFAULT_NEWLINE_CODEC,
+    GenericTagHighlighter,
+    default_text_presentation,
+)
 from autolingua2.ui.components.translation_table_delegate import (
     ActionButtonDelegate,
     MultiLineTextDelegate,
@@ -118,9 +124,11 @@ from autolingua2.services.settings.settings_store import (
     WindowLayout,
     load_ai_settings,
     save_ai_settings,
+    load_table_wrap_text,
     load_theme_settings,
     load_ui_display_flags,
     load_window_layout,
+    save_table_wrap_text,
     save_ui_display_flags,
     save_window_layout,
 )
@@ -301,6 +309,7 @@ class MainWindowController(QObject):
         self.render_literal_newlines: bool = render_newlines
         self.highlight_translation_tags: bool = highlight_tags
         self.apply_color_tags: bool = apply_colors
+        self.wrap_table_text: bool = load_table_wrap_text()
         self._text_presentation: GameTextPresentation | None = None
         self.source_highlighter: QSyntaxHighlighter | None = None
         self.translation_highlighter: QSyntaxHighlighter | None = None
@@ -458,7 +467,9 @@ class MainWindowController(QObject):
 
         table = getattr(self, "table", None)
         if table is not None and watched is table.viewport():
-            if isinstance(event, QMouseEvent) and event.type() == QEvent.Type.MouseButtonPress:
+            if event.type() == QEvent.Type.Leave:
+                self.action_delegate.clear_hover()
+            elif isinstance(event, QMouseEvent) and event.type() == QEvent.Type.MouseButtonPress:
                 if event.button() == Qt.MouseButton.LeftButton and event.modifiers() == Qt.KeyboardModifier.NoModifier:
                     index = table.indexAt(event.pos())
                     if index.isValid():
@@ -467,7 +478,7 @@ class MainWindowController(QObject):
                         if selection_model is not None and selection_model.isRowSelected(row, QModelIndex()):
                             visible_cols = self.table_controller.visible_columns()
                             col_id = visible_cols[index.column()].id if 0 <= index.column() < len(visible_cols) else ""
-                            if col_id not in {"status", "action"}:
+                            if col_id not in {"status", "actions"}:
                                 table.clearSelection()
                                 table.setCurrentItem(None)
                                 return True
@@ -598,6 +609,12 @@ class MainWindowController(QObject):
         self.action_apply_color_tags.toggled.connect(self._on_toggle_apply_color_tags)
         self.display_settings_menu.addAction(self.action_apply_color_tags)
 
+        self.action_wrap_table_text = QAction(tr("MainWindow", "セルの文章を折り返す"), self.display_settings_menu)
+        self.action_wrap_table_text.setCheckable(True)
+        self.action_wrap_table_text.setChecked(self.wrap_table_text)
+        self.action_wrap_table_text.toggled.connect(self._on_toggle_wrap_table_text)
+        self.display_settings_menu.addAction(self.action_wrap_table_text)
+
         self.display_settings_separator = self.display_settings_menu.addSeparator()
         self.action_open_color_settings = QAction(self.display_settings_menu)
         self.action_open_color_settings.triggered.connect(self._open_game_color_settings)
@@ -619,11 +636,15 @@ class MainWindowController(QObject):
         self.button_ai_translate = require_child(self.window, QPushButton, "buttonAiTranslate")
         self.button_ai_translate.setIcon(self.icon_manager.get_icon("robot-edit"))
         self.button_ai_translate_all_models = require_child(self.window, QPushButton, "buttonAiTranslateAllModels")
-        ai_button_height = self.button_copy_source.sizeHint().height()
+        ai_button_height = max(self.button_copy_source.sizeHint().height(), 32)
         self.button_ai_translate.setFixedHeight(ai_button_height)
+        self.button_ai_translate.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_ai_translate_all_models.setFixedHeight(ai_button_height)
+        self.button_ai_translate_all_models.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_save_split = require_child(self.window, QToolButton, "buttonSaveSplit")
-        self.button_save_split.setIcon(self.icon_manager.get_icon("save"))
+        self.button_save_split.setFixedHeight(ai_button_height)
+        self.button_save_split.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._refresh_save_button_icon()
         self.button_save_split.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
 
         self.button_focus_first = require_child(self.window, QToolButton, "buttonFocusFirstPage")
@@ -720,7 +741,14 @@ class MainWindowController(QObject):
             | QAbstractItemView.EditTrigger.EditKeyPressed
         )
         self.table.setShowGrid(True)
-        self.table.viewport().installEventFilter(self)
+        self.table.setWordWrap(self.wrap_table_text)
+        self.table.setTextElideMode(
+            Qt.TextElideMode.ElideNone if self.wrap_table_text else Qt.TextElideMode.ElideRight
+        )
+        self.table.setMouseTracking(True)
+        if self.table.viewport() is not None:
+            self.table.viewport().setMouseTracking(True)
+            self.table.viewport().installEventFilter(self)
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self.table_controller.open_row_menu)
 
@@ -731,7 +759,7 @@ class MainWindowController(QObject):
         self.action_delegate = ActionButtonDelegate(self.icon_manager.get_icon, self.table)
         self.action_delegate.action_clicked.connect(self.table_controller._on_table_action_delegate_clicked)
         self.action_delegate.action_all_models_clicked.connect(self._on_table_action_all_models_clicked)
-        self.target_text_delegate = MultiLineTextDelegate(self.table)
+        self.target_text_delegate = MultiLineTextDelegate(self.table, wrap_text=self.wrap_table_text)
         self.target_text_delegate.text_edited.connect(self.table_controller._on_table_target_text_edited)
         self.target_text_delegate.editing_started.connect(self.table_controller._on_table_target_editing_started)
         self.target_text_delegate.text_committed.connect(self.table_controller._on_table_target_text_committed)
@@ -835,6 +863,7 @@ class MainWindowController(QObject):
             inherit_editor.setPlaceholderText(tr("MainWindow", "言語名・コードで検索"))
         self._init_inherited_state_choices()
 
+        self.label_create_project_hint = require_child(self.window, QLabel, "labelCreateProjectHint")
         self.button_create_project = require_child(self.window, QPushButton, "buttonCreateProject")
         self.list_recent_projects = require_child(self.window, QListWidget, "listRecentProjects")
         self.list_recent_projects.itemActivated.connect(self._open_recent_project)
@@ -1464,6 +1493,7 @@ class MainWindowController(QObject):
         self.button_replace_all.setIcon(self.icon_manager.get_icon("replace-all"))
         self.automation_dialog.refresh_icons()
         self._refresh_drop_actions()
+        self._refresh_save_button_icon()
         self.chat_dock.refresh_voice_input()
         self._configure_mcp()
         if self.active_creation_panel:
@@ -1471,7 +1501,14 @@ class MainWindowController(QObject):
             QCoreApplication.sendEvent(self.active_creation_panel, QEvent(QEvent.Type.LanguageChange))
         if (self.project.adapter_id, self.project.game_id) in controller.filter_rules_page.changed_keys:
             self._refresh_source_rules()
-        if self.units:
+        new_wrap = load_table_wrap_text()
+        wrap_changed = new_wrap != self.wrap_table_text
+        if wrap_changed:
+            self.wrap_table_text = new_wrap
+            with QSignalBlocker(self.action_wrap_table_text):
+                self.action_wrap_table_text.setChecked(new_wrap)
+            self.table_controller.apply_wrap_mode()
+        elif self.units:
             self.refresh_all()
         self._refresh_glossary_choices()
         self._refresh_tone_choices()
@@ -1723,6 +1760,11 @@ class MainWindowController(QObject):
                     if not game.slots:
                         self.combo_target_slot.setItemText(0, tr("MainWindow", "該当なし"))
         self._refresh_all_target_labels()
+        self._refresh_save_button_icon()
+        self.action_render_newlines.setText(tr("MainWindow", "改行記号を改行して表示"))
+        self.action_highlight_tags.setText(tr("MainWindow", "翻訳タグを色分けする"))
+        self.action_apply_color_tags.setText(tr("MainWindow", "色タグで実際に色を付ける"))
+        self.action_wrap_table_text.setText(tr("MainWindow", "セルの文章を折り返す"))
         self.table_controller.refresh_columns()
         self.refresh_all()
 
@@ -1850,7 +1892,7 @@ class MainWindowController(QObject):
             QMessageBox.warning(self.window, "プラグインエラー", f"{adapter.name}: {exc}")
         finally:
             self._changing_game = False
-            self.button_create_project.setEnabled(self._creation_valid)
+            self._update_input_tabs_state()
 
     def select_game_by_id(self, game_id: str, adapter_id: str) -> None:
         for idx in range(self.combo_game.count()):
@@ -1978,10 +2020,28 @@ class MainWindowController(QObject):
             style = "color: #d97706;"
             tooltip = str(exc)
             self._creation_valid = False
-            self.button_create_project.setEnabled(False)
+            self._update_input_tabs_state()
         lbl.setText(text)
         lbl.setStyleSheet(style)
         lbl.setToolTip(tooltip)
+
+    def _creation_block_reasons(self) -> list[str]:
+        reasons: list[str] = []
+        if self.import_worker is not None or self.io_worker is not None:
+            reasons.append(tr("MainWindow", "読み込み処理の完了をお待ちください"))
+        if not self.target_paths:
+            reasons.append(tr("MainWindow", "「原文」タブで翻訳対象のファイルまたはフォルダを追加してください"))
+        elif not self._creation_valid:
+            reasons.append(tr("MainWindow", "選択中の形式では読み込めない対象、または設定エラーがあります"))
+        if not self.combo_source_language.currentData():
+            reasons.append(tr("MainWindow", "原文の言語を選択してください"))
+        needs_language = bool(self.inherited_paths) or self._embedded_sources
+        if needs_language and not self.combo_inherit_language.currentData():
+            if self._embedded_sources:
+                reasons.append(tr("MainWindow", "「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）"))
+            else:
+                reasons.append(tr("MainWindow", "「翻訳を継承」タブで訳文の言語を選択してください"))
+        return reasons
 
     def _update_input_tabs_state(self) -> None:
         has_source = bool(self.target_paths)
@@ -1991,8 +2051,34 @@ class MainWindowController(QObject):
         needs_language = bool(self.inherited_paths) or self._embedded_sources
         language_valid = not needs_language or bool(self.combo_inherit_language.currentData())
         self.label_embedded_translations.setVisible(self._embedded_sources)
-        self.button_create_project.setEnabled(has_source and self._creation_valid and language_valid
-                                              and self.import_worker is None and self.io_worker is None)
+        self.tab_project_inputs.setTabText(
+            1,
+            tr("MainWindow", "翻訳を継承（要設定）") if (needs_language and not language_valid) else tr("MainWindow", "翻訳を継承"),
+        )
+        reasons = self._creation_block_reasons()
+        can_create = not reasons
+        self.button_create_project.setEnabled(can_create)
+        self.button_create_project.setCursor(
+            Qt.CursorShape.PointingHandCursor if can_create else Qt.CursorShape.ArrowCursor
+        )
+        if reasons:
+            tooltip = "\n".join([tr("MainWindow", "プロジェクトを作成できません:"), *(f"・{r}" for r in reasons)])
+            hint_text = " / ".join(reasons)
+            hint_state = "missing"
+        else:
+            tooltip = tr("MainWindow", "プロジェクトを作成して翻訳を開始します")
+            hint_text = tr("MainWindow", "準備完了：プロジェクトを作成できます")
+            hint_state = "ready"
+        self.button_create_project.setToolTip(tooltip)
+        self.label_create_project_hint.setText(hint_text)
+        self.label_create_project_hint.setToolTip(tooltip)
+        if self.label_create_project_hint.property("hintState") != hint_state:
+            self.label_create_project_hint.setProperty("hintState", hint_state)
+            style = self.label_create_project_hint.style()
+            if style is not None:
+                style.unpolish(self.label_create_project_hint)
+                style.polish(self.label_create_project_hint)
+            self.label_create_project_hint.update()
 
     def _on_inherited_language_changed(self) -> None:
         self._inherit_language_manual = True
@@ -2219,7 +2305,7 @@ class MainWindowController(QObject):
             name=self.edit_project_name.text().strip() or "Untitled",
             thumbnail=self._selected_thumbnail,
             game_id=game.id,
-            target_language="",
+            target_language=str(inherited_language or ""),
         )
 
         state_data = self.combo_inherit_state.currentData()
@@ -2262,10 +2348,7 @@ class MainWindowController(QObject):
                 self.active_creation_panel.setEnabled(not busy)
         for action in (self.action_new_project, self.action_settings):
             action.setEnabled(not busy)
-        if not busy:
-            self._update_input_tabs_state()
-        else:
-            self.button_create_project.setEnabled(False)
+        self._update_input_tabs_state()
         self.window.statusBar().showMessage(tr("MainWindow", "対象を解析しています…") if busy else "")
 
     def _on_project_imported(self, imported: ImportedTranslation) -> None:
@@ -2468,7 +2551,7 @@ class MainWindowController(QObject):
         self._refresh_project_notification()
         self.focus_controller.current_unit = self.units[0] if self.units else None
         self.focus_controller.focus_current_page = 1
-        self.status_filter.setCurrentText(tr("MainWindow", "未翻訳"))
+        self.status_filter.setCurrentText(self._default_status_filter_label())
         self._sync_workspace_language_ui()
         self._refresh_workspace_selection()
         self._set_workspace_controls()
@@ -2566,7 +2649,7 @@ class MainWindowController(QObject):
         self.focus_controller.focus_current_page = 1
         with QSignalBlocker(self.search), QSignalBlocker(self.status_filter):
             self.search.clear()
-            self.status_filter.setCurrentText(tr("MainWindow", "未翻訳"))
+            self.status_filter.setCurrentText(self._default_status_filter_label())
         self._set_workspace_controls()
         self.apply_filters()
         if not keep_overview:
@@ -2678,11 +2761,31 @@ class MainWindowController(QObject):
         self.source_highlighter = None
         self.translation_highlighter = None
 
+    def _default_status_filter_label(self) -> str:
+        has_visible = any(unit.id not in self.imported.excluded_unit_ids for unit in self.units)
+        has_untranslated = any(
+            unit.id not in self.imported.excluded_unit_ids and unit.state == UnitState.UNTRANSLATED
+            for unit in self.units
+        )
+        if has_visible and not has_untranslated:
+            return tr("MainWindow", "すべて")
+        return tr("MainWindow", "未翻訳")
+
+    def _refresh_save_button_icon(self) -> None:
+        white_save = PROJECT_ROOT / "theme" / "icons" / "white-outline" / "files" / "save.svg"
+        icon = (
+            self.icon_manager.load_icon(white_save, fixed_modes=True)
+            if white_save.is_file()
+            else self.icon_manager.get_icon("save")
+        )
+        self.button_save_split.setIcon(icon)
+
     def _configure_text_presentation(self) -> None:
         self._dispose_highlighters()
         self._text_presentation = None
+        plugin_presentation: GameTextPresentation | None = None
         try:
-            self._text_presentation = self.plugins.get_text_presentation(
+            plugin_presentation = self.plugins.get_text_presentation(
                 self.project.adapter_id, self.project.game_id)
             factory = self.plugins.get_highlighter_factory(self.project.adapter_id)
             if factory is not None:
@@ -2702,17 +2805,37 @@ class MainWindowController(QObject):
                         self.translation_highlighter = highlighter
         except Exception as exc:
             self._dispose_highlighters()
-            self._text_presentation = None
+            plugin_presentation = None
             self.plugins.report_error(self.project.adapter_id, exc)
-        presentation = self._text_presentation
+
+        presentation = plugin_presentation if plugin_presentation is not None else default_text_presentation()
+        if presentation.newline_codec is None:
+            presentation = replace(presentation, newline_codec=DEFAULT_NEWLINE_CODEC)
+        self._text_presentation = presentation
+
+        if self.source_highlighter is None and self.translation_highlighter is None:
+            for editor, attribute in ((self.edit_source, "source_highlighter"),
+                                      (self.edit_translation, "translation_highlighter")):
+                document = editor.document()
+                if document is not None:
+                    highlighter = GenericTagHighlighter(
+                        document,
+                        lambda: self.highlight_translation_tags,
+                        lambda: self.apply_color_tags,
+                    )
+                    if attribute == "source_highlighter":
+                        self.source_highlighter = highlighter
+                    else:
+                        self.translation_highlighter = highlighter
+
         has_highlighter = self.source_highlighter is not None and self.translation_highlighter is not None
-        self.action_render_newlines.setEnabled(presentation is not None and presentation.newline_codec is not None)
-        self.action_highlight_tags.setEnabled(presentation is not None and presentation.highlight_tags and has_highlighter)
-        self.action_apply_color_tags.setEnabled(presentation is not None and presentation.apply_colors and has_highlighter)
-        has_settings = presentation is not None and presentation.settings_page_id is not None
+        self.action_render_newlines.setEnabled(presentation.newline_codec is not None)
+        self.action_highlight_tags.setEnabled(presentation.highlight_tags and has_highlighter)
+        self.action_apply_color_tags.setEnabled(presentation.apply_colors and has_highlighter)
+        has_settings = presentation.settings_page_id is not None
         self.action_open_color_settings.setVisible(has_settings)
         self.display_settings_separator.setVisible(has_settings)
-        self.action_open_color_settings.setText(presentation.settings_label if presentation is not None else "")
+        self.action_open_color_settings.setText(presentation.settings_label if has_settings else "")
 
     def _on_plugin_display_changed(self, plugin_id: str) -> None:
         self.chat_dock.refresh_icons(plugin_id)
@@ -2941,6 +3064,11 @@ class MainWindowController(QObject):
             self.source_highlighter.rehighlight()
         if self.translation_highlighter is not None:
             self.translation_highlighter.rehighlight()
+
+    def _on_toggle_wrap_table_text(self, enabled: bool) -> None:
+        self.wrap_table_text = enabled
+        save_table_wrap_text(enabled)
+        self.table_controller.apply_wrap_mode()
 
     def _open_display_settings_menu(self) -> None:
         pos = self.button_display_settings.mapToGlobal(QPoint(0, self.button_display_settings.height()))

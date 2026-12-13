@@ -55,8 +55,8 @@
       <translation>在浏览器中打开在线指南。</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>指南 ↗</translation>
+      <source>ガイド</source>
+      <translation>指南</translation>
     </message>
     <message>
       <source>キャンセル</source>

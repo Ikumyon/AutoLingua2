@@ -11,8 +11,8 @@
       <translation>Aizstātas {count} atbilstības</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Šīs cilnes ceļvedis ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Šīs cilnes ceļvedis</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Rinda {line} no {total} · Kolonna {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Valodas uzziņas ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Valodas uzziņas</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

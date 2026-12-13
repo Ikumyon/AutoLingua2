@@ -23,8 +23,8 @@
       <translation>Формат:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>Водич за извоз ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>Водич за извоз</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

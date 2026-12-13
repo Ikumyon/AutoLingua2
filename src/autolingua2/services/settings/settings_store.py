@@ -399,6 +399,7 @@ def save_window_layout(layout: WindowLayout) -> None:
 KEY_RENDER_LITERAL_NEWLINES = "render_literal_newlines"
 KEY_HIGHLIGHT_TRANSLATION_TAGS = "highlight_translation_tags"
 KEY_APPLY_COLOR_TAGS = "apply_color_tags"
+KEY_WRAP_TABLE_TEXT = "wrap_table_text"
 
 
 def load_ui_display_flags() -> tuple[bool, bool, bool]:
@@ -423,6 +424,26 @@ def save_ui_display_flags(render_newlines: bool, highlight_tags: bool, apply_col
     ui_settings[KEY_RENDER_LITERAL_NEWLINES] = render_newlines
     ui_settings[KEY_HIGHLIGHT_TRANSLATION_TAGS] = highlight_tags
     ui_settings[KEY_APPLY_COLOR_TAGS] = apply_color_tags
+    settings[GROUP_UI] = ui_settings
+    _write_settings_file(settings)
+
+
+def load_table_wrap_text() -> bool:
+    """翻訳一覧のセル折り返し表示設定をロード。デフォルトはTrue。"""
+    settings = _read_settings_file()
+    ui_settings = settings.get(GROUP_UI, {})
+    if not isinstance(ui_settings, dict):
+        return True
+    return bool(ui_settings.get(KEY_WRAP_TABLE_TEXT, True))
+
+
+def save_table_wrap_text(wrap: bool) -> None:
+    """翻訳一覧のセル折り返し表示設定を settings.json の ui グループに保存。"""
+    settings = _read_settings_file()
+    ui_settings = settings.get(GROUP_UI, {})
+    if not isinstance(ui_settings, dict):
+        ui_settings = {}
+    ui_settings[KEY_WRAP_TABLE_TEXT] = wrap
     settings[GROUP_UI] = ui_settings
     _write_settings_file(settings)
 

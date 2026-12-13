@@ -11,8 +11,8 @@
       <translation>Mở hướng dẫn trực tuyến trong trình duyệt.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Hướng dẫn nhập ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Hướng dẫn nhập</translation>
     </message>
     <message>
       <source>形式：</source>

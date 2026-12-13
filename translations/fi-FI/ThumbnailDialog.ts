@@ -55,8 +55,8 @@
       <translation>Avaa verkko-ohje selaimessa.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ohje ↗</translation>
+      <source>ガイド</source>
+      <translation>Ohje</translation>
     </message>
     <message>
       <source>キャンセル</source>

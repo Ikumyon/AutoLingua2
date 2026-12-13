@@ -55,8 +55,8 @@
       <translation>Nastavenia ИИ</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Руководство по настройке ИИ ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Руководство по настройке ИИ</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Hľadať ограничен фильтром статуса. Замена дос
       <translation>В этой среде уведомления об обновлениях недоступны.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Руководство по экрану ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Руководство по экрану</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Hľadať ограничен фильтром статуса. Замена дос
       <translation>Открыть онлайн-руководство в браузере.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Руководство ↗</translation>
+      <source>ガイド</source>
+      <translation>Руководство</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Hľadať ограничен фильтром статуса. Замена дос
       <translation>Выбрать модель</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Руководство пользователя ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Руководство пользователя</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Hľadať ограничен фильтром статуса. Замена дос
       <translation>Количество</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Руководство по созданию ↗</translation>
+      <source>作成手順</source>
+      <translation>Руководство по созданию</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Открыть руководство по использованию ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Открыть руководство по использованию</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

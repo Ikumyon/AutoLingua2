@@ -11,8 +11,8 @@
       <translation>{count} مورد جایگزین شد</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>راهنمای این زبانه ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>راهنمای این زبانه</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>خط {line} از {total} · ستون {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>مرجع زبان ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>مرجع زبان</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

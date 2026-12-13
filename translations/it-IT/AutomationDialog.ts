@@ -11,8 +11,8 @@
       <translation>Sostituite {count} occorrenze</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Guida di questa scheda ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Guida di questa scheda</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Riga {line} di {total} · Colonna {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Riferimento del linguaggio ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Riferimento del linguaggio</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

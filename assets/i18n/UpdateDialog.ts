@@ -7,6 +7,10 @@
       <translation>あとで</translation>
     </message>
     <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
       <source>ソフトウェアの更新</source>
       <translation>ソフトウェアの更新</translation>
     </message>
@@ -39,6 +43,10 @@
       <translation>更新を確認できませんでした</translation>
     </message>
     <message>
+      <source>更新・対処方法</source>
+      <translation>更新・対処方法</translation>
+    </message>
+    <message>
       <source>更新内容</source>
       <translation>更新内容</translation>
     </message>
@@ -57,14 +65,6 @@
     <message>
       <source>閉じる</source>
       <translation>閉じる</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>更新・対処方法 ↗</translation>
     </message>
   </context>
 </TS>

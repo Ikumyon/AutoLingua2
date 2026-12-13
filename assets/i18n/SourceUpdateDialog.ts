@@ -15,6 +15,14 @@
       <translation>削除</translation>
     </message>
     <message>
+      <source>削除前の原文</source>
+      <translation>削除前の原文</translation>
+    </message>
+    <message>
+      <source>原文</source>
+      <translation>原文</translation>
+    </message>
+    <message>
       <source>変更</source>
       <translation>変更</translation>
     </message>

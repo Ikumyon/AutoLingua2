@@ -203,8 +203,8 @@
       <translation>Maju</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Panduan format dipilih ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Panduan format dipilih</translation>
     </message>
     <message>
       <source>非表示</source>

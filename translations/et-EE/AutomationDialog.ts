@@ -11,8 +11,8 @@
       <translation>Asendatud {count} vastet</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Selle vahekaardi juhend ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Selle vahekaardi juhend</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Rida {line} / {total} · Veerg {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Keele käsiraamat ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Keele käsiraamat</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

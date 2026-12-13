@@ -11,8 +11,8 @@
       <translation>Înlocuite {count} apariții</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Ghidul acestei file ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Ghidul acestei file</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Linia {line} din {total} · Coloana {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Referința limbajului ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Referința limbajului</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

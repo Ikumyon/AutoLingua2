@@ -11,8 +11,8 @@
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Panduan import ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Panduan import</translation>
     </message>
     <message>
       <source>形式：</source>

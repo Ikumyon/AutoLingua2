@@ -11,8 +11,8 @@
       <translation>Avaa verkko-ohje selaimessa.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Tuonnin ohje ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Tuonnin ohje</translation>
     </message>
     <message>
       <source>形式：</source>

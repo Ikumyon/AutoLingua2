@@ -37,8 +37,8 @@
       <translation>{name} (neînregistrat / indisponibil)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Ghidul acestei setări ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Ghidul acestei setări</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Conexiuni MCP externe</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Ghidul resurselor externe ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Ghidul resurselor externe</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

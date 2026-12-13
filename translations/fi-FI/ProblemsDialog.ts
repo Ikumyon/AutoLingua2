@@ -31,8 +31,8 @@
       <translation>Ongelmat</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Vianmääritysohje ↗</translation>
+      <source>対処方法</source>
+      <translation>Vianmääritysohje</translation>
     </message>
     <message>
       <source>対象</source>

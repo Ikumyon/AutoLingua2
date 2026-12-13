@@ -11,8 +11,8 @@
       <translation>Open de onlinehandleiding in de browser.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importhandleiding ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importhandleiding</translation>
     </message>
     <message>
       <source>形式：</source>

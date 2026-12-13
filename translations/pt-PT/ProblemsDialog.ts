@@ -31,8 +31,8 @@
       <translation>Problemas</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Guia de resolução de problemas ↗</translation>
+      <source>対処方法</source>
+      <translation>Guia de resolução de problemas</translation>
     </message>
     <message>
       <source>対象</source>

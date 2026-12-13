@@ -59,8 +59,8 @@
       <translation>Puteți modifica aceste setări ulterior.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Ghid de configurare ↗</translation>
+      <source>設定手順</source>
+      <translation>Ghid de configurare</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

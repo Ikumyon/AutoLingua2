@@ -11,8 +11,8 @@
       <translation>{count}곳 바꿈</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>이 탭 안내 ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>이 탭 안내</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>{line} / {total}행 · {column}열</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>언어 참조 ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>언어 참조</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

@@ -78,7 +78,7 @@
               </widget></item>
                <item><spacer name="spacerProjectGuide"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint"><size><width>20</width><height>20</height></size></property></spacer></item>
                <item><widget class="QPushButton" name="buttonGuideCreate">
-                <property name="text"><string>作成手順 ↗</string></property>
+                <property name="text"><string>作成手順</string></property>
                 <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
                 <property name="autoDefault"><bool>false</bool></property>
                 <property name="guidePage" stdset="0"><string notr="true">first-translation</string></property>
@@ -476,15 +476,25 @@
               </layout>
              </item>
              <item>
+              <widget class="QLabel" name="labelCreateProjectHint">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
               <widget class="QPushButton" name="buttonCreateProject">
                <property name="minimumSize">
                 <size>
                  <width>0</width>
                  <height>38</height>
                 </size>
-               </property>
-               <property name="styleSheet">
-                <string notr="true">font-size: 14px; font-weight: bold;</string>
                </property>
                <property name="text">
                 <string>プロジェクト作成</string>
@@ -669,7 +679,7 @@ QFrame#frameSegmentMode QToolButton:checked {
            </widget>
           </item>
           <item><widget class="QPushButton" name="buttonGuideWorkspace">
-           <property name="text"><string>ガイド ↗</string></property>
+           <property name="text"><string>ガイド</string></property>
            <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
            <property name="autoDefault"><bool>false</bool></property>
           </widget></item>
@@ -1205,6 +1215,12 @@ QTableCornerButton::section {
                <property name="wordWrap">
                 <bool>true</bool>
                </property>
+               <property name="horizontalScrollMode">
+                <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+               </property>
+               <property name="verticalScrollMode">
+                <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+               </property>
                <attribute name="verticalHeaderVisible">
                 <bool>false</bool>
                </attribute>
@@ -1542,15 +1558,6 @@ QTableCornerButton::section {
                      </property>
                      <item>
                       <widget class="QPushButton" name="buttonAiTranslate">
-                       <property name="styleSheet">
-                        <string notr="true">QPushButton#buttonAiTranslate {
-    border-width: 1px;
-    border-style: solid;
-    border-right-width: 0px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-}</string>
-                       </property>
                        <property name="text">
                         <string>AI翻訳</string>
                        </property>
@@ -1558,23 +1565,15 @@ QTableCornerButton::section {
                      </item>
                      <item>
                       <widget class="QPushButton" name="buttonAiTranslateAllModels">
-                       <property name="styleSheet">
-                        <string notr="true">QPushButton#buttonAiTranslateAllModels {
-    border-width: 1px;
-    border-style: solid;
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-}</string>
-                       </property>
                        <property name="minimumSize">
                         <size>
-                         <width>24</width>
+                         <width>26</width>
                          <height>0</height>
                         </size>
                        </property>
                        <property name="maximumSize">
                         <size>
-                         <width>24</width>
+                         <width>26</width>
                          <height>16777215</height>
                         </size>
                        </property>
@@ -1603,23 +1602,6 @@ QTableCornerButton::section {
                    </item>
                    <item>
                     <widget class="QToolButton" name="buttonSaveSplit">
-                     <property name="styleSheet">
-                      <string notr="true">QToolButton#buttonSaveSplit {
-        border-radius: 4px;
-        padding: 5px 30px 5px 12px;
-    }
-    QToolButton#buttonSaveSplit::menu-button {
-        width: 22px;
-        border-top-right-radius: 4px;
-        border-bottom-right-radius: 4px;
-    }
-    QToolButton#buttonSaveSplit::menu-arrow {
-        image: url(theme/icons/default/navigation/chevron-down.svg);
-        width: 12px;
-        height: 12px;
-    }
-    </string>
-                     </property>
                      <property name="text">
                       <string>保存</string>
                      </property>
@@ -1751,7 +1733,7 @@ QTableCornerButton::section {
       <number>12</number>
      </property>
      <item><widget class="QPushButton" name="buttonGuideModels">
-      <property name="text"><string>AI設定のガイド ↗</string></property>
+      <property name="text"><string>AI設定のガイド</string></property>
       <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
       <property name="autoDefault"><bool>false</bool></property>
      </widget></item>
@@ -2240,16 +2222,16 @@ QPushButton#buttonChatModel::menu-indicator {
    </property>
   </action>
   <action name="actionUserGuide">
-   <property name="text"><string>ユーザーガイド ↗</string></property>
+   <property name="text"><string>ユーザーガイド</string></property>
    <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
   </action>
   <action name="actionContextGuide">
-   <property name="text"><string>この画面のガイド ↗</string></property>
+   <property name="text"><string>この画面のガイド</string></property>
    <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
    <property name="shortcut"><string notr="true">F1</string></property>
   </action>
   <action name="actionChatGuide">
-   <property name="text"><string>使い方を開く ↗</string></property>
+   <property name="text"><string>使い方を開く</string></property>
    <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
   </action>
  </widget>

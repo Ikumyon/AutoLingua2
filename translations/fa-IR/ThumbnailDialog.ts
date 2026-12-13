@@ -55,8 +55,8 @@
       <translation>بازکردن راهنمای آنلاین در مرورگر.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>راهنما ↗</translation>
+      <source>ガイド</source>
+      <translation>راهنما</translation>
     </message>
     <message>
       <source>キャンセル</source>

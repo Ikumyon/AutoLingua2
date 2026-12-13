@@ -13,6 +13,8 @@ type CancelCheck<'a> = dyn Fn() -> PyResult<()> + Sync + 'a;
 
 // Avoid dispatching tiny comparisons to the pool.
 const PARALLEL_WORK: usize = 32_768;
+const HIST_BINS: usize = 64;
+const GROUP_PARALLEL_CANDIDATES: usize = 128;
 
 fn check_cancelled(cancel: &Py<PyAny>) -> PyResult<()> {
     Python::attach(|py| cancel.call0(py).map(|_| ()))
@@ -400,5 +402,428 @@ pub fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<DistanceIndex>()?;
     module.add_function(wrap_pyfunction!(distances, module)?)?;
     module.add_function(wrap_pyfunction!(analyze_batch, module)?)?;
+    module.add_function(wrap_pyfunction!(group_similar, module)?)?;
     Ok(())
+}
+
+#[derive(Clone)]
+struct PreparedText {
+    chars: Vec<u32>,
+    hist: [u32; HIST_BINS],
+}
+
+impl PreparedText {
+    fn from_str(text: &str) -> Self {
+        let mut chars = Vec::with_capacity(text.len());
+        let mut hist = [0u32; HIST_BINS];
+        for ch in text.chars() {
+            let code = ch as u32;
+            chars.push(code);
+            hist[hist_bin(code)] += 1;
+        }
+        Self { chars, hist }
+    }
+}
+
+#[inline]
+fn hist_bin(code: u32) -> usize {
+    ((code.wrapping_mul(0x9e37_79b1)) >> 26) as usize
+}
+
+#[inline]
+fn hist_lower_bound(a: &[u32; HIST_BINS], b: &[u32; HIST_BINS]) -> usize {
+    let mut pos = 0usize;
+    let mut neg = 0usize;
+    for k in 0..HIST_BINS {
+        let av = a[k];
+        let bv = b[k];
+        if av > bv {
+            pos += (av - bv) as usize;
+        } else {
+            neg += (bv - av) as usize;
+        }
+    }
+    pos.max(neg)
+}
+
+#[inline]
+fn trim_equal_u32<'a>(a: &'a [u32], b: &'a [u32]) -> (&'a [u32], &'a [u32]) {
+    let prefix = a.iter().zip(b).take_while(|(x, y)| x == y).count();
+    let a = &a[prefix..];
+    let b = &b[prefix..];
+    let suffix = a.iter().rev().zip(b.iter().rev()).take_while(|(x, y)| x == y).count();
+    (&a[..a.len() - suffix], &b[..b.len() - suffix])
+}
+
+/// Myers bit-parallel Levenshtein distance for 1 <= a.len() <= 64 and a.len() <= b.len().
+fn myers_distance(a: &[u32], b: &[u32], bound: Option<usize>) -> Option<usize> {
+    let m = a.len();
+    debug_assert!((1..=64).contains(&m));
+    debug_assert!(m <= b.len());
+
+    let mut ascii_masks = [0u64; 128];
+    let mut non_ascii = [(0u32, 0u64); 64];
+    let mut non_ascii_len = 0usize;
+
+    for (i, &code) in a.iter().enumerate() {
+        let bit = 1u64 << i;
+        if code < 128 {
+            ascii_masks[code as usize] |= bit;
+        } else {
+            let mut found = false;
+            for entry in &mut non_ascii[..non_ascii_len] {
+                if entry.0 == code {
+                    entry.1 |= bit;
+                    found = true;
+                    break;
+                }
+            }
+            if !found {
+                non_ascii[non_ascii_len] = (code, bit);
+                non_ascii_len += 1;
+            }
+        }
+    }
+
+    let mut pv: u64 = u64::MAX;
+    let mut mv: u64 = 0;
+    let mut score = m;
+    let high_bit: u64 = 1u64 << (m - 1);
+    let b_len = b.len();
+
+    for (j, &bc) in b.iter().enumerate() {
+        let eq = if bc < 128 {
+            ascii_masks[bc as usize]
+        } else {
+            let mut mask = 0u64;
+            for &(code, bit) in &non_ascii[..non_ascii_len] {
+                if code == bc {
+                    mask = bit;
+                    break;
+                }
+            }
+            mask
+        };
+
+        let xv = eq | mv;
+        let xh = (((eq & pv).wrapping_add(pv)) ^ pv) | eq;
+        let mut ph = mv | !(xh | pv);
+        let mut mh = pv & xh;
+        if (ph & high_bit) != 0 {
+            score += 1;
+        } else if (mh & high_bit) != 0 {
+            score -= 1;
+        }
+        ph = (ph << 1) | 1;
+        mh <<= 1;
+        pv = mh | !(xv | ph);
+        mv = ph & xv;
+
+        if let Some(limit) = bound {
+            let remaining = b_len - 1 - j;
+            if score > limit.saturating_add(remaining) {
+                return None;
+            }
+        }
+    }
+
+    match bound {
+        Some(limit) if score > limit => None,
+        _ => Some(score),
+    }
+}
+
+fn fast_edit_distance(
+    a: &PreparedText,
+    b: &PreparedText,
+    limit: Option<usize>,
+    prev_buf: &mut Vec<usize>,
+    curr_buf: &mut Vec<usize>,
+) -> Option<usize> {
+    let la = a.chars.len();
+    let lb = b.chars.len();
+    let max_len = la.max(lb);
+    let len_diff = la.abs_diff(lb);
+    if let Some(limit_val) = limit {
+        let bound = limit_val.min(max_len);
+        if len_diff > bound || hist_lower_bound(&a.hist, &b.hist) > bound {
+            return None;
+        }
+    }
+
+    let (ta, tb) = trim_equal_u32(&a.chars, &b.chars);
+    let (short, long) = if ta.len() <= tb.len() { (ta, tb) } else { (tb, ta) };
+    let bound = limit.unwrap_or(long.len()).min(long.len());
+    if long.len() - short.len() > bound {
+        return None;
+    }
+    if short.is_empty() {
+        return Some(long.len());
+    }
+    if short.len() <= 64 {
+        return myers_distance(short, long, limit);
+    }
+
+    // Fallback for strings whose trimmed shorter part exceeds 64 chars: Ukkonen banded DP with reused buffers.
+    let infinity = bound.saturating_add(1);
+    let width = short.len() + 1;
+    prev_buf.clear();
+    prev_buf.resize(width, infinity);
+    for (j, value) in prev_buf.iter_mut().enumerate().take(bound.saturating_add(1)) {
+        *value = j;
+    }
+    curr_buf.clear();
+    curr_buf.resize(width, infinity);
+
+    for i in 1..=long.len() {
+        let start = i.saturating_sub(bound).max(1);
+        let end = i.saturating_add(bound).min(short.len());
+        curr_buf[0] = if i <= bound { i } else { infinity };
+        if start > 1 {
+            curr_buf[start - 1] = infinity;
+        }
+        let mut minimum = curr_buf[0];
+        let lc = long[i - 1];
+        for j in start..=end {
+            let cost = (prev_buf[j] + 1)
+                .min(curr_buf[j - 1] + 1)
+                .min(prev_buf[j - 1] + usize::from(lc != short[j - 1]))
+                .min(infinity);
+            curr_buf[j] = cost;
+            minimum = minimum.min(cost);
+        }
+        if end < short.len() {
+            curr_buf[end + 1] = infinity;
+        }
+        if minimum > bound {
+            return None;
+        }
+        std::mem::swap(prev_buf, curr_buf);
+    }
+    let result = prev_buf[short.len()];
+    (result <= bound).then_some(result)
+}
+
+#[inline]
+fn allowed_edits(a_len: usize, b_len: usize, numerator: usize, denominator: usize) -> usize {
+    (denominator - numerator) * a_len.max(b_len) / denominator
+}
+
+/// Compare two fractions (num_a / den_a) > (num_b / den_b) where denominators are >= 1.
+#[inline]
+fn score_gt(num_a: i128, den_a: i128, num_b: i128, den_b: i128) -> bool {
+    num_a * den_b > num_b * den_a
+}
+
+#[inline]
+fn score_le(num_a: i128, den_a: i128, num_b: i128, den_b: i128) -> bool {
+    num_a * den_b <= num_b * den_a
+}
+
+struct SimilarCluster {
+    members: Vec<usize>,
+    radius: usize,
+    min_length: usize,
+}
+
+#[pyfunction]
+pub fn group_similar(
+    py: Python<'_>,
+    texts: Vec<String>,
+    indices: Vec<usize>,
+    numerator: usize,
+    denominator: usize,
+    cancel: Py<PyAny>,
+    progress: Py<PyAny>,
+) -> PyResult<Vec<Vec<usize>>> {
+    if numerator == 0 || denominator == 0 || numerator > denominator {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "Invalid similarity threshold fraction",
+        ));
+    }
+
+    let total = indices.len();
+    let prepared: Arc<Vec<PreparedText>> = Arc::new(
+        py.detach(|| texts.par_iter().map(|s| PreparedText::from_str(s)).collect()),
+    );
+
+    let mut clusters: Vec<SimilarCluster> = Vec::new();
+    let mut length_buckets: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    let mut prev_buf = Vec::new();
+    let mut curr_buf = Vec::new();
+    let mut known_marks: Vec<u32> = Vec::new();
+    let mut known_values: Vec<usize> = Vec::new();
+    let mut mark_epoch: u32 = 0;
+
+    py.detach(|| -> PyResult<Vec<Vec<usize>>> {
+        for (position, &unit_index) in indices.iter().enumerate() {
+            check_cancelled(&cancel)?;
+            let value = &prepared[unit_index];
+            let v_len = value.chars.len();
+            if v_len == 0 {
+                continue;
+            }
+            if position % 128 == 0 {
+                Python::attach(|py| progress.call1(py, (position, total)))?;
+            }
+
+            // Representatives outside [min_rep_len, max_rep_len] cannot be within allowed_edits(v_len, rep_len).
+            let min_rep_len = (v_len * numerator) / denominator;
+            let max_rep_len = (v_len * denominator) / numerator;
+
+            let mut candidate_reps: Vec<(usize, usize)> = Vec::new();
+            for (_, bucket) in length_buckets.range(min_rep_len..=max_rep_len) {
+                for &cluster_index in bucket {
+                    candidate_reps.push((cluster_index, clusters[cluster_index].members[0]));
+                }
+            }
+
+            let mut matching_reps: Vec<(usize, usize)> = if candidate_reps.len() >= GROUP_PARALLEL_CANDIDATES {
+                let prepared_ref = Arc::clone(&prepared);
+                let cancel_ref = Python::attach(|py| cancel.clone_ref(py));
+                run_parallel(cancel_ref, move |flag| {
+                    let mut hits: Vec<(usize, usize)> = candidate_reps
+                        .into_par_iter()
+                        .map_init(
+                            || (Vec::new(), Vec::new()),
+                            |(p_buf, c_buf), (cluster_index, rep_index)| -> PyResult<Option<(usize, usize)>> {
+                                shared_cancel(&flag)?;
+                                let v = &prepared_ref[unit_index];
+                                let r = &prepared_ref[rep_index];
+                                let limit = allowed_edits(v.chars.len(), r.chars.len(), numerator, denominator);
+                                Ok(fast_edit_distance(v, r, Some(limit), p_buf, c_buf).map(|d| (cluster_index, d)))
+                            },
+                        )
+                        .collect::<PyResult<Vec<_>>>()?
+                        .into_iter()
+                        .flatten()
+                        .collect();
+                    hits.sort_unstable_by_key(|&(cluster_index, _)| cluster_index);
+                    Ok(hits)
+                })?
+            } else {
+                let mut hits = Vec::new();
+                for (cluster_index, rep_index) in candidate_reps {
+                    let rep = &prepared[rep_index];
+                    let limit = allowed_edits(v_len, rep.chars.len(), numerator, denominator);
+                    if let Some(d) = fast_edit_distance(value, rep, Some(limit), &mut prev_buf, &mut curr_buf) {
+                        hits.push((cluster_index, d));
+                    }
+                }
+                hits.sort_unstable_by_key(|&(cluster_index, _)| cluster_index);
+                hits
+            };
+
+            let mut candidates: Vec<(usize, usize, Vec<(usize, usize)>)> = Vec::new();
+            for (cluster_index, rep_distance) in matching_reps.drain(..) {
+                check_cancelled(&cancel)?;
+                let cluster = &clusters[cluster_index];
+                let rep_index = cluster.members[0];
+                let mut known = Vec::new();
+                known.push((rep_index, rep_distance));
+
+                let mut guaranteed =
+                    rep_distance + cluster.radius <= allowed_edits(v_len, cluster.min_length, numerator, denominator);
+                if !guaranteed {
+                    guaranteed = true;
+                    for &member in &cluster.members[1..] {
+                        check_cancelled(&cancel)?;
+                        let m = &prepared[member];
+                        let limit = allowed_edits(v_len, m.chars.len(), numerator, denominator);
+                        match fast_edit_distance(value, m, Some(limit), &mut prev_buf, &mut curr_buf) {
+                            Some(d) => known.push((member, d)),
+                            None => {
+                                guaranteed = false;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if guaranteed {
+                    candidates.push((cluster_index, rep_distance, known));
+                }
+            }
+
+            let mut chosen: Option<(usize, usize)> = None;
+            if candidates.len() == 1 {
+                chosen = Some((candidates[0].0, candidates[0].1));
+            } else if candidates.len() > 1 {
+                if known_marks.len() < prepared.len() {
+                    known_marks.resize(prepared.len(), 0);
+                    known_values.resize(prepared.len(), 0);
+                }
+                let mut best_num: i128 = -1;
+                let mut best_den: i128 = 1;
+                for (cluster_index, rep_distance, known) in candidates {
+                    mark_epoch = mark_epoch.wrapping_add(1);
+                    if mark_epoch == 0 {
+                        known_marks.fill(0);
+                        mark_epoch = 1;
+                    }
+                    for (member, edits) in known {
+                        known_marks[member] = mark_epoch;
+                        known_values[member] = edits;
+                    }
+                    let mut score_num: i128 = 1;
+                    let mut score_den: i128 = 1;
+                    for &member in &clusters[cluster_index].members {
+                        check_cancelled(&cancel)?;
+                        let edits = if known_marks[member] == mark_epoch {
+                            known_values[member]
+                        } else {
+                            fast_edit_distance(value, &prepared[member], None, &mut prev_buf, &mut curr_buf)
+                                .ok_or_else(|| {
+                                    pyo3::exceptions::PyRuntimeError::new_err(
+                                        "Unbounded edit distance was rejected",
+                                    )
+                                })?
+                        };
+                        let m_len = prepared[member].chars.len();
+                        let pair_len = v_len.max(m_len);
+                        let (sim_num, sim_den) = if pair_len == 0 {
+                            (1i128, 1i128)
+                        } else {
+                            ((pair_len - edits) as i128, pair_len as i128)
+                        };
+                        if score_gt(score_num, score_den, sim_num, sim_den) {
+                            score_num = sim_num;
+                            score_den = sim_den;
+                        }
+                        if score_le(score_num, score_den, best_num, best_den) {
+                            break;
+                        }
+                    }
+                    if score_gt(score_num, score_den, best_num, best_den) {
+                        chosen = Some((cluster_index, rep_distance));
+                        best_num = score_num;
+                        best_den = score_den;
+                    }
+                }
+            }
+
+            match chosen {
+                None => {
+                    let cluster_index = clusters.len();
+                    length_buckets.entry(v_len).or_default().push(cluster_index);
+                    clusters.push(SimilarCluster {
+                        members: vec![unit_index],
+                        radius: 0,
+                        min_length: v_len,
+                    });
+                }
+                Some((cluster_index, rep_distance)) => {
+                    let cluster = &mut clusters[cluster_index];
+                    cluster.members.push(unit_index);
+                    cluster.radius = cluster.radius.max(rep_distance);
+                    cluster.min_length = cluster.min_length.min(v_len);
+                }
+            }
+        }
+
+        Ok(clusters
+            .into_iter()
+            .filter(|c| c.members.len() >= 2)
+            .map(|c| c.members)
+            .collect())
+    })
 }

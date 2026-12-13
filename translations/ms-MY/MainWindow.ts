@@ -55,8 +55,8 @@
       <translation>Tetapan AI</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Panduan tetapan AI ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Panduan tetapan AI</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Carian mengikut penapis status. Penggantian tersedia untuk satu syarat tanpa med
       <translation>Pemberitahuan kemas kini tidak tersedia dalam persekitaran ini.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Panduan skrin ini ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Panduan skrin ini</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Belum ditetapkan</translation>
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Panduan ↗</translation>
+      <source>ガイド</source>
+      <translation>Panduan</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Belum ditetapkan</translation>
       <translation>Pilih model</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Panduan pengguna ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Panduan pengguna</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Belum ditetapkan</translation>
       <translation>Bilangan</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Panduan penciptaan ↗</translation>
+      <source>作成手順</source>
+      <translation>Panduan penciptaan</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Buka panduan penggunaan ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Buka panduan penggunaan</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -59,8 +59,8 @@
       <translation>Anda boleh mengubah tetapan ini kemudian.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Panduan persediaan ↗</translation>
+      <source>設定手順</source>
+      <translation>Panduan persediaan</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

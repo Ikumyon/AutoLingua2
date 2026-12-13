@@ -43,8 +43,8 @@
       <translation>Nepavyko patikrinti atnaujinimų</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Atnaujinimai ir trikčių šalinimas ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Atnaujinimai ir trikčių šalinimas</translation>
     </message>
     <message>
       <source>更新内容</source>

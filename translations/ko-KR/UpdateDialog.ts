@@ -43,8 +43,8 @@
       <translation>업데이트를 확인할 수 없습니다</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>업데이트 및 문제 해결 ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>업데이트 및 문제 해결</translation>
     </message>
     <message>
       <source>更新内容</source>

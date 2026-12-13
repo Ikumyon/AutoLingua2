@@ -59,8 +59,8 @@
       <translation>Эти postavke можно изменить позже.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Руководство по настройке ↗</translation>
+      <source>設定手順</source>
+      <translation>Руководство по настройке</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

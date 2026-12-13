@@ -55,8 +55,8 @@
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Gabay ↗</translation>
+      <source>ガイド</source>
+      <translation>Gabay</translation>
     </message>
     <message>
       <source>キャンセル</source>

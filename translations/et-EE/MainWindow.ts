@@ -55,8 +55,8 @@
       <translation>Tehisintellekti sätted</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Tehisintellekti sätete juhend ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Tehisintellekti sätete juhend</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Otsingut piirab olekufilter. Asendamine on saadaval ühe tingimuse korral, kui v
       <translation>Uuenduste teavitused pole selles keskkonnas saadaval.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Selle kuva juhend ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Selle kuva juhend</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Määramata</translation>
       <translation>Ava veebijuhend brauseris.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Juhend ↗</translation>
+      <source>ガイド</source>
+      <translation>Juhend</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Määramata</translation>
       <translation>Vali mudel</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Kasutusjuhend ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Kasutusjuhend</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Määramata</translation>
       <translation>Arv</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Loomisjuhend ↗</translation>
+      <source>作成手順</source>
+      <translation>Loomisjuhend</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Ava kasutusjuhend ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Ava kasutusjuhend</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

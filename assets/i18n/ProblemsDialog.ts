@@ -7,6 +7,10 @@
       <translation>すべて</translation>
     </message>
     <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
       <source>ファイル</source>
       <translation>ファイル</translation>
     </message>
@@ -25,6 +29,10 @@
     <message>
       <source>問題一覧</source>
       <translation>問題一覧</translation>
+    </message>
+    <message>
+      <source>対処方法</source>
+      <translation>対処方法</translation>
     </message>
     <message>
       <source>対象</source>
@@ -49,14 +57,6 @@
     <message>
       <source>閉じる</source>
       <translation>閉じる</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>対処方法 ↗</source>
-      <translation>対処方法 ↗</translation>
     </message>
   </context>
 </TS>

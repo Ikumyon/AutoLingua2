@@ -203,8 +203,8 @@
       <translation>Terjemahan Forward</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Terjemahan Guide for selected format ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Terjemahan Guide for selected format</translation>
     </message>
     <message>
       <source>非表示</source>

@@ -165,11 +165,18 @@ def check_translations(output: dict[str, bytes]) -> bool:
     return complete
 
 
-def compile_translations() -> None:
+def compile_translations(languages: set[str] | None = None) -> None:
     executable = find_qt_tool("pyside6-lrelease")
+    normalized = {lang.replace("_", "-").lower() for lang in languages} if languages else None
     for folder in sorted((ROOT / "translations").iterdir()):
         if not folder.is_dir() or not (folder / "metadata.json").is_file():
             continue
+        if normalized is not None:
+            metadata = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+            code = str(metadata.get("code", "")).replace("_", "-").lower()
+            folder_code = folder.name.replace("_", "-").lower()
+            if code not in normalized and folder_code not in normalized:
+                continue
         for path in sorted(folder.glob("*.ts")):
             subprocess.run([executable, "-nounfinished", str(path), "-qm", str(path.with_suffix(".qm"))],
                            check=True)
@@ -181,9 +188,10 @@ def main() -> int:
     mode.add_argument("--print", action="store_true", dest="print_only")
     mode.add_argument("--check", action="store_true", help="日本語原文と各言語のTSを比較（差分ありは終了コード1）")
     mode.add_argument("--compile", action="store_true", dest="compile_only", help="各言語のTSをQMに変換")
+    parser.add_argument("--languages", nargs="+", default=None, help="コンパイル対象の言語コード（省略時は全言語）")
     options = parser.parse_args()
     if options.compile_only:
-        compile_translations()
+        compile_translations(set(options.languages) if options.languages else None)
         return 0
     output = catalogs()
     if options.check:

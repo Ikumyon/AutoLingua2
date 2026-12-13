@@ -11,8 +11,8 @@
       <translation>Öppna onlineguiden i webbläsaren.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importguide ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importguide</translation>
     </message>
     <message>
       <source>形式：</source>

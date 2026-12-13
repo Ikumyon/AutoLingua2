@@ -55,8 +55,8 @@
       <translation>Öppna onlineguiden i webbläsaren.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>

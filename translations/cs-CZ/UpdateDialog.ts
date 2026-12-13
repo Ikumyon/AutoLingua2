@@ -43,8 +43,8 @@
       <translation>Не удалось проверить обновления</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Обновления и устранение неполадок ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Обновления и устранение неполадок</translation>
     </message>
     <message>
       <source>更新内容</source>

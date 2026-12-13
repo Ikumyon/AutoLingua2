@@ -203,8 +203,8 @@
       <translation>সামনে</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>নির্বাচিত বিন্যাসের নির্দেশিকা ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>নির্বাচিত বিন্যাসের নির্দেশিকা</translation>
     </message>
     <message>
       <source>非表示</source>

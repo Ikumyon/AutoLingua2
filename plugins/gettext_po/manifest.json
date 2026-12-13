@@ -1,0 +1,7 @@
+{
+  "id": "gettext_po",
+  "name": "Gettext PO",
+  "kind": "python",
+  "entry": "entry.py",
+  "description": "Import and export contextual game.po translations"
+}

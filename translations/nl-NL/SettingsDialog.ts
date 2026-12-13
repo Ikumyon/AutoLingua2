@@ -37,8 +37,8 @@
       <translation>{name} (niet geregistreerd / niet beschikbaar)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Handleiding voor deze instelling ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Handleiding voor deze instelling</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Externe MCP-verbindingen</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Handleiding externe bronnen ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Handleiding externe bronnen</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

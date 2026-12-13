@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ja" sourcelanguage="ja">
   <context>
     <name>ThumbnailDialog</name>
@@ -55,8 +55,8 @@
       <translation>オンラインガイドをブラウザで開きます。</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>ガイド ↗</translation>
+      <source>ガイド</source>
+      <translation>ガイド</translation>
     </message>
     <message>
       <source>キャンセル</source>

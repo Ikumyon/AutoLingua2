@@ -55,8 +55,8 @@
       <translation>MI iestatījumi</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>MI iestatījumu ceļvedis ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>MI iestatījumu ceļvedis</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Meklēšanu ierobežo statusa filtrs. Aizstāšana pieejama vienam nosacījumam 
       <translation>Atjauninājumu paziņojumi šajā vidē nav pieejami.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Šī ekrāna ceļvedis ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Šī ekrāna ceļvedis</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Nav iestatīts</translation>
       <translation>Atvērt tiešsaistes ceļvedi pārlūkā.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ceļvedis ↗</translation>
+      <source>ガイド</source>
+      <translation>Ceļvedis</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Nav iestatīts</translation>
       <translation>Atlasīt modeli</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Lietotāja ceļvedis ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Lietotāja ceļvedis</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Nav iestatīts</translation>
       <translation>Skaits</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Izveides ceļvedis ↗</translation>
+      <source>作成手順</source>
+      <translation>Izveides ceļvedis</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Atvērt lietošanas ceļvedi ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Atvērt lietošanas ceļvedi</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -55,8 +55,8 @@
       <translation>Impostazioni IA</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Guida alle impostazioni IA ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Guida alle impostazioni IA</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ La ricerca è limitata dal filtro di stato. La sostituzione è disponibile per u
       <translation>Le notifiche di aggiornamento non sono disponibili in questo ambiente.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Guida di questa schermata ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Guida di questa schermata</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Non impostata</translation>
       <translation>Apri la guida online nel browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Guida ↗</translation>
+      <source>ガイド</source>
+      <translation>Guida</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Non impostata</translation>
       <translation>Seleziona un modello</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Guida utente ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Guida utente</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Non impostata</translation>
       <translation>Conteggio</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Guida alla creazione ↗</translation>
+      <source>作成手順</source>
+      <translation>Guida alla creazione</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Apri la guida all'uso ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Apri la guida all'uso</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

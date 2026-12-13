@@ -55,8 +55,8 @@
       <translation>Buka the online guide in your browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Terjemahan Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Terjemahan Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>

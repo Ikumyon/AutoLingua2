@@ -7,6 +7,14 @@
       <translation>⇄ 入れ替え</translation>
     </message>
     <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
+      <source>取り込みのガイド</source>
+      <translation>取り込みのガイド</translation>
+    </message>
+    <message>
       <source>形式：</source>
       <translation>形式：</translation>
     </message>
@@ -21,14 +29,6 @@
     <message>
       <source>選択した用語集へ統合</source>
       <translation>選択した用語集へ統合</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>取り込みのガイド ↗</translation>
     </message>
   </context>
 </TS>

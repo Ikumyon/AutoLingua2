@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Literal
 
-from PySide6.QtCore import QEvent, QModelIndex, QObject, QPersistentModelIndex, QPoint, QSize, QSortFilterProxyModel, Qt
+from PySide6.QtCore import QEvent, QModelIndex, QObject, QPersistentModelIndex, QPoint, QSize, QSortFilterProxyModel, Qt, QTimer
 from PySide6.QtGui import QFontMetrics, QInputMethodEvent, QKeyEvent, QMouseEvent, QPaintEvent, QPalette
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QCompleter, QFrame, QGraphicsDropShadowEffect, QLabel, QLineEdit, QListView, QPushButton,
@@ -60,6 +60,7 @@ class SearchComboController(QObject):
         self._action = action
         self._searching = False
         self._composing = False
+        self._just_committed = False
         self._action_active = False
         self._candidate_count = -1
         combo.setEditable(True)
@@ -186,6 +187,9 @@ class SearchComboController(QObject):
         self._set_action_active(False)
         self.combo.setEditText(self.combo.itemText(self.combo.currentIndex()))
 
+    def _clear_just_committed(self) -> None:
+        self._just_committed = False
+
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         kind = event.type()
         visible = self._popup.isVisible()
@@ -203,9 +207,16 @@ class SearchComboController(QObject):
                     self.hide_popup()
         if watched is self.editor:
             if isinstance(event, QInputMethodEvent):
-                self._composing = bool(event.preeditString())
-            elif kind == QEvent.Type.FocusOut and (visible or self._searching):
-                self.hide_popup()
+                has_preedit = bool(event.preeditString())
+                self._composing = has_preedit
+                if event.commitString() and not has_preedit:
+                    self._just_committed = True
+                    QTimer.singleShot(0, self._clear_just_committed)
+            elif kind in (QEvent.Type.FocusOut, QEvent.Type.Hide):
+                self._composing = False
+                self._just_committed = False
+                if kind == QEvent.Type.FocusOut and (visible or self._searching):
+                    self.hide_popup()
             elif kind == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
                 if event.button() == Qt.MouseButton.LeftButton and not visible:
                     self.show_popup()
@@ -227,6 +238,9 @@ class SearchComboController(QObject):
         if self._composing:
             return False
         key = event.key()
+        if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter) and self._just_committed:
+            self._just_committed = False
+            return True
         visible = self._popup.isVisible()
         if key == Qt.Key.Key_F4:
             self._toggle_popup()

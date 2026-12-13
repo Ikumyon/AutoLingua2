@@ -43,8 +43,8 @@
       <translation>Päivityksiä ei voitu tarkistaa</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Päivitykset ja vianmääritys ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Päivitykset ja vianmääritys</translation>
     </message>
     <message>
       <source>更新内容</source>

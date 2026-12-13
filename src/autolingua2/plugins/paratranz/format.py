@@ -84,6 +84,9 @@ class ParaTranzAdapter:
             stage = row.get("stage", 0)
             if type(stage) is not int or stage not in FROM_STAGE:
                 raise ValueError(f"ParaTranz JSONのstageが不正です: {key}")
+            state = FROM_STAGE[stage]
+            if state == UnitState.UNTRANSLATED and translation.strip():
+                state = UnitState.HUMAN_TRANSLATED
             context = row.get("context")
             if context is None:
                 context = ""
@@ -92,7 +95,7 @@ class ParaTranzAdapter:
             unit_id = f"{source_id}#{index}"
             imported.project.units.append(TranslationUnit(unit_id, key, original, context=context))
             imported.source_refs[unit_id] = SourceRef(source_id, key, str(index))
-            imported.embedded_translations[unit_id] = TranslationRecord(translation, FROM_STAGE[stage])
+            imported.embedded_translations[unit_id] = TranslationRecord(translation, state)
         return imported
 
 

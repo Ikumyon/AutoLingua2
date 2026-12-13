@@ -11,8 +11,8 @@
       <translation>在瀏覽器中開啟線上指南。</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>匯入指南 ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>匯入指南</translation>
     </message>
     <message>
       <source>形式：</source>

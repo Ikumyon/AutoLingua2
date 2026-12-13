@@ -59,8 +59,8 @@
       <translation>Maaari mong baguhin ang mga setting na ito sa ibang pagkakataon.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Gabay sa setup ↗</translation>
+      <source>設定手順</source>
+      <translation>Gabay sa setup</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

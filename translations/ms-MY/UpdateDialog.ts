@@ -43,8 +43,8 @@
       <translation>Tidak dapat menyemak kemas kini</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Kemas kini dan penyelesaian masalah ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Kemas kini dan penyelesaian masalah</translation>
     </message>
     <message>
       <source>更新内容</source>

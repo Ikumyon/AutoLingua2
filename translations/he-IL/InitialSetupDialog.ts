@@ -59,8 +59,8 @@
       <translation>ניתן לשנות הגדרות אלה מאוחר יותר.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>מדריך הגדרה ↗</translation>
+      <source>設定手順</source>
+      <translation>מדריך הגדרה</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

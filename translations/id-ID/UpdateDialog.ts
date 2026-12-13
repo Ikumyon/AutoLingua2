@@ -43,8 +43,8 @@
       <translation>Terjemahan Could not check for updates</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Terjemahan Updates and troubleshooting ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Terjemahan Updates and troubleshooting</translation>
     </message>
     <message>
       <source>更新内容</source>

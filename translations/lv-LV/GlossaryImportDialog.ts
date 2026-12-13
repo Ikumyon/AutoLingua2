@@ -11,8 +11,8 @@
       <translation>Atvērt tiešsaistes ceļvedi pārlūkā.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importa ceļvedis ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importa ceļvedis</translation>
     </message>
     <message>
       <source>形式：</source>

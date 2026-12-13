@@ -59,8 +59,8 @@
       <translation>Ова подешавања можете променити касније.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Водич за подешавање ↗</translation>
+      <source>設定手順</source>
+      <translation>Водич за подешавање</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

@@ -9,3 +9,11 @@ def distances(a: str, jobs: list[tuple[str, int | None]], cancel: Callable[[], N
 def analyze_batch(
     a: str, a_comparison: str, jobs: list[tuple[str, str]], cancel: Callable[[], None],
 ) -> list[tuple[int, list[tuple[str, int, int, int, int]]]]: ...
+def group_similar(
+    texts: list[str],
+    indices: list[int],
+    numerator: int,
+    denominator: int,
+    cancel: Callable[[], None],
+    progress: Callable[[int, int], None],
+) -> list[list[int]]: ...

@@ -43,8 +43,8 @@
       <translation>Impossibile verificare gli aggiornamenti</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Aggiornamenti e risoluzione dei problemi ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Aggiornamenti e risoluzione dei problemi</translation>
     </message>
     <message>
       <source>更新内容</source>

@@ -11,8 +11,8 @@
       <translation>已替换 {count} 处</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>此标签页的指南 ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>此标签页的指南</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>第 {line} 行 / 共 {total} 行 · 第 {column} 列</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>语言参考 ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>语言参考</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

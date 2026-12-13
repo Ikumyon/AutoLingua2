@@ -37,8 +37,8 @@
       <translation>{name} (nav reģistrēts / nav pieejams)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Šī iestatījuma ceļvedis ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Šī iestatījuma ceļvedis</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Ārējie MCP savienojumi</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Ārējo resursu ceļvedis ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Ārējo resursu ceļvedis</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

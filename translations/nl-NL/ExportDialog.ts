@@ -203,8 +203,8 @@
       <translation>Vooruit</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Handleiding voor geselecteerd formaat ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Handleiding voor geselecteerd formaat</translation>
     </message>
     <message>
       <source>非表示</source>

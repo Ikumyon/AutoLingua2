@@ -203,8 +203,8 @@
       <translation>앞으로</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>선택 형식 안내 ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>선택 형식 안내</translation>
     </message>
     <message>
       <source>非表示</source>

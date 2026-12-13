@@ -11,8 +11,8 @@
       <translation>Ava veebijuhend brauseris.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Impordijuhend ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Impordijuhend</translation>
     </message>
     <message>
       <source>形式：</source>

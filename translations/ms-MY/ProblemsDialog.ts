@@ -31,8 +31,8 @@
       <translation>Masalah</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Panduan penyelesaian masalah ↗</translation>
+      <source>対処方法</source>
+      <translation>Panduan penyelesaian masalah</translation>
     </message>
     <message>
       <source>対象</source>

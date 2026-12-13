@@ -11,8 +11,8 @@
       <translation>브라우저에서 온라인 안내를 엽니다.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>가져오기 안내 ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>가져오기 안내</translation>
     </message>
     <message>
       <source>形式：</source>

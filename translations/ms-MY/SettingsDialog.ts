@@ -37,8 +37,8 @@
       <translation>{name} (belum didaftarkan / tidak tersedia)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Panduan tetapan ini ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Panduan tetapan ini</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Contoh: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Sambungan MCP luaran</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Panduan sumber luaran ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Panduan sumber luaran</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

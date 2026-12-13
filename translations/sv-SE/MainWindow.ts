@@ -55,8 +55,8 @@
       <translation>AI-inställningar</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Guide för AI-inställningar ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Guide för AI-inställningar</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Sökningen följer statusfiltret. Ersättning kräver ett enda villkor utan fäl
       <translation>Uppdateringsaviseringar stöds inte i denna miljö.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Guide för denna vy ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Guide för denna vy</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Ej angiven</translation>
       <translation>Öppna onlineguiden i webbläsaren.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Ej angiven</translation>
       <translation>Välj modell</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Användarguide ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Användarguide</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Ej angiven</translation>
       <translation>Antal</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Skapandeguide ↗</translation>
+      <source>作成手順</source>
+      <translation>Skapandeguide</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Öppna användningsguide ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Öppna användningsguide</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -105,9 +105,9 @@ def collect_runtime(plugin: Path, licenses: Path) -> list[tuple[str, str]]:
         if library != plugin:
             if library.resolve().is_relative_to(wheel_lib):
                 if not library.name.startswith("libQt6"):
-                    require(re.fullmatch(r"libicu\w+\.so\.73", library.name) is not None,
+                    require(re.fullmatch(r"libicu\w+\.so\.\d+", library.name) is not None,
                             f"PySide6同梱ライブラリのライセンス取得元が未定義です: {library}")
-                    license_file = licenses / "ICU-73-LICENSE.txt"
+                    license_file = licenses / "ICU-LICENSE.txt"
                     if not license_file.is_file():
                         urllib.request.urlretrieve(ICU_LICENSE, license_file)
             else:
@@ -185,6 +185,10 @@ def verify(core: Path, sdk: Path) -> None:
     internal = core / "_internal"
     plugin = internal / PLUGIN_DIR / PLUGIN
     require(plugin.is_file(), "Fcitx plugin missing from distribution")
+    platforms_dir = internal / "PySide6/Qt/plugins/platforms"
+    require(any(platforms_dir.glob("libqwayland*.so")), "Wayland platform plugin missing from distribution")
+    require((internal / PLUGIN_DIR / "libibusplatforminputcontextplugin.so").is_file(),
+            "IBus input context plugin missing from distribution")
     metadata(plugin)
     runtime_core = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.LibrariesPath)) / "libQt6Core.so.6"
     bundled_core = internal / QT_LIB / "libQt6Core.so.6"
@@ -234,5 +238,5 @@ def verify(core: Path, sdk: Path) -> None:
             assert resolved is not None
             require(resolved.resolve().is_relative_to(internal.resolve()), f"External dependency: {resolved}")
             pending.append(resolved)
-            if re.fullmatch(r"libicu\w+\.so\.73", name):
-                require((internal / NOTICES / "ICU-73-LICENSE.txt").is_file(), "ICUライセンスがありません")
+            if re.fullmatch(r"libicu\w+\.so\.\d+", name):
+                require((internal / NOTICES / "ICU-LICENSE.txt").is_file(), "ICUライセンスがありません")

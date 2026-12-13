@@ -11,8 +11,8 @@
       <translation>{count} ocorrências substituídas</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Guia desta aba ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Guia desta aba</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Linha {line} de {total} · Coluna {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Referência da linguagem ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Referência da linguagem</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

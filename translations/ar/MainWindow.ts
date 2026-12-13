@@ -55,8 +55,8 @@
       <translation>إعدادات الذكاء الاصطناعي</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>دليل إعدادات الذكاء الاصطناعي ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>دليل إعدادات الذكاء الاصطناعي</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>إشعارات التحديث غير متاحة في هذه البيئة.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>دليل هذه الشاشة ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>دليل هذه الشاشة</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>فتح الدليل عبر الإنترنت في المتصفح.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>الدليل ↗</translation>
+      <source>ガイド</source>
+      <translation>الدليل</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>اختيار نموذج</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>دليل المستخدم ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>دليل المستخدم</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>العدد</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>دليل الإنشاء ↗</translation>
+      <source>作成手順</source>
+      <translation>دليل الإنشاء</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>فتح دليل الاستخدام ↗</translation>
+      <source>使い方を開く</source>
+      <translation>فتح دليل الاستخدام</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

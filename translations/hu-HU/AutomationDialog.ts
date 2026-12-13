@@ -11,8 +11,8 @@
       <translation>{count} előfordulás lecserélve</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>A lap útmutatója ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>A lap útmutatója</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>{line} / {total}. sor · {column}. oszlop</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Nyelvi kézikönyv ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Nyelvi kézikönyv</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

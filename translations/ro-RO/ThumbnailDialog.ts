@@ -55,8 +55,8 @@
       <translation>Deschide ghidul online în browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ghid ↗</translation>
+      <source>ガイド</source>
+      <translation>Ghid</translation>
     </message>
     <message>
       <source>キャンセル</source>

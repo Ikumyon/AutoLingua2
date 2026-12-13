@@ -55,8 +55,8 @@
       <translation>AI सेटिंग</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>AI सेटिंग मार्गदर्शिका ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI सेटिंग मार्गदर्शिका</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: प्रदर्शन स्थिति / regex:/पैटर्न/
       <translation>इस परिवेश में अद्यतन सूचनाएँ उपलब्ध नहीं हैं।</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>इस स्क्रीन की मार्गदर्शिका ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>इस स्क्रीन की मार्गदर्शिका</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: प्रदर्शन स्थिति / regex:/पैटर्न/
       <translation>ऑनलाइन मार्गदर्शिका ब्राउज़र में खोलें।</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>मार्गदर्शिका ↗</translation>
+      <source>ガイド</source>
+      <translation>मार्गदर्शिका</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: प्रदर्शन स्थिति / regex:/पैटर्न/
       <translation>मॉडल चुनें</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>उपयोगकर्ता मार्गदर्शिका ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>उपयोगकर्ता मार्गदर्शिका</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: प्रदर्शन स्थिति / regex:/पैटर्न/
       <translation>संख्या</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>निर्माण मार्गदर्शिका ↗</translation>
+      <source>作成手順</source>
+      <translation>निर्माण मार्गदर्शिका</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>उपयोग मार्गदर्शिका खोलें ↗</translation>
+      <source>使い方を開く</source>
+      <translation>उपयोग मार्गदर्शिका खोलें</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

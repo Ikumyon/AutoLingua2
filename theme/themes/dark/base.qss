@@ -171,3 +171,137 @@ QLabel#sourceWatchIndicator[watchState="error"] {
     background-color: transparent;
     color: #c42b1c;
 }
+
+QToolButton#buttonSaveSplit {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    padding: 4px 28px 4px 12px;
+    font-weight: bold;
+}
+
+QToolButton#buttonSaveSplit:hover:enabled {
+    background-color: #2563eb;
+    border-color: #1d4ed8;
+}
+
+QToolButton#buttonSaveSplit:pressed:enabled {
+    background-color: #1d4ed8;
+    border-color: #1e40af;
+}
+
+QToolButton#buttonSaveSplit:disabled {
+    background-color: #2b2c3d;
+    color: #6c7086;
+    border: 1px solid #3f4156;
+}
+
+QToolButton#buttonSaveSplit::menu-button {
+    width: 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+QToolButton#buttonSaveSplit::menu-button:hover:enabled {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+QToolButton#buttonSaveSplit::menu-button:pressed:enabled {
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+QToolButton#buttonSaveSplit::menu-button:disabled {
+    border-left: 1px solid #3f4156;
+}
+
+QToolButton#buttonSaveSplit::menu-arrow {
+    image: url(theme/icons/white-outline/navigation/chevron-down.svg);
+    width: 12px;
+    height: 12px;
+}
+
+QPushButton#buttonCreateProject {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#buttonCreateProject:hover:enabled {
+    background-color: #2563eb;
+    border-color: #1d4ed8;
+}
+
+QPushButton#buttonCreateProject:pressed:enabled {
+    background-color: #1d4ed8;
+    border-color: #1e40af;
+}
+
+QPushButton#buttonCreateProject:disabled {
+    background-color: #262736;
+    color: #6c7086;
+    border: 1px dashed #45475a;
+}
+
+QLabel#labelCreateProjectHint {
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+QLabel#labelCreateProjectHint[hintState="missing"] {
+    color: #f9e2af;
+}
+
+QLabel#labelCreateProjectHint[hintState="ready"] {
+    color: #a6e3a1;
+    font-weight: 600;
+}
+
+QPushButton#buttonAiTranslate,
+QPushButton#buttonAiTranslateAllModels {
+    background-color: #243b6b;
+    color: #eff6ff;
+    border: 1px solid #60a5fa;
+    font-weight: 600;
+}
+
+QPushButton#buttonAiTranslate {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-right: none;
+    padding: 4px 12px;
+}
+
+QPushButton#buttonAiTranslateAllModels {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding: 4px 0px;
+}
+
+QPushButton#buttonAiTranslate:hover:enabled,
+QPushButton#buttonAiTranslateAllModels:hover:enabled {
+    background-color: #314f8f;
+    border-color: #93c5fd;
+}
+
+QPushButton#buttonAiTranslate:pressed:enabled,
+QPushButton#buttonAiTranslateAllModels:pressed:enabled {
+    background-color: #1b2e56;
+    border-color: #3b82f6;
+}
+
+QPushButton#buttonAiTranslate:disabled,
+QPushButton#buttonAiTranslateAllModels:disabled {
+    background-color: #232433;
+    color: #6c7086;
+    border-color: #3e4054;
+}

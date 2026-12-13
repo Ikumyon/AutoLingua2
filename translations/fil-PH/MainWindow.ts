@@ -55,8 +55,8 @@
       <translation>Mga setting ng AI</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Gabay sa mga setting ng AI ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Gabay sa mga setting ng AI</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Saklaw ng filter ng estado ang paghahanap. Puwede ang pagpapalit sa iisang kondi
       <translation>Hindi magagamit ang abiso ng update sa kapaligirang ito.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Gabay sa screen na ito ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Gabay sa screen na ito</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Hindi nakatakda</translation>
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Gabay ↗</translation>
+      <source>ガイド</source>
+      <translation>Gabay</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Hindi nakatakda</translation>
       <translation>Pumili ng modelo</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Gabay ng gumagamit ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Gabay ng gumagamit</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Hindi nakatakda</translation>
       <translation>Bilang</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Gabay sa paggawa ↗</translation>
+      <source>作成手順</source>
+      <translation>Gabay sa paggawa</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Buksan ang gabay sa paggamit ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Buksan ang gabay sa paggamit</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

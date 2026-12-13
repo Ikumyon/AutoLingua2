@@ -37,8 +37,8 @@
       <translation>{name}（未註冊／無法使用）</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>此設定的指南 ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>此設定的指南</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>外部 MCP 連線</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>外部資料指南 ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>外部資料指南</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

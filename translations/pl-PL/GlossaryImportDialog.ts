@@ -11,8 +11,8 @@
       <translation>Otwórz przewodnik online w przeglądarce.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importuj guide ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importuj guide</translation>
     </message>
     <message>
       <source>形式：</source>

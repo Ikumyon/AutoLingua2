@@ -203,8 +203,8 @@
       <translation>Напред</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Водич за изабрани формат ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Водич за изабрани формат</translation>
     </message>
     <message>
       <source>非表示</source>

@@ -1,0 +1,1 @@
+"""PLaMo translation provider."""

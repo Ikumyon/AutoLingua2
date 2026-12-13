@@ -43,8 +43,8 @@
       <translation>Hindi matingnan kung may update</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Mga update at paglutas ng problema ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Mga update at paglutas ng problema</translation>
     </message>
     <message>
       <source>更新内容</source>

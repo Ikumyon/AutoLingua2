@@ -11,8 +11,8 @@
       <translation>Terjemahan Replaced {count} occurrences</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Terjemahan Guide for this tab ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Terjemahan Guide for this tab</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Terjemahan Line {line} of {total} · Column {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Terjemahan Language reference ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Terjemahan Language reference</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

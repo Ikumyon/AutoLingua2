@@ -37,8 +37,8 @@
       <translation>{name} (non enregistré / indisponible)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Guide de ce paramètre ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Guide de ce paramètre</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Exemples : [Root.GetName], $NAME$, @gold!</translation>
       <translation>Connexions MCP externes</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Guide des ressources externes ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Guide des ressources externes</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

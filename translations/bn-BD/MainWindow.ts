@@ -55,8 +55,8 @@
       <translation>AI সেটিংস</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>AI সেটিংস নির্দেশিকা ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI সেটিংস নির্দেশিকা</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>এই পরিবেশে হালনাগাদের বিজ্ঞপ্তি উপলভ্য নয়।</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>এই পর্দার নির্দেশিকা ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>এই পর্দার নির্দেশিকা</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>নির্দেশিকা ↗</translation>
+      <source>ガイド</source>
+      <translation>নির্দেশিকা</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>মডেল নির্বাচন করুন</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>ব্যবহারকারীর নির্দেশিকা ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>ব্যবহারকারীর নির্দেশিকা</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>সংখ্যা</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>তৈরির নির্দেশিকা ↗</translation>
+      <source>作成手順</source>
+      <translation>তৈরির নির্দেশিকা</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>ব্যবহারের নির্দেশিকা খুলুন ↗</translation>
+      <source>使い方を開く</source>
+      <translation>ব্যবহারের নির্দেশিকা খুলুন</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

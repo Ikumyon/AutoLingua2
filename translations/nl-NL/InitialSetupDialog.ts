@@ -59,8 +59,8 @@
       <translation>U kunt deze instellingen later wijzigen.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Installatiehandleiding ↗</translation>
+      <source>設定手順</source>
+      <translation>Installatiehandleiding</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

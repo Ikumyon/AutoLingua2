@@ -3,6 +3,46 @@
   <context>
     <name>AutomationDialog</name>
     <message>
+      <source>{count}件一致</source>
+      <translation>{count}件一致</translation>
+    </message>
+    <message>
+      <source>{count}箇所を置換</source>
+      <translation>{count}箇所を置換</translation>
+    </message>
+    <message>
+      <source>このタブのガイド</source>
+      <translation>このタブのガイド</translation>
+    </message>
+    <message>
+      <source>すべて置換</source>
+      <translation>すべて置換</translation>
+    </message>
+    <message>
+      <source>ほかのダイアログを閉じてから開始してください。</source>
+      <translation>ほかのダイアログを閉じてから開始してください。</translation>
+    </message>
+    <message>
+      <source>エラー</source>
+      <translation>エラー</translation>
+    </message>
+    <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
+      <source>スクリプトを保存</source>
+      <translation>スクリプトを保存</translation>
+    </message>
+    <message>
+      <source>スクリプトを開く</source>
+      <translation>スクリプトを開く</translation>
+    </message>
+    <message>
+      <source>スクリプト本文を検索</source>
+      <translation>スクリプト本文を検索</translation>
+    </message>
+    <message>
       <source>トリガー</source>
       <translation>トリガー</translation>
     </message>
@@ -15,60 +55,56 @@
       <translation>パスを挿入…</translation>
     </message>
     <message>
+      <source>保存</source>
+      <translation>保存</translation>
+    </message>
+    <message>
       <source>保存して反映</source>
       <translation>保存して反映</translation>
     </message>
     <message>
-      <source>削除</source>
-      <translation>削除</translation>
-    </message>
-    <message>
-      <source>名前</source>
-      <translation>名前</translation>
-    </message>
-    <message>
-      <source>構文チェック</source>
-      <translation>構文チェック</translation>
-    </message>
-    <message>
-      <source>構文ヘルプ</source>
-      <translation>構文ヘルプ</translation>
-    </message>
-    <message>
-      <source>追加</source>
-      <translation>追加</translation>
-    </message>
-    <message>
-      <source>処理</source>
-      <translation>処理</translation>
-    </message>
-    <message>
-      <source>すべて置換</source>
-      <translation>すべて置換</translation>
-    </message>
-    <message>
-      <source>スクリプト本文を検索</source>
-      <translation>スクリプト本文を検索</translation>
-    </message>
-    <message>
-      <source>保存</source>
-      <translation>保存</translation>
+      <source>保存エラー</source>
+      <translation>保存エラー</translation>
     </message>
     <message>
       <source>停止</source>
       <translation>停止</translation>
     </message>
     <message>
+      <source>処理</source>
+      <translation>処理</translation>
+    </message>
+    <message>
+      <source>削除</source>
+      <translation>削除</translation>
+    </message>
+    <message>
       <source>前の一致箇所</source>
       <translation>前の一致箇所</translation>
+    </message>
+    <message>
+      <source>名前</source>
+      <translation>名前</translation>
     </message>
     <message>
       <source>名前を付けて保存</source>
       <translation>名前を付けて保存</translation>
     </message>
     <message>
+      <source>変更を保存しますか？</source>
+      <translation>変更を保存しますか？</translation>
+    </message>
+    <message>
+      <source>実行位置: {line}行</source>
+      <translation>実行位置: {line}行</translation>
+    </message>
+    <message>
       <source>待機中</source>
       <translation>待機中</translation>
+    </message>
+    <message>
+      <source>待機中: {label}</source>
+      <translation>待機中: {label}</translation>
     </message>
     <message>
       <source>新規</source>
@@ -79,8 +115,24 @@
       <translation>未保存</translation>
     </message>
     <message>
+      <source>未保存の変更</source>
+      <translation>未保存の変更</translation>
+    </message>
+    <message>
+      <source>検索エラー：{error}</source>
+      <translation>検索エラー：{error}</translation>
+    </message>
+    <message>
       <source>検索文字列を入力してください</source>
       <translation>検索文字列を入力してください</translation>
+    </message>
+    <message>
+      <source>構文チェック</source>
+      <translation>構文チェック</translation>
+    </message>
+    <message>
+      <source>構文ヘルプ</source>
+      <translation>構文ヘルプ</translation>
     </message>
     <message>
       <source>次の一致箇所</source>
@@ -89,6 +141,10 @@
     <message>
       <source>置換</source>
       <translation>置換</translation>
+    </message>
+    <message>
+      <source>置換式が無効です：{error}</source>
+      <translation>置換式が無効です：{error}</translation>
     </message>
     <message>
       <source>置換後の文字列</source>
@@ -103,6 +159,22 @@
       <translation>行 1 / 全1行・列 1</translation>
     </message>
     <message>
+      <source>行 {line} / 全{total}行・列 {column}</source>
+      <translation>行 {line} / 全{total}行・列 {column}</translation>
+    </message>
+    <message>
+      <source>言語リファレンス</source>
+      <translation>言語リファレンス</translation>
+    </message>
+    <message>
+      <source>読み込みエラー</source>
+      <translation>読み込みエラー</translation>
+    </message>
+    <message>
+      <source>追加</source>
+      <translation>追加</translation>
+    </message>
+    <message>
       <source>閉じる</source>
       <translation>閉じる</translation>
     </message>
@@ -113,18 +185,6 @@
     <message>
       <source>開始</source>
       <translation>開始</translation>
-    </message>
-    <message>
-      <source>このタブのガイド ↗</source>
-      <translation>このタブのガイド ↗</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>言語リファレンス ↗</source>
-      <translation>言語リファレンス ↗</translation>
     </message>
   </context>
 </TS>

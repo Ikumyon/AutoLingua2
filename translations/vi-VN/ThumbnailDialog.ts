@@ -55,8 +55,8 @@
       <translation>Mở hướng dẫn trực tuyến trong trình duyệt.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Hướng dẫn ↗</translation>
+      <source>ガイド</source>
+      <translation>Hướng dẫn</translation>
     </message>
     <message>
       <source>キャンセル</source>

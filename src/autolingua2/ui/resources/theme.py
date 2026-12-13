@@ -108,12 +108,13 @@ class ThemeManager:
             return True
 
         self._current_theme_id = theme.id
+        theme_root = theme.dir_path.parent.parent.as_posix()
         combined_qss: list[str] = []
         for qss_p in theme.qss_paths:
             try:
                 content = qss_p.read_text(encoding="utf-8").strip()
                 if content:
-                    combined_qss.append(content)
+                    combined_qss.append(content.replace("url(theme/", f"url({theme_root}/"))
             except Exception:
                 continue
 
@@ -122,7 +123,8 @@ class ThemeManager:
             return True
         elif theme.qss_path and theme.qss_path.is_file():
             try:
-                app.setStyleSheet(theme.qss_path.read_text(encoding="utf-8"))
+                content = theme.qss_path.read_text(encoding="utf-8").replace("url(theme/", f"url({theme_root}/")
+                app.setStyleSheet(content)
                 return True
             except Exception:
                 app.setStyleSheet("")

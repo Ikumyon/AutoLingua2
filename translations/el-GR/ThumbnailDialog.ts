@@ -55,8 +55,8 @@
       <translation>Άνοιγμα the online guide in your browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Μετάφραση Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Μετάφραση Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>

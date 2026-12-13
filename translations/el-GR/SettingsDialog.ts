@@ -37,8 +37,8 @@
       <translation>Μετάφραση {name} (not registered / unavailable)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Μετάφραση Guide for this setting ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Μετάφραση Guide for this setting</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Μετάφραση External MCP connections</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Μετάφραση External resources guide ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Μετάφραση External resources guide</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

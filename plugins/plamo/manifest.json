@@ -1,0 +1,7 @@
+{
+  "id": "plamo",
+  "name": "PLaMo Translate",
+  "kind": "python",
+  "entry": "entry.py",
+  "description": "PLaMo translation API for local and Colab runtimes"
+}

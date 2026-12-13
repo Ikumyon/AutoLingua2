@@ -3,12 +3,20 @@
   <context>
     <name>WorkspaceLanguageDialog</name>
     <message>
+      <source>この言語の訳文と翻訳状態を削除しますか？共通の原文は残ります。</source>
+      <translation>この言語の訳文と翻訳状態を削除しますか？共通の原文は残ります。</translation>
+    </message>
+    <message>
       <source>コード</source>
       <translation>コード</translation>
     </message>
     <message>
       <source>ワークスペース</source>
       <translation>ワークスペース</translation>
+    </message>
+    <message>
+      <source>ワークスペースを削除</source>
+      <translation>ワークスペースを削除</translation>
     </message>
     <message>
       <source>任意の言語</source>
@@ -25,6 +33,14 @@
     <message>
       <source>登録して追加</source>
       <translation>登録して追加</translation>
+    </message>
+    <message>
+      <source>登録できません</source>
+      <translation>登録できません</translation>
+    </message>
+    <message>
+      <source>翻訳メモリ保存エラー</source>
+      <translation>翻訳メモリ保存エラー</translation>
     </message>
     <message>
       <source>翻訳先言語を追加</source>
@@ -49,6 +65,14 @@
     <message>
       <source>言語一覧</source>
       <translation>言語一覧</translation>
+    </message>
+    <message>
+      <source>追加</source>
+      <translation>追加</translation>
+    </message>
+    <message>
+      <source>追加済み · 削除</source>
+      <translation>追加済み · 削除</translation>
     </message>
     <message>
       <source>閉じる</source>

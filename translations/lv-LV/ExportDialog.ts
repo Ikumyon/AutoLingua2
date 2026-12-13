@@ -203,8 +203,8 @@
       <translation>Uz priekšu</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Atlasītā formāta ceļvedis ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Atlasītā formāta ceļvedis</translation>
     </message>
     <message>
       <source>非表示</source>

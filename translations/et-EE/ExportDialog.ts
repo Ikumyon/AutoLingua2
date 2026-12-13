@@ -203,8 +203,8 @@
       <translation>Edasi</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Valitud vormingu juhend ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Valitud vormingu juhend</translation>
     </message>
     <message>
       <source>非表示</source>

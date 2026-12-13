@@ -203,8 +203,8 @@
       <translation>Eteenpäin</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Valitun muodon ohje ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Valitun muodon ohje</translation>
     </message>
     <message>
       <source>非表示</source>

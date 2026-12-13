@@ -23,8 +23,8 @@
       <translation>قالب:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>راهنمای صدور ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>راهنمای صدور</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

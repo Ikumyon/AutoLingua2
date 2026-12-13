@@ -31,8 +31,8 @@
       <translation>Проблеми</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Водич за решавање проблема ↗</translation>
+      <source>対処方法</source>
+      <translation>Водич за решавање проблема</translation>
     </message>
     <message>
       <source>対象</source>

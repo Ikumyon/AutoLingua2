@@ -11,8 +11,8 @@
       <translation>Замењено појављивања: {count}</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Водич за ову картицу ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Водич за ову картицу</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Ред {line} од {total} · Колона {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Референца језика ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Референца језика</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

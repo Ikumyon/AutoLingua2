@@ -23,8 +23,8 @@
       <translation>বিন্যাস:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>রপ্তানি নির্দেশিকা ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>রপ্তানি নির্দেশিকা</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

@@ -55,8 +55,8 @@
       <translation>Открыть онлайн-руководство в браузере.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Руководство ↗</translation>
+      <source>ガイド</source>
+      <translation>Руководство</translation>
     </message>
     <message>
       <source>キャンセル</source>

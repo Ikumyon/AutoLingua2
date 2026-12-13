@@ -43,8 +43,8 @@
       <translation>No se pudieron buscar actualizaciones</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Actualizaciones y solución de problemas ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Actualizaciones y solución de problemas</translation>
     </message>
     <message>
       <source>更新内容</source>

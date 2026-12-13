@@ -11,8 +11,8 @@
       <translation>Atverti internetinį vadovą naršyklėje.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importavimo vadovas ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importavimo vadovas</translation>
     </message>
     <message>
       <source>形式：</source>

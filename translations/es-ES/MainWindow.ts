@@ -55,8 +55,8 @@
       <translation>Ajustes de IA</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Guía de ajustes de IA ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Guía de ajustes de IA</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ La búsqueda respeta el filtro de estado. El reemplazo requiere una condición �
       <translation>Las notificaciones de actualización no están disponibles en este entorno.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Guía de esta pantalla ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Guía de esta pantalla</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Sin definir</translation>
       <translation>Abrir la guía en línea en el navegador.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Guía ↗</translation>
+      <source>ガイド</source>
+      <translation>Guía</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Sin definir</translation>
       <translation>Seleccionar modelo</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Guía del usuario ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Guía del usuario</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Sin definir</translation>
       <translation>Cantidad</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Guía de creación ↗</translation>
+      <source>作成手順</source>
+      <translation>Guía de creación</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Abrir guía de uso ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Abrir guía de uso</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

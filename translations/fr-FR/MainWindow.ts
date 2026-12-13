@@ -55,8 +55,8 @@
       <translation>Paramètres de l’IA</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Guide des paramètres IA ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Guide des paramètres IA</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ La recherche respecte le filtre d’état. Le remplacement exige une condition u
       <translation>Les notifications de mise à jour ne sont pas disponibles ici.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Guide de cet écran ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Guide de cet écran</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Non définie</translation>
       <translation>Ouvrir le guide en ligne dans le navigateur.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Non définie</translation>
       <translation>Choisir un modèle</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Guide utilisateur ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Guide utilisateur</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Non définie</translation>
       <translation>Nombre</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Guide de création ↗</translation>
+      <source>作成手順</source>
+      <translation>Guide de création</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Ouvrir le guide d’utilisation ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Ouvrir le guide d’utilisation</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -31,8 +31,8 @@
       <translation>Mga problema</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Gabay sa paglutas ng problema ↗</translation>
+      <source>対処方法</source>
+      <translation>Gabay sa paglutas ng problema</translation>
     </message>
     <message>
       <source>対象</source>

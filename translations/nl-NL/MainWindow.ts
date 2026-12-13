@@ -55,8 +55,8 @@
       <translation>AI-instellingen</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Handleiding AI-instellingen ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Handleiding AI-instellingen</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Zoeken volgt het statusfilter. Vervangen kan bij één voorwaarde zonder veld of
       <translation>Updatemeldingen zijn hier niet beschikbaar.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Handleiding voor dit scherm ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Handleiding voor dit scherm</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Niet ingesteld</translation>
       <translation>Open de onlinehandleiding in de browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Handleiding ↗</translation>
+      <source>ガイド</source>
+      <translation>Handleiding</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Niet ingesteld</translation>
       <translation>Model selecteren</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Gebruikershandleiding ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Gebruikershandleiding</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Niet ingesteld</translation>
       <translation>Aantal</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Aanmaakhandleiding ↗</translation>
+      <source>作成手順</source>
+      <translation>Aanmaakhandleiding</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Gebruiksaanwijzing openen ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Gebruiksaanwijzing openen</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -43,8 +43,8 @@
       <translation>Actualizările nu au putut fi verificate</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Actualizări și depanare ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Actualizări și depanare</translation>
     </message>
     <message>
       <source>更新内容</source>

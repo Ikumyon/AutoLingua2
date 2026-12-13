@@ -43,8 +43,8 @@
       <translation>Uuenduste otsimine nurjus</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Uuendused ja tõrkeotsing ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Uuendused ja tõrkeotsing</translation>
     </message>
     <message>
       <source>更新内容</source>

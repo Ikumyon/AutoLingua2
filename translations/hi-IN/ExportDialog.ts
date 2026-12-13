@@ -203,8 +203,8 @@
       <translation>आगे</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>चयनित प्रारूप की मार्गदर्शिका ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>चयनित प्रारूप की मार्गदर्शिका</translation>
     </message>
     <message>
       <source>非表示</source>

@@ -31,8 +31,8 @@
       <translation>समस्याएँ</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>समस्या निवारण मार्गदर्शिका ↗</translation>
+      <source>対処方法</source>
+      <translation>समस्या निवारण मार्गदर्शिका</translation>
     </message>
     <message>
       <source>対象</source>

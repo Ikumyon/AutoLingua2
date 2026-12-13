@@ -2,8 +2,17 @@
 <TS version="2.1" language="ja" sourcelanguage="ja">
   <context>
     <name>AutomationTriggerConfirm</name>
-    <message><source>自動化スクリプトの実行確認</source><translation>自動化スクリプトの実行確認</translation></message>
-    <message><source>キャンセル</source><translation>キャンセル</translation></message>
-    <message><source>実行</source><translation>実行</translation></message>
+    <message>
+      <source>キャンセル</source>
+      <translation>キャンセル</translation>
+    </message>
+    <message>
+      <source>実行</source>
+      <translation>実行</translation>
+    </message>
+    <message>
+      <source>自動化スクリプトの実行確認</source>
+      <translation>自動化スクリプトの実行確認</translation>
+    </message>
   </context>
 </TS>

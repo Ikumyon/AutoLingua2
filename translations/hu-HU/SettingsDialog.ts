@@ -37,8 +37,8 @@
       <translation>{name} (nincs regisztrálva / nem elérhető)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>A beállítás útmutatója ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>A beállítás útmutatója</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Külső MCP-kapcsolatok</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Külső anyagok útmutatója ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Külső anyagok útmutatója</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

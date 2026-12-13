@@ -11,8 +11,8 @@
       <translation>Đã thay {count} vị trí</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Hướng dẫn thẻ này ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Hướng dẫn thẻ này</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Dòng {line} / {total} · Cột {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Tài liệu ngôn ngữ ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Tài liệu ngôn ngữ</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

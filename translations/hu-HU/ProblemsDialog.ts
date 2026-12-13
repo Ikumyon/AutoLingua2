@@ -31,8 +31,8 @@
       <translation>Problémák</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Hibaelhárítási útmutató ↗</translation>
+      <source>対処方法</source>
+      <translation>Hibaelhárítási útmutató</translation>
     </message>
     <message>
       <source>対象</source>

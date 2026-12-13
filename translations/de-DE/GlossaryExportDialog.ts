@@ -23,8 +23,8 @@
       <translation>Format:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>Exportanleitung ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>Exportanleitung</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

@@ -11,8 +11,8 @@
       <translation>فتح الدليل عبر الإنترنت في المتصفح.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>دليل الاستيراد ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>دليل الاستيراد</translation>
     </message>
     <message>
       <source>形式：</source>

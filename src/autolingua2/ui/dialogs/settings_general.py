@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from PySide6.QtCore import QCoreApplication, QObject, QSize, Qt
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QListWidget, QListWidgetItem, QSlider, QSpinBox,
+    QCheckBox, QComboBox, QDialog, QListWidget, QListWidgetItem, QSlider, QSpinBox,
     QVBoxLayout, QWidget,
 )
 
 from autolingua2.extensions import ExtensionEntrance
 from autolingua2.services.settings.settings_store import (
-    DEFAULT_UI_LANGUAGE, load_theme_settings, load_ui_language, load_voice_input_provider,
-    save_theme_settings, save_ui_language, save_voice_input_provider,
+    DEFAULT_UI_LANGUAGE, load_table_wrap_text, load_theme_settings, load_ui_language, load_voice_input_provider,
+    save_table_wrap_text, save_theme_settings, save_ui_language, save_voice_input_provider,
 )
 from autolingua2.services.ai.voice_input import voice_input_available
 from autolingua2.ui.resources.i18n import normalize_language, system_language, tr
@@ -30,6 +30,8 @@ class GeneralSettingsPageController(QObject):
         self._setup_ui_language()
         self._setup_voice_input()
         self._setup_themes_and_icons()
+        self.check_wrap_table = require_child(self.dialog, QCheckBox, "checkWrapTable")
+        self.check_wrap_table.setChecked(load_table_wrap_text())
         self.self_translation = SelfTranslationController(entrance, dialog)
         container = require_child(dialog, QWidget, "selfTranslationContainer")
         require_child(container, QVBoxLayout, "layoutSelfTranslationContainer").addWidget(self.self_translation.widget)
@@ -49,6 +51,7 @@ class GeneralSettingsPageController(QObject):
         icon_item = self.list_icon_themes.currentItem()
         icon_id = str(icon_item.data(Qt.ItemDataRole.UserRole)) if icon_item else "default"
         save_theme_settings(theme_id, icon_id)
+        save_table_wrap_text(self.check_wrap_table.isChecked())
         self.theme_manager.apply_theme(theme_id)
         self.icon_manager.set_current_iconset(icon_id)
 

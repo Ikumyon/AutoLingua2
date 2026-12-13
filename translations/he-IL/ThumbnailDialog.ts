@@ -55,8 +55,8 @@
       <translation>פתיחת המדריך המקוון בדפדפן.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>מדריך ↗</translation>
+      <source>ガイド</source>
+      <translation>מדריך</translation>
     </message>
     <message>
       <source>キャンセル</source>

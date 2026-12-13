@@ -11,8 +11,8 @@
       <translation>{count} voorkomens vervangen</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Handleiding voor dit tabblad ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Handleiding voor dit tabblad</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Regel {line} van {total} · Kolom {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Taalreferentie ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Taalreferentie</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

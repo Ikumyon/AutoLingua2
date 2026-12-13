@@ -37,8 +37,8 @@
       <translation>{name} (није регистровано / недоступно)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Водич за ово подешавање ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Водич за ово подешавање</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>Спољне MCP везе</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Водич за спољне ресурсе ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Водич за спољне ресурсе</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

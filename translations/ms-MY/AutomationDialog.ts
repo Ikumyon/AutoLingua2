@@ -11,8 +11,8 @@
       <translation>{count} kejadian diganti</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Panduan tab ini ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Panduan tab ini</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Baris {line} daripada {total} · Lajur {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Rujukan bahasa ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Rujukan bahasa</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

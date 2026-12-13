@@ -203,8 +203,8 @@
       <translation>جلو</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>راهنمای قالب انتخاب‌شده ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>راهنمای قالب انتخاب‌شده</translation>
     </message>
     <message>
       <source>非表示</source>

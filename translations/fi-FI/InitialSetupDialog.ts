@@ -59,8 +59,8 @@
       <translation>Voit muuttaa asetuksia myöhemmin.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Käyttöönoton ohje ↗</translation>
+      <source>設定手順</source>
+      <translation>Käyttöönoton ohje</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

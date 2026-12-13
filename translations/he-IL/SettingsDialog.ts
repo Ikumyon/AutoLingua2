@@ -37,8 +37,8 @@
       <translation>{name} (לא רשום / לא זמין)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>מדריך להגדרה זו ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>מדריך להגדרה זו</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>חיבורי MCP חיצוניים</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>מדריך למשאבים חיצוניים ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>מדריך למשאבים חיצוניים</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

@@ -55,8 +55,8 @@
       <translation>Tekoälyasetukset</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Tekoälyasetusten ohje ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Tekoälyasetusten ohje</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Haku noudattaa tilasuodatinta. Korvaus toimii yhdellä ehdolla ilman kenttää t
       <translation>Päivitysilmoitukset eivät ole käytettävissä tässä ympäristössä.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Tämän näkymän ohje ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Tämän näkymän ohje</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Ei määritetty</translation>
       <translation>Avaa verkko-ohje selaimessa.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Ohje ↗</translation>
+      <source>ガイド</source>
+      <translation>Ohje</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Ei määritetty</translation>
       <translation>Valitse malli</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Käyttöopas ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Käyttöopas</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Ei määritetty</translation>
       <translation>Määrä</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Luonnin ohje ↗</translation>
+      <source>作成手順</source>
+      <translation>Luonnin ohje</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Avaa käyttöohje ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Avaa käyttöohje</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

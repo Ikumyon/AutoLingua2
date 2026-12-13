@@ -11,8 +11,8 @@
       <translation>بازکردن راهنمای آنلاین در مرورگر.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>راهنمای ورود ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>راهنمای ورود</translation>
     </message>
     <message>
       <source>形式：</source>

@@ -43,8 +43,8 @@
       <translation>Không thể kiểm tra cập nhật</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Cập nhật và khắc phục ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Cập nhật và khắc phục</translation>
     </message>
     <message>
       <source>更新内容</source>

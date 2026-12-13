@@ -4,9 +4,10 @@ from __future__ import annotations
 from urllib.parse import quote
 
 from PySide6.QtCore import QEvent, QObject, Qt, QUrl
-from PySide6.QtGui import QAction, QDesktopServices, QKeyEvent
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeyEvent
 from PySide6.QtWidgets import QAbstractButton, QApplication, QMessageBox, QStackedWidget, QTabWidget, QWidget
 
+from autolingua2.infrastructure.filesystem import PROJECT_ROOT
 from autolingua2.ui.resources.i18n import tr
 
 
@@ -110,11 +111,15 @@ def bind_guide(widget: QWidget, form: str) -> None:
     """Wire Designer-defined links without constructing any fixed UI in Python."""
     global _keys
     widget.setProperty("guideForm", form)
+    link_icon = QIcon(str(PROJECT_ROOT / "theme/icons/default/navigation/arrow-up-right.svg"))
     for button in widget.findChildren(QAbstractButton):
         if button.objectName().startswith("buttonGuide"):
+            button.setIcon(link_icon)
             button.setAutoRepeat(False)
             button.clicked.connect(lambda checked=False, target=button: open_guide(target))
     for action in widget.findChildren(QAction):
+        if action.objectName() in {"actionUserGuide", "actionContextGuide", "actionChatGuide"}:
+            action.setIcon(link_icon)
         if action.objectName() == "actionUserGuide":
             action.triggered.connect(lambda checked=False: open_guide(widget, page="first-translation"))
         elif action.objectName() == "actionContextGuide":

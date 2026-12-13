@@ -11,8 +11,8 @@
       <translation>Отвори онлајн водич у прегледачу.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Водич за увоз ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Водич за увоз</translation>
     </message>
     <message>
       <source>形式：</source>

@@ -43,8 +43,8 @@
       <translation>無法檢查更新</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>更新與疑難排解 ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>更新與疑難排解</translation>
     </message>
     <message>
       <source>更新内容</source>

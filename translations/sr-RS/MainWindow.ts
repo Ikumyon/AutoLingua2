@@ -55,8 +55,8 @@
       <translation>AI подешавања</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Водич за AI подешавања ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Водич за AI подешавања</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Обавештења о ажурирању нису доступна у овом окружењу.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Водич за овај екран ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Водич за овај екран</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Отвори онлајн водич у прегледачу.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Водич ↗</translation>
+      <source>ガイド</source>
+      <translation>Водич</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Изабери модел</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Кориснички водич ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Кориснички водич</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Број</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Водич за прављење ↗</translation>
+      <source>作成手順</source>
+      <translation>Водич за прављење</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Отвори водич за коришћење ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Отвори водич за коришћење</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

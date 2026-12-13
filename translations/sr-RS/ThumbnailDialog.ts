@@ -55,8 +55,8 @@
       <translation>Отвори онлајн водич у прегледачу.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Водич ↗</translation>
+      <source>ガイド</source>
+      <translation>Водич</translation>
     </message>
     <message>
       <source>キャンセル</source>

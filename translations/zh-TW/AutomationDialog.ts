@@ -11,8 +11,8 @@
       <translation>已取代 {count} 處</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>此分頁的指南 ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>此分頁的指南</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>第 {line} 行 / 共 {total} 行 · 第 {column} 欄</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>語言參考 ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>語言參考</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

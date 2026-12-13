@@ -59,8 +59,8 @@
       <translation>Terjemahan You can change these settings later.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Terjemahan Setup guide ↗</translation>
+      <source>設定手順</source>
+      <translation>Terjemahan Setup guide</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

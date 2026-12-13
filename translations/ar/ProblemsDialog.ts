@@ -31,8 +31,8 @@
       <translation>المشكلات</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>دليل استكشاف المشكلات ↗</translation>
+      <source>対処方法</source>
+      <translation>دليل استكشاف المشكلات</translation>
     </message>
     <message>
       <source>対象</source>

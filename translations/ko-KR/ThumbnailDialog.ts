@@ -55,8 +55,8 @@
       <translation>브라우저에서 온라인 안내를 엽니다.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>안내 ↗</translation>
+      <source>ガイド</source>
+      <translation>안내</translation>
     </message>
     <message>
       <source>キャンセル</source>

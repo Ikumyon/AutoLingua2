@@ -23,8 +23,8 @@
       <translation>Μετάφραση Format:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>Εξαγωγή guide ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>Εξαγωγή guide</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

@@ -43,8 +43,8 @@
       <translation>হালনাগাদ পরীক্ষা করা যায়নি</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>হালনাগাদ ও সমস্যা সমাধান ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>হালনাগাদ ও সমস্যা সমাধান</translation>
     </message>
     <message>
       <source>更新内容</source>

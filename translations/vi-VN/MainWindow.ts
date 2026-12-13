@@ -55,8 +55,8 @@
       <translation>Cài đặt AI</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Hướng dẫn cài đặt AI ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Hướng dẫn cài đặt AI</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Tìm trong phạm vi bộ lọc trạng thái. Chỉ thay thế với điều ki
       <translation>Không có thông báo cập nhật trong môi trường này.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Hướng dẫn màn hình này ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Hướng dẫn màn hình này</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Chưa đặt</translation>
       <translation>Mở hướng dẫn trực tuyến trong trình duyệt.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Hướng dẫn ↗</translation>
+      <source>ガイド</source>
+      <translation>Hướng dẫn</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Chưa đặt</translation>
       <translation>Chọn mô hình</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Hướng dẫn sử dụng ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Hướng dẫn sử dụng</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Chưa đặt</translation>
       <translation>Số lượng</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Hướng dẫn tạo ↗</translation>
+      <source>作成手順</source>
+      <translation>Hướng dẫn tạo</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Mở hướng dẫn sử dụng ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Mở hướng dẫn sử dụng</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -37,8 +37,8 @@
       <translation>{name} (ثبت نشده / در دسترس نیست)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>راهنمای این تنظیم ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>راهنمای این تنظیم</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>اتصال‌های خارجی MCP</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>راهنمای منابع خارجی ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>راهنمای منابع خارجی</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

@@ -203,8 +203,8 @@
       <translation>Pirmyn</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Pasirinkto formato vadovas ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Pasirinkto formato vadovas</translation>
     </message>
     <message>
       <source>非表示</source>

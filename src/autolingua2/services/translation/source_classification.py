@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
 from fractions import Fraction
 import math
 
@@ -19,13 +18,6 @@ from autolingua2.services.settings.filter_rules import get_filter_config
 
 
 _COMPARISON_BATCH = 128
-
-
-@dataclass(slots=True)
-class _Cluster:
-    members: list[int]
-    radius: int
-    min_length: int
 
 
 def _comparison_texts(units: list[TranslationUnit], rules: TagRules) -> tuple[list[str], list[str], set[str]]:
@@ -50,95 +42,17 @@ def _similarity(a: str, b: str, edits: int) -> Fraction:
 
 
 def _similar_groups(texts: list[str], remaining: set[int], threshold: Fraction) -> list[list[int]]:
-    clusters: list[_Cluster] = []
-    index = native.DistanceIndex()
-    max_representative_length = 0
-    numerator, denominator = threshold.numerator, threshold.denominator
-
-    def allowed(a_length: int, b_length: int) -> int:
-        return (denominator - numerator) * max(a_length, b_length) // denominator
-
-    for position, unit_index in enumerate(sorted(remaining)):
-        check_cancelled()
-        value = texts[unit_index]
-        if not value:
-            continue
-        if position % 128 == 0:
-            report_progress(f"類似文を分類しています… {position} / {len(remaining)}")
-        # Any qualifying representative has length <= len(value) / threshold.
-        radius = min(
-            (denominator - numerator) * len(value) // numerator,
-            max(len(value), max_representative_length),
-        )
-        candidates: list[tuple[int, int, dict[int, int]]] = []
-        for cluster_index, representative_distance in sorted(index.query(value, radius, check_cancelled)):
-            check_cancelled()
-            cluster = clusters[cluster_index]
-            representative_index = cluster.members[0]
-            if representative_distance > allowed(len(value), len(texts[representative_index])):
-                continue
-            known = {representative_index: representative_distance}
-            # A sufficient bound for every pair, accounting for different text lengths.
-            guaranteed = representative_distance + cluster.radius <= allowed(len(value), cluster.min_length)
-            if not guaranteed:
-                guaranteed = True
-                members_to_check = cluster.members[1:]
-                for start in range(0, len(members_to_check), _COMPARISON_BATCH):
-                    check_cancelled()
-                    batch = members_to_check[start:start + _COMPARISON_BATCH]
-                    comparisons = native.distances(value, [
-                        (texts[member], allowed(len(value), len(texts[member]))) for member in batch
-                    ], check_cancelled)
-                    for member, edits in zip(batch, comparisons, strict=True):
-                        if edits is None:
-                            guaranteed = False
-                            break
-                        known[member] = edits
-                    if not guaranteed:
-                        break
-            if guaranteed:
-                candidates.append((cluster_index, representative_distance, known))
-
-        chosen: tuple[int, int, dict[int, int]] | None = None
-        if len(candidates) == 1:
-            # Membership is proven; no pairwise scores are needed to choose a group.
-            chosen = candidates[0]
-        elif candidates:
-            best_score = Fraction(-1)
-            for candidate in candidates:
-                cluster_index, _, known = candidate
-                score = Fraction(1)
-                members = clusters[cluster_index].members
-                for start in range(0, len(members), _COMPARISON_BATCH):
-                    check_cancelled()
-                    batch = members[start:start + _COMPARISON_BATCH]
-                    missing = [member for member in batch if member not in known]
-                    comparisons = native.distances(value, [(texts[member], None) for member in missing], check_cancelled)
-                    for member, edits in zip(missing, comparisons, strict=True):
-                        if edits is None:
-                            raise RuntimeError("上限なしの編集距離が取得できませんでした。")
-                        known[member] = edits
-                    for member in batch:
-                        score = min(score, _similarity(value, texts[member], known[member]))
-                        if score <= best_score:
-                            break
-                    if score <= best_score:
-                        break
-                if score > best_score:
-                    chosen = candidate
-                    best_score = score
-        if chosen is None:
-            cluster_index = len(clusters)
-            index.add(value, cluster_index, check_cancelled)
-            clusters.append(_Cluster([unit_index], 0, len(value)))
-            max_representative_length = max(max_representative_length, len(value))
-        else:
-            cluster_index, representative_distance, _ = chosen
-            cluster = clusters[cluster_index]
-            cluster.members.append(unit_index)
-            cluster.radius = max(cluster.radius, representative_distance)
-            cluster.min_length = min(cluster.min_length, len(value))
-    return [cluster.members for cluster in clusters if len(cluster.members) >= 2]
+    if not remaining:
+        return []
+    indices = sorted(remaining)
+    return native.group_similar(
+        texts,
+        indices,
+        threshold.numerator,
+        threshold.denominator,
+        check_cancelled,
+        lambda position, total: report_progress(f"類似文を分類しています… {position} / {total}"),
+    )
 
 
 def classify_sources(

@@ -59,8 +59,8 @@
       <translation>Šias nuostatas galėsite pakeisti vėliau.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Sąrankos vadovas ↗</translation>
+      <source>設定手順</source>
+      <translation>Sąrankos vadovas</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

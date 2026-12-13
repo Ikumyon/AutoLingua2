@@ -23,8 +23,8 @@
       <translation>प्रारूप:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>निर्यात मार्गदर्शिका ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>निर्यात मार्गदर्शिका</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

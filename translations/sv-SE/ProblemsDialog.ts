@@ -31,8 +31,8 @@
       <translation>Problem</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Felsökningsguide ↗</translation>
+      <source>対処方法</source>
+      <translation>Felsökningsguide</translation>
     </message>
     <message>
       <source>対象</source>

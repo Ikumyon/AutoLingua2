@@ -11,8 +11,8 @@
       <translation>Abrir la guía en línea en el navegador.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Guía de importación ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Guía de importación</translation>
     </message>
     <message>
       <source>形式：</source>

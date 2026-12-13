@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TS version="2.1" language="ja" sourcelanguage="ja">
+  <context>
+    <name>Shortcuts</name>
+    <message>
+      <source>AUTOlingua2 標準</source>
+      <translation>AUTOlingua2 標準</translation>
+    </message>
+    <message>
+      <source>{key}：{name}</source>
+      <translation>{key}：{name}</translation>
+    </message>
+    <message>
+      <source>このセットを削除しますか？ 確定・適用時にファイルを削除します。</source>
+      <translation>このセットを削除しますか？ 確定・適用時にファイルを削除します。</translation>
+    </message>
+    <message>
+      <source>アドレス入力開始</source>
+      <translation>アドレス入力開始</translation>
+    </message>
+    <message>
+      <source>キーの割り当て</source>
+      <translation>キーの割り当て</translation>
+    </message>
+    <message>
+      <source>キーの競合を解消してください。</source>
+      <translation>キーの競合を解消してください。</translation>
+    </message>
+    <message>
+      <source>キーの競合を解消してください：{name}</source>
+      <translation>キーの競合を解消してください：{name}</translation>
+    </message>
+    <message>
+      <source>ショートカットを入力</source>
+      <translation>ショートカットを入力</translation>
+    </message>
+    <message>
+      <source>ショートカット設定</source>
+      <translation>ショートカット設定</translation>
+    </message>
+    <message>
+      <source>セット削除</source>
+      <translation>セット削除</translation>
+    </message>
+    <message>
+      <source>デバッグモードで起動した場合だけ変更できます。</source>
+      <translation>デバッグモードで起動した場合だけ変更できます。</translation>
+    </message>
+    <message>
+      <source>フォーカス編集</source>
+      <translation>フォーカス編集</translation>
+    </message>
+    <message>
+      <source>フォーカス編集 &gt; 保存</source>
+      <translation>フォーカス編集 &gt; 保存</translation>
+    </message>
+    <message>
+      <source>メイン画面</source>
+      <translation>メイン画面</translation>
+    </message>
+    <message>
+      <source>入力を妨げるキーにはCtrl・Alt・Metaのいずれかが必要です。</source>
+      <translation>入力を妨げるキーにはCtrl・Alt・Metaのいずれかが必要です。</translation>
+    </message>
+    <message>
+      <source>同じキーが重複しています：{id}</source>
+      <translation>同じキーが重複しています：{id}</translation>
+    </message>
+    <message>
+      <source>場所：{location}</source>
+      <translation>場所：{location}</translation>
+    </message>
+    <message>
+      <source>文字編集の基本操作（変更不可）</source>
+      <translation>文字編集の基本操作（変更不可）</translation>
+    </message>
+    <message>
+      <source>無効なキーです：{key}</source>
+      <translation>無効なキーです：{key}</translation>
+    </message>
+    <message>
+      <source>確定・取消・移動の基本キーは変更できません。</source>
+      <translation>確定・取消・移動の基本キーは変更できません。</translation>
+    </message>
+    <message>
+      <source>訳文出力</source>
+      <translation>訳文出力</translation>
+    </message>
+    <message>
+      <source>選択中のコマンド：{name}</source>
+      <translation>選択中のコマンド：{name}</translation>
+    </message>
+    <message>
+      <source>選択中のセットが見つかりません。</source>
+      <translation>選択中のセットが見つかりません。</translation>
+    </message>
+    <message>
+      <source>選択中のセットに競合があります。</source>
+      <translation>選択中のセットに競合があります。</translation>
+    </message>
+  </context>
+</TS>

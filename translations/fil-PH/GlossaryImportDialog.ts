@@ -11,8 +11,8 @@
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Gabay sa pag-import ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Gabay sa pag-import</translation>
     </message>
     <message>
       <source>形式：</source>

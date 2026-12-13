@@ -43,8 +43,8 @@
       <translation>تعذّر التحقق من التحديثات</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>التحديثات وحل المشكلات ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>التحديثات وحل المشكلات</translation>
     </message>
     <message>
       <source>更新内容</source>

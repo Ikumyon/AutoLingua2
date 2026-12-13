@@ -37,8 +37,8 @@
       <translation>{name} (chưa đăng ký / không khả dụng)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Hướng dẫn cài đặt này ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Hướng dẫn cài đặt này</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Kết nối MCP bên ngoài</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Hướng dẫn tài liệu ngoài ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Hướng dẫn tài liệu ngoài</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

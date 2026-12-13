@@ -31,8 +31,8 @@
       <translation>Μετάφραση Problems</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Μετάφραση Troubleshooting guide ↗</translation>
+      <source>対処方法</source>
+      <translation>Μετάφραση Troubleshooting guide</translation>
     </message>
     <message>
       <source>対象</source>

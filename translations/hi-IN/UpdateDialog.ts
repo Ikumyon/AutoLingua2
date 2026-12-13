@@ -43,8 +43,8 @@
       <translation>अद्यतन जाँचे नहीं जा सके</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>अद्यतन और समस्या निवारण ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>अद्यतन और समस्या निवारण</translation>
     </message>
     <message>
       <source>更新内容</source>

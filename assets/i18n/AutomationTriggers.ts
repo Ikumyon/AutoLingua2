@@ -25,20 +25,8 @@
       <translation>キャンセル</translation>
     </message>
     <message>
-      <source>トリガー</source>
-      <translation>トリガー</translation>
-    </message>
-    <message>
       <source>トリガーの変更を保存しますか？</source>
       <translation>トリガーの変更を保存しますか？</translation>
-    </message>
-    <message>
-      <source>トリガー未登録</source>
-      <translation>トリガー未登録</translation>
-    </message>
-    <message>
-      <source>パスを挿入…</source>
-      <translation>パスを挿入…</translation>
     </message>
     <message>
       <source>プロジェクトを開いた時</source>
@@ -47,10 +35,6 @@
     <message>
       <source>プロジェクト変更のため破棄</source>
       <translation>プロジェクト変更のため破棄</translation>
-    </message>
-    <message>
-      <source>保存して反映</source>
-      <translation>保存して反映</translation>
     </message>
     <message>
       <source>保存して反映しました。</source>
@@ -69,16 +53,8 @@
       <translation>削除</translation>
     </message>
     <message>
-      <source>名前</source>
-      <translation>名前</translation>
-    </message>
-    <message>
       <source>名前を入力してください。</source>
       <translation>名前を入力してください。</translation>
-    </message>
-    <message>
-      <source>実行</source>
-      <translation>実行</translation>
     </message>
     <message>
       <source>実行エラー</source>
@@ -117,10 +93,6 @@
       <translation>構文エラー</translation>
     </message>
     <message>
-      <source>構文チェック</source>
-      <translation>構文チェック</translation>
-    </message>
-    <message>
       <source>構文ヘルプ</source>
       <translation>構文ヘルプ</translation>
     </message>
@@ -141,20 +113,8 @@
       <translation>翻訳完了時</translation>
     </message>
     <message>
-      <source>自動化スクリプトの実行確認</source>
-      <translation>自動化スクリプトの実行確認</translation>
-    </message>
-    <message>
-      <source>追加</source>
-      <translation>追加</translation>
-    </message>
-    <message>
       <source>選択したトリガーを削除しますか？</source>
       <translation>選択したトリガーを削除しますか？</translation>
-    </message>
-    <message>
-      <source>閉じる</source>
-      <translation>閉じる</translation>
     </message>
   </context>
 </TS>

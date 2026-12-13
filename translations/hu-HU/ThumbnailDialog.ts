@@ -55,8 +55,8 @@
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Útmutató ↗</translation>
+      <source>ガイド</source>
+      <translation>Útmutató</translation>
     </message>
     <message>
       <source>キャンセル</source>

@@ -7,16 +7,19 @@ from PySide6.QtCore import (
     QModelIndex,
     QObject,
     QPersistentModelIndex,
-    QSignalBlocker,
+    QPointF,
     QRect,
+    QRectF,
+    QSignalBlocker,
     QSize,
     Qt,
     QTimer,
     Signal,
 )
-from PySide6.QtGui import QIcon, QMouseEvent, QPainter, QPalette, QPen
+from PySide6.QtGui import QColor, QFont, QIcon, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPalette, QPen
 from PySide6.QtWidgets import (
     QAbstractItemDelegate,
+    QAbstractItemView,
     QComboBox,
     QPlainTextEdit,
     QStyle,
@@ -189,6 +192,16 @@ class StatusComboBoxDelegate(QStyledItemDelegate):
             raise ValueError("状態を編集する翻訳行がありません。")
         self.status_changed.emit(unit, data)
 
+    def eventFilter(self, editor: QObject, event: QEvent) -> bool:
+        if (isinstance(editor, QPlainTextEdit)
+                and event.type() == QEvent.Type.KeyPress
+                and isinstance(event, QKeyEvent)
+                and event.key() == Qt.Key.Key_Escape):
+            layout = editor.textCursor().block().layout()
+            if layout is not None and bool(layout.preeditAreaText()):
+                return False
+        return super().eventFilter(editor, event)
+
     def destroyEditor(self, editor: QWidget, index: QModelIndex | QPersistentModelIndex) -> None:
         unit = self._editor_units.pop(editor, None)
         super().destroyEditor(editor, index)
@@ -208,7 +221,7 @@ class ActionButtonDelegate(QStyledItemDelegate):
     action_clicked = Signal(int)  # row: int (選択されたAIモデル)
     action_all_models_clicked = Signal(int)  # row: int (登録された全モデル)
 
-    BUTTON_WIDTH = 76
+    BUTTON_WIDTH = 88
     BUTTON_HEIGHT = 28
     MENU_WIDTH = 22
 
@@ -217,6 +230,33 @@ class ActionButtonDelegate(QStyledItemDelegate):
         self.icon_getter = icon_getter
         self._pressed_row: int = -1
         self._pressed_part: str = ""
+        self._hovered_row: int = -1
+        self._hovered_part: str = ""
+
+    def clear_hover(self) -> None:
+        if self._hovered_row == -1 and not self._hovered_part:
+            return
+        self._hovered_row = -1
+        self._hovered_part = ""
+        self._update_cursor(False)
+        self._repaint_parent()
+
+    def _repaint_parent(self) -> None:
+        parent = self.parent()
+        if isinstance(parent, QAbstractItemView):
+            viewport = parent.viewport()
+            if viewport is not None:
+                viewport.update()
+
+    def _update_cursor(self, pointing: bool) -> None:
+        parent = self.parent()
+        if isinstance(parent, QAbstractItemView):
+            viewport = parent.viewport()
+            if viewport is not None:
+                if pointing:
+                    viewport.setCursor(Qt.CursorShape.PointingHandCursor)
+                else:
+                    viewport.unsetCursor()
 
     def _button_rect(self, option_rect: QRect) -> QRect:
         x = option_rect.left() + max(0, (option_rect.width() - self.BUTTON_WIDTH) // 2)
@@ -231,49 +271,116 @@ class ActionButtonDelegate(QStyledItemDelegate):
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         opt_rect = _opt_rect(option)
         palette = _opt_palette(option)
+        state = _opt_state(option)
+        enabled = bool(state & QStyle.StateFlag.State_Enabled.value)
+        is_dark = palette.window().color().lightness() < 128
+
         btn_rect = self._button_rect(opt_rect)
         main_rect = self._main_rect(btn_rect)
         menu_rect = self._menu_rect(btn_rect)
 
-        is_row_pressed = index.row() == self._pressed_row
+        is_row_pressed = enabled and index.row() == self._pressed_row
         is_main_pressed = is_row_pressed and self._pressed_part == "main"
         is_menu_pressed = is_row_pressed and self._pressed_part == "menu"
+        is_row_hovered = enabled and index.row() == self._hovered_row
+        is_main_hovered = is_row_hovered and self._hovered_part == "main"
+        is_menu_hovered = is_row_hovered and self._hovered_part == "menu"
 
-        # 外枠の角丸四角形
-        painter.setPen(palette.mid().color())
-        painter.setBrush(palette.button())
-        painter.drawRoundedRect(btn_rect, 4, 4)
+        if enabled:
+            if is_dark:
+                bg_color = QColor("#243b6b")
+                hover_color = QColor("#314f8f")
+                press_color = QColor("#1b2e56")
+                border_color = QColor("#60a5fa")
+                sep_color = QColor(96, 165, 250, 120)
+                fg_color = QColor("#eff6ff")
+                shadow_color = QColor(0, 0, 0, 90)
+            else:
+                bg_color = QColor("#eff6ff")
+                hover_color = QColor("#dbeafe")
+                press_color = QColor("#bfdbfe")
+                border_color = QColor("#2563eb")
+                sep_color = QColor(37, 99, 235, 95)
+                fg_color = QColor("#1d4ed8")
+                shadow_color = QColor(37, 99, 235, 35)
+        else:
+            if is_dark:
+                bg_color = QColor("#232433")
+                hover_color = bg_color
+                press_color = bg_color
+                border_color = QColor("#3e4054")
+                sep_color = QColor("#3e4054")
+                fg_color = QColor("#6c7086")
+                shadow_color = QColor(0, 0, 0, 0)
+            else:
+                bg_color = QColor("#f3f4f6")
+                hover_color = bg_color
+                press_color = bg_color
+                border_color = QColor("#d1d5db")
+                sep_color = QColor("#d1d5db")
+                fg_color = QColor("#9ca3af")
+                shadow_color = QColor(0, 0, 0, 0)
 
-        # プレス領域のハイライト
+        # 下部シャドウでボタンの立体感を表現
+        if enabled:
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(shadow_color)
+            painter.drawRoundedRect(QRectF(btn_rect).adjusted(0, 1.5, 0, 1.5), 6, 6)
+
+        # 角丸ボタン領域にクリップしてベース色とホバー/プレス領域を描画
+        clip_path = QPainterPath()
+        clip_path.addRoundedRect(QRectF(btn_rect), 6, 6)
+        painter.save()
+        painter.setClipPath(clip_path)
+        painter.fillRect(btn_rect, bg_color)
+
         if is_main_pressed:
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(palette.midlight())
-            painter.drawRoundedRect(main_rect, 4, 4)
-        elif is_menu_pressed:
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(palette.midlight())
-            painter.drawRoundedRect(menu_rect, 4, 4)
+            painter.fillRect(main_rect, press_color)
+        elif is_main_hovered:
+            painter.fillRect(main_rect, hover_color)
+
+        if is_menu_pressed:
+            painter.fillRect(menu_rect, press_color)
+        elif is_menu_hovered:
+            painter.fillRect(menu_rect, hover_color)
+        painter.restore()
+
+        # 外枠
+        painter.setPen(QPen(border_color, 1.2))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(btn_rect).adjusted(0.6, 0.6, -0.6, -0.6), 6, 6)
 
         # スプリット区切り線
         sep_x = main_rect.right()
-        painter.setPen(palette.mid().color())
-        painter.drawLine(sep_x, btn_rect.top() + 3, sep_x, btn_rect.bottom() - 3)
+        painter.setPen(QPen(sep_color, 1.0))
+        painter.drawLine(sep_x, btn_rect.top() + 4, sep_x, btn_rect.bottom() - 4)
 
         # 左側（メイン部）: アイコン + テキスト
-        icon = self.icon_getter("sparkles")
-        icon_rect = QRect(main_rect.left() + 4, main_rect.top() + (main_rect.height() - 14) // 2, 14, 14)
+        icon = self.icon_getter("robot-edit")
+        icon_rect = QRect(main_rect.left() + 6, main_rect.top() + (main_rect.height() - 14) // 2, 14, 14)
+        painter.save()
+        if not enabled:
+            painter.setOpacity(0.45)
         icon.paint(painter, icon_rect, Qt.AlignmentFlag.AlignCenter)
+        painter.restore()
 
-        text_rect = QRect(main_rect.left() + 18, main_rect.top(), main_rect.width() - 20, main_rect.height())
-        painter.setPen(palette.buttonText().color())
+        font = painter.font()
+        font.setWeight(QFont.Weight.DemiBold)
+        painter.setFont(font)
+        text_rect = QRect(main_rect.left() + 21, main_rect.top(), main_rect.width() - 23, main_rect.height())
+        painter.setPen(fg_color)
         painter.drawText(text_rect, Qt.AlignmentFlag.AlignCenter, tr("MainWindow", "翻訳"))
 
-        # 右側（メニュー部）: chevron-down.svg
-        arrow_icon = self.icon_getter("chevron-down")
-        arrow_rect = QRect(menu_rect.left() + (menu_rect.width() - 12) // 2, menu_rect.top() + (menu_rect.height() - 12) // 2, 12, 12)
-        arrow_icon.paint(painter, arrow_rect, Qt.AlignmentFlag.AlignCenter)
+        # 右側（メニュー部）: 視認性の高いシェブロン
+        cx = menu_rect.center().x()
+        cy = menu_rect.center().y()
+        chevron_pen = QPen(fg_color, 1.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
+        painter.setPen(chevron_pen)
+        painter.drawLine(QPointF(cx - 3.5, cy - 1.5), QPointF(cx, cy + 2.0))
+        painter.drawLine(QPointF(cx, cy + 2.0), QPointF(cx + 3.5, cy - 1.5))
 
         painter.restore()
 
@@ -281,33 +388,47 @@ class ActionButtonDelegate(QStyledItemDelegate):
         if not isinstance(event, QMouseEvent):
             return False
 
+        enabled = bool(_opt_state(option) & QStyle.StateFlag.State_Enabled.value)
         opt_rect = _opt_rect(option)
         btn_rect = self._button_rect(opt_rect)
         main_rect = self._main_rect(btn_rect)
         menu_rect = self._menu_rect(btn_rect)
         pos = event.position().toPoint()
 
-        if event.type() == QEvent.Type.MouseButtonPress:
+        if event.type() == QEvent.Type.MouseMove:
+            if not enabled:
+                self.clear_hover()
+                return False
+            new_part = "main" if main_rect.contains(pos) else ("menu" if menu_rect.contains(pos) else "")
+            new_row = index.row() if new_part else -1
+            if new_row != self._hovered_row or new_part != self._hovered_part:
+                self._hovered_row = new_row
+                self._hovered_part = new_part
+                self._update_cursor(bool(new_part))
+                self._repaint_parent()
+            return False
+
+        if not enabled:
+            return False
+
+        if event.type() == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:
             if main_rect.contains(pos):
                 self._pressed_row = index.row()
                 self._pressed_part = "main"
-                if hasattr(model, "dataChanged"):
-                    model.dataChanged.emit(index, index)
+                self._repaint_parent()
                 return True
             elif menu_rect.contains(pos):
                 self._pressed_row = index.row()
                 self._pressed_part = "menu"
-                if hasattr(model, "dataChanged"):
-                    model.dataChanged.emit(index, index)
+                self._repaint_parent()
                 return True
 
-        elif event.type() == QEvent.Type.MouseButtonRelease:
+        elif event.type() == QEvent.Type.MouseButtonRelease and event.button() == Qt.MouseButton.LeftButton:
             if self._pressed_row == index.row():
                 part = self._pressed_part
                 self._pressed_row = -1
                 self._pressed_part = ""
-                if hasattr(model, "dataChanged"):
-                    model.dataChanged.emit(index, index)
+                self._repaint_parent()
                 if part == "main" and main_rect.contains(pos):
                     self.action_clicked.emit(index.row())
                     return True
@@ -318,12 +439,12 @@ class ActionButtonDelegate(QStyledItemDelegate):
         return False
 
     def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> QSize:
-        return QSize(self.BUTTON_WIDTH + 12, self.BUTTON_HEIGHT + 12)
+        return QSize(self.BUTTON_WIDTH + 16, self.BUTTON_HEIGHT + 12)
 
 
 class MultiLineTextDelegate(QStyledItemDelegate):
     """訳文列用の複数行テキストDelegate。
-    通常時は折り返しテキストを描画し、編集時はQPlainTextEditを起動する。
+    通常時は折り返しまたは1行省略テキストを描画し、編集時はQPlainTextEditを起動する。
     """
 
     text_edited = Signal(object, str)
@@ -331,9 +452,13 @@ class MultiLineTextDelegate(QStyledItemDelegate):
     editing_started = Signal(object)
     editing_finished = Signal(object)
 
-    def __init__(self, parent: QObject | None = None) -> None:
+    def __init__(self, parent: QObject | None = None, *, wrap_text: bool = True) -> None:
         super().__init__(parent)
         self._editor_units: dict[QWidget, UnitView] = {}
+        self.wrap_text = wrap_text
+
+    def set_wrap_text(self, enabled: bool) -> None:
+        self.wrap_text = enabled
 
     def cancel_edit(self, unit: UnitView) -> None:
         for editor, edited_unit in list(self._editor_units.items()):
@@ -360,11 +485,24 @@ class MultiLineTextDelegate(QStyledItemDelegate):
         raw_text = index.data(Qt.ItemDataRole.DisplayRole)
         display_text = str(raw_text) if raw_text is not None else ""
         padding_rect = opt_rect.adjusted(6, 4, -6, -4)
-        painter.drawText(
-            padding_rect,
-            Qt.TextFlag.TextWordWrap | Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
-            display_text,
-        )
+        if self.wrap_text:
+            painter.drawText(
+                padding_rect,
+                Qt.TextFlag.TextWordWrap | Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                display_text,
+            )
+        else:
+            single_line = " ".join(display_text.splitlines()) if display_text else ""
+            elided = painter.fontMetrics().elidedText(
+                single_line,
+                Qt.TextElideMode.ElideRight,
+                max(0, padding_rect.width()),
+            )
+            painter.drawText(
+                padding_rect,
+                Qt.TextFlag.TextSingleLine | Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                elided,
+            )
         painter.restore()
 
     def createEditor(self, parent: QWidget, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> QWidget:
@@ -392,6 +530,16 @@ class MultiLineTextDelegate(QStyledItemDelegate):
             if unit is None:
                 raise ValueError("訳文を編集する翻訳行がありません。")
             self.text_committed.emit(unit, new_text)
+
+    def eventFilter(self, editor: QObject, event: QEvent) -> bool:
+        if (isinstance(editor, QPlainTextEdit)
+                and event.type() == QEvent.Type.KeyPress
+                and isinstance(event, QKeyEvent)
+                and event.key() == Qt.Key.Key_Escape):
+            layout = editor.textCursor().block().layout()
+            if layout is not None and bool(layout.preeditAreaText()):
+                return False
+        return super().eventFilter(editor, event)
 
     def destroyEditor(self, editor: QWidget, index: QModelIndex | QPersistentModelIndex) -> None:
         unit = self._editor_units.pop(editor, None)

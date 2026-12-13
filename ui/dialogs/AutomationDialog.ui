@@ -7,8 +7,8 @@
   <layout class="QVBoxLayout" name="layoutMain">
    <item><layout class="QHBoxLayout" name="layoutGuideHeader">
     <item><spacer name="spacerGuideHeader"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint"><size><width>20</width><height>20</height></size></property></spacer></item>
-    <item><widget class="QPushButton" name="buttonGuideReference"><property name="text"><string>言語リファレンス ↗</string></property><property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property><property name="autoDefault"><bool>false</bool></property><property name="guidePage" stdset="0"><string notr="true">script-reference</string></property></widget></item>
-    <item><widget class="QPushButton" name="buttonGuideAutomation"><property name="text"><string>このタブのガイド ↗</string></property><property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+    <item><widget class="QPushButton" name="buttonGuideReference"><property name="text"><string>言語リファレンス</string></property><property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property><property name="autoDefault"><bool>false</bool></property><property name="guidePage" stdset="0"><string notr="true">script-reference</string></property></widget></item>
+    <item><widget class="QPushButton" name="buttonGuideAutomation"><property name="text"><string>このタブのガイド</string></property><property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
    </layout></item>
    <item><widget class="QTabWidget" name="automationTabs">
     <widget class="QWidget" name="tabProcess">

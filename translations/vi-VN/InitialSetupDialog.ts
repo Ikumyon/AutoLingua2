@@ -59,8 +59,8 @@
       <translation>Bạn có thể đổi các cài đặt này sau.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Hướng dẫn thiết lập ↗</translation>
+      <source>設定手順</source>
+      <translation>Hướng dẫn thiết lập</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

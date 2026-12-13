@@ -55,8 +55,8 @@
       <translation>AI 설정</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>AI 설정 안내 ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI 설정 안내</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: 표시 상태 / regex:/패턴/플래그: 정규식
       <translation>이 환경에서는 업데이트 알림을 사용할 수 없습니다.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>이 화면 안내 ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>이 화면 안내</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: 표시 상태 / regex:/패턴/플래그: 정규식
       <translation>브라우저에서 온라인 안내를 엽니다.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>안내 ↗</translation>
+      <source>ガイド</source>
+      <translation>안내</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: 표시 상태 / regex:/패턴/플래그: 정규식
       <translation>모델 선택</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>사용자 안내 ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>사용자 안내</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: 표시 상태 / regex:/패턴/플래그: 정규식
       <translation>개수</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>만들기 안내 ↗</translation>
+      <source>作成手順</source>
+      <translation>만들기 안내</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>사용 안내 열기 ↗</translation>
+      <source>使い方を開く</source>
+      <translation>사용 안내 열기</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

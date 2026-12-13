@@ -55,8 +55,8 @@
       <translation>MI-beállítások</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>MI-beállítási útmutató ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>MI-beállítási útmutató</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ A keresés az állapotszűrőn belül történik. Csere egy feltétellel, mező 
       <translation>Ebben a környezetben nem érhetők el frissítési értesítések.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>A képernyő útmutatója ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>A képernyő útmutatója</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Nincs beállítva</translation>
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Útmutató ↗</translation>
+      <source>ガイド</source>
+      <translation>Útmutató</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Nincs beállítva</translation>
       <translation>Modell kiválasztása</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Felhasználói útmutató ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Felhasználói útmutató</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Nincs beállítva</translation>
       <translation>Darabszám</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Létrehozási útmutató ↗</translation>
+      <source>作成手順</source>
+      <translation>Létrehozási útmutató</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Használati útmutató megnyitása ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Használati útmutató megnyitása</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

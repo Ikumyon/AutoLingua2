@@ -55,8 +55,8 @@
       <translation>DI nuostatos</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>DI nuostatų vadovas ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>DI nuostatų vadovas</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Paiešką riboja būsenos filtras. Keitimas galimas vienai sąlygai be lauko arb
       <translation>Atnaujinimų pranešimai šioje aplinkoje nepasiekiami.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Šio ekrano vadovas ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Šio ekrano vadovas</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Nenustatyta</translation>
       <translation>Atverti internetinį vadovą naršyklėje.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Vadovas ↗</translation>
+      <source>ガイド</source>
+      <translation>Vadovas</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Nenustatyta</translation>
       <translation>Pasirinkti modelį</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Naudotojo vadovas ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Naudotojo vadovas</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Nenustatyta</translation>
       <translation>Skaičius</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Kūrimo vadovas ↗</translation>
+      <source>作成手順</source>
+      <translation>Kūrimo vadovas</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Atverti naudojimo vadovą ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Atverti naudojimo vadovą</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

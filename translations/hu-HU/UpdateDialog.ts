@@ -43,8 +43,8 @@
       <translation>A frissítések nem ellenőrizhetők</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Frissítések és hibaelhárítás ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Frissítések és hibaelhárítás</translation>
     </message>
     <message>
       <source>更新内容</source>

@@ -23,8 +23,8 @@
       <translation>Terjemahan Format:</translation>
     </message>
     <message>
-      <source>書き出しのガイド ↗</source>
-      <translation>Ekspor guide ↗</translation>
+      <source>書き出しのガイド</source>
+      <translation>Ekspor guide</translation>
     </message>
     <message>
       <source>書き出す内容（全言語）</source>

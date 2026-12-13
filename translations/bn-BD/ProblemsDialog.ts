@@ -31,8 +31,8 @@
       <translation>সমস্যা</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>সমস্যা সমাধানের নির্দেশিকা ↗</translation>
+      <source>対処方法</source>
+      <translation>সমস্যা সমাধানের নির্দেশিকা</translation>
     </message>
     <message>
       <source>対象</source>

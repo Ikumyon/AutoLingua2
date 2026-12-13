@@ -11,8 +11,8 @@
       <translation>הוחלפו {count} מופעים</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>מדריך ללשונית זו ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>מדריך ללשונית זו</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>שורה {line} מתוך {total} · עמודה {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>תיעוד השפה ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>תיעוד השפה</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

@@ -203,8 +203,8 @@
       <translation>Sumulong</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Gabay sa napiling format ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Gabay sa napiling format</translation>
     </message>
     <message>
       <source>非表示</source>

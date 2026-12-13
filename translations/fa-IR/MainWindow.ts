@@ -55,8 +55,8 @@
       <translation>تنظیمات هوش مصنوعی</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>راهنمای تنظیمات هوش مصنوعی ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>راهنمای تنظیمات هوش مصنوعی</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: وضعیت نمایشی / regex:/الگو/پرچم‌ها: عبارت م
       <translation>اعلان به‌روزرسانی در این محیط در دسترس نیست.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>راهنمای این صفحه ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>راهنمای این صفحه</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: وضعیت نمایشی / regex:/الگو/پرچم‌ها: عبارت م
       <translation>بازکردن راهنمای آنلاین در مرورگر.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>راهنما ↗</translation>
+      <source>ガイド</source>
+      <translation>راهنما</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: وضعیت نمایشی / regex:/الگو/پرچم‌ها: عبارت م
       <translation>انتخاب مدل</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>راهنمای کاربر ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>راهنمای کاربر</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: وضعیت نمایشی / regex:/الگو/پرچم‌ها: عبارت م
       <translation>تعداد</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>راهنمای ایجاد ↗</translation>
+      <source>作成手順</source>
+      <translation>راهنمای ایجاد</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>بازکردن راهنمای استفاده ↗</translation>
+      <source>使い方を開く</source>
+      <translation>بازکردن راهنمای استفاده</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -31,8 +31,8 @@
       <translation>Probleemid</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Tõrkeotsingu juhend ↗</translation>
+      <source>対処方法</source>
+      <translation>Tõrkeotsingu juhend</translation>
     </message>
     <message>
       <source>対象</source>

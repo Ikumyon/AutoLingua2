@@ -203,8 +203,8 @@
       <translation>Előre</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>A kiválasztott formátum útmutatója ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>A kiválasztott formátum útmutatója</translation>
     </message>
     <message>
       <source>非表示</source>

@@ -11,8 +11,8 @@
       <translation>Se reemplazaron {count} coincidencias</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Guía de esta pestaña ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Guía de esta pestaña</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Línea {line} de {total} · Columna {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Referencia del lenguaje ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Referencia del lenguaje</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

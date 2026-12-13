@@ -203,8 +203,8 @@
       <translation>Avanti</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Guida del formato selezionato ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Guida del formato selezionato</translation>
     </message>
     <message>
       <source>非表示</source>

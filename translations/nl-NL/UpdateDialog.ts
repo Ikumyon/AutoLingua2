@@ -43,8 +43,8 @@
       <translation>Updates konden niet worden gecontroleerd</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Updates en probleemoplossing ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Updates en probleemoplossing</translation>
     </message>
     <message>
       <source>更新内容</source>

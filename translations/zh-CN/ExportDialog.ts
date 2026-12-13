@@ -203,8 +203,8 @@
       <translation>前进</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>所选格式的指南 ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>所选格式的指南</translation>
     </message>
     <message>
       <source>非表示</source>

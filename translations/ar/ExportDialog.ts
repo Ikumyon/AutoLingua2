@@ -203,8 +203,8 @@
       <translation>تقدّم</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>دليل التنسيق المحدد ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>دليل التنسيق المحدد</translation>
     </message>
     <message>
       <source>非表示</source>

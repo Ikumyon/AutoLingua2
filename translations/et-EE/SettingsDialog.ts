@@ -37,8 +37,8 @@
       <translation>{name} (registreerimata / pole saadaval)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Selle sätte juhend ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Selle sätte juhend</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Välised MCP ühendused</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Väliste ressursside juhend ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Väliste ressursside juhend</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

@@ -4,11 +4,11 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from PySide6.QtCore import QMimeData, QRect, QRectF, QSizeF, Qt, Signal
+from PySide6.QtCore import QMimeData, QRect, QRectF, QSizeF, Qt, QTimer, Signal
 from PySide6.QtGui import (
-    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QInputMethodEvent, QKeyEvent,
-    QMouseEvent, QPainter, QPalette, QPyTextObject, QTextCharFormat, QTextCursor,
-    QTextDocument, QTextFormat,
+    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFocusEvent, QGuiApplication,
+    QHideEvent, QInputMethodEvent, QKeyEvent, QMouseEvent, QPainter, QPalette,
+    QPyTextObject, QTextCharFormat, QTextCursor, QTextDocument, QTextFormat,
 )
 from PySide6.QtWidgets import QAbstractItemView, QTableWidget, QTextEdit, QWidget
 
@@ -55,6 +55,7 @@ class ChatComposer(QTextEdit):
         self.setAcceptRichText(False)
         self._references: dict[str, ChatAttachment] = {}
         self._preediting = False
+        self._just_committed = False
         self._reference_object = ReferenceObject(self)
         layout = self.document().documentLayout()
         if layout is None:
@@ -67,7 +68,26 @@ class ChatComposer(QTextEdit):
             raise ValueError("文中参照が見つかりません")
         return self._references[key]
 
+    def _is_preediting(self) -> bool:
+        layout = self.textCursor().block().layout()
+        return self._preediting or (layout is not None and bool(layout.preeditAreaText()))
+
+    def _clear_just_committed(self) -> None:
+        self._just_committed = False
+
+    def _clear_stale_preedit(self) -> None:
+        layout = self.textCursor().block().layout()
+        if layout is not None and layout.preeditAreaText():
+            super().inputMethodEvent(QInputMethodEvent())
+        self._preediting = False
+        self._just_committed = False
+
     def insert_reference(self, reference: ChatAttachment, cursor: QTextCursor | None = None) -> None:
+        if self._is_preediting():
+            im = QGuiApplication.inputMethod()
+            if im is not None:
+                im.commit()
+            self._clear_stale_preedit()
         self._references[reference.id] = reference
         insertion = QTextCursor(cursor if cursor is not None else self.textCursor())
         format = QTextCharFormat()
@@ -110,17 +130,34 @@ class ChatComposer(QTextEdit):
                 self.reference_error.emit(str(exc))
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        if (not self._preediting and event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter)
+        if (event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter)
                 and not event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
-            if not self.isReadOnly():
-                self.send_requested.emit()
-            event.accept()
-            return
+            if self._just_committed:
+                self._just_committed = False
+                event.accept()
+                return
+            if not self._is_preediting():
+                if not self.isReadOnly():
+                    self.send_requested.emit()
+                event.accept()
+                return
         super().keyPressEvent(event)
 
     def inputMethodEvent(self, event: QInputMethodEvent) -> None:
-        self._preediting = bool(event.preeditString())
+        has_preedit = bool(event.preeditString())
+        self._preediting = has_preedit
+        if event.commitString() and not has_preedit:
+            self._just_committed = True
+            QTimer.singleShot(0, self._clear_just_committed)
         super().inputMethodEvent(event)
+
+    def focusOutEvent(self, event: QFocusEvent) -> None:
+        super().focusOutEvent(event)
+        self._clear_stale_preedit()
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        super().hideEvent(event)
+        self._clear_stale_preedit()
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         cursor = self.cursorForPosition(event.position().toPoint())

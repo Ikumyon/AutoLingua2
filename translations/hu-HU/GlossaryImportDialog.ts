@@ -11,8 +11,8 @@
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Importálási útmutató ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Importálási útmutató</translation>
     </message>
     <message>
       <source>形式：</source>

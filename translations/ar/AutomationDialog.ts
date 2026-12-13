@@ -11,8 +11,8 @@
       <translation>تم استبدال {count} موضعًا</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>دليل علامة التبويب هذه ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>دليل علامة التبويب هذه</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>السطر {line} من {total} · العمود {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>مرجع اللغة ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>مرجع اللغة</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

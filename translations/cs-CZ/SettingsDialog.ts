@@ -37,8 +37,8 @@
       <translation>{name} (не зарегистрировано / недоступно)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>Руководство по настройке ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>Руководство по настройке</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>Внешние подключения MCP</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>Руководство по внешним материалам ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>Руководство по внешним материалам</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

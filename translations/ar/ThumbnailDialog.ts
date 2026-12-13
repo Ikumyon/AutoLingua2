@@ -55,8 +55,8 @@
       <translation>فتح الدليل عبر الإنترنت في المتصفح.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>الدليل ↗</translation>
+      <source>ガイド</source>
+      <translation>الدليل</translation>
     </message>
     <message>
       <source>キャンセル</source>

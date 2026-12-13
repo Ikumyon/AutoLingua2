@@ -11,8 +11,8 @@
       <translation>Buka the online guide in your browser.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Impor guide ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Impor guide</translation>
     </message>
     <message>
       <source>形式：</source>

@@ -228,13 +228,28 @@ class TranslationTableController(QObject):
             return section_left
         return section_left + section_width
 
+    def apply_wrap_mode(self) -> None:
+        wrap = self.host.wrap_table_text
+        self.host.target_text_delegate.set_wrap_text(wrap)
+        self.host.table.setWordWrap(wrap)
+        self.host.table.setTextElideMode(
+            Qt.TextElideMode.ElideNone if wrap else Qt.TextElideMode.ElideRight
+        )
+        self.host.table.verticalHeader().setDefaultSectionSize(60 if wrap else 38)
+        self.refresh_table()
+
     def refresh_table(self) -> None:
+        wrap = self.host.wrap_table_text
         visible_columns = self.visible_columns()
         self.host.table.clear()
         self.host.table.setColumnCount(len(visible_columns))
         self.host.table.setHorizontalHeaderLabels([column.label for column in visible_columns])
         self.host.table.setRowCount(len(self.host.filtered_units))
-        self.host.table.verticalHeader().setDefaultSectionSize(60)
+        self.host.table.setWordWrap(wrap)
+        self.host.table.setTextElideMode(
+            Qt.TextElideMode.ElideNone if wrap else Qt.TextElideMode.ElideRight
+        )
+        self.host.table.verticalHeader().setDefaultSectionSize(60 if wrap else 38)
 
         # カラムIDに基づいてDelegateを動的バインド（列番号のハードコードなし）
         default_delegate = self.host.table.itemDelegate()
@@ -275,6 +290,8 @@ class TranslationTableController(QObject):
                     value = column.value_for(unit, self.host.source_name_for_unit)
                     if self.host.render_literal_newlines and column.id == "source_text":
                         value = self.host._expand_display_text(value)
+                    if not wrap and column.id in {"label", "source_text", "file"}:
+                        value = " ".join(value.splitlines()) if value else ""
                     item.setText(value)
 
                 self.host.table.setItem(row, column_index, item)
@@ -284,8 +301,17 @@ class TranslationTableController(QObject):
         h_header = self.host.table.horizontalHeader()
         for col_idx, col in enumerate(visible_columns):
             h_header.setSectionResizeMode(col_idx, QHeaderView.ResizeMode.Interactive)
-            if col.id == "actions" and self.host.table.columnWidth(col_idx) < 70:
-                self.host.table.setColumnWidth(col_idx, 70)
+            width = self.host.table.columnWidth(col_idx)
+            if col.id == "actions":
+                if width < 104:
+                    self.host.table.setColumnWidth(col_idx, 104)
+            elif col.id == "status":
+                if width < 140:
+                    self.host.table.setColumnWidth(col_idx, 140)
+            elif col.id in {"source_text", "target_text"}:
+                self.host.table.setColumnWidth(col_idx, max(220, min(width, 420)))
+            elif col.id in {"label", "file"}:
+                self.host.table.setColumnWidth(col_idx, max(120, min(width, 260)))
 
     def status_icon(self, unit: TranslationUnit) -> QIcon:
         icon = self._unit_status_icon(unit)

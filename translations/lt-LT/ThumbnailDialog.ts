@@ -55,8 +55,8 @@
       <translation>Atverti internetinį vadovą naršyklėje.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Vadovas ↗</translation>
+      <source>ガイド</source>
+      <translation>Vadovas</translation>
     </message>
     <message>
       <source>キャンセル</source>

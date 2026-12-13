@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+  <title>arrow-up-right</title>
+  <defs>
+    <linearGradient id="arrUpRightGrad" x1="6" y1="18" x2="18" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3bd5ff"/>
+      <stop offset="0.55" stop-color="#0094f0"/>
+      <stop offset="1" stop-color="#2052cb"/>
+    </linearGradient>
+  </defs>
+  <g fill="none">
+    <path stroke="url(#arrUpRightGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/>
+  </g>
+</svg>

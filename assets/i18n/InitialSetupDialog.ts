@@ -11,6 +11,10 @@
       <translation>あとで設定する</translation>
     </message>
     <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
       <source>初期設定</source>
       <translation>初期設定</translation>
     </message>
@@ -23,12 +27,24 @@
       <translation>利用できるAIが登録されていません。</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー: {errors} 件</source>
+      <translation>利用可能: {success} 件 / エラー: {errors} 件</translation>
+    </message>
+    <message>
       <source>完了</source>
       <translation>完了</translation>
     </message>
     <message>
       <source>戻る</source>
       <translation>戻る</translation>
+    </message>
+    <message>
+      <source>未確認</source>
+      <translation>未確認</translation>
+    </message>
+    <message>
+      <source>検証中...</source>
+      <translation>検証中...</translation>
     </message>
     <message>
       <source>次へ</source>
@@ -43,12 +59,12 @@
       <translation>設定はあとから変更できます。</translation>
     </message>
     <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
+      <source>設定手順</source>
+      <translation>設定手順</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>設定手順 ↗</translation>
+      <source>認証情報と重複のない有効なモデルを設定してください。</source>
+      <translation>認証情報と重複のない有効なモデルを設定してください。</translation>
     </message>
   </context>
 </TS>

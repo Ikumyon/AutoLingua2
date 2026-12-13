@@ -55,8 +55,8 @@
       <translation>Yapay Zeka Ayarları</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Anleitung zu KI-Einstellungen ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Anleitung zu KI-Einstellungen</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Die Suche erfolgt im Statusfilter. Ersetzen ist bei einer einzelnen Bedingung oh
       <translation>Update-Benachrichtigungen sind hier nicht verfügbar.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Anleitung zu dieser Ansicht ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Anleitung zu dieser Ansicht</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Nicht festgelegt</translation>
       <translation>Aç: the online guide in your browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Anleitung ↗</translation>
+      <source>ガイド</source>
+      <translation>Anleitung</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Nicht festgelegt</translation>
       <translation>Seç: a model</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Benutzerhandbuch ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Benutzerhandbuch</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Nicht festgelegt</translation>
       <translation>Anzahl</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Erstellungsanleitung ↗</translation>
+      <source>作成手順</source>
+      <translation>Erstellungsanleitung</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Aç: usage guide ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Aç: usage guide</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

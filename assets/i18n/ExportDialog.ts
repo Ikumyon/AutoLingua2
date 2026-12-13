@@ -3,6 +3,18 @@
   <context>
     <name>ExportDialog</name>
     <message>
+      <source>AIによる校閲</source>
+      <translation>AIによる校閲</translation>
+    </message>
+    <message>
+      <source>AIによる翻訳</source>
+      <translation>AIによる翻訳</translation>
+    </message>
+    <message>
+      <source>{name} を上書きしますか？</source>
+      <translation>{name} を上書きしますか？</translation>
+    </message>
+    <message>
       <source>…</source>
       <translation>…</translation>
     </message>
@@ -19,6 +31,10 @@
       <translation>→</translation>
     </message>
     <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
       <source>キャンセル</source>
       <translation>キャンセル</translation>
     </message>
@@ -27,16 +43,80 @@
       <translation>パスを入力</translation>
     </message>
     <message>
+      <source>パスを入力してください。</source>
+      <translation>パスを入力してください。</translation>
+    </message>
+    <message>
+      <source>ファイルの種類：</source>
+      <translation>ファイルの種類：</translation>
+    </message>
+    <message>
+      <source>ファイル名が不正です。</source>
+      <translation>ファイル名が不正です。</translation>
+    </message>
+    <message>
+      <source>ファイル名：</source>
+      <translation>ファイル名：</translation>
+    </message>
+    <message>
+      <source>フォルダがありません。</source>
+      <translation>フォルダがありません。</translation>
+    </message>
+    <message>
+      <source>フォルダ作成エラー</source>
+      <translation>フォルダ作成エラー</translation>
+    </message>
+    <message>
+      <source>フォルダ名が不正です。</source>
+      <translation>フォルダ名が不正です。</translation>
+    </message>
+    <message>
+      <source>フォルダ名：</source>
+      <translation>フォルダ名：</translation>
+    </message>
+    <message>
+      <source>フォルダ選択エラー</source>
+      <translation>フォルダ選択エラー</translation>
+    </message>
+    <message>
+      <source>ロック</source>
+      <translation>ロック</translation>
+    </message>
+    <message>
       <source>上のフォルダへ</source>
       <translation>上のフォルダへ</translation>
+    </message>
+    <message>
+      <source>上書き確認</source>
+      <translation>上書き確認</translation>
+    </message>
+    <message>
+      <source>人間による校閲</source>
+      <translation>人間による校閲</translation>
+    </message>
+    <message>
+      <source>人間による翻訳</source>
+      <translation>人間による翻訳</translation>
     </message>
     <message>
       <source>出力</source>
       <translation>出力</translation>
     </message>
     <message>
+      <source>出力エラー</source>
+      <translation>出力エラー</translation>
+    </message>
+    <message>
+      <source>出力先フォルダを選択してください。</source>
+      <translation>出力先フォルダを選択してください。</translation>
+    </message>
+    <message>
       <source>出力先フォルダ：</source>
       <translation>出力先フォルダ：</translation>
+    </message>
+    <message>
+      <source>出力方式を選択してください。</source>
+      <translation>出力方式を選択してください。</translation>
     </message>
     <message>
       <source>出力方式：</source>
@@ -47,8 +127,32 @@
       <translation>出力設定</translation>
     </message>
     <message>
+      <source>出力設定を読み込めません。</source>
+      <translation>出力設定を読み込めません。</translation>
+    </message>
+    <message>
+      <source>出力設定エラー</source>
+      <translation>出力設定エラー</translation>
+    </message>
+    <message>
+      <source>同名のフォルダがあります。</source>
+      <translation>同名のフォルダがあります。</translation>
+    </message>
+    <message>
       <source>場所：</source>
       <translation>場所：</translation>
+    </message>
+    <message>
+      <source>子フォルダがありません。</source>
+      <translation>子フォルダがありません。</translation>
+    </message>
+    <message>
+      <source>子フォルダを取得できません。</source>
+      <translation>子フォルダを取得できません。</translation>
+    </message>
+    <message>
+      <source>子フォルダを表示</source>
+      <translation>子フォルダを表示</translation>
     </message>
     <message>
       <source>戻る</source>
@@ -57,54 +161,6 @@
     <message>
       <source>新しいフォルダ</source>
       <translation>新しいフォルダ</translation>
-    </message>
-    <message>
-      <source>省略された階層</source>
-      <translation>省略された階層</translation>
-    </message>
-    <message>
-      <source>訳文を使用するステータス</source>
-      <translation>訳文を使用するステータス</translation>
-    </message>
-    <message>
-      <source>訳文を出力</source>
-      <translation>訳文を出力</translation>
-    </message>
-    <message>
-      <source>進む</source>
-      <translation>進む</translation>
-    </message>
-    <message>
-      <source>AIによる校閲</source>
-      <translation>AIによる校閲</translation>
-    </message>
-    <message>
-      <source>AIによる翻訳</source>
-      <translation>AIによる翻訳</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>ファイルの種類：</source>
-      <translation>ファイルの種類：</translation>
-    </message>
-    <message>
-      <source>ファイル名：</source>
-      <translation>ファイル名：</translation>
-    </message>
-    <message>
-      <source>ロック</source>
-      <translation>ロック</translation>
-    </message>
-    <message>
-      <source>人間による校閲</source>
-      <translation>人間による校閲</translation>
-    </message>
-    <message>
-      <source>人間による翻訳</source>
-      <translation>人間による翻訳</translation>
     </message>
     <message>
       <source>未翻訳</source>
@@ -123,12 +179,32 @@
       <translation>疑問あり</translation>
     </message>
     <message>
+      <source>省略された階層</source>
+      <translation>省略された階層</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>翻訳エラー</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>選択形式のガイド ↗</translation>
+      <source>訳文を使用するステータス</source>
+      <translation>訳文を使用するステータス</translation>
+    </message>
+    <message>
+      <source>訳文を出力</source>
+      <translation>訳文を出力</translation>
+    </message>
+    <message>
+      <source>読み込み中…</source>
+      <translation>読み込み中…</translation>
+    </message>
+    <message>
+      <source>進む</source>
+      <translation>進む</translation>
+    </message>
+    <message>
+      <source>選択形式のガイド</source>
+      <translation>選択形式のガイド</translation>
     </message>
     <message>
       <source>非表示</source>

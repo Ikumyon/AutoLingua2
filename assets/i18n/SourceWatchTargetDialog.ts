@@ -7,6 +7,10 @@
       <translation>キャンセル</translation>
     </message>
     <message>
+      <source>保存</source>
+      <translation>保存</translation>
+    </message>
+    <message>
       <source>参照…</source>
       <translation>参照…</translation>
     </message>
@@ -19,6 +23,10 @@
       <translation>更新通知</translation>
     </message>
     <message>
+      <source>標準</source>
+      <translation>標準</translation>
+    </message>
+    <message>
       <source>標準に戻す</source>
       <translation>標準に戻す</translation>
     </message>
@@ -27,8 +35,16 @@
       <translation>画像を変更</translation>
     </message>
     <message>
+      <source>監視対象を編集</source>
+      <translation>監視対象を編集</translation>
+    </message>
+    <message>
       <source>監視対象を追加</source>
       <translation>監視対象を追加</translation>
+    </message>
+    <message>
+      <source>監視設定エラー</source>
+      <translation>監視設定エラー</translation>
     </message>
     <message>
       <source>翻訳元フォルダ</source>
@@ -41,6 +57,26 @@
     <message>
       <source>追加</source>
       <translation>追加</translation>
+    </message>
+    <message>
+      <source>通知画像</source>
+      <translation>通知画像</translation>
+    </message>
+    <message>
+      <source>通知設定エラー</source>
+      <translation>通知設定エラー</translation>
+    </message>
+    <message>
+      <source>通知音</source>
+      <translation>通知音</translation>
+    </message>
+    <message>
+      <source>通知音エラー</source>
+      <translation>通知音エラー</translation>
+    </message>
+    <message>
+      <source>通知音：{name}</source>
+      <translation>通知音：{name}</translation>
     </message>
     <message>
       <source>通知音：標準</source>

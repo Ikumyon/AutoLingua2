@@ -43,8 +43,8 @@
       <translation>Neizdevās pārbaudīt atjauninājumus</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>Atjauninājumi un problēmu novēršana ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>Atjauninājumi un problēmu novēršana</translation>
     </message>
     <message>
       <source>更新内容</source>

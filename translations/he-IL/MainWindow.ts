@@ -55,8 +55,8 @@
       <translation>הגדרות בינה מלאכותית</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>מדריך להגדרות בינה מלאכותית ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>מדריך להגדרות בינה מלאכותית</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>התראות עדכון אינן זמינות בסביבה זו.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>מדריך למסך זה ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>מדריך למסך זה</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>פתיחת המדריך המקוון בדפדפן.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>מדריך ↗</translation>
+      <source>ガイド</source>
+      <translation>מדריך</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>בחירת מודל</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>מדריך למשתמש ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>מדריך למשתמש</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>כמות</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>מדריך יצירה ↗</translation>
+      <source>作成手順</source>
+      <translation>מדריך יצירה</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>פתיחת מדריך שימוש ↗</translation>
+      <source>使い方を開く</source>
+      <translation>פתיחת מדריך שימוש</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

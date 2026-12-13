@@ -11,8 +11,8 @@
       <translation>פתיחת המדריך המקוון בדפדפן.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>מדריך ייבוא ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>מדריך ייבוא</translation>
     </message>
     <message>
       <source>形式：</source>

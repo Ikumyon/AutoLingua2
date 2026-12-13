@@ -55,8 +55,8 @@
       <translation>Ustawienia AI</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Przewodnik po ustawieniach AI ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Przewodnik po ustawieniach AI</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Wyszukiwanie jest ograniczone przez filtr stanu. Zastępowanie jest dostępne dl
       <translation>Powiadomienia o aktualizacjach są niedostępne w tym środowisku.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Przewodnik po tym ekranie ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Przewodnik po tym ekranie</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Zastosowane wpisy otrzymają stan „Tłumaczenie przez człowieka”.</translat
       <translation>Otwórz przewodnik online w przeglądarce.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Руководство ↗</translation>
+      <source>ガイド</source>
+      <translation>Руководство</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Zastosowane wpisy otrzymają stan „Tłumaczenie przez człowieka”.</translat
       <translation>Wybierz model</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Przewodnik użytkownika ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Przewodnik użytkownika</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Zastosowane wpisy otrzymają stan „Tłumaczenie przez człowieka”.</translat
       <translation>Количество</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Руководство по созданию ↗</translation>
+      <source>作成手順</source>
+      <translation>Руководство по созданию</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Otwórz usage guide ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Otwórz usage guide</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

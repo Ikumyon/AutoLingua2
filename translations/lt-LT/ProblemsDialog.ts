@@ -31,8 +31,8 @@
       <translation>Problemos</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>Trikčių šalinimo vadovas ↗</translation>
+      <source>対処方法</source>
+      <translation>Trikčių šalinimo vadovas</translation>
     </message>
     <message>
       <source>対象</source>

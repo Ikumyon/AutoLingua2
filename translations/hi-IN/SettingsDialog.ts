@@ -37,8 +37,8 @@
       <translation>{name} (अपंजीकृत / अनुपलब्ध)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>इस सेटिंग की मार्गदर्शिका ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>इस सेटिंग की मार्गदर्शिका</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>बाहरी MCP कनेक्शन</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>बाहरी संसाधन मार्गदर्शिका ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>बाहरी संसाधन मार्गदर्शिका</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

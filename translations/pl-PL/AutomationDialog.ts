@@ -11,8 +11,8 @@
       <translation>Zastąpiono {count} wystąpień</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Przewodnik po tej karcie ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Przewodnik po tej karcie</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Wiersz {line} z {total} · Kolumna {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Dokumentacja języka ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Dokumentacja języka</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

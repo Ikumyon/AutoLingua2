@@ -11,8 +11,8 @@
       <translation>Deschide ghidul online în browser.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Ghid de import ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Ghid de import</translation>
     </message>
     <message>
       <source>形式：</source>

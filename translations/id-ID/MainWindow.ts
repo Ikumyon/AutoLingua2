@@ -55,8 +55,8 @@
       <translation>Terjemahan AI settings</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>Terjemahan AI settings guide ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>Terjemahan AI settings guide</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ Search is limited by the status filter. Replacement is available for a single co
       <translation>Terjemahan Update notifications are unavailable in this environment.</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>Terjemahan Guide for this screen ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>Terjemahan Guide for this screen</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ Not set</translation>
       <translation>Buka the online guide in your browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Terjemahan Guide ↗</translation>
+      <source>ガイド</source>
+      <translation>Terjemahan Guide</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ Not set</translation>
       <translation>Pilih a model</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>Terjemahan User guide ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>Terjemahan User guide</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ Not set</translation>
       <translation>Terjemahan Count</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>Terjemahan Creation guide ↗</translation>
+      <source>作成手順</source>
+      <translation>Terjemahan Creation guide</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>Buka usage guide ↗</translation>
+      <source>使い方を開く</source>
+      <translation>Buka usage guide</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

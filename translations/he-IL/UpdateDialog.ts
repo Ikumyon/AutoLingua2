@@ -43,8 +43,8 @@
       <translation>לא ניתן לבדוק עדכונים</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>עדכונים ופתרון בעיות ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>עדכונים ופתרון בעיות</translation>
     </message>
     <message>
       <source>更新内容</source>

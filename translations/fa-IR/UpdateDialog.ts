@@ -43,8 +43,8 @@
       <translation>بررسی به‌روزرسانی‌ها ممکن نیست</translation>
     </message>
     <message>
-      <source>更新・対処方法 ↗</source>
-      <translation>به‌روزرسانی و رفع اشکال ↗</translation>
+      <source>更新・対処方法</source>
+      <translation>به‌روزرسانی و رفع اشکال</translation>
     </message>
     <message>
       <source>更新内容</source>

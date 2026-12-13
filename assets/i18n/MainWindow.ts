@@ -15,8 +15,16 @@
       <translation>AIによる校閲</translation>
     </message>
     <message>
+      <source>AIによる校閲として保存</source>
+      <translation>AIによる校閲として保存</translation>
+    </message>
+    <message>
       <source>AIによる翻訳</source>
       <translation>AIによる翻訳</translation>
+    </message>
+    <message>
+      <source>AIによる翻訳として保存</source>
+      <translation>AIによる翻訳として保存</translation>
     </message>
     <message>
       <source>AIへのメッセージを入力…（Enterで送信、Shift＋Enterで改行）</source>
@@ -35,12 +43,20 @@
       <translation>AI翻訳</translation>
     </message>
     <message>
+      <source>AI翻訳する</source>
+      <translation>AI翻訳する</translation>
+    </message>
+    <message>
       <source>AI翻訳済み</source>
       <translation>AI翻訳済み</translation>
     </message>
     <message>
       <source>AI設定</source>
       <translation>AI設定</translation>
+    </message>
+    <message>
+      <source>AI設定のガイド</source>
+      <translation>AI設定のガイド</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -53,6 +69,18 @@
     <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] の翻訳が完了しました。</source>
+      <translation>[{label}] の翻訳が完了しました。</translation>
+    </message>
+    <message>
+      <source>[{label}] を翻訳中...</source>
+      <translation>[{label}] を翻訳中...</translation>
+    </message>
+    <message>
+      <source>[{label}] を翻訳中... ({position}/{total})</source>
+      <translation>[{label}] を翻訳中... ({position}/{total})</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -71,6 +99,18 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
 状態フィルターの範囲内で検索します。置換は単一条件で指定なし、または target: の場合に利用できます。</translation>
     </message>
     <message>
+      <source>{count}箇所を置換（{units}件）</source>
+      <translation>{count}箇所を置換（{units}件）</translation>
+    </message>
+    <message>
+      <source>{label}（{count}件）</source>
+      <translation>{label}（{count}件）</translation>
+    </message>
+    <message>
+      <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
+      <translation>{source_count}ソース / {unit_count}項目を読み込みました</translation>
+    </message>
+    <message>
       <source>—</source>
       <translation>—</translation>
     </message>
@@ -83,16 +123,70 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>→</translation>
     </message>
     <message>
+      <source>■ 停止</source>
+      <translation>■ 停止</translation>
+    </message>
+    <message>
       <source>▶ 全翻訳</source>
       <translation>▶ 全翻訳</translation>
+    </message>
+    <message>
+      <source>▶ 選択項目を翻訳 ({count}件)</source>
+      <translation>▶ 選択項目を翻訳 ({count}件)</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>「翻訳を継承」タブで訳文の言語を選択してください</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>このプロジェクトの通知設定</translation>
     </message>
     <message>
+      <source>この環境では更新通知を利用できません。</source>
+      <translation>この環境では更新通知を利用できません。</translation>
+    </message>
+    <message>
+      <source>この画面のガイド</source>
+      <translation>この画面のガイド</translation>
+    </message>
+    <message>
+      <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
+結果の状態は「AIによる翻訳」になります。</source>
+      <translation>この訳文を参考に、類似する項目をAIが個別に翻訳します。
+結果の状態は「AIによる翻訳」になります。</translation>
+    </message>
+    <message>
+      <source>この訳文を適用する対象を選んでください。
+適用した項目の状態は「AIによる翻訳」になります。</source>
+      <translation>この訳文を適用する対象を選んでください。
+適用した項目の状態は「AIによる翻訳」になります。</translation>
+    </message>
+    <message>
+      <source>この訳文を適用する対象を選んでください。
+適用した項目の状態は「人間による翻訳」になります。</source>
+      <translation>この訳文を適用する対象を選んでください。
+適用した項目の状態は「人間による翻訳」になります。</translation>
+    </message>
+    <message>
+      <source>この項目を削除</source>
+      <translation>この項目を削除</translation>
+    </message>
+    <message>
       <source>すべて</source>
       <translation>すべて</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>すべてのファイル (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -107,10 +201,38 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>やり直す</translation>
     </message>
     <message>
+      <source>アイコンを解除</source>
+      <translation>アイコンを解除</translation>
+    </message>
+    <message>
       <source>アイコン画像
 未設定</source>
       <translation>アイコン画像
 未設定</translation>
+    </message>
+    <message>
+      <source>アイコン画像を選択</source>
+      <translation>アイコン画像を選択</translation>
+    </message>
+    <message>
+      <source>アイコン画像ファイルを選択</source>
+      <translation>アイコン画像ファイルを選択</translation>
+    </message>
+    <message>
+      <source>エラー</source>
+      <translation>エラー</translation>
+    </message>
+    <message>
+      <source>オンラインガイドをブラウザで開きます。</source>
+      <translation>オンラインガイドをブラウザで開きます。</translation>
+    </message>
+    <message>
+      <source>ガイド</source>
+      <translation>ガイド</translation>
+    </message>
+    <message>
+      <source>キャンセル</source>
+      <translation>キャンセル</translation>
     </message>
     <message>
       <source>キー</source>
@@ -119,6 +241,22 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>ゲーム:</source>
       <translation>ゲーム:</translation>
+    </message>
+    <message>
+      <source>サムネイルを出力</source>
+      <translation>サムネイルを出力</translation>
+    </message>
+    <message>
+      <source>サムネイルを出力…</source>
+      <translation>サムネイルを出力…</translation>
+    </message>
+    <message>
+      <source>サムネイル画像を加工</source>
+      <translation>サムネイル画像を加工</translation>
+    </message>
+    <message>
+      <source>ショートカット設定</source>
+      <translation>ショートカット設定</translation>
     </message>
     <message>
       <source>ステータス</source>
@@ -137,6 +275,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>ステータス内訳のドーナツグラフ</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>セルの文章を折り返す</translation>
+    </message>
+    <message>
+      <source>デバッグモードで再起動</source>
+      <translation>デバッグモードで再起動</translation>
+    </message>
+    <message>
       <source>バージョン情報</source>
       <translation>バージョン情報</translation>
     </message>
@@ -149,8 +295,56 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>ファイルの絞り込み:</translation>
     </message>
     <message>
+      <source>ファイル追加</source>
+      <translation>ファイル追加</translation>
+    </message>
+    <message>
+      <source>ファイル：{count}</source>
+      <translation>ファイル：{count}</translation>
+    </message>
+    <message>
       <source>ファイル：—</source>
       <translation>ファイル：—</translation>
+    </message>
+    <message>
+      <source>フォルダ追加</source>
+      <translation>フォルダ追加</translation>
+    </message>
+    <message>
+      <source>プラグインフォルダを開く</source>
+      <translation>プラグインフォルダを開く</translation>
+    </message>
+    <message>
+      <source>プロジェクトに未保存の変更があります。保存しますか？</source>
+      <translation>プロジェクトに未保存の変更があります。保存しますか？</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>プロジェクトを作成して翻訳を開始します</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>プロジェクトを作成できません:</translation>
+    </message>
+    <message>
+      <source>プロジェクトを保存</source>
+      <translation>プロジェクトを保存</translation>
+    </message>
+    <message>
+      <source>プロジェクトを保存しました。</source>
+      <translation>プロジェクトを保存しました。</translation>
+    </message>
+    <message>
+      <source>プロジェクトを別名で保存…</source>
+      <translation>プロジェクトを別名で保存…</translation>
+    </message>
+    <message>
+      <source>プロジェクトを開く</source>
+      <translation>プロジェクトを開く</translation>
+    </message>
+    <message>
+      <source>プロジェクトを開く…</source>
+      <translation>プロジェクトを開く…</translation>
     </message>
     <message>
       <source>プロジェクト作成</source>
@@ -177,12 +371,32 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>ヘルプ</translation>
     </message>
     <message>
+      <source>ヘルプ (&amp;H)</source>
+      <translation>ヘルプ (&amp;H)</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>モデルを選択</translation>
     </message>
     <message>
+      <source>ユーザーガイド</source>
+      <translation>ユーザーガイド</translation>
+    </message>
+    <message>
+      <source>ログフォルダを開く</source>
+      <translation>ログフォルダを開く</translation>
+    </message>
+    <message>
       <source>ロック</source>
       <translation>ロック</translation>
+    </message>
+    <message>
+      <source>ロックとして保存</source>
+      <translation>ロックとして保存</translation>
+    </message>
+    <message>
+      <source>ロック・非表示・処理中・編集中の項目は除外</source>
+      <translation>ロック・非表示・処理中・編集中の項目は除外</translation>
     </message>
     <message>
       <source>ワークスペース</source>
@@ -209,12 +423,24 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>一致：0件</translation>
     </message>
     <message>
+      <source>一致：{units}件 / 置換可能：{count}箇所</source>
+      <translation>一致：{units}件 / 置換可能：{count}箇所</translation>
+    </message>
+    <message>
       <source>一覧</source>
       <translation>一覧</translation>
     </message>
     <message>
       <source>一覧モード</source>
       <translation>一覧モード</translation>
+    </message>
+    <message>
+      <source>上</source>
+      <translation>上</translation>
+    </message>
+    <message>
+      <source>下</source>
+      <translation>下</translation>
     </message>
     <message>
       <source>人の確認済み</source>
@@ -225,12 +451,32 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>人間による校閲</translation>
     </message>
     <message>
+      <source>人間による校閲として保存</source>
+      <translation>人間による校閲として保存</translation>
+    </message>
+    <message>
       <source>人間による翻訳</source>
       <translation>人間による翻訳</translation>
     </message>
     <message>
+      <source>人間による翻訳として保存</source>
+      <translation>人間による翻訳として保存</translation>
+    </message>
+    <message>
+      <source>件</source>
+      <translation>件</translation>
+    </message>
+    <message>
       <source>件数</source>
       <translation>件数</translation>
+    </message>
+    <message>
+      <source>作成手順</source>
+      <translation>作成手順</translation>
+    </message>
+    <message>
+      <source>使い方を開く</source>
+      <translation>使い方を開く</translation>
     </message>
     <message>
       <source>使用する用語集：</source>
@@ -239,6 +485,22 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>保存</source>
       <translation>保存</translation>
+    </message>
+    <message>
+      <source>保存 (留まる)</source>
+      <translation>保存 (留まる)</translation>
+    </message>
+    <message>
+      <source>保存して次へ (人間による翻訳)</source>
+      <translation>保存して次へ (人間による翻訳)</translation>
+    </message>
+    <message>
+      <source>保存エラー</source>
+      <translation>保存エラー</translation>
+    </message>
+    <message>
+      <source>個別口調を登録してから確定してください。</source>
+      <translation>個別口調を登録してから確定してください。</translation>
     </message>
     <message>
       <source>停止</source>
@@ -253,8 +515,20 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>全モデル翻訳</translation>
     </message>
     <message>
+      <source>全件数</source>
+      <translation>全件数</translation>
+    </message>
+    <message>
       <source>全翻訳</source>
       <translation>全翻訳</translation>
+    </message>
+    <message>
+      <source>出力するサムネイルがありません。</source>
+      <translation>出力するサムネイルがありません。</translation>
+    </message>
+    <message>
+      <source>出力する翻訳先のワークスペースを追加してください。</source>
+      <translation>出力する翻訳先のワークスペースを追加してください。</translation>
     </message>
     <message>
       <source>出力スロット:</source>
@@ -269,12 +543,32 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>初期セットアップウィザード…</translation>
     </message>
     <message>
+      <source>初期状態に戻す</source>
+      <translation>初期状態に戻す</translation>
+    </message>
+    <message>
+      <source>初期設定</source>
+      <translation>初期設定</translation>
+    </message>
+    <message>
+      <source>利用不可：{provider} / {model}</source>
+      <translation>利用不可：{provider} / {model}</translation>
+    </message>
+    <message>
+      <source>利用可能な登録モデルがありません。設定画面でモデルの設定を確認してください。</source>
+      <translation>利用可能な登録モデルがありません。設定画面でモデルの設定を確認してください。</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>前のページ</translation>
     </message>
     <message>
       <source>割合</source>
       <translation>割合</translation>
+    </message>
+    <message>
+      <source>加工</source>
+      <translation>加工</translation>
     </message>
     <message>
       <source>原文</source>
@@ -293,8 +587,16 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>原文の言語:</translation>
     </message>
     <message>
+      <source>原文の言語を選択してください</source>
+      <translation>原文の言語を選択してください</translation>
+    </message>
+    <message>
       <source>原文をコピー</source>
       <translation>原文をコピー</translation>
+    </message>
+    <message>
+      <source>原文件数：{count}</source>
+      <translation>原文件数：{count}</translation>
     </message>
     <message>
       <source>原文件数：—</source>
@@ -305,8 +607,16 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>原文更新・要確認</translation>
     </message>
     <message>
+      <source>原文更新：{count}件</source>
+      <translation>原文更新：{count}件</translation>
+    </message>
+    <message>
       <source>原文更新：—件</source>
       <translation>原文更新：—件</translation>
+    </message>
+    <message>
+      <source>原文：{language}</source>
+      <translation>原文：{language}</translation>
     </message>
     <message>
       <source>原文：—</source>
@@ -317,16 +627,40 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>参照...</translation>
     </message>
     <message>
+      <source>参考訳：{text}</source>
+      <translation>参考訳：{text}</translation>
+    </message>
+    <message>
       <source>取り込み時の状態:</source>
       <translation>取り込み時の状態:</translation>
+    </message>
+    <message>
+      <source>口調</source>
+      <translation>口調</translation>
     </message>
     <message>
       <source>口調を管理…</source>
       <translation>口調を管理…</translation>
     </message>
     <message>
+      <source>口調を読み込めません</source>
+      <translation>口調を読み込めません</translation>
+    </message>
+    <message>
       <source>口調：</source>
       <translation>口調：</translation>
+    </message>
+    <message>
+      <source>右</source>
+      <translation>右</translation>
+    </message>
+    <message>
+      <source>右へ移動</source>
+      <translation>右へ移動</translation>
+    </message>
+    <message>
+      <source>名称未設定</source>
+      <translation>名称未設定</translation>
     </message>
     <message>
       <source>問題あり</source>
@@ -335,6 +669,38 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>問題一覧</source>
       <translation>問題一覧</translation>
+    </message>
+    <message>
+      <source>完全一致する項目への適用</source>
+      <translation>完全一致する項目への適用</translation>
+    </message>
+    <message>
+      <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
+      <translation>対応ファイル ({pattern});;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+      <source>対象を解析しています…</source>
+      <translation>対象を解析しています…</translation>
+    </message>
+    <message>
+      <source>対象ファイル・フォルダをドロップ</source>
+      <translation>対象ファイル・フォルダをドロップ</translation>
+    </message>
+    <message>
+      <source>履歴の保存エラー</source>
+      <translation>履歴の保存エラー</translation>
+    </message>
+    <message>
+      <source>履歴の読み込みエラー</source>
+      <translation>履歴の読み込みエラー</translation>
+    </message>
+    <message>
+      <source>左</source>
+      <translation>左</translation>
+    </message>
+    <message>
+      <source>左へ移動</source>
+      <translation>左へ移動</translation>
     </message>
     <message>
       <source>手動翻訳済み</source>
@@ -347,6 +713,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>操作対象：現在のファイル（検索・選択のみ）</source>
       <translation>操作対象：現在のファイル（検索・選択のみ）</translation>
+    </message>
+    <message>
+      <source>改行記号を改行して表示</source>
+      <translation>改行記号を改行して表示</translation>
     </message>
     <message>
       <source>文一覧</source>
@@ -369,12 +739,28 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>既存の翻訳ファイルから訳文を引き継ぎます（原文追加後に有効化）</translation>
     </message>
     <message>
+      <source>既存の翻訳ファイルを選択</source>
+      <translation>既存の翻訳ファイルを選択</translation>
+    </message>
+    <message>
+      <source>既存の翻訳フォルダを選択</source>
+      <translation>既存の翻訳フォルダを選択</translation>
+    </message>
+    <message>
       <source>既存の翻訳済みファイル・フォルダをここにドロップ</source>
       <translation>既存の翻訳済みファイル・フォルダをここにドロップ</translation>
     </message>
     <message>
+      <source>更新を確認…</source>
+      <translation>更新を確認…</translation>
+    </message>
+    <message>
       <source>更新内容を確認</source>
       <translation>更新内容を確認</translation>
+    </message>
+    <message>
+      <source>更新記録エラー</source>
+      <translation>更新記録エラー</translation>
     </message>
     <message>
       <source>更新通知</source>
@@ -393,6 +779,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>最近開いたプロジェクト履歴</translation>
     </message>
     <message>
+      <source>有効な画像ファイルではありません。</source>
+      <translation>有効な画像ファイルではありません。</translation>
+    </message>
+    <message>
+      <source>未保存のプロジェクト</source>
+      <translation>未保存のプロジェクト</translation>
+    </message>
+    <message>
       <source>未指定時は翻訳元と同じ場所に出力</source>
       <translation>未指定時は翻訳元と同じ場所に出力</translation>
     </message>
@@ -401,24 +795,52 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>未確定</translation>
     </message>
     <message>
+      <source>未確定 {count}件</source>
+      <translation>未確定 {count}件</translation>
+    </message>
+    <message>
+      <source>未確定（前回：{state}）</source>
+      <translation>未確定（前回：{state}）</translation>
+    </message>
+    <message>
       <source>未翻訳</source>
       <translation>未翻訳</translation>
+    </message>
+    <message>
+      <source>未翻訳に戻す</source>
+      <translation>未翻訳に戻す</translation>
     </message>
     <message>
       <source>未翻訳のみ翻訳</source>
       <translation>未翻訳のみ翻訳</translation>
     </message>
     <message>
+      <source>未設定</source>
+      <translation>未設定</translation>
+    </message>
+    <message>
       <source>未選択</source>
       <translation>未選択</translation>
+    </message>
+    <message>
+      <source>校閲エラー</source>
+      <translation>校閲エラー</translation>
     </message>
     <message>
       <source>校閲モデル：</source>
       <translation>校閲モデル：</translation>
     </message>
     <message>
+      <source>校閲指摘あり</source>
+      <translation>校閲指摘あり</translation>
+    </message>
+    <message>
       <source>検索</source>
       <translation>検索</translation>
+    </message>
+    <message>
+      <source>検索エラー：{error}</source>
+      <translation>検索エラー：{error}</translation>
     </message>
     <message>
       <source>検索（例：file:会話.json AND source:魔法）</source>
@@ -433,6 +855,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>概要モード</translation>
     </message>
     <message>
+      <source>横表示</source>
+      <translation>横表示</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>次のページ</translation>
     </message>
@@ -445,6 +871,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>準備完了：プロジェクトを作成できます</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>状態</translation>
     </message>
@@ -453,8 +883,20 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>現在の絞り込み結果の訳文をすべて置換</translation>
     </message>
     <message>
+      <source>用語集…</source>
+      <translation>用語集…</translation>
+    </message>
+    <message>
       <source>用語集を管理…</source>
       <translation>用語集を管理…</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません</source>
+      <translation>用語集を読み込めません</translation>
+    </message>
+    <message>
+      <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
+      <translation>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</translation>
     </message>
     <message>
       <source>画像・ファイルを添付</source>
@@ -465,6 +907,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>疑問あり</translation>
     </message>
     <message>
+      <source>疑問ありとして保存</source>
+      <translation>疑問ありとして保存</translation>
+    </message>
+    <message>
+      <source>監視停止中</source>
+      <translation>監視停止中</translation>
+    </message>
+    <message>
       <source>確認済み</source>
       <translation>確認済み</translation>
     </message>
@@ -473,8 +923,20 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>終了</translation>
     </message>
     <message>
+      <source>絞り込まない</source>
+      <translation>絞り込まない</translation>
+    </message>
+    <message>
+      <source>継承する訳文の言語を選択してください。</source>
+      <translation>継承する訳文の言語を選択してください。</translation>
+    </message>
+    <message>
       <source>編集</source>
       <translation>編集</translation>
+    </message>
+    <message>
+      <source>縦表示</source>
+      <translation>縦表示</translation>
     </message>
     <message>
       <source>置換</source>
@@ -485,6 +947,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>置換対象：訳文（ロック中・非表示・翻訳処理中を除く）</translation>
     </message>
     <message>
+      <source>置換式が無効です：{error}</source>
+      <translation>置換式が無効です：{error}</translation>
+    </message>
+    <message>
       <source>置換後の文字列</source>
       <translation>置換後の文字列</translation>
     </message>
@@ -493,20 +959,64 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>翻訳</translation>
     </message>
     <message>
+      <source>翻訳が完了しました（成功 {succeeded}件／失敗 {failed}件／全 {total}件）。</source>
+      <translation>翻訳が完了しました（成功 {succeeded}件／失敗 {failed}件／全 {total}件）。</translation>
+    </message>
+    <message>
+      <source>翻訳しない</source>
+      <translation>翻訳しない</translation>
+    </message>
+    <message>
+      <source>翻訳を停止しました。</source>
+      <translation>翻訳を停止しました。</translation>
+    </message>
+    <message>
       <source>翻訳を継承</source>
       <translation>翻訳を継承</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>翻訳を継承（要設定）</translation>
+    </message>
+    <message>
+      <source>翻訳エラー</source>
+      <translation>翻訳エラー</translation>
+    </message>
+    <message>
+      <source>翻訳タグを色分けする</source>
+      <translation>翻訳タグを色分けする</translation>
     </message>
     <message>
       <source>翻訳ファイルの出力先フォルダを選択</source>
       <translation>翻訳ファイルの出力先フォルダを選択</translation>
     </message>
     <message>
+      <source>翻訳メモリの保存に失敗しました: {error}</source>
+      <translation>翻訳メモリの保存に失敗しました: {error}</translation>
+    </message>
+    <message>
+      <source>翻訳元の更新を確認…</source>
+      <translation>翻訳元の更新を確認…</translation>
+    </message>
+    <message>
+      <source>翻訳元データの更新</source>
+      <translation>翻訳元データの更新</translation>
+    </message>
+    <message>
       <source>翻訳先:</source>
       <translation>翻訳先:</translation>
     </message>
     <message>
+      <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
+      <translation>翻訳対象のファイルまたはフォルダを追加してください。</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>翻訳対象のファイルまたはフォルダを追加します（必須）</translation>
+    </message>
+    <message>
+      <source>翻訳対象の項目がありません。</source>
+      <translation>翻訳対象の項目がありません。</translation>
     </message>
     <message>
       <source>翻訳後にAIで校閲する</source>
@@ -521,8 +1031,20 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>翻訳進捗</translation>
     </message>
     <message>
+      <source>自動化スクリプト…</source>
+      <translation>自動化スクリプト…</translation>
+    </message>
+    <message>
+      <source>色タグで実際に色を付ける</source>
+      <translation>色タグで実際に色を付ける</translation>
+    </message>
+    <message>
       <source>英語 (en-US)</source>
       <translation>英語 (en-US)</translation>
+    </message>
+    <message>
+      <source>行が選択されていません。</source>
+      <translation>行が選択されていません。</translation>
     </message>
     <message>
       <source>表示</source>
@@ -541,8 +1063,16 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>言語を選択すると、ステータス内訳を表示します。</translation>
     </message>
     <message>
+      <source>言語名・コードで検索</source>
+      <translation>言語名・コードで検索</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>設定</translation>
+    </message>
+    <message>
+      <source>設定でこのプロジェクトの監視を有効にしてください。</source>
+      <translation>設定でこのプロジェクトの監視を有効にしてください。</translation>
     </message>
     <message>
       <source>訳文</source>
@@ -551,6 +1081,38 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>訳文の言語:</source>
       <translation>訳文の言語:</translation>
+    </message>
+    <message>
+      <source>訳文を出力</source>
+      <translation>訳文を出力</translation>
+    </message>
+    <message>
+      <source>訳文を出力…</source>
+      <translation>訳文を出力…</translation>
+    </message>
+    <message>
+      <source>該当なし</source>
+      <translation>該当なし</translation>
+    </message>
+    <message>
+      <source>該当箇所へ移動</source>
+      <translation>該当箇所へ移動</translation>
+    </message>
+    <message>
+      <source>読み込みエラー</source>
+      <translation>読み込みエラー</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>読み込み処理の完了をお待ちください</translation>
+    </message>
+    <message>
+      <source>読み込み方式がありません。</source>
+      <translation>読み込み方式がありません。</translation>
+    </message>
+    <message>
+      <source>警告</source>
+      <translation>警告</translation>
     </message>
     <message>
       <source>追加された原文:</source>
@@ -565,12 +1127,48 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>送信</translation>
     </message>
     <message>
+      <source>通常モードで再起動</source>
+      <translation>通常モードで再起動</translation>
+    </message>
+    <message>
+      <source>通知設定エラー</source>
+      <translation>通知設定エラー</translation>
+    </message>
+    <message>
       <source>過去のプロジェクト</source>
       <translation>過去のプロジェクト</translation>
     </message>
     <message>
+      <source>適用しない</source>
+      <translation>適用しない</translation>
+    </message>
+    <message>
+      <source>適用する</source>
+      <translation>適用する</translation>
+    </message>
+    <message>
+      <source>選択...</source>
+      <translation>選択...</translation>
+    </message>
+    <message>
+      <source>選択された行に有効な原文がありません。</source>
+      <translation>選択された行に有効な原文がありません。</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>選択中の形式では読み込めない対象、または設定エラーがあります</translation>
+    </message>
+    <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
       <translation>選択中の項目の訳文で、最初の一致箇所を置換</translation>
+    </message>
+    <message>
+      <source>選択形式で読み込めない対象です</source>
+      <translation>選択形式で読み込めない対象です</translation>
+    </message>
+    <message>
+      <source>選択形式で読み込めない対象です: </source>
+      <translation>選択形式で読み込めない対象です: </translation>
     </message>
     <message>
       <source>選択行を翻訳</source>
@@ -589,8 +1187,22 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>非表示</translation>
     </message>
     <message>
+      <source>非表示として保存</source>
+      <translation>非表示として保存</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>音声入力を開く</translation>
+    </message>
+    <message>
+      <source>類似する項目のAI翻訳</source>
+      <translation>類似する項目のAI翻訳</translation>
+    </message>
+    <message>
+      <source>高モデル：{high}
+低モデル：{low}</source>
+      <translation>高モデル：{high}
+低モデル：{low}</translation>
     </message>
     <message>
       <source>高モデル：未設定
@@ -603,40 +1215,12 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>＋ 言語を追加</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>AI設定のガイド ↗</translation>
+      <source>［未確定］</source>
+      <translation>［未確定］</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>この画面のガイド ↗</translation>
-    </message>
-    <message>
-      <source>オンラインガイドをブラウザで開きます。</source>
-      <translation>オンラインガイドをブラウザで開きます。</translation>
-    </message>
-    <message>
-      <source>ガイド ↗</source>
-      <translation>ガイド ↗</translation>
-    </message>
-    <message>
-      <source>サムネイル画像を加工</source>
-      <translation>サムネイル画像を加工</translation>
-    </message>
-    <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>ユーザーガイド ↗</translation>
-    </message>
-    <message>
-      <source>作成手順 ↗</source>
-      <translation>作成手順 ↗</translation>
-    </message>
-    <message>
-      <source>使い方を開く ↗</source>
-      <translation>使い方を開く ↗</translation>
-    </message>
-    <message>
-      <source>加工</source>
-      <translation>加工</translation>
+      <source>［条件付き］</source>
+      <translation>［条件付き］</translation>
     </message>
   </context>
 </TS>

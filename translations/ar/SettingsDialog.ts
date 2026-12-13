@@ -37,8 +37,8 @@
       <translation>{name} (غير مسجّل / غير متاح)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>دليل هذا الإعداد ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>دليل هذا الإعداد</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>اتصالات MCP الخارجية</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>دليل الموارد الخارجية ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>دليل الموارد الخارجية</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

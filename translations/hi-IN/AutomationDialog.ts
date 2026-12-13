@@ -11,8 +11,8 @@
       <translation>{count} स्थानों पर बदला गया</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>इस टैब की मार्गदर्शिका ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>इस टैब की मार्गदर्शिका</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>पंक्ति {line} / {total} · स्तंभ {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>भाषा संदर्भ ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>भाषा संदर्भ</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

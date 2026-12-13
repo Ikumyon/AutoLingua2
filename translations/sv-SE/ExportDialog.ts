@@ -203,8 +203,8 @@
       <translation>Framåt</translation>
     </message>
     <message>
-      <source>選択形式のガイド ↗</source>
-      <translation>Guide för valt format ↗</translation>
+      <source>選択形式のガイド</source>
+      <translation>Guide för valt format</translation>
     </message>
     <message>
       <source>非表示</source>

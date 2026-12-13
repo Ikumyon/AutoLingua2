@@ -55,8 +55,8 @@
       <translation>Open de onlinehandleiding in de browser.</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>Handleiding ↗</translation>
+      <source>ガイド</source>
+      <translation>Handleiding</translation>
     </message>
     <message>
       <source>キャンセル</source>

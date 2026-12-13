@@ -11,8 +11,8 @@
       <translation>Открыть онлайн-руководство в браузере.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>Руководство по импорту ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>Руководство по импорту</translation>
     </message>
     <message>
       <source>形式：</source>

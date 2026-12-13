@@ -31,8 +31,8 @@
       <translation>问题列表</translation>
     </message>
     <message>
-      <source>対処方法 ↗</source>
-      <translation>故障排除指南 ↗</translation>
+      <source>対処方法</source>
+      <translation>故障排除指南</translation>
     </message>
     <message>
       <source>対象</source>

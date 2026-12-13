@@ -55,8 +55,8 @@
       <translation>AI 设置</translation>
     </message>
     <message>
-      <source>AI設定のガイド ↗</source>
-      <translation>AI 设置指南 ↗</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI 设置指南</translation>
     </message>
     <message>
       <source>AI設定パネル</source>
@@ -143,8 +143,8 @@ status: 显示状态 / regex:/模式/标志: 正则表达式
       <translation>此环境无法使用更新通知。</translation>
     </message>
     <message>
-      <source>この画面のガイド ↗</source>
-      <translation>此页面的指南 ↗</translation>
+      <source>この画面のガイド</source>
+      <translation>此页面的指南</translation>
     </message>
     <message>
       <source>この訳文を参考に、類似する項目をAIが個別に翻訳します。
@@ -219,8 +219,8 @@ status: 显示状态 / regex:/模式/标志: 正则表达式
       <translation>在浏览器中打开在线指南。</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>指南 ↗</translation>
+      <source>ガイド</source>
+      <translation>指南</translation>
     </message>
     <message>
       <source>キャンセル</source>
@@ -359,8 +359,8 @@ status: 显示状态 / regex:/模式/标志: 正则表达式
       <translation>选择模型</translation>
     </message>
     <message>
-      <source>ユーザーガイド ↗</source>
-      <translation>用户指南 ↗</translation>
+      <source>ユーザーガイド</source>
+      <translation>用户指南</translation>
     </message>
     <message>
       <source>ログフォルダを開く</source>
@@ -451,12 +451,12 @@ status: 显示状态 / regex:/模式/标志: 正则表达式
       <translation>数量</translation>
     </message>
     <message>
-      <source>作成手順 ↗</source>
-      <translation>创建指南 ↗</translation>
+      <source>作成手順</source>
+      <translation>创建指南</translation>
     </message>
     <message>
-      <source>使い方を開く ↗</source>
-      <translation>打开使用指南 ↗</translation>
+      <source>使い方を開く</source>
+      <translation>打开使用指南</translation>
     </message>
     <message>
       <source>使用する用語集：</source>

@@ -37,8 +37,8 @@
       <translation>{name} (অনিবন্ধিত / অনুপলব্ধ)</translation>
     </message>
     <message>
-      <source>この設定のガイド ↗</source>
-      <translation>এই সেটিংসের নির্দেশিকা ↗</translation>
+      <source>この設定のガイド</source>
+      <translation>এই সেটিংসের নির্দেশিকা</translation>
     </message>
     <message>
       <source>アカウント</source>
@@ -181,8 +181,8 @@
       <translation>বাহ্যিক MCP সংযোগ</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>বাহ্যিক উপকরণের নির্দেশিকা ↗</translation>
+      <source>外部資料のガイド</source>
+      <translation>বাহ্যিক উপকরণের নির্দেশিকা</translation>
     </message>
     <message>
       <source>外部資料への接続</source>

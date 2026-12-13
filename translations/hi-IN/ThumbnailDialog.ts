@@ -55,8 +55,8 @@
       <translation>ऑनलाइन मार्गदर्शिका ब्राउज़र में खोलें।</translation>
     </message>
     <message>
-      <source>ガイド ↗</source>
-      <translation>मार्गदर्शिका ↗</translation>
+      <source>ガイド</source>
+      <translation>मार्गदर्शिका</translation>
     </message>
     <message>
       <source>キャンセル</source>

@@ -3,32 +3,400 @@
   <context>
     <name>SettingsDialog</name>
     <message>
+      <source>AI</source>
+      <translation>AI</translation>
+    </message>
+    <message>
+      <source>APIキー</source>
+      <translation>APIキー</translation>
+    </message>
+    <message>
+      <source>APIキーが設定されていません。</source>
+      <translation>APIキーが設定されていません。</translation>
+    </message>
+    <message>
+      <source>MCP</source>
+      <translation>MCP</translation>
+    </message>
+    <message>
+      <source>{a}文字以下の変更、または{b}文字以下かつ類似度{s}%以上を低へ</source>
+      <translation>{a}文字以下の変更、または{b}文字以下かつ類似度{s}%以上を低へ</translation>
+    </message>
+    <message>
+      <source>{game} の {row} 行目の正規表現が不正です。
+{error}</source>
+      <translation>{game} の {row} 行目の正規表現が不正です。
+{error}</translation>
+    </message>
+    <message>
+      <source>{name}（利用不可）</source>
+      <translation>{name}（利用不可）</translation>
+    </message>
+    <message>
+      <source>{name}（未登録・利用不可）</source>
+      <translation>{name}（未登録・利用不可）</translation>
+    </message>
+    <message>
+      <source>この設定のガイド</source>
+      <translation>この設定のガイド</translation>
+    </message>
+    <message>
+      <source>アカウント</source>
+      <translation>アカウント</translation>
+    </message>
+    <message>
+      <source>アカウントにサインインしてください。</source>
+      <translation>アカウントにサインインしてください。</translation>
+    </message>
+    <message>
       <source>アプリ</source>
       <translation>アプリ</translation>
     </message>
     <message>
-      <source>左のツリーからプラグインを選択してください。</source>
-      <translation>左のツリーからプラグインを選択してください。</translation>
+      <source>エラー</source>
+      <translation>エラー</translation>
     </message>
     <message>
-      <source>設定</source>
-      <translation>設定</translation>
-    </message>
-    <message>
-      <source>設定項目</source>
-      <translation>設定項目</translation>
-    </message>
-    <message>
-      <source>この設定のガイド ↗</source>
-      <translation>この設定のガイド ↗</translation>
+      <source>エラー：{count}件</source>
+      <translation>エラー：{count}件</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>オンラインガイドをブラウザで開きます。</translation>
     </message>
     <message>
-      <source>外部資料のガイド ↗</source>
-      <translation>外部資料のガイド ↗</translation>
+      <source>キャンセル</source>
+      <translation>キャンセル</translation>
+    </message>
+    <message>
+      <source>ゲーム画面で文字・数字・アイコンなどに展開されるタグです。
+タグ自体は翻訳せず保持し、違いは差分として記録します。
+例：[Root.GetName]、$NAME$、@gold!</source>
+      <translation>ゲーム画面で文字・数字・アイコンなどに展開されるタグです。
+タグ自体は翻訳せず保持し、違いは差分として記録します。
+例：[Root.GetName]、$NAME$、@gold!</translation>
+    </message>
+    <message>
+      <source>システム規定</source>
+      <translation>システム規定</translation>
+    </message>
+    <message>
+      <source>ショートカットキー</source>
+      <translation>ショートカットキー</translation>
+    </message>
+    <message>
+      <source>タグ区分</source>
+      <translation>タグ区分</translation>
+    </message>
+    <message>
+      <source>テスト中...</source>
+      <translation>テスト中...</translation>
+    </message>
+    <message>
+      <source>ファイル</source>
+      <translation>ファイル</translation>
+    </message>
+    <message>
+      <source>プラグイン</source>
+      <translation>プラグイン</translation>
+    </message>
+    <message>
+      <source>ポート</source>
+      <translation>ポート</translation>
+    </message>
+    <message>
+      <source>モデル確認</source>
+      <translation>モデル確認</translation>
+    </message>
+    <message>
+      <source>ローカルプロセス</source>
+      <translation>ローカルプロセス</translation>
+    </message>
+    <message>
+      <source>使用しない</source>
+      <translation>使用しない</translation>
+    </message>
+    <message>
+      <source>例</source>
+      <translation>例</translation>
+    </message>
+    <message>
+      <source>保存</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <source>保存エラー</source>
+      <translation>保存エラー</translation>
+    </message>
+    <message>
+      <source>保存中...</source>
+      <translation>保存中...</translation>
+    </message>
+    <message>
+      <source>保存前チェック中...</source>
+      <translation>保存前チェック中...</translation>
+    </message>
+    <message>
+      <source>停止中</source>
+      <translation>停止中</translation>
+    </message>
+    <message>
+      <source>入力</source>
+      <translation>入力</translation>
+    </message>
+    <message>
+      <source>公開する操作</source>
+      <translation>公開する操作</translation>
+    </message>
+    <message>
+      <source>再生成</source>
+      <translation>再生成</translation>
+    </message>
+    <message>
+      <source>利用不可：{provider} / {model}</source>
+      <translation>利用不可：{provider} / {model}</translation>
+    </message>
+    <message>
+      <source>削除</source>
+      <translation>削除</translation>
+    </message>
+    <message>
+      <source>口調</source>
+      <translation>口調</translation>
+    </message>
+    <message>
+      <source>名前</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <source>名前と接続先を入力してください。</source>
+      <translation>名前と接続先を入力してください。</translation>
+    </message>
+    <message>
+      <source>外観</source>
+      <translation>外観</translation>
+    </message>
+    <message>
+      <source>外部MCP接続</source>
+      <translation>外部MCP接続</translation>
+    </message>
+    <message>
+      <source>外部資料のガイド</source>
+      <translation>外部資料のガイド</translation>
+    </message>
+    <message>
+      <source>外部資料への接続</source>
+      <translation>外部資料への接続</translation>
+    </message>
+    <message>
+      <source>実行ファイルまたはMCPのURL</source>
+      <translation>実行ファイルまたはMCPのURL</translation>
+    </message>
+    <message>
+      <source>左のツリーからプラグインを選択してください。</source>
+      <translation>左のツリーからプラグインを選択してください。</translation>
+    </message>
+    <message>
+      <source>接続を確認しています…</source>
+      <translation>接続を確認しています…</translation>
+    </message>
+    <message>
+      <source>接続テスト</source>
+      <translation>接続テスト</translation>
+    </message>
+    <message>
+      <source>接続トークン</source>
+      <translation>接続トークン</translation>
+    </message>
+    <message>
+      <source>接続トークンを入力してください。</source>
+      <translation>接続トークンを入力してください。</translation>
+    </message>
+    <message>
+      <source>接続情報をコピー</source>
+      <translation>接続情報をコピー</translation>
+    </message>
+    <message>
+      <source>接続情報をコピーしました。</source>
+      <translation>接続情報をコピーしました。</translation>
+    </message>
+    <message>
+      <source>接続方式</source>
+      <translation>接続方式</translation>
+    </message>
+    <message>
+      <source>接続状態</source>
+      <translation>接続状態</translation>
+    </message>
+    <message>
+      <source>接続確認</source>
+      <translation>接続確認</translation>
+    </message>
+    <message>
+      <source>新規モデル</source>
+      <translation>新規モデル</translation>
+    </message>
+    <message>
+      <source>更新内容を確認</source>
+      <translation>更新内容を確認</translation>
+    </message>
+    <message>
+      <source>有効</source>
+      <translation>有効</translation>
+    </message>
+    <message>
+      <source>有効なテスト対象モデルが登録されていません。</source>
+      <translation>有効なテスト対象モデルが登録されていません。</translation>
+    </message>
+    <message>
+      <source>有効にして設定を適用してください。</source>
+      <translation>有効にして設定を適用してください。</translation>
+    </message>
+    <message>
+      <source>未反映の更新：{count}件</source>
+      <translation>未反映の更新：{count}件</translation>
+    </message>
+    <message>
+      <source>未確認</source>
+      <translation>未確認</translation>
+    </message>
+    <message>
+      <source>未設定</source>
+      <translation>未設定</translation>
+    </message>
+    <message>
+      <source>本体へのMCP接続を有効にする</source>
+      <translation>本体へのMCP接続を有効にする</translation>
+    </message>
+    <message>
+      <source>検証中...</source>
+      <translation>検証中...</translation>
+    </message>
+    <message>
+      <source>正規表現</source>
+      <translation>正規表現</translation>
+    </message>
+    <message>
+      <source>無効</source>
+      <translation>無効</translation>
+    </message>
+    <message>
+      <source>状態</source>
+      <translation>状態</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>用語集</translation>
+    </message>
+    <message>
+      <source>登録対象：{count}件</source>
+      <translation>登録対象：{count}件</translation>
+    </message>
+    <message>
+      <source>監視を停止</source>
+      <translation>監視を停止</translation>
+    </message>
+    <message>
+      <source>監視を開始</source>
+      <translation>監視を開始</translation>
+    </message>
+    <message>
+      <source>監視・通知エラー</source>
+      <translation>監視・通知エラー</translation>
+    </message>
+    <message>
+      <source>監視中</source>
+      <translation>監視中</translation>
+    </message>
+    <message>
+      <source>監視対象は登録されていません。</source>
+      <translation>監視対象は登録されていません。</translation>
+    </message>
+    <message>
+      <source>監視状態：{state}</source>
+      <translation>監視状態：{state}</translation>
+    </message>
+    <message>
+      <source>監視設定を反映できませんでした。ネイティブモジュールとデーモンのビルドを確認してください。</source>
+      <translation>監視設定を反映できませんでした。ネイティブモジュールとデーモンのビルドを確認してください。</translation>
+    </message>
+    <message>
+      <source>監視設定エラー</source>
+      <translation>監視設定エラー</translation>
+    </message>
+    <message>
+      <source>編集</source>
+      <translation>編集</translation>
+    </message>
+    <message>
+      <source>翻訳</source>
+      <translation>翻訳</translation>
+    </message>
+    <message>
+      <source>翻訳元フォルダ監視</source>
+      <translation>翻訳元フォルダ監視</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>自動</translation>
+    </message>
+    <message>
+      <source>色・改行などを制御するタグです。
+タグ自体は翻訳せず保持し、違いは差分として記録します。
+例：§Y、§!、\n</source>
+      <translation>色・改行などを制御するタグです。
+タグ自体は翻訳せず保持し、違いは差分として記録します。
+例：§Y、§!、\n</translation>
+    </message>
+    <message>
+      <source>表示内容タグ</source>
+      <translation>表示内容タグ</translation>
+    </message>
+    <message>
+      <source>表示制御タグ</source>
+      <translation>表示制御タグ</translation>
+    </message>
+    <message>
+      <source>設定</source>
+      <translation>設定</translation>
+    </message>
+    <message>
+      <source>設定ファイルを保存できませんでした。
+保存先：{path}</source>
+      <translation>設定ファイルを保存できませんでした。
+保存先：{path}</translation>
+    </message>
+    <message>
+      <source>設定項目</source>
+      <translation>設定項目</translation>
+    </message>
+    <message>
+      <source>詳細を見る</source>
+      <translation>詳細を見る</translation>
+    </message>
+    <message>
+      <source>資料の読み取りに接続できました。</source>
+      <translation>資料の読み取りに接続できました。</translation>
+    </message>
+    <message>
+      <source>起動引数（1行に1つ）</source>
+      <translation>起動引数（1行に1つ）</translation>
+    </message>
+    <message>
+      <source>追加</source>
+      <translation>追加</translation>
+    </message>
+    <message>
+      <source>適用</source>
+      <translation>適用</translation>
+    </message>
+    <message>
+      <source>選択中の Provider '{provider}' は利用できません。</source>
+      <translation>選択中の Provider '{provider}' は利用できません。</translation>
+    </message>
+    <message>
+      <source>除外ルール</source>
+      <translation>除外ルール</translation>
     </message>
   </context>
 </TS>

@@ -11,8 +11,8 @@
       <translation>Заменено вхождений: {count}</translation>
     </message>
     <message>
-      <source>このタブのガイド ↗</source>
-      <translation>Руководство по вкладке ↗</translation>
+      <source>このタブのガイド</source>
+      <translation>Руководство по вкладке</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -163,8 +163,8 @@
       <translation>Строка {line} из {total} · Столбец {column}</translation>
     </message>
     <message>
-      <source>言語リファレンス ↗</source>
-      <translation>Справочник языка ↗</translation>
+      <source>言語リファレンス</source>
+      <translation>Справочник языка</translation>
     </message>
     <message>
       <source>読み込みエラー</source>

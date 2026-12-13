@@ -59,8 +59,8 @@
       <translation>Puoi modificare queste impostazioni in seguito.</translation>
     </message>
     <message>
-      <source>設定手順 ↗</source>
-      <translation>Guida alla configurazione ↗</translation>
+      <source>設定手順</source>
+      <translation>Guida alla configurazione</translation>
     </message>
     <message>
       <source>認証情報と重複のない有効なモデルを設定してください。</source>

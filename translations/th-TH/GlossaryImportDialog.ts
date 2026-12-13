@@ -11,8 +11,8 @@
       <translation>เปิด the online guide in your browser.</translation>
     </message>
     <message>
-      <source>取り込みのガイド ↗</source>
-      <translation>นำเข้า guide ↗</translation>
+      <source>取り込みのガイド</source>
+      <translation>นำเข้า guide</translation>
     </message>
     <message>
       <source>形式：</source>
