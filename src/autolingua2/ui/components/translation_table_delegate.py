@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Callable
+from typing import Any, Callable, cast
 from PySide6.QtCore import (
     QAbstractItemModel,
     QEvent,
@@ -40,17 +40,15 @@ def _index_unit(index: QModelIndex | QPersistentModelIndex) -> UnitView:
 
 
 def _opt_rect(option: QStyleOptionViewItem) -> QRect:
-    rect: QRect = getattr(option, "rect")
-    return rect
+    return cast(QRect, getattr(option, "rect"))
 
 
 def _opt_palette(option: QStyleOptionViewItem) -> QPalette:
-    palette: QPalette = getattr(option, "palette")
-    return palette
+    return cast(QPalette, getattr(option, "palette"))
 
 
 def _opt_state(option: QStyleOptionViewItem) -> int:
-    state = getattr(option, "state", 0)
+    state = cast(Any, getattr(option, "state", 0))
     return int(getattr(state, "value", state))
 
 

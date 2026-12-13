@@ -207,7 +207,7 @@ class ChatComposer(QTextEdit):
                         raise ValueError("ローカルの画像・テキストファイルを選択してください")
                     self.insert_files([Path(url.toLocalFile())], cursor)
                     cursor = self.textCursor()
-        except (ValueError, UnicodeError) as exc:
+        except ValueError as exc:
             self.reference_error.emit(str(exc))
         event.setDropAction(Qt.DropAction.CopyAction)
         event.accept()
