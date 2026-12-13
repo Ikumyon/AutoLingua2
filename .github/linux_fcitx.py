@@ -57,8 +57,9 @@ def dynamic(path: Path) -> tuple[list[str], list[str]]:
 def metadata(path: Path) -> None:
     # metaData reads the Qt metadata section; do not call load()/instance().
     data = QPluginLoader(str(path)).metaData()
-    major, minor, patch = map(int, qVersion().split("."))
-    require(data.get("version") == (major << 16 | minor << 8 | patch),
+    # Qt 6のプラグインメタデータはメジャー・マイナーのみ保持し、パッチは常に0になる。
+    major, minor, _ = map(int, qVersion().split("."))
+    require(data.get("version") == (major << 16 | minor << 8),
             f"Fcitx plugin Qt version differs from runtime Qt {qVersion()}: {data}")
     require("fcitx" in data.get("MetaData", {}).get("Keys", []),
             f"Missing fcitx input method key: {path}")
