@@ -9,10 +9,11 @@ from urllib.parse import quote
 from PySide6.QtCore import QObject, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
+from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.plugins.contracts import (
     HOST_APP_VERSION,
     BaseAiProvider, BaseHttpTranslator, ChatMessage, ChatReply, ChatToolCall,
-    object_value, string_value, ChatContextExceeded,
+    object_value, string_value, ChatContextExceeded, TranslationUsage, usage_number,
 )
 from .auth import ChatGptAuthManager
 
@@ -77,10 +78,46 @@ class ChatGptTranslator(BaseHttpTranslator):
         return (status_code == 400 and isinstance(error, dict)
                 and error.get("code") == "context_length_exceeded")
 
+    def _supports_reasoning_effort(self) -> bool:
+        return (
+            self.model.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
+            and not self.model.startswith(("o1-mini", "o1-preview"))
+            and "pro" not in self.model
+            and "chat" not in self.model
+        )
+
+    def _reasoning_effort(self, *, for_chat: bool = False) -> str | None:
+        if not self._supports_reasoning_effort():
+            return None
+        if for_chat and self.thinking == ThinkingLevel.AUTO:
+            return None
+        mapping = {
+            ThinkingLevel.AUTO: "low",
+            ThinkingLevel.OFF: "none",
+            ThinkingLevel.LOW: "low",
+            ThinkingLevel.MEDIUM: "medium",
+            ThinkingLevel.HIGH: "high",
+        }
+        return mapping[self.thinking]
+
+    def extract_usage(self, data: dict[str, Any]) -> TranslationUsage:
+        usage = data.get("usage")
+        if not isinstance(usage, dict):
+            return TranslationUsage()
+        return TranslationUsage(
+            input_tokens=usage_number(usage, "input_tokens"),
+            output_tokens=usage_number(usage, "output_tokens"),
+            reasoning_tokens=usage_number(usage.get("output_tokens_details"), "reasoning_tokens"),
+            cache_read_tokens=usage_number(usage.get("input_tokens_details"), "cached_tokens"),
+        )
+
     def build_summary_payload(self, messages: list[ChatMessage], instructions: str,
                               output_tokens: int) -> dict[str, Any]:
         payload = self.build_chat_payload(messages, instructions, [], [])
         payload["max_output_tokens"] = output_tokens
+        effort = self._reasoning_effort(for_chat=False)
+        if effort is not None:
+            payload["reasoning"] = {"effort": effort}
         return payload
 
     @property
@@ -102,13 +139,17 @@ class ChatGptTranslator(BaseHttpTranslator):
         target_language: str,
         system_prompt: str,
     ) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "model": self.model,
             "instructions": system_prompt,
             "input": [{"role": "user", "content": text}],
             "stream": True,
             "store": False,
         }
+        effort = self._reasoning_effort(for_chat=False)
+        if effort is not None:
+            payload["reasoning"] = {"effort": effort}
+        return payload
 
     def extract_translation(self, response_data: dict[str, Any]) -> str:
         outputs = _output_items(response_data)
@@ -148,6 +189,9 @@ class ChatGptTranslator(BaseHttpTranslator):
                 "description": t["description"],
                 "parameters": t["inputSchema"],
             } for t in tools]
+        effort = self._reasoning_effort(for_chat=True)
+        if effort is not None:
+            payload["reasoning"] = {"effort": effort}
         return payload
 
     def decode_response(self, response_body: str) -> dict[str, Any]:

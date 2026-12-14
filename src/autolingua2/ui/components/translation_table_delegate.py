@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 from autolingua2.ir import TranslationUnit, UnitState
 from autolingua2.ir.workspace import UnitView, WorkspaceUnit
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.status_catalog import UNIT_STATUS_SPECS
 
 def _index_unit(index: QModelIndex | QPersistentModelIndex) -> UnitView:
     unit = index.data(Qt.ItemDataRole.UserRole)
@@ -70,19 +71,10 @@ class StatusComboBoxDelegate(QStyledItemDelegate):
     def has_editor(self) -> bool:
         return bool(self._editor_units)
 
-    def _get_status_options(self) -> list[tuple[str, UnitState | str, str]]:
+    def _get_status_options(self) -> list[tuple[str, UnitState, str]]:
         return [
-            (tr("MainWindow", "未翻訳"), UnitState.UNTRANSLATED, "circle"),
-            (tr("MainWindow", "AIによる翻訳"), UnitState.AI_TRANSLATED, "robot-edit"),
-            (tr("MainWindow", "人間による翻訳"), UnitState.HUMAN_TRANSLATED, "person-edit-32"),
-            (tr("MainWindow", "AIによる校閲"), UnitState.AI_REVIEWED, "robot-check"),
-            (tr("MainWindow", "人間による校閲"), UnitState.HUMAN_REVIEWED, "person-check"),
-            (tr("MainWindow", "校閲指摘あり"), UnitState.REVIEW_ISSUES, "question"),
-            (tr("MainWindow", "翻訳エラー"), UnitState.TRANSLATION_ERROR, "question"),
-            (tr("MainWindow", "校閲エラー"), UnitState.REVIEW_ERROR, "question"),
-            (tr("MainWindow", "疑問あり"), UnitState.DOUBTFUL, "question"),
-            (tr("MainWindow", "ロック"), "locked", "lock"),
-            (tr("MainWindow", "非表示"), "hidden", "eye-slash"),
+            (tr("MainWindow", spec.label), spec.state, spec.icon_name)
+            for spec in UNIT_STATUS_SPECS
         ]
 
     COMBO_HEIGHT = 28
@@ -169,11 +161,11 @@ class StatusComboBoxDelegate(QStyledItemDelegate):
         if unit is None:
             raise ValueError("状態を編集する翻訳行がありません。")
 
-        current_val: UnitState | str
+        current_val: UnitState
         if unit.hidden:
-            current_val = "hidden"
+            current_val = UnitState.HIDDEN
         elif unit.locked:
-            current_val = "locked"
+            current_val = UnitState.LOCKED
         else:
             current_val = unit.state
 

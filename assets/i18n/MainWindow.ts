@@ -127,10 +127,6 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>■ 停止</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ 全翻訳</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ 選択項目を翻訳 ({count}件)</translation>
     </message>
@@ -149,6 +145,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>このプロジェクトの通知設定</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>この履歴を削除</translation>
     </message>
     <message>
       <source>この環境では更新通知を利用できません。</source>
@@ -221,6 +221,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>エラー</source>
       <translation>エラー</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>オフ</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -443,6 +447,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>下</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>人の確認済み</translation>
     </message>
@@ -469,6 +477,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>件数</source>
       <translation>件数</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -521,6 +533,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>全翻訳</source>
       <translation>全翻訳</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>全翻訳 ({count}件)</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -675,6 +691,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>完全一致する項目への適用</translation>
     </message>
     <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>実行中の翻訳を停止します。</translation>
+    </message>
+    <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
       <translation>対応ファイル ({pattern});;すべてのファイル (*.*)</translation>
     </message>
@@ -695,12 +715,20 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>履歴の読み込みエラー</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>履歴をクリア</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>左</translation>
     </message>
     <message>
       <source>左へ移動</source>
       <translation>左へ移動</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>思考：</translation>
     </message>
     <message>
       <source>手動翻訳済み</source>
@@ -879,6 +907,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>状態</translation>
     </message>
     <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</translation>
+    </message>
+    <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>現在の絞り込み結果の訳文をすべて置換</translation>
     </message>
@@ -925,6 +961,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>絞り込まない</source>
       <translation>絞り込まない</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>絞り込み結果を翻訳 ({count}件)</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -1031,6 +1071,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>翻訳進捗</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>自動</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>自動化スクリプト…</translation>
     </message>
@@ -1045,6 +1089,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>行が選択されていません。</source>
       <translation>行が選択されていません。</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>表で選択した項目（{count}件）を翻訳します。</translation>
     </message>
     <message>
       <source>表示</source>
@@ -1197,6 +1245,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>類似する項目のAI翻訳</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>高</translation>
     </message>
     <message>
       <source>高モデル：{high}

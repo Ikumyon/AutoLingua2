@@ -30,3 +30,25 @@ QFrame#frameSearch QToolButton:pressed {
     background-color: #4cc2ff;
     color: #202020;
 }
+
+QFrame#frameSearchCompletion {
+    background-color: palette(base);
+    border: 1px solid #383838;
+    border-radius: 6px;
+}
+
+QFrame#frameSearchCompletion QListWidget#listCompletions {
+    background-color: transparent;
+    outline: none;
+}
+
+QFrame#frameSearchCompletion QListWidget#listCompletions::item:selected {
+    background-color: palette(highlight);
+    color: palette(highlighted-text);
+    border-radius: 4px;
+}
+
+QFrame#frameSearchCompletion QFrame#frameCompletionFooter {
+    background-color: palette(window);
+    border-top: 1px solid #383838;
+}

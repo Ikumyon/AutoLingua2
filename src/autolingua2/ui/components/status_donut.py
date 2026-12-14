@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from autolingua2.ui.resources.i18n import translation_source
-
 import math
 
 from PySide6.QtCore import QEasingCurve, QRectF, Qt, QVariantAnimation, Signal
@@ -10,21 +8,7 @@ from PySide6.QtWidgets import QWidget
 
 from autolingua2.ir import UnitState
 from autolingua2.ui.resources.i18n import tr
-
-
-STATUS_LABELS: dict[UnitState, str] = {
-    UnitState.UNTRANSLATED: translation_source('MainWindow', '未翻訳'),
-    UnitState.AI_TRANSLATED: translation_source('MainWindow', 'AIによる翻訳'),
-    UnitState.HUMAN_TRANSLATED: translation_source('MainWindow', '人間による翻訳'),
-    UnitState.AI_REVIEWED: translation_source('MainWindow', 'AIによる校閲'),
-    UnitState.HUMAN_REVIEWED: translation_source('MainWindow', '人間による校閲'),
-    UnitState.REVIEW_ISSUES: translation_source('MainWindow', '校閲指摘あり'),
-    UnitState.TRANSLATION_ERROR: translation_source('MainWindow', '翻訳エラー'),
-    UnitState.REVIEW_ERROR: translation_source('MainWindow', '校閲エラー'),
-    UnitState.DOUBTFUL: translation_source('MainWindow', '疑問あり'),
-    UnitState.LOCKED: translation_source('MainWindow', 'ロック'),
-    UnitState.HIDDEN: translation_source('MainWindow', '非表示'),
-}
+from autolingua2.ui.status_catalog import STATUS_LABELS
 
 
 class StatusDonut(QWidget):

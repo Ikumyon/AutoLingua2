@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from PySide6.QtCore import QIODevice, QSaveFile
 from autolingua2.ir.source_watch import WatchSettings, WatchTarget
-from autolingua2.ir.translation import LowModelRange, ModelSelection
+from autolingua2.ir.translation import LowModelRange, MAX_CONCURRENCY, ModelSelection, ThinkingLevel
 from autolingua2.ir.validation import array, record, required, text
 from autolingua2.infrastructure.filesystem import DATA_DIR
 from autolingua2.infrastructure.platform import qt_file_path
@@ -50,6 +50,8 @@ KEY_SPLITTER_FOCUS = "splitter_focus"
 KEY_AI_PANEL_VISIBLE = "ai_panel_visible"
 KEY_DOCK_TAB_POSITION = "dock_tab_position"
 KEY_DOCK_TAB_VERTICAL_TEXT = "dock_tab_vertical_text"
+KEY_SEARCH_HISTORY = "search_history"
+MAX_SEARCH_HISTORY = 20
 DockTabPosition = Literal["top", "bottom", "left", "right"]
 SETTINGS_ENV_VAR = "AUTOLINGUA_SETTINGS_PATH"
 SETTINGS_FILE_NAME = "settings.json"
@@ -188,7 +190,12 @@ def load_ai_settings(registry: ProviderRegistry) -> AiSettings:
         provider_id, model_id = value.get("provider_id"), value.get("model_id")
         if not isinstance(provider_id, str) or not isinstance(model_id, str) or not provider_id or not model_id:
             return None
-        return ModelSelection(provider_id, model_id)
+        raw_thinking = value.get("thinking")
+        try:
+            thinking = ThinkingLevel(raw_thinking) if isinstance(raw_thinking, str) else ThinkingLevel.AUTO
+        except ValueError:
+            thinking = ThinkingLevel.AUTO
+        return ModelSelection(provider_id, model_id, thinking)
     range_value = group.get("low_model_range", "standard")
     low_range = next((item for item in LowModelRange if item.value == range_value), LowModelRange.STANDARD)
     return AiSettings(
@@ -196,7 +203,7 @@ def load_ai_settings(registry: ProviderRegistry) -> AiSettings:
         models=models,
         selected_models=selected_models,
         api_keys=api_keys,
-        concurrency=concurrency if type(concurrency) is int and 1 <= concurrency <= 32 else 4,
+        concurrency=concurrency if type(concurrency) is int and 1 <= concurrency <= MAX_CONCURRENCY else 4,
         high_model=assignment("high_model"), low_model=assignment("low_model"), low_model_range=low_range,
         review_enabled=group.get("review_enabled", False) is True, review_model=assignment("review_model"),
     )
@@ -213,7 +220,7 @@ def _update_ai_settings(data: dict[str, object], settings: AiSettings) -> None:
     if not isinstance(group, dict):
         group = {}
     group[KEY_AI_PROVIDER] = settings.provider_id
-    group[KEY_AI_CONCURRENCY] = max(1, min(32, settings.concurrency))
+    group[KEY_AI_CONCURRENCY] = max(1, min(MAX_CONCURRENCY, settings.concurrency))
     group["high_model"] = asdict(settings.high_model) if settings.high_model is not None else None
     group["low_model"] = asdict(settings.low_model) if settings.low_model is not None else None
     group["low_model_range"] = settings.low_model_range.value
@@ -628,3 +635,34 @@ def settings_path() -> Path:
         return Path(override)
 
     return DATA_DIR / SETTINGS_FILE_NAME
+
+
+def _normalize_search_history(items: list[str]) -> list[str]:
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        text_value = item.strip()
+        if not text_value or text_value in seen:
+            continue
+        seen.add(text_value)
+        normalized.append(text_value)
+        if len(normalized) >= MAX_SEARCH_HISTORY:
+            break
+    return normalized
+
+
+def load_search_history() -> list[str]:
+    ui_settings = _read_settings_file().get(GROUP_UI, {})
+    if not isinstance(ui_settings, dict):
+        return []
+    return _normalize_search_history(_string_list(ui_settings.get(KEY_SEARCH_HISTORY, [])))
+
+
+def save_search_history(history: list[str]) -> None:
+    settings = _read_settings_file()
+    ui_settings = settings.get(GROUP_UI, {})
+    if not isinstance(ui_settings, dict):
+        ui_settings = {}
+    ui_settings[KEY_SEARCH_HISTORY] = _normalize_search_history(history)
+    settings[GROUP_UI] = ui_settings
+    _write_settings_file(settings)

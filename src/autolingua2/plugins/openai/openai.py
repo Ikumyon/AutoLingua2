@@ -4,6 +4,7 @@ from typing import Any
 import json
 from urllib.parse import quote
 
+from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.plugins.contracts import (
     HOST_APP_VERSION,
     BaseAiProvider, BaseHttpTranslator, ChatMessage, ChatReply, ChatToolCall,
@@ -27,10 +28,37 @@ class OpenAiTranslator(BaseHttpTranslator):
         return (status_code == 400 and isinstance(error, dict)
                 and error.get("code") == "context_length_exceeded")
 
+    def _is_reasoning_model(self) -> bool:
+        return self.model.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
+
+    def _supports_reasoning_effort(self) -> bool:
+        return (
+            self._is_reasoning_model()
+            and not self.model.startswith(("o1-mini", "o1-preview"))
+            and "pro" not in self.model
+            and "chat" not in self.model
+        )
+
+    def _reasoning_effort(self, *, for_chat: bool = False) -> str | None:
+        if not self._supports_reasoning_effort():
+            return None
+        if for_chat and self.thinking == ThinkingLevel.AUTO:
+            return None
+        mapping = {
+            ThinkingLevel.AUTO: "low",
+            ThinkingLevel.OFF: "none",
+            ThinkingLevel.LOW: "low",
+            ThinkingLevel.MEDIUM: "medium",
+            ThinkingLevel.HIGH: "high",
+        }
+        return mapping[self.thinking]
+
     def build_summary_payload(self, messages: list[ChatMessage], instructions: str,
                               output_tokens: int) -> dict[str, Any]:
         payload = self.build_chat_payload(messages, instructions, [], [])
         payload["max_completion_tokens"] = output_tokens
+        if self._supports_reasoning_effort():
+            payload["reasoning_effort"] = "low"
         return payload
 
     def extract_usage(self, data: dict[str, Any]) -> TranslationUsage:
@@ -58,6 +86,9 @@ class OpenAiTranslator(BaseHttpTranslator):
         }
         if not tools:
             payload.pop("tools")
+        effort = self._reasoning_effort(for_chat=True)
+        if effort is not None:
+            payload["reasoning_effort"] = effort
         return payload
 
     def extract_chat_reply(self, data: dict[str, Any]) -> ChatReply:
@@ -111,10 +142,11 @@ class OpenAiTranslator(BaseHttpTranslator):
             ],
             "temperature": 0.3,
         }
-        if self.model.startswith(("gpt-5", "gpt-6", "o3", "o4-mini")):
-            payload.pop("temperature")
-            if "pro" not in self.model and "chat" not in self.model:
-                payload["reasoning_effort"] = "low"
+        if self._is_reasoning_model():
+            payload.pop("temperature", None)
+            effort = self._reasoning_effort(for_chat=False)
+            if effort is not None:
+                payload["reasoning_effort"] = effort
         return payload
 
     def extract_translation(self, response_data: dict[str, Any]) -> str:
@@ -128,9 +160,18 @@ class OpenAiTranslator(BaseHttpTranslator):
         if not isinstance(message, dict):
             raise ValueError("OpenAIレスポンスに 'message' が含まれていません。")
         content = message.get("content")
+        if isinstance(content, str):
+            stripped = content.strip()
+            if stripped:
+                return stripped
+        refusal = message.get("refusal")
+        if isinstance(refusal, str) and refusal.strip():
+            raise ValueError(f"OpenAI 応答が拒否されました: {refusal.strip()}")
+        if first_choice.get("finish_reason") == "length":
+            raise ValueError("OpenAI 応答が出力上限に達しました。")
         if not isinstance(content, str):
             raise ValueError("OpenAIレスポンスの 'content' が文字列ではありません。")
-        return content.strip()
+        raise ValueError("OpenAIレスポンスの 'content' が空です。")
 
     def extract_custom_error(self, error_data: dict[str, Any] | None, status_code: int) -> str | None:
         if isinstance(error_data, dict):
@@ -156,11 +197,9 @@ class OpenAiProvider(BaseAiProvider):
     display_name = "OpenAI"
     api_key_env = "OPENAI_API_KEY"
     default_models = (
-        ("GPT-6.1 Sol", "gpt-6.1-sol"),
-        ("GPT-6 Astra", "gpt-6-astra"),
+        ("GPT-6.3 Astra", "gpt-6.3-astra"),
+        ("GPT-6.2 Sol", "gpt-6.2-sol"),
+        ("GPT-6.1 Terra", "gpt-6.1-terra"),
         ("GPT-6 Luna", "gpt-6-luna"),
-        ("GPT-5.6 Sol", "gpt-5.6-sol"),
-        ("GPT-5.6 Terra", "gpt-5.6-terra"),
-        ("GPT-5.6 Luna", "gpt-5.6-luna"),
     )
     translator_class = OpenAiTranslator

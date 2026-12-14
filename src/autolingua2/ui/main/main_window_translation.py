@@ -11,7 +11,7 @@ from PySide6.QtCore import QObject, Qt, QTimer
 from PySide6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QMessageBox, QVBoxLayout
 
 from autolingua2.ir import UnitState
-from autolingua2.ir.workspace import UnitView as TranslationUnit, Workspace, WorkspaceUnit, is_pending_translation
+from autolingua2.ir.workspace import UnitView as TranslationUnit, Workspace, WorkspaceUnit, is_pending_translation, is_translating
 from autolingua2.services.translation.translation import TranslationOptions, TranslationService, tone_context
 from autolingua2.services.translation.translation import TranslationTextContext
 from autolingua2.services.translation.translation_execution import TranslationModel
@@ -22,6 +22,7 @@ from autolingua2.services.settings.filter_rules import get_filter_config
 from autolingua2.ir.tone import ToneItem
 from autolingua2.services.translation.translation_memory import TranslationMemoryError
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.status_catalog import UNIT_STATUS_SPECS
 from autolingua2.ui.main.language_names import workspace_language_name
 from autolingua2.ui.dialogs.translation_tone import TranslationToneDialog
 from autolingua2.ui.dialogs.retranslation import RetranslationDialog
@@ -74,7 +75,7 @@ class MainWindowTranslationController(QObject):
             if not api_key:
                 invalid(f"{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。")
                 return None
-            return TranslationModel(provider, api_key, selection.model_id)
+            return TranslationModel(provider, api_key, selection.model_id, selection.thinking)
 
         high, low = selected_model(host.ai_settings.high_model, "高"), selected_model(host.ai_settings.low_model, "低")
         if high is None or low is None:
@@ -235,6 +236,7 @@ class MainWindowTranslationController(QObject):
             self.host.table_controller._sync_unit_row_content(row, unit, sync_target=sync_target)
         self.host.focus_controller.refresh_unit_status(unit)
         self.host._update_status_bar_counts()
+        self._update_translation_button_state()
         return True
 
     def cancel_deferred_confirmation(self, unit: TranslationUnit) -> None:
@@ -335,6 +337,7 @@ class MainWindowTranslationController(QObject):
         self._offer_shared_translation(workspace, unit, manual=True)
         host.focus_controller.refresh_unit_status(unit)
         host._update_status_bar_counts()
+        self._update_translation_button_state()
         return True
 
     def _show_memory_error(self, error: str | None) -> None:
@@ -433,6 +436,7 @@ class MainWindowTranslationController(QObject):
             host.focus_controller.refresh_focus(sync_list=False)
             host.focus_controller.refresh_focus_unit_list()
             host._update_status_bar_counts()
+            self._update_translation_button_state()
         self._show_memory_error(memory_error)
 
     def _select_peer_states(
@@ -456,19 +460,12 @@ class MainWindowTranslationController(QObject):
             layout.addWidget(reference_label)
         counts = Counter(peer.state for peer in peers)
         checkboxes: dict[UnitState, QCheckBox] = {}
-        for state, label in (
-            (UnitState.UNTRANSLATED, translation_source('MainWindow', "未翻訳")),
-            (UnitState.AI_TRANSLATED, translation_source('MainWindow', "AIによる翻訳")),
-            (UnitState.HUMAN_TRANSLATED, translation_source('MainWindow', "人間による翻訳")),
-            (UnitState.AI_REVIEWED, translation_source('MainWindow', "AIによる校閲")),
-            (UnitState.HUMAN_REVIEWED, translation_source('MainWindow', "人間による校閲")),
-            (UnitState.REVIEW_ISSUES, translation_source('MainWindow', "校閲指摘あり")),
-            (UnitState.TRANSLATION_ERROR, translation_source('MainWindow', "翻訳エラー")),
-            (UnitState.REVIEW_ERROR, translation_source('MainWindow', "校閲エラー")),
-            (UnitState.DOUBTFUL, translation_source('MainWindow', "疑問あり")),
-        ):
+        for spec in UNIT_STATUS_SPECS:
+            if not spec.selectable_for_peer_apply:
+                continue
+            state = spec.state
             checkbox = QCheckBox(tr("MainWindow", "{label}（{count}件）").format(
-                label=tr("MainWindow", label), count=counts[state]), dialog)
+                label=tr("MainWindow", spec.label), count=counts[state]), dialog)
             checkbox.setEnabled(counts[state] > 0)
             checkbox.setChecked(state == UnitState.UNTRANSLATED and counts[state] > 0)
             checkboxes[state] = checkbox
@@ -555,21 +552,63 @@ class MainWindowTranslationController(QObject):
         self._update_translation_button_state()
         self.host.window.statusBar().showMessage(tr("MainWindow", "翻訳を停止しました。"), 4000)
 
+    def _selected_table_rows(self) -> list[int]:
+        if self.host.stack.currentWidget() is not self.host.page_list:
+            return []
+        return self.host.table_controller._get_selected_rows()
+
+    def _is_filtered_view(self) -> bool:
+        if self.host.search.text().strip():
+            return True
+        selected_key = self.host.status_filter.currentData()
+        if isinstance(selected_key, str):
+            return selected_key not in {"all", UnitState.UNTRANSLATED.value}
+        return self.host.status_filter.currentText() not in {tr("MainWindow", "すべて"), tr("MainWindow", "未翻訳")}
+
+    def _filtered_untranslated_units(self) -> list[TranslationUnit]:
+        return [
+            u for u in self.host.filtered_units
+            if not u.hidden and not u.locked and not is_pending_translation(u) and not is_translating(u)
+            and u.state == UnitState.UNTRANSLATED and u.source_text.strip()
+        ]
+
     def _update_translation_button_state(self) -> None:
         if self.service.busy:
-            self.host.button_translate_all.setText(tr("MainWindow", "■ 停止"))
+            self.host.button_translate_all.setIcon(self.host.icon_manager.get_icon("stop"))
+            self.host.button_translate_all.setText(tr("MainWindow", "■ 停止").lstrip("▶■ "))
+            self.host.button_translate_all.setToolTip(tr("MainWindow", "実行中の翻訳を停止します。"))
             self.host.button_translate_all.setEnabled(True)
             self.host.action_stop_translation.setEnabled(True)
             return
 
         self.host.action_stop_translation.setEnabled(False)
         is_workspace_active = self.host.active_workspace is not None
-        selected_rows = self.host.table_controller._get_selected_rows()
+        selected_rows = self._selected_table_rows()
+        self.host.button_translate_all.setIcon(self.host.icon_manager.get_icon("play"))
         if selected_rows:
             count = len(selected_rows)
-            self.host.button_translate_all.setText(tr("MainWindow", "▶ 選択項目を翻訳 ({count}件)").format(count=count))
+            self.host.button_translate_all.setText(
+                tr("MainWindow", "▶ 選択項目を翻訳 ({count}件)").format(count=count).lstrip("▶■ ")
+            )
+            self.host.button_translate_all.setToolTip(
+                tr("MainWindow", "表で選択した項目（{count}件）を翻訳します。").format(count=count)
+            )
         else:
-            self.host.button_translate_all.setText(tr("MainWindow", "▶ 全翻訳"))
+            count = len(self._filtered_untranslated_units())
+            if self._is_filtered_view():
+                self.host.button_translate_all.setText(
+                    tr("MainWindow", "絞り込み結果を翻訳 ({count}件)").format(count=count)
+                )
+                self.host.button_translate_all.setToolTip(
+                    tr("MainWindow", "現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。").format(count=count)
+                )
+            else:
+                self.host.button_translate_all.setText(
+                    tr("MainWindow", "全翻訳 ({count}件)").format(count=count)
+                )
+                self.host.button_translate_all.setToolTip(
+                    tr("MainWindow", "現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。").format(count=count)
+                )
         self.host.button_translate_all.setEnabled(is_workspace_active)
 
     def _on_translate_button_clicked(self) -> None:
@@ -577,13 +616,11 @@ class MainWindowTranslationController(QObject):
             self._stop_batch_translation()
             return
 
-        selected_rows = self.host.table_controller._get_selected_rows()
+        selected_rows = self._selected_table_rows()
         if selected_rows:
             self._handle_selected_translation(selected_rows)
         else:
-            untranslated = [u for u in self.host.units if not is_pending_translation(u)
-                            and u.state == UnitState.UNTRANSLATED and u.source_text.strip()]
-            self._start_batch_translation(untranslated)
+            self._start_batch_translation(self._filtered_untranslated_units())
 
     def _handle_selected_translation(self, selected_rows: list[int]) -> None:
         selected_units = [self.host.filtered_units[r] for r in selected_rows if 0 <= r < len(self.host.filtered_units)]
@@ -610,18 +647,14 @@ class MainWindowTranslationController(QObject):
         self._start_batch_translation(targets, additional_instructions=dialog.additional_instructions())
 
     def _start_batch_translation_all(self) -> None:
-        untranslated = [u for u in self.host.units if not is_pending_translation(u)
-                        and u.state == UnitState.UNTRANSLATED and u.source_text.strip()]
-        self._start_batch_translation(untranslated)
+        self._start_batch_translation(self._filtered_untranslated_units())
 
     def _start_batch_translation_selected(self) -> None:
-        selected_rows = self.host.table_controller._get_selected_rows()
+        selected_rows = self._selected_table_rows()
         if not selected_rows:
             QMessageBox.information(self.host.window, tr("MainWindow", "翻訳"), tr("MainWindow", "行が選択されていません。"))
             return
         self._handle_selected_translation(selected_rows)
 
     def _start_batch_translation_untranslated(self) -> None:
-        untranslated = [u for u in self.host.units if not is_pending_translation(u)
-                        and u.state == UnitState.UNTRANSLATED and u.source_text.strip()]
-        self._start_batch_translation(untranslated)
+        self._start_batch_translation(self._filtered_untranslated_units())

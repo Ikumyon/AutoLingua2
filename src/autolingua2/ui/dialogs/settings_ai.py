@@ -15,7 +15,7 @@ from autolingua2.services.ai.ai_network import AiNetworkClient
 from autolingua2.services.ai_providers import ProviderRegistry
 from autolingua2.plugins.api import AiSetupCallbacks, AiSetupOption, AiSetupPanel, AiSetupValues
 from autolingua2.services.settings.settings_store import AiModel, AiSettings, load_ai_settings, save_ai_settings
-from autolingua2.ir.translation import LowModelRange, ModelSelection
+from autolingua2.ir.translation import LowModelRange, ModelSelection, ThinkingLevel
 from autolingua2.ui.components.ai_model_row import ModelRowWidget
 from autolingua2.ui.components.ai_model_list import ModelListController
 from autolingua2.ui.components.ai_setup_panel import create_plugin_panel
@@ -56,6 +56,12 @@ class AiSettingsPageController(QObject):
         self._setup_ai(registry, provider_id, models, selected_models, api_keys, concurrency)
         self.combo_high = require_child(dialog, QComboBox, "comboHighModel")
         self.combo_low = require_child(dialog, QComboBox, "comboLowModel")
+        self.combo_high_thinking = require_child(dialog, QComboBox, "comboHighThinking")
+        self.combo_low_thinking = require_child(dialog, QComboBox, "comboLowThinking")
+        self._populate_thinking_combo(self.combo_high_thinking)
+        self._populate_thinking_combo(self.combo_low_thinking)
+        self.combo_high.currentIndexChanged.connect(lambda: self._sync_thinking_enabled(self.combo_high, self.combo_high_thinking))
+        self.combo_low.currentIndexChanged.connect(lambda: self._sync_thinking_enabled(self.combo_low, self.combo_low_thinking))
         self.slider_low_range = require_child(dialog, QSlider, "sliderLowModelRange")
         self.label_low_range = require_child(dialog, QLabel, "labelLowModelDescription")
         self._refresh_translation_models(high_model, low_model)
@@ -74,23 +80,48 @@ class AiSettingsPageController(QObject):
             provider_id=self.selected_provider_id, models=self.ai_models,
             selected_models=self.ai_selected_models, api_keys=self.ai_api_keys,
             concurrency=self.spin_concurrency.value(),
-            high_model=self._assignment(self.combo_high), low_model=self._assignment(self.combo_low),
+            high_model=self._assignment(self.combo_high, self.combo_high_thinking),
+            low_model=self._assignment(self.combo_low, self.combo_low_thinking),
             low_model_range=list(LowModelRange)[self.slider_low_range.value()],
             review_enabled=review_settings.review_enabled, review_model=review_settings.review_model,
         )
 
     @staticmethod
-    def _assignment(combo: QComboBox) -> ModelSelection | None:
+    def _populate_thinking_combo(combo: QComboBox) -> None:
+        combo.clear()
+        for level, label in (
+            (ThinkingLevel.AUTO, tr("SettingsDialog", "自動")),
+            (ThinkingLevel.OFF, tr("SettingsDialog", "オフ")),
+            (ThinkingLevel.LOW, tr("SettingsDialog", "低")),
+            (ThinkingLevel.MEDIUM, tr("SettingsDialog", "中")),
+            (ThinkingLevel.HIGH, tr("SettingsDialog", "高")),
+        ):
+            combo.addItem(label, level.value)
+
+    @staticmethod
+    def _sync_thinking_enabled(combo_model: QComboBox, combo_thinking: QComboBox) -> None:
+        combo_thinking.setEnabled(bool(combo_model.currentData()))
+
+    @staticmethod
+    def _assignment(combo: QComboBox, combo_thinking: QComboBox) -> ModelSelection | None:
         value = combo.currentData()
         if not isinstance(value, str) or not value:
             return None
         provider_id, model_id = json.loads(value)
         if not isinstance(provider_id, str) or not isinstance(model_id, str):
             raise ValueError("翻訳モデルの選択が不正です。")
-        return ModelSelection(provider_id, model_id)
+        raw_thinking = combo_thinking.currentData()
+        try:
+            thinking = ThinkingLevel(raw_thinking) if isinstance(raw_thinking, str) else ThinkingLevel.AUTO
+        except ValueError:
+            thinking = ThinkingLevel.AUTO
+        return ModelSelection(provider_id, model_id, thinking)
 
     def _refresh_translation_models(self, high: ModelSelection | None, low: ModelSelection | None) -> None:
-        for combo, selected in ((self.combo_high, high), (self.combo_low, low)):
+        for combo, combo_thinking, selected in (
+            (self.combo_high, self.combo_high_thinking, high),
+            (self.combo_low, self.combo_low_thinking, low),
+        ):
             combo.clear()
             combo.addItem(tr("SettingsDialog", "未設定"), "")
             for provider_id, models in self.ai_models.items():
@@ -108,10 +139,16 @@ class AiSettingsPageController(QObject):
                         provider=selected.provider_id, model=selected.model_id), data)
                     index = combo.count() - 1
                 combo.setCurrentIndex(index)
+                t_index = combo_thinking.findData(selected.thinking.value)
+                combo_thinking.setCurrentIndex(t_index if t_index >= 0 else 0)
+            else:
+                combo_thinking.setCurrentIndex(0)
+            self._sync_thinking_enabled(combo, combo_thinking)
 
     def _translation_models_changed(self) -> None:
         self._translation_refresh_pending = False
-        high, low = self._assignment(self.combo_high), self._assignment(self.combo_low)
+        high = self._assignment(self.combo_high, self.combo_high_thinking)
+        low = self._assignment(self.combo_low, self.combo_low_thinking)
         self._save_current_ai_fields()
         self._refresh_translation_models(high, low)
 

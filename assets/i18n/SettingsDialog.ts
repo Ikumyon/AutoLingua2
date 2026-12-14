@@ -61,6 +61,10 @@
       <translation>エラー：{count}件</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>オフ</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>オンラインガイドをブラウザで開きます。</translation>
     </message>
@@ -111,6 +115,14 @@
     <message>
       <source>ローカルプロセス</source>
       <translation>ローカルプロセス</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -397,6 +409,10 @@
     <message>
       <source>除外ルール</source>
       <translation>除外ルール</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>高</translation>
     </message>
   </context>
 </TS>

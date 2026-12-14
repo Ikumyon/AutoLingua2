@@ -15,6 +15,7 @@ type CancelCheck<'a> = dyn Fn() -> PyResult<()> + Sync + 'a;
 const PARALLEL_WORK: usize = 32_768;
 const HIST_BINS: usize = 64;
 const GROUP_PARALLEL_CANDIDATES: usize = 128;
+const MAX_BANDED_ALIGN_CELLS: usize = 4_000_000;
 
 fn check_cancelled(cancel: &Py<PyAny>) -> PyResult<()> {
     Python::attach(|py| cancel.call0(py).map(|_| ()))
@@ -126,9 +127,30 @@ fn edit_distance(
 }
 
 fn exact_distance(a: &[char], b: &[char], cancel: &CancelCheck<'_>) -> PyResult<usize> {
-    edit_distance(a, b, None, cancel)?.ok_or_else(|| {
-        pyo3::exceptions::PyRuntimeError::new_err("Unbounded edit distance was rejected")
-    })
+    cancel()?;
+    let (ta, tb, _) = trim_equal(a, b);
+    let (short, long) = if ta.len() <= tb.len() { (ta, tb) } else { (tb, ta) };
+    if short.is_empty() {
+        return Ok(long.len());
+    }
+    if short.len() <= 64 {
+        let s_u32: Vec<u32> = short.iter().map(|&c| c as u32).collect();
+        let l_u32: Vec<u32> = long.iter().map(|&c| c as u32).collect();
+        return Ok(myers_distance(&s_u32, &l_u32, None).unwrap_or(long.len()));
+    }
+    let max_len = long.len();
+    let mut bound = (long.len() - short.len()).max(32).min(max_len);
+    loop {
+        if let Some(d) = edit_distance(short, long, Some(bound), cancel)? {
+            return Ok(d);
+        }
+        if bound >= max_len {
+            return Err(pyo3::exceptions::PyRuntimeError::new_err(
+                "Unbounded edit distance was rejected",
+            ));
+        }
+        bound = bound.saturating_mul(2).min(max_len);
+    }
 }
 
 #[pyfunction]
@@ -348,9 +370,103 @@ fn align(
     Ok(())
 }
 
+fn align_banded(
+    a: &[char], b: &[char], x: usize, y: usize, bound: usize,
+    output: &mut Vec<EditSpan>, cancel: &CancelCheck<'_>,
+) -> PyResult<bool> {
+    let m = a.len();
+    let n = b.len();
+    if m.abs_diff(n) > bound {
+        return Ok(false);
+    }
+    let Some(band_width) = bound.checked_mul(2).and_then(|v| v.checked_add(1)) else {
+        return Ok(false);
+    };
+    let Some(cells) = (m + 1).checked_mul(band_width) else {
+        return Ok(false);
+    };
+    if cells > MAX_BANDED_ALIGN_CELLS {
+        return Ok(false);
+    }
+
+    const INF: u32 = u32::MAX / 2;
+    let bound_u32 = u32::try_from(bound).unwrap_or(INF);
+    let mut costs = vec![INF; cells];
+    for j in 0..=bound.min(n) {
+        costs[j + bound] = j as u32;
+    }
+    for i in 1..=m {
+        if i % 256 == 0 {
+            cancel()?;
+        }
+        let j_start = i.saturating_sub(bound);
+        let j_end = i.saturating_add(bound).min(n);
+        let row_off = i * band_width;
+        let prev_off = (i - 1) * band_width;
+        for j in j_start..=j_end {
+            let col = j + bound - i;
+            if j == 0 {
+                costs[row_off + col] = i as u32;
+                continue;
+            }
+            let sub_cost = costs[prev_off + col] + u32::from(a[i - 1] != b[j - 1]);
+            let del_cost = if col + 1 < band_width {
+                costs[prev_off + col + 1] + 1
+            } else {
+                INF
+            };
+            let ins_cost = if col > 0 {
+                costs[row_off + col - 1] + 1
+            } else {
+                INF
+            };
+            costs[row_off + col] = sub_cost.min(del_cost).min(ins_cost).min(INF);
+        }
+    }
+
+    let final_col = n + bound - m;
+    if costs[m * band_width + final_col] > bound_u32 {
+        return Ok(false);
+    }
+
+    let (mut i, mut j) = (m, n);
+    let mut reversed = Vec::new();
+    while i > 0 || j > 0 {
+        let col = j + bound - i;
+        let cur = costs[i * band_width + col];
+        if i > 0 && j > 0 && cur == costs[(i - 1) * band_width + col] + u32::from(a[i - 1] != b[j - 1]) {
+            if a[i - 1] != b[j - 1] {
+                reversed.push(("replace".to_owned(), x + i - 1, x + i, y + j - 1, y + j));
+            }
+            i -= 1;
+            j -= 1;
+        } else if i > 0 && col + 1 < band_width && cur == costs[(i - 1) * band_width + col + 1] + 1 {
+            reversed.push(("delete".to_owned(), x + i - 1, x + i, y + j, y + j));
+            i -= 1;
+        } else {
+            reversed.push(("insert".to_owned(), x + i, x + i, y + j - 1, y + j));
+            j -= 1;
+        }
+    }
+    output.extend(reversed.into_iter().rev());
+    Ok(true)
+}
+
 fn edit_spans(a: &[char], b: &[char], cancel: &CancelCheck<'_>) -> PyResult<Vec<EditSpan>> {
     let mut edits = Vec::new();
-    align(a, b, 0, 0, &mut edits, cancel)?;
+    let (ta, tb, prefix) = trim_equal(a, b);
+    if ta.is_empty() {
+        if !tb.is_empty() {
+            edits.push(("insert".to_owned(), prefix, prefix, prefix, prefix + tb.len()));
+        }
+    } else if tb.is_empty() {
+        edits.push(("delete".to_owned(), prefix, prefix + ta.len(), prefix, prefix));
+    } else {
+        let d = exact_distance(ta, tb, cancel)?;
+        if !align_banded(ta, tb, prefix, prefix, d, &mut edits, cancel)? {
+            align(ta, tb, prefix, prefix, &mut edits, cancel)?;
+        }
+    }
     let mut merged: Vec<EditSpan> = Vec::new();
     for edit in edits {
         if let Some(last) = merged.last_mut() {
@@ -398,10 +514,48 @@ pub fn analyze_batch(
     })
 }
 
+#[pyfunction]
+pub fn analyze_pairs(
+    py: Python<'_>,
+    jobs: Vec<(String, String, String, String)>,
+    cancel: Py<PyAny>,
+) -> PyResult<Vec<(usize, Vec<EditSpan>)>> {
+    let jobs: Vec<(Vec<char>, Vec<char>, Vec<char>, Vec<char>)> = jobs
+        .into_iter()
+        .map(|(a, a_comp, b, b_comp)| (
+            a.chars().collect(),
+            a_comp.chars().collect(),
+            b.chars().collect(),
+            b_comp.chars().collect(),
+        ))
+        .collect();
+    let work = jobs.iter().fold(0usize, |total, (a, a_comp, b, b_comp)| {
+        total
+            .saturating_add(a.len().saturating_mul(b.len()))
+            .saturating_add(a_comp.len().saturating_mul(b_comp.len()))
+    });
+    py.detach(move || {
+        if jobs.len() >= 2 && (jobs.len() >= 8 || work >= PARALLEL_WORK) {
+            run_parallel(cancel, move |flag| {
+                let check = || shared_cancel(&flag);
+                jobs.into_par_iter()
+                    .map(|(a, a_comp, b, b_comp)| analyze(&a, &a_comp, &b, &b_comp, &check))
+                    .collect()
+            })
+        } else {
+            let check = || check_cancelled(&cancel);
+            jobs.into_iter()
+                .map(|(a, a_comp, b, b_comp)| analyze(&a, &a_comp, &b, &b_comp, &check))
+                .collect()
+        }
+    })
+}
+
 pub fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<DistanceIndex>()?;
     module.add_function(wrap_pyfunction!(distances, module)?)?;
     module.add_function(wrap_pyfunction!(analyze_batch, module)?)?;
+    module.add_function(wrap_pyfunction!(analyze_pairs, module)?)?;
     module.add_function(wrap_pyfunction!(group_similar, module)?)?;
     Ok(())
 }
@@ -826,4 +980,51 @@ pub fn group_similar(
             .map(|c| c.members)
             .collect())
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ok_check() -> PyResult<()> {
+        Ok(())
+    }
+
+    fn apply_spans(a: &[char], b: &[char], spans: &[EditSpan]) -> Vec<char> {
+        let mut out = Vec::new();
+        let mut pos = 0usize;
+        for (kind, s_start, s_end, t_start, t_end) in spans {
+            out.extend_from_slice(&a[pos..*s_start]);
+            match kind.as_str() {
+                "replace" | "insert" => out.extend_from_slice(&b[*t_start..*t_end]),
+                "delete" => {}
+                other => panic!("unexpected span kind: {other}"),
+            }
+            pos = *s_end;
+        }
+        out.extend_from_slice(&a[pos..]);
+        out
+    }
+
+    #[test]
+    fn banded_align_matches_hirschberg_cost_and_reconstructs() {
+        let check = ok_check;
+        let cases = [
+            ("abcdef", "abXYef"),
+            ("The quick brown fox jumps over the lazy dog", "The quick red fox leaps over a lazy dog!"),
+            (&format!("{}DIFF1{}DIFF2{}", "A".repeat(120), "B".repeat(180), "C".repeat(120)),
+             &format!("{}EDIT1{}EDIT2{}", "A".repeat(120), "B".repeat(180), "C".repeat(120))),
+            ("日本語のテスト文字列です", "日本語テストの文字列でした"),
+        ];
+        for (sa, sb) in cases {
+            let a: Vec<char> = sa.chars().collect();
+            let b: Vec<char> = sb.chars().collect();
+            let d = exact_distance(&a, &b, &check).unwrap();
+            let spans = edit_spans(&a, &b, &check).unwrap();
+            assert_eq!(apply_spans(&a, &b, &spans), b);
+            let mut ref_edits = Vec::new();
+            align(&a, &b, 0, 0, &mut ref_edits, &check).unwrap();
+            assert_eq!(d, ref_edits.len());
+        }
+    }
 }

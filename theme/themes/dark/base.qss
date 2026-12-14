@@ -106,6 +106,34 @@ QFrame#frameSearch QLineEdit#editSearch {
     color: #cdd6f4;
 }
 
+QFrame#frameSearchCompletion {
+    background-color: #181825;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+}
+
+QFrame#frameSearchCompletion QListWidget#listCompletions {
+    background-color: transparent;
+    color: #cdd6f4;
+    outline: none;
+}
+
+QFrame#frameSearchCompletion QListWidget#listCompletions::item:selected {
+    background-color: #313244;
+    border-radius: 4px;
+}
+
+QFrame#frameSearchCompletion QLabel#labelCompletionSection,
+QFrame#frameSearchCompletion QLabel#labelCompletionDetail,
+QFrame#frameSearchCompletion QLabel#labelCompletionBadge,
+QFrame#frameSearchCompletion QLabel#labelCompletionHint {
+    color: #a6adc8;
+}
+
+QFrame#frameSearchCompletion QFrame#frameCompletionFooter {
+    border-top: 1px solid #313244;
+}
+
 QFrame#frameDropZone,
 QFrame#frameInheritDropZone,
 QFrame#frameIconDrop {
@@ -262,46 +290,53 @@ QLabel#labelCreateProjectHint[hintState="ready"] {
     font-weight: 600;
 }
 
+QFrame#frameAiTranslateSplit {
+    background-color: #243b6b;
+    border: 1px solid #60a5fa;
+    border-radius: 6px;
+}
+
+QFrame#frameAiTranslateSplit:disabled {
+    background-color: #232433;
+    border-color: #3e4054;
+}
+
 QPushButton#buttonAiTranslate,
 QPushButton#buttonAiTranslateAllModels {
-    background-color: #243b6b;
+    background-color: transparent;
     color: #eff6ff;
-    border: 1px solid #60a5fa;
+    border: none;
     font-weight: 600;
 }
 
 QPushButton#buttonAiTranslate {
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-    border-right: none;
-    padding: 4px 12px;
+    padding: 0px 12px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
 }
 
 QPushButton#buttonAiTranslateAllModels {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    padding: 4px 0px;
+    padding: 0px;
+    border-left: 1px solid #60a5fa;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+QPushButton#buttonAiTranslateAllModels:disabled {
+    border-left: 1px solid #3e4054;
 }
 
 QPushButton#buttonAiTranslate:hover:enabled,
 QPushButton#buttonAiTranslateAllModels:hover:enabled {
     background-color: #314f8f;
-    border-color: #93c5fd;
 }
 
 QPushButton#buttonAiTranslate:pressed:enabled,
 QPushButton#buttonAiTranslateAllModels:pressed:enabled {
     background-color: #1b2e56;
-    border-color: #3b82f6;
 }
 
 QPushButton#buttonAiTranslate:disabled,
 QPushButton#buttonAiTranslateAllModels:disabled {
-    background-color: #232433;
     color: #6c7086;
-    border-color: #3e4054;
 }

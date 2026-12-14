@@ -17,7 +17,7 @@ from autolingua2.ir.filter_rules import AdapterFilterConfig, TagRules
 from autolingua2.services.settings.filter_rules import get_filter_config
 
 
-_COMPARISON_BATCH = 128
+_DIFF_BATCH = 256
 
 
 def _comparison_texts(units: list[TranslationUnit], rules: TagRules) -> tuple[list[str], list[str], set[str]]:
@@ -91,38 +91,59 @@ def classify_sources(
     order = {category: position for position, category in enumerate(SourceCategory)}
     memberships.sort(key=lambda item: (order[item[0]], item[1][0]))
     groups: list[SourceGroup] = []
-    report_progress("集合体の差分を記録しています…")
-    for category, members in memberships:
+    diff_targets: list[tuple[int, int, int, int]] = []
+    for group_idx, (_, members) in enumerate(memberships):
+        check_cancelled()
+        representative_index = members[0]
+        representative_text = units[representative_index].source_text
+        for member_pos, member in enumerate(members):
+            if units[member].source_text != representative_text:
+                diff_targets.append((group_idx, member_pos, representative_index, member))
+
+    total_diffs = len(diff_targets)
+    if total_diffs:
+        report_progress(f"集合体の差分を記録しています… 0 / {total_diffs}")
+    else:
+        report_progress("集合体の差分を記録しています…")
+
+    diff_results: dict[tuple[int, int], tuple[int, list[tuple[str, int, int, int, int]]]] = {}
+    for start in range(0, total_diffs, _DIFF_BATCH):
+        check_cancelled()
+        chunk = diff_targets[start:start + _DIFF_BATCH]
+        analyzed = native.analyze_pairs(
+            [
+                (units[rep_idx].source_text, texts[rep_idx], units[member].source_text, texts[member])
+                for _, _, rep_idx, member in chunk
+            ],
+            check_cancelled,
+        )
+        for (group_idx, member_pos, _, _), item in zip(chunk, analyzed):
+            diff_results[(group_idx, member_pos)] = item
+        done = start + len(chunk)
+        report_progress(f"集合体の差分を記録しています… {done} / {total_diffs}")
+
+    for group_idx, (category, members) in enumerate(memberships):
         check_cancelled()
         representative_index = members[0]
         representative = units[representative_index]
         elements: list[ClassifiedElement] = []
-        for start in range(0, len(members), _COMPARISON_BATCH):
+        for member_pos, member in enumerate(members):
             check_cancelled()
-            batch = members[start:start + _COMPARISON_BATCH]
-            changed = [member for member in batch if units[member].source_text != representative.source_text]
-            analyses = iter(native.analyze_batch(
-                representative.source_text, texts[representative_index],
-                [(units[member].source_text, texts[member]) for member in changed], check_cancelled,
-            ) if changed else [])
-            for member in batch:
-                check_cancelled()
-                unit = units[member]
-                spans: list[tuple[str, int, int, int, int]]
-                if unit.source_text == representative.source_text:
-                    edits, spans = 0, []
-                else:
-                    edits, spans = next(analyses)
-                differences = tuple(
-                    TextDifference(
-                        DifferenceKind(kind), source_start, end, target_start, target_end,
-                        representative.source_text[source_start:end], unit.source_text[target_start:target_end],
-                    )
-                    for kind, source_start, end, target_start, target_end in spans
+            unit = units[member]
+            if unit.source_text == representative.source_text:
+                edits, spans = 0, []
+            else:
+                edits, spans = diff_results[(group_idx, member_pos)]
+            differences = tuple(
+                TextDifference(
+                    DifferenceKind(kind), source_start, end, target_start, target_end,
+                    representative.source_text[source_start:end], unit.source_text[target_start:target_end],
                 )
-                elements.append(ClassifiedElement(
-                    unit.id, edits, float(_similarity(texts[representative_index], texts[member], edits)), differences,
-                ))
+                for kind, source_start, end, target_start, target_end in spans
+            )
+            elements.append(ClassifiedElement(
+                unit.id, edits, float(_similarity(texts[representative_index], texts[member], edits)), differences,
+            ))
         groups.append(SourceGroup(
             category, representative.id, tuple(elements),
         ))

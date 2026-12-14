@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import quote
 
+from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.plugins.contracts import (
     HOST_APP_VERSION,
     BaseAiProvider, BaseHttpTranslator, ChatMessage, ChatReply, ChatToolCall,
@@ -10,9 +11,10 @@ from autolingua2.plugins.contracts import (
 )
 
 DEFAULT_GEMINI_MODELS: tuple[tuple[str, str], ...] = (
+    ("Gemini 4 Carbon", "gemini-4-carbon"),
+    ("Gemini 4 Neon", "gemini-4-neon"),
+    ("Gemini 4 Hydrogen", "gemini-4-hydrogen"),
     ("Gemini 3.8 Flash", "gemini-3.8-flash"),
-    ("Gemini 3.5 Flash", "gemini-3.5-flash"),
-    ("Gemini 3 Pro", "gemini-3-pro"),
 )
 
 
@@ -41,10 +43,47 @@ class GeminiTranslator(BaseHttpTranslator):
         return ("input token" in message and ("exceed" in message or "maximum" in message)
                 or "exceeds the context window" in message)
 
+    def _thinking_config(self, *, for_chat: bool = False) -> dict[str, Any] | None:
+        level = self.thinking
+        if for_chat and level == ThinkingLevel.AUTO:
+            return None
+        if self.model.startswith(("gemini-3", "gemini-4")):
+            mapping = {
+                ThinkingLevel.AUTO: "LOW",
+                ThinkingLevel.OFF: "MINIMAL",
+                ThinkingLevel.LOW: "LOW",
+                ThinkingLevel.MEDIUM: "MEDIUM",
+                ThinkingLevel.HIGH: "HIGH",
+            }
+            return {"thinkingLevel": mapping[level]}
+        if self.model.startswith("gemini-2.5-flash"):
+            budget = {
+                ThinkingLevel.AUTO: 0,
+                ThinkingLevel.OFF: 0,
+                ThinkingLevel.LOW: 1024,
+                ThinkingLevel.MEDIUM: 4096,
+                ThinkingLevel.HIGH: 16384,
+            }
+            return {"thinkingBudget": budget[level]}
+        if self.model.startswith("gemini-2.5-pro"):
+            budget = {
+                ThinkingLevel.AUTO: 128,
+                ThinkingLevel.OFF: 128,
+                ThinkingLevel.LOW: 1024,
+                ThinkingLevel.MEDIUM: 4096,
+                ThinkingLevel.HIGH: 16384,
+            }
+            return {"thinkingBudget": budget[level]}
+        return None
+
     def build_summary_payload(self, messages: list[ChatMessage], instructions: str,
                               output_tokens: int) -> dict[str, Any]:
         payload = self.build_chat_payload(messages, instructions, [], [])
-        payload["generationConfig"] = {"maxOutputTokens": output_tokens}
+        generation: dict[str, Any] = {"maxOutputTokens": output_tokens}
+        thinking = self._thinking_config()
+        if thinking is not None:
+            generation["thinkingConfig"] = thinking
+        payload["generationConfig"] = generation
         return payload
 
     def extract_usage(self, data: dict[str, Any]) -> TranslationUsage:
@@ -69,6 +108,9 @@ class GeminiTranslator(BaseHttpTranslator):
         }
         if not tools:
             payload.pop("tools")
+        thinking = self._thinking_config(for_chat=True)
+        if thinking is not None:
+            payload["generationConfig"] = {"thinkingConfig": thinking}
         return payload
 
     def extract_chat_reply(self, data: dict[str, Any]) -> ChatReply:
@@ -119,12 +161,12 @@ class GeminiTranslator(BaseHttpTranslator):
         system_prompt: str,
     ) -> dict[str, Any]:
         generation: dict[str, Any] = {"temperature": 0.3}
-        if self.model.startswith("gemini-3"):
-            generation = {"thinkingConfig": {"thinkingLevel": "LOW"}}
-        elif self.model.startswith("gemini-2.5-flash"):
-            generation["thinkingConfig"] = {"thinkingBudget": 0}
-        elif self.model.startswith("gemini-2.5-pro"):
-            generation["thinkingConfig"] = {"thinkingBudget": 128}
+        thinking = self._thinking_config()
+        if thinking is not None:
+            if self.model.startswith(("gemini-3", "gemini-4")):
+                generation = {"thinkingConfig": thinking}
+            else:
+                generation["thinkingConfig"] = thinking
         return {
             "system_instruction": {
                 "parts": [{"text": system_prompt}],
@@ -151,13 +193,19 @@ class GeminiTranslator(BaseHttpTranslator):
         parts = content.get("parts")
         if not isinstance(parts, list) or not parts:
             raise ValueError("Geminiレスポンスに 'parts' が含まれていません。")
-        first_part = parts[0]
-        if not isinstance(first_part, dict):
-            raise ValueError("Gemini part 形式が不正です。")
-        text_val = first_part.get("text")
-        if not isinstance(text_val, str):
-            raise ValueError("Geminiレスポンスの 'text' が文字列ではありません。")
-        return text_val.strip()
+        texts: list[str] = []
+        for part in parts:
+            if not isinstance(part, dict):
+                raise ValueError("Gemini part 形式が不正です。")
+            if part.get("thought"):
+                continue
+            text_val = part.get("text")
+            if isinstance(text_val, str):
+                texts.append(text_val)
+        if not texts:
+            finish_reason = first_candidate.get("finishReason")
+            raise ValueError(f"Geminiレスポンスに有効な 'text' パートが含まれていません (finishReason: {finish_reason})。")
+        return "".join(texts).strip()
 
     def extract_custom_error(self, error_data: dict[str, Any] | None, status_code: int) -> str | None:
         if isinstance(error_data, dict):

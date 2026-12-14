@@ -19,8 +19,20 @@
       <translation>同時リクエスト数</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>狭い　　　　　　　　標準　　　　　　　　広い</translation>
+      <source>広い</source>
+      <translation>広い</translation>
+    </message>
+    <message>
+      <source>思考</source>
+      <translation>思考</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>標準</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>狭い</translation>
     </message>
     <message>
       <source>高モデル</source>

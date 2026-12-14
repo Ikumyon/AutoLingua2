@@ -91,46 +91,49 @@ QLabel#labelCreateProjectHint[hintState="ready"] {
 }
 
 /* 集中編集 AI翻訳スプリットボタン */
+QFrame#frameAiTranslateSplit {
+    background-color: palette(button);
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+}
+
+QFrame#frameAiTranslateSplit:disabled {
+    background-color: palette(window);
+    border-color: palette(mid);
+}
+
 QPushButton#buttonAiTranslate,
 QPushButton#buttonAiTranslateAllModels {
-    background-color: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #2563eb;
+    background-color: transparent;
+    color: palette(button-text);
+    border: none;
     font-weight: 600;
 }
 
 QPushButton#buttonAiTranslate {
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-    border-right: none;
-    padding: 4px 12px;
+    padding: 0px 12px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
 }
 
 QPushButton#buttonAiTranslateAllModels {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    padding: 4px 0px;
+    padding: 0px;
+    border-left: 1px solid palette(mid);
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
 }
 
 QPushButton#buttonAiTranslate:hover:enabled,
 QPushButton#buttonAiTranslateAllModels:hover:enabled {
-    background-color: #dbeafe;
-    border-color: #1d4ed8;
+    background-color: rgba(59, 130, 246, 0.18);
 }
 
 QPushButton#buttonAiTranslate:pressed:enabled,
 QPushButton#buttonAiTranslateAllModels:pressed:enabled {
-    background-color: #bfdbfe;
-    border-color: #1e40af;
+    background-color: rgba(59, 130, 246, 0.30);
 }
 
 QPushButton#buttonAiTranslate:disabled,
 QPushButton#buttonAiTranslateAllModels:disabled {
-    background-color: #f3f4f6;
-    color: #9ca3af;
-    border-color: #d1d5db;
+    color: palette(mid);
 }

@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 
 from autolingua2.infrastructure.filesystem import DATA_DIR
+from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.services.ai_providers.chat import ChatCapacity, ChatMessage, ChatReply, ChatToolCall
 from autolingua2.services.settings.language_tags import is_default_language, system_language
 
@@ -173,6 +174,7 @@ class BaseHttpTranslator(TextTranslator, ABC):
         self.api_key = api_key.strip()
         self.model = model.strip()
         self.timeout = timeout
+        self.thinking: ThinkingLevel = ThinkingLevel.AUTO
 
         if not self.api_key:
             raise TranslationProviderError("APIキーが指定されていません。")

@@ -4,6 +4,7 @@ from typing import Any
 import json
 from urllib.parse import quote
 
+from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.plugins.contracts import (
     HOST_APP_VERSION,
     BaseAiProvider, BaseHttpTranslator, ChatMessage, ChatReply, ChatToolCall,
@@ -11,10 +12,10 @@ from autolingua2.plugins.contracts import (
 )
 
 DEFAULT_CLAUDE_MODELS: tuple[tuple[str, str], ...] = (
-    ("Claude Sonnet 5.5", "claude-sonnet-5-5"),
+    ("Claude Fable 5.2", "claude-fable-5-2"),
     ("Claude Opus 5.5", "claude-opus-5-5"),
-    ("Claude Fable 5.1", "claude-fable-5-1"),
-    ("Claude Sonnet 5", "claude-sonnet-5"),
+    ("Claude Sonnet 5.5", "claude-sonnet-5-5"),
+    ("Claude Haiku 5.5", "claude-haiku-5-5"),
 )
 
 
@@ -57,10 +58,24 @@ class ClaudeTranslator(BaseHttpTranslator):
         return TranslationUsage(input_tokens=total, output_tokens=usage_number(usage, "output_tokens"),
                                 cache_read_tokens=read, cache_write_tokens=write)
 
+    def _thinking_payload(self, *, for_chat: bool = False) -> tuple[dict[str, Any] | None, int]:
+        if for_chat and self.thinking == ThinkingLevel.AUTO:
+            return None, 4096
+        if self.thinking == ThinkingLevel.AUTO:
+            return None, 4096
+        if self.thinking == ThinkingLevel.OFF:
+            return {"type": "disabled"}, 4096
+        if self.thinking == ThinkingLevel.LOW:
+            return {"type": "enabled", "budget_tokens": 1024}, 5120
+        if self.thinking == ThinkingLevel.MEDIUM:
+            return {"type": "enabled", "budget_tokens": 4096}, 8192
+        return {"type": "enabled", "budget_tokens": 10240}, 14336
+
     def build_chat_payload(self, messages: list[ChatMessage], system_prompt: str,
                            tools: list[dict[str, Any]], continuation: list[dict[str, Any]]) -> dict[str, Any]:
-        return {
-            "model": self.model, "max_tokens": 4096, "system": system_prompt,
+        thinking, max_tokens = self._thinking_payload(for_chat=True)
+        payload: dict[str, Any] = {
+            "model": self.model, "max_tokens": max_tokens, "system": system_prompt,
             "messages": [{"role": m.role, "content": ([{"type": "text", "text": m.content}]
                 + [{"type": "image", "source": {"type": "base64", "media_type": image.mime_type,
                     "data": image.data}} for image in m.images]
@@ -68,6 +83,9 @@ class ClaudeTranslator(BaseHttpTranslator):
             "tools": [{"name": t["name"], "description": t["description"],
                        "input_schema": t["inputSchema"]} for t in tools],
         }
+        if thinking is not None:
+            payload["thinking"] = thinking
+        return payload
 
     def extract_chat_reply(self, data: dict[str, Any]) -> ChatReply:
         if data.get("stop_reason") == "max_tokens":
@@ -112,27 +130,39 @@ class ClaudeTranslator(BaseHttpTranslator):
         target_language: str,
         system_prompt: str,
     ) -> dict[str, Any]:
-        return {
+        thinking, max_tokens = self._thinking_payload(for_chat=False)
+        payload: dict[str, Any] = {
             "model": self.model,
-            "max_tokens": 4096,
+            "max_tokens": max_tokens,
             "system": [{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}],
             "messages": [
                 {"role": "user", "content": text},
             ],
             "temperature": 0.3,
         }
+        if thinking is not None:
+            payload["thinking"] = thinking
+            if thinking.get("type") == "enabled":
+                payload.pop("temperature", None)
+        return payload
 
     def extract_translation(self, response_data: dict[str, Any]) -> str:
         content_list = response_data.get("content")
         if not isinstance(content_list, list) or not content_list:
             raise ValueError("Claudeレスポンスに 'content' が含まれていません。")
-        first_block = content_list[0]
-        if not isinstance(first_block, dict):
-            raise ValueError("Claude content ブロックの形式が不正です。")
-        text_val = first_block.get("text")
-        if not isinstance(text_val, str):
-            raise ValueError("Claudeレスポンスの 'text' が文字列ではありません。")
-        return text_val.strip()
+        texts: list[str] = []
+        for block in content_list:
+            if not isinstance(block, dict):
+                raise ValueError("Claude content ブロックの形式が不正です。")
+            if block.get("type") != "text":
+                continue
+            text_val = block.get("text")
+            if isinstance(text_val, str):
+                texts.append(text_val)
+        if not texts:
+            stop_reason = response_data.get("stop_reason")
+            raise ValueError(f"Claudeレスポンスに有効な 'text' ブロックが含まれていません (stop_reason: {stop_reason})。")
+        return "".join(texts).strip()
 
     def extract_custom_error(self, error_data: dict[str, Any] | None, status_code: int) -> str | None:
         if isinstance(error_data, dict):

@@ -7,6 +7,7 @@ from enum import Enum
 import heapq
 from PySide6.QtCore import QObject, Signal
 
+from autolingua2.ir.translation import MAX_CONCURRENCY, ThinkingLevel
 from autolingua2.services.ai_providers.base import AiProviderPlugin
 
 
@@ -20,6 +21,7 @@ class TranslationModel:
     provider: AiProviderPlugin
     api_key: str
     model: str
+    thinking: ThinkingLevel = ThinkingLevel.AUTO
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,8 +134,8 @@ class TranslationSlotManager(QObject):
         self.ready_changed.emit()
 
     def configure(self, limit: int) -> None:
-        if not 1 <= limit <= 32:
-            raise ValueError("同時リクエスト数は1〜32で指定してください。")
+        if not 1 <= limit <= MAX_CONCURRENCY:
+            raise ValueError(f"同時リクエスト数は1〜{MAX_CONCURRENCY}で指定してください。")
         self.limit = limit
 
     def acquire(self, request_id: str, *, source: str = "direct") -> bool:

@@ -18,7 +18,6 @@ except ImportError:
 else:
     RESOURCE_ROOT = development_root() or Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
 
-UI_DIR = RESOURCE_ROOT / "ui"
 ASSETS_DIR = RESOURCE_ROOT / "assets"
 DATA_DIR = PROJECT_ROOT / ".data"
 LIBRARY_DIR = DATA_DIR / "library"

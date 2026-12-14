@@ -9,9 +9,10 @@ from PySide6.QtGui import QBrush
 from PySide6.QtWidgets import QGroupBox, QHeaderView, QLabel, QProgressBar, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
 
 from autolingua2.ir import UnitState
-from autolingua2.ui.components.status_donut import STATUS_LABELS, StatusDonut
+from autolingua2.ui.components.status_donut import StatusDonut
 from autolingua2.ui.dialogs.base import require_child
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.status_catalog import STATUS_LABELS
 from autolingua2.ui.main.language_names import workspace_language_name
 
 if TYPE_CHECKING:

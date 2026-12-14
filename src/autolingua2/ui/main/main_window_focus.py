@@ -81,8 +81,9 @@ class FocusEditorController(QObject):
         if self.current_unit is unit:
             self.host.edit_translation.setReadOnly(self.host.active_workspace is None or is_translating(unit))
             enabled = self.host.active_workspace is not None and not is_translating(unit)
-            for widget in (self.host.button_ai_translate, self.host.button_ai_translate_all_models,
-                           self.host.button_copy_source, self.host.button_save_split):
+            for widget in (self.host.frame_ai_translate_split, self.host.button_ai_translate,
+                           self.host.button_ai_translate_all_models, self.host.button_copy_source,
+                           self.host.button_save_split):
                 widget.setEnabled(enabled)
             text = f"{index + 1} / {len(self.host.filtered_units)}"
             if is_pending_translation(unit):

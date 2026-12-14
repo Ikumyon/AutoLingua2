@@ -12,6 +12,7 @@ from autolingua2.services.settings.settings_store import (
     ColumnLayout, load_translation_table_columns, save_translation_table_columns,
 )
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.status_catalog import unit_state_icon_name
 from autolingua2.ui.models.translation_table_model import (
     TranslationTableColumn, default_translation_table_columns,
 )
@@ -329,16 +330,10 @@ class TranslationTableController(QObject):
     def _on_table_status_delegate_changed(self, unit: TranslationUnit, data: object) -> None:
         if self.host.translation_controller._workspace_for_unit(unit) is None:
             return
-        if data == "locked":
-            state = UnitState.LOCKED
-        elif data == "hidden":
-            state = UnitState.HIDDEN
-        elif isinstance(data, UnitState):
-            state = data
-        else:
+        if not isinstance(data, UnitState):
             return
         self.host.translation_controller.confirm_manual_translation(
-            unit, target_text=unit.target_text, state=state, deferred=True,
+            unit, target_text=unit.target_text, state=data, deferred=True,
         )
 
     def _on_table_action_delegate_clicked(self, row: int) -> None:
@@ -446,22 +441,14 @@ class TranslationTableController(QObject):
     def _unit_status_icon(self, unit: TranslationUnit) -> QIcon | None:
         if is_pending_translation(unit):
             return self.host.icon_manager.get_icon("person-edit-32")
+        if unit.state in {UnitState.REVIEW_ISSUES, UnitState.TRANSLATION_ERROR, UnitState.REVIEW_ERROR}:
+            return self.host.icon_manager.get_icon(unit_state_icon_name(unit.state))
         if unit.source_changed:
             return self.host.icon_manager.get_icon("triangle-alert")
         if unit.hidden or unit.state == UnitState.HIDDEN:
-            return self.host.icon_manager.get_icon("eye-slash")
+            return self.host.icon_manager.get_icon(unit_state_icon_name(UnitState.HIDDEN))
         if unit.locked or unit.state == UnitState.LOCKED:
-            return self.host.icon_manager.get_icon("lock")
+            return self.host.icon_manager.get_icon(unit_state_icon_name(UnitState.LOCKED))
         if unit.issues:
             return self.host.icon_manager.get_icon("triangle-alert")
-        if unit.state == UnitState.DOUBTFUL:
-            return self.host.icon_manager.get_icon("question")
-        if unit.state == UnitState.AI_REVIEWED:
-            return self.host.icon_manager.get_icon("robot-check")
-        if unit.state == UnitState.HUMAN_REVIEWED:
-            return self.host.icon_manager.get_icon("person-check")
-        if unit.state == UnitState.AI_TRANSLATED:
-            return self.host.icon_manager.get_icon("robot-edit")
-        if unit.state == UnitState.HUMAN_TRANSLATED:
-            return self.host.icon_manager.get_icon("person-edit-32")
-        return self.host.icon_manager.get_icon("circle")
+        return self.host.icon_manager.get_icon(unit_state_icon_name(unit.state))

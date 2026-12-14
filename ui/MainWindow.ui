@@ -831,7 +831,7 @@ QFrame#frameSegmentMode QToolButton:checked {
                  <string notr="true">font-weight: bold; padding: 4px 14px;</string>
                 </property>
                 <property name="text">
-                 <string>▶ 全翻訳</string>
+                 <string>全翻訳</string>
                 </property>
                </widget>
               </item>
@@ -853,71 +853,7 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
                </widget>
               </item>
               <item>
-               <widget class="QComboBox" name="comboStatusFilter">
-                <property name="currentIndex">
-                 <number>2</number>
-                </property>
-                <item>
-                 <property name="text">
-                  <string>すべて</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>未確定</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>未翻訳</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>人間による翻訳</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>人間による校閲</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>AIによる翻訳</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>AIによる校閲</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>疑問あり</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>ロック</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>非表示</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>問題あり</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>原文更新・要確認</string>
-                 </property>
-                </item>
-               </widget>
+               <widget class="QComboBox" name="comboStatusFilter"/>
               </item>
               <item>
                <widget class="QToolButton" name="buttonDisplaySettings">
@@ -1540,52 +1476,69 @@ QTableCornerButton::section {
                     </widget>
                    </item>
                    <item>
-                    <layout class="QHBoxLayout" name="layoutAiTranslateSplit">
-                     <property name="spacing">
-                      <number>0</number>
+                    <widget class="QFrame" name="frameAiTranslateSplit">
+                     <property name="frameShape">
+                      <enum>QFrame::Shape::NoFrame</enum>
                      </property>
-                     <property name="leftMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="topMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="rightMargin">
-                      <number>0</number>
-                     </property>
-                     <property name="bottomMargin">
-                      <number>0</number>
-                     </property>
-                     <item>
-                      <widget class="QPushButton" name="buttonAiTranslate">
-                       <property name="text">
-                        <string>AI翻訳</string>
-                       </property>
-                      </widget>
-                     </item>
-                     <item>
-                      <widget class="QPushButton" name="buttonAiTranslateAllModels">
-                       <property name="minimumSize">
-                        <size>
-                         <width>26</width>
-                         <height>0</height>
-                        </size>
-                       </property>
-                       <property name="maximumSize">
-                        <size>
-                         <width>26</width>
-                         <height>16777215</height>
-                        </size>
-                       </property>
-                       <property name="toolTip">
-                        <string>全モデル翻訳</string>
-                       </property>
-                       <property name="text">
-                        <string notr="true">▾</string>
-                       </property>
-                      </widget>
-                     </item>
-                    </layout>
+                     <layout class="QHBoxLayout" name="layoutAiTranslateSplit">
+                      <property name="spacing">
+                       <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <widget class="QPushButton" name="buttonAiTranslate">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="text">
+                         <string>AI翻訳</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="buttonAiTranslateAllModels">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>26</width>
+                          <height>0</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>26</width>
+                          <height>16777215</height>
+                         </size>
+                        </property>
+                        <property name="toolTip">
+                         <string>全モデル翻訳</string>
+                        </property>
+                        <property name="text">
+                         <string notr="true">▾</string>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </widget>
                    </item>
                    <item>
                     <spacer name="spacerFocusActions">
@@ -1767,6 +1720,14 @@ QTableCornerButton::section {
      </item>
      <item>
       <widget class="QComboBox" name="comboReviewModel"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelReviewThinking">
+       <property name="text"><string>思考：</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboReviewThinking"/>
      </item>
      <item>
       <widget class="QLabel" name="labelToneChoice">

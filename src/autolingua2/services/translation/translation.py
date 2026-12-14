@@ -25,7 +25,7 @@ from autolingua2.ir.translation import (
     LowModelRange, ProtectedGroup, TranslationTextRules, protect_group, split_sentences, translation_conditions,
 )
 from autolingua2.ir.workspace import UnitView, Workspace, is_pending_translation
-from autolingua2.services.ai.ai_network import AiNetworkClient
+from autolingua2.services.ai.ai_network import AiNetworkClient, parse_json_object_response, response_excerpt
 from autolingua2.services.ai_providers.base import TRANSLATION_INSTRUCTIONS
 from autolingua2.services.ai_providers.base import BaseHttpTranslator
 from autolingua2.services.ai_providers.chat import ChatFailure, ChatMessage, ChatReply
@@ -475,7 +475,8 @@ class TranslationService(QObject):
                                        review_feedback=feedback,
                                        additional_instructions=job.options.additional_instructions,
                                        current_translation=(job.previous_translations[job.unit.id]
-                                                            if job.options.additional_instructions else ""))
+                                                            if job.options.additional_instructions else ""),
+                                       thinking=model.thinking)
         except (ValueError, RuntimeError) as exc:
             self._fail_job(job, str(exc))
         return True
@@ -569,6 +570,7 @@ class TranslationService(QObject):
             translator = model.provider.create(model.api_key, model.model)
             if not isinstance(translator, BaseHttpTranslator) or not translator.supports_chat:
                 raise ValueError("校閲モデルがチャットに対応していません。")
+            translator.thinking = model.thinking
             context = job.options.text_context
             payload = {"id": request_id, "source_language": job.options.source_language,
                        "target_language": job.options.target_language,
@@ -626,7 +628,7 @@ class TranslationService(QObject):
                 raise ValueError("校閲先のプロジェクトが終了しました。")
             if not isinstance(value, ChatReply) or value.calls:
                 raise ValueError("校閲応答の形式が不正です。")
-            result = json.loads(value.text, object_pairs_hook=self._review_object)
+            result = parse_json_object_response(value.text, object_pairs_hook=self._review_object)
             if not isinstance(result, dict) or set(result) != {"id", "reviews"} or result["id"] != request_id:
                 raise ValueError("校閲応答の要求IDまたはキーが一致しません。")
             entries = result["reviews"]
@@ -644,6 +646,12 @@ class TranslationService(QObject):
                 reviews[unit_id] = (approved, review)
             self._finish_job(job, reviews)
         except (ValueError, RuntimeError) as exc:
+            raw_text = value.text if isinstance(value, ChatReply) else repr(value)
+            review_model = job.options.review_model.model if job.options.review_model is not None else ""
+            logger.warning(
+                "校閲応答の検証失敗 (request_id=%s, model=%s): %s | response=%s",
+                request_id, review_model, exc, response_excerpt(raw_text),
+            )
             self.usage_counts["validation_failures"] += 1
             self._fail_job(job, str(exc), state=UnitState.REVIEW_ERROR)
 

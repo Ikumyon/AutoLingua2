@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 from autolingua2 import __version__
 from autolingua2.ui.resources.i18n import translation_source
 
@@ -62,14 +64,17 @@ from autolingua2.ui.creation.creation_contract import CreationActions, CreationA
 from autolingua2.ui.creation.creation_panel import CommonCreationAdapter
 from autolingua2.ui.components.searchable_combo_box import enable_combo_search
 from autolingua2.ui.components.search_bar import SearchBar
+from autolingua2.ui.components.search_completion import SearchCompletionController
 from autolingua2.extensions import ExtensionEntrance
 from autolingua2.infrastructure.filesystem import PROJECT_ROOT
 from autolingua2.infrastructure.platform import current_platform, log_directory
 from autolingua2.infrastructure.platform.base import PlatformDriver
 from autolingua2.infrastructure.operations import OperationCancelled
 from autolingua2.ir import Issue, TranslationProject, UnitState
+from autolingua2.ir.translation import ModelSelection, ThinkingLevel
 from autolingua2.ir.workspace import UnitView as TranslationUnit, Workspace, WorkspaceUnit, is_pending_translation
 from autolingua2.ir.text_search import SearchSyntaxError, TextSearch
+from autolingua2.ir.search_completion import CompletionIndex
 from autolingua2.services.projects.workspaces import WorkspaceService
 from autolingua2.services.settings.glossary_store import GlossaryStore
 from autolingua2.services.settings.tone_store import ToneStore
@@ -86,7 +91,7 @@ from autolingua2.services.ai.ai_chat import ChatFile, ChatReference
 from autolingua2.services.operations.application_operations import ApplicationOperations
 from autolingua2.services.integration.mcp_server import McpServer
 from autolingua2.services.integration.mcp_client import McpClient
-from autolingua2.services.settings.settings_store import load_mcp_settings
+from autolingua2.services.settings.settings_store import load_mcp_settings, load_search_history, save_search_history
 from autolingua2.ir.validation import array as json_array, text as json_text
 from autolingua2.ui.chat.ai_chat_dock import AiChatDockController
 from autolingua2.ui.components.chat_composer import ChatReferenceTable
@@ -150,23 +155,13 @@ from autolingua2.ui.main.main_window_focus import FocusEditorController
 from autolingua2.ui.main.main_window_table import TranslationTableController
 from autolingua2.ui.main.main_window_translation import MainWindowTranslationController
 from autolingua2.ui.main.main_window_overview import OverviewController
-
-STATUS_MATCHERS: dict[str, Callable[[TranslationUnit], bool]] = {
-    "pending": is_pending_translation,
-    "hidden": lambda unit: unit.state == UnitState.HIDDEN,
-    "locked": lambda unit: unit.state == UnitState.LOCKED,
-    "has_issues": lambda unit: bool(unit.issues),
-    "source_changed": lambda unit: unit.source_changed,
-    "doubtful": lambda unit: unit.state == UnitState.DOUBTFUL,
-    "translation_error": lambda unit: unit.state == UnitState.TRANSLATION_ERROR,
-    "review_error": lambda unit: unit.state == UnitState.REVIEW_ERROR,
-    "review_issues": lambda unit: unit.state == UnitState.REVIEW_ISSUES,
-    "ai_reviewed": lambda unit: unit.state == UnitState.AI_REVIEWED,
-    "human_reviewed": lambda unit: unit.state == UnitState.HUMAN_REVIEWED,
-    "ai_translated": lambda unit: unit.state == UnitState.AI_TRANSLATED,
-    "human_translated": lambda unit: unit.state == UnitState.HUMAN_TRANSLATED,
-    "untranslated": lambda unit: unit.state == UnitState.UNTRANSLATED,
-}
+from autolingua2.ui.status_catalog import (
+    STATUS_FILTER_OPTIONS,
+    STATUS_MATCHERS,
+    UNIT_STATUS_SPECS,
+    status_matchers_by_label as build_status_matchers_by_label,
+    unit_state_label,
+)
 
 class MainWindowCreationContext:
     """プラグインに提供する本体プロジェクト作成画面の操作コンテキスト。"""
@@ -553,7 +548,15 @@ class MainWindowController(QObject):
         self.label_search_result = require_child(self.window, QLabel, "labelSearchResult")
         self._text_search = TextSearch("")
         self._search_error = ""
+        self.search_completion = SearchCompletionController(
+            self.search_bar,
+            self.window,
+            is_query_valid=lambda: not self._search_error,
+            on_history_changed=self._save_search_history,
+        )
+        self.search_completion.set_history(load_search_history())
         self.status_filter = require_child(self.window, QComboBox, "comboStatusFilter")
+        self._refresh_status_filter_choices(selected_key=UnitState.UNTRANSLATED.value)
         self.stack = require_child(self.window, QStackedWidget, "stackTranslationView")
         self.page_dashboard = require_child(self.window, QWidget, "pageDashboard")
         self.page_list = require_child(self.window, QWidget, "pageList")
@@ -633,13 +636,13 @@ class MainWindowController(QObject):
         self.button_revert.setIcon(self.icon_manager.get_icon("rotate-ccw"))
         self.button_copy_source = require_child(self.window, QPushButton, "buttonCopySource")
         self.button_copy_source.setIcon(self.icon_manager.get_icon("copy"))
+        self.frame_ai_translate_split = require_child(self.window, QFrame, "frameAiTranslateSplit")
         self.button_ai_translate = require_child(self.window, QPushButton, "buttonAiTranslate")
         self.button_ai_translate.setIcon(self.icon_manager.get_icon("robot-edit"))
         self.button_ai_translate_all_models = require_child(self.window, QPushButton, "buttonAiTranslateAllModels")
         ai_button_height = max(self.button_copy_source.sizeHint().height(), 32)
-        self.button_ai_translate.setFixedHeight(ai_button_height)
+        self.frame_ai_translate_split.setFixedHeight(ai_button_height)
         self.button_ai_translate.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.button_ai_translate_all_models.setFixedHeight(ai_button_height)
         self.button_ai_translate_all_models.setCursor(Qt.CursorShape.PointingHandCursor)
         self.button_save_split = require_child(self.window, QToolButton, "buttonSaveSplit")
         self.button_save_split.setFixedHeight(ai_button_height)
@@ -693,10 +696,20 @@ class MainWindowController(QObject):
         self.action_toggle_ai_panel = require_child(self.window, QAction, "actionToggleAiPanel")
         self.label_source_language_work = require_child(self.window, QLabel, "labelSourceLanguageWork")
         self.button_translate_all = require_child(self.window, QPushButton, "buttonTranslateAll")
+        self.button_translate_all.setIcon(self.icon_manager.get_icon("play"))
         self.label_translation_models = require_child(self.window, QLabel, "labelTranslationModels")
         self.button_translation_settings = require_child(self.window, QPushButton, "buttonTranslationSettings")
         self.check_auto_review = require_child(self.window, QCheckBox, "checkAutoReview")
         self.combo_review_model = require_child(self.window, QComboBox, "comboReviewModel")
+        self.combo_review_thinking = require_child(self.window, QComboBox, "comboReviewThinking")
+        for level, label in (
+            (ThinkingLevel.AUTO, tr("MainWindow", "自動")),
+            (ThinkingLevel.OFF, tr("MainWindow", "オフ")),
+            (ThinkingLevel.LOW, tr("MainWindow", "低")),
+            (ThinkingLevel.MEDIUM, tr("MainWindow", "中")),
+            (ThinkingLevel.HIGH, tr("MainWindow", "高")),
+        ):
+            self.combo_review_thinking.addItem(label, level.value)
         self.combo_tone = require_child(self.window, QComboBox, "comboTone")
         self.button_manage_tone = require_child(self.window, QPushButton, "buttonManageTone")
         self._refresh_tone_choices()
@@ -915,6 +928,7 @@ class MainWindowController(QObject):
         self.button_translation_settings.clicked.connect(lambda: self.open_settings("translation"))
         self.check_auto_review.toggled.connect(self._review_options_changed)
         self.combo_review_model.currentIndexChanged.connect(self._review_options_changed)
+        self.combo_review_thinking.currentIndexChanged.connect(self._review_options_changed)
         self.combo_tone.currentIndexChanged.connect(self._on_tone_changed)
         self.button_manage_tone.clicked.connect(lambda: self.open_settings("tone"))
         self.combo_glossary.currentIndexChanged.connect(self._on_glossary_changed)
@@ -1369,13 +1383,16 @@ class MainWindowController(QObject):
         if worker is None:
             return
         self.io_worker = None
+        was_cancelled = worker.cancel_event.is_set()
         if self._pending_rules_refresh:
             QTimer.singleShot(0, deferred_callback(self._refresh_source_rules))
-        self._operation_dialog.close()
+        with QSignalBlocker(self._operation_dialog):
+            self._operation_dialog.close()
         self._operation_dialog.deleteLater()
+        self.window.statusBar().clearMessage()
         close_after_io = self._close_after_io
         self._close_after_io = False
-        if worker.cancel_event.is_set():
+        if was_cancelled:
             self._restart_target = None
             return
         if worker.error is not None:
@@ -1494,6 +1511,7 @@ class MainWindowController(QObject):
         self.automation_dialog.refresh_icons()
         self._refresh_drop_actions()
         self._refresh_save_button_icon()
+        self.translation_controller._update_translation_button_state()
         self.chat_dock.refresh_voice_input()
         self._configure_mcp()
         if self.active_creation_panel:
@@ -1509,7 +1527,10 @@ class MainWindowController(QObject):
                 self.action_wrap_table_text.setChecked(new_wrap)
             self.table_controller.apply_wrap_mode()
         elif self.units:
-            self.refresh_all()
+            self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
+        self.refresh_all()
         self._refresh_glossary_choices()
         self._refresh_tone_choices()
         self._refresh_project_notification()
@@ -1576,10 +1597,21 @@ class MainWindowController(QObject):
             if provider is None or model is None:
                 return tr("MainWindow", "利用不可：{provider} / {model}").format(
                     provider=selection.provider_id, model=selection.model_id)
-            return f"{provider.display_name} / {model.name}"
+            thinking_labels = {
+                ThinkingLevel.OFF: tr("MainWindow", "オフ"),
+                ThinkingLevel.LOW: tr("MainWindow", "低"),
+                ThinkingLevel.MEDIUM: tr("MainWindow", "中"),
+                ThinkingLevel.HIGH: tr("MainWindow", "高"),
+            }
+            suffix = (
+                f"（思考：{thinking_labels[selection.thinking]}）"
+                if selection.thinking in thinking_labels
+                else ""
+            )
+            return f"{provider.display_name} / {model.name}{suffix}"
         self.label_translation_models.setText(tr("MainWindow", "高モデル：{high}\n低モデル：{low}").format(
             high=describe(self.ai_settings.high_model), low=describe(self.ai_settings.low_model)))
-        with QSignalBlocker(self.check_auto_review), QSignalBlocker(self.combo_review_model):
+        with QSignalBlocker(self.check_auto_review), QSignalBlocker(self.combo_review_model), QSignalBlocker(self.combo_review_thinking):
             self.check_auto_review.setChecked(self.ai_settings.review_enabled)
             self.combo_review_model.clear()
             self.combo_review_model.addItem(tr("MainWindow", "未設定"), "")
@@ -1596,7 +1628,12 @@ class MainWindowController(QObject):
                 index = self.combo_review_model.findData(json.dumps([selection.provider_id, selection.model_id]))
                 if index >= 0:
                     self.combo_review_model.setCurrentIndex(index)
+                t_index = self.combo_review_thinking.findData(selection.thinking.value)
+                self.combo_review_thinking.setCurrentIndex(t_index if t_index >= 0 else 0)
+            else:
+                self.combo_review_thinking.setCurrentIndex(0)
             self.combo_review_model.setEnabled(self.ai_settings.review_enabled)
+            self.combo_review_thinking.setEnabled(self.ai_settings.review_enabled and selection is not None)
 
     def _review_options_changed(self) -> None:
         value = self.combo_review_model.currentData()
@@ -1605,10 +1642,16 @@ class MainWindowController(QObject):
             provider_id, model_id = json.loads(value)
             if not isinstance(provider_id, str) or not isinstance(model_id, str):
                 raise ValueError("校閲モデルの選択が不正です。")
-            selection = ModelSelection(provider_id, model_id)
+            raw_thinking = self.combo_review_thinking.currentData()
+            try:
+                thinking = ThinkingLevel(raw_thinking) if isinstance(raw_thinking, str) else ThinkingLevel.AUTO
+            except ValueError:
+                thinking = ThinkingLevel.AUTO
+            selection = ModelSelection(provider_id, model_id, thinking)
         self.ai_settings.review_enabled = self.check_auto_review.isChecked()
         self.ai_settings.review_model = selection
         self.combo_review_model.setEnabled(self.ai_settings.review_enabled)
+        self.combo_review_thinking.setEnabled(self.ai_settings.review_enabled and selection is not None)
         save_ai_settings(self.ai_settings)
 
     def _configure_mcp(self) -> None:
@@ -1664,6 +1707,9 @@ class MainWindowController(QObject):
     def _operation_refresh(self) -> None:
         self._refresh_glossary_choices()
         self._refresh_tone_choices()
+        self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
         self.refresh_all()
 
     def _chat_settings(self) -> AiSettings:
@@ -1761,11 +1807,15 @@ class MainWindowController(QObject):
                         self.combo_target_slot.setItemText(0, tr("MainWindow", "該当なし"))
         self._refresh_all_target_labels()
         self._refresh_save_button_icon()
+        self.translation_controller._update_translation_button_state()
         self.action_render_newlines.setText(tr("MainWindow", "改行記号を改行して表示"))
         self.action_highlight_tags.setText(tr("MainWindow", "翻訳タグを色分けする"))
         self.action_apply_color_tags.setText(tr("MainWindow", "色タグで実際に色を付ける"))
         self.action_wrap_table_text.setText(tr("MainWindow", "セルの文章を折り返す"))
         self.table_controller.refresh_columns()
+        self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
         self.refresh_all()
 
     def _refresh_source_rules(self) -> None:
@@ -1793,7 +1843,10 @@ class MainWindowController(QObject):
             imported.classification = result
             imported.excluded_unit_ids.clear()
             imported.excluded_unit_ids.update(snapshot.excluded_unit_ids)
-            self.refresh_all()
+            self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
+        self.refresh_all()
 
         self._run_operation(
             lambda: classify_sources(snapshot, adapter, threshold=threshold, config=config), completed,
@@ -2264,23 +2317,27 @@ class MainWindowController(QObject):
             self.list_inherit_items.takeItem(row)
         self._refresh_inherited_language()
 
+    def _refresh_status_filter_choices(self, selected_key: str | None = None) -> None:
+        target_key = selected_key if selected_key is not None else self.status_filter.currentData()
+        with QSignalBlocker(self.status_filter):
+            self.status_filter.clear()
+            for option in STATUS_FILTER_OPTIONS:
+                self.status_filter.addItem(tr("MainWindow", option.label), option.key)
+            idx = self.status_filter.findData(target_key)
+            self.status_filter.setCurrentIndex(idx if idx >= 0 else 0)
+
     def _init_inherited_state_choices(self) -> None:
-        self.combo_inherit_state.clear()
-        options: list[tuple[str, UnitState, str]] = [
-            (tr("MainWindow", "人間による校閲"), UnitState.HUMAN_REVIEWED, "person-check"),
-            (tr("MainWindow", "人間による翻訳"), UnitState.HUMAN_TRANSLATED, "person-edit-32"),
-            (tr("MainWindow", "AIによる校閲"), UnitState.AI_REVIEWED, "robot-check"),
-            (tr("MainWindow", "AIによる翻訳"), UnitState.AI_TRANSLATED, "robot-edit"),
-            (tr("MainWindow", "疑問あり"), UnitState.DOUBTFUL, "question"),
-            (tr("MainWindow", "翻訳エラー"), UnitState.TRANSLATION_ERROR, "question"),
-            (tr("MainWindow", "校閲エラー"), UnitState.REVIEW_ERROR, "question"),
-            (tr("MainWindow", "校閲指摘あり"), UnitState.REVIEW_ISSUES, "question"),
-            (tr("MainWindow", "未翻訳"), UnitState.UNTRANSLATED, "circle"),
-        ]
-        for label, state, icon_name in options:
-            icon = self.icon_manager.get_icon(icon_name)
-            self.combo_inherit_state.addItem(icon, label, state)
-        self.combo_inherit_state.setCurrentIndex(0)
+        current_state = self.combo_inherit_state.currentData()
+        target_state = current_state if isinstance(current_state, UnitState) else UnitState.HUMAN_REVIEWED
+        with QSignalBlocker(self.combo_inherit_state):
+            self.combo_inherit_state.clear()
+            for spec in UNIT_STATUS_SPECS:
+                if not spec.selectable_for_inherit:
+                    continue
+                icon = self.icon_manager.get_icon(spec.icon_name)
+                self.combo_inherit_state.addItem(icon, tr("MainWindow", spec.label), spec.state)
+            idx = self.combo_inherit_state.findData(target_state)
+            self.combo_inherit_state.setCurrentIndex(idx if idx >= 0 else 0)
 
     def create_project(self) -> None:
         if self.import_worker is not None or self.io_worker is not None or not self._creation_valid:
@@ -2387,6 +2444,7 @@ class MainWindowController(QObject):
         if self._pending_rules_refresh:
             QTimer.singleShot(0, deferred_callback(self._refresh_source_rules))
         self._set_import_busy(False)
+        self.window.statusBar().clearMessage()
         if self._close_after_import:
             self._close_after_import = False
             self.window.close()
@@ -2400,6 +2458,9 @@ class MainWindowController(QObject):
         self.status_filter.setCurrentText(tr("MainWindow", "未翻訳"))
         self._refresh_workspace_selection()
         self._set_workspace_controls()
+        self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
         self.refresh_all()
         self._restore_window_layout()
 
@@ -2546,6 +2607,7 @@ class MainWindowController(QObject):
         self._refresh_glossary_choices()
         self._refresh_tone_choices()
         self.units = list(self.workspace_service.units(self.active_workspace)) if self.active_workspace is not None else list(self.workspace_service.source_units())
+        self._refresh_search_completion_index()
         self.project_path = None
         self._saved_project = None
         self._refresh_project_notification()
@@ -2556,6 +2618,9 @@ class MainWindowController(QObject):
         self._refresh_workspace_selection()
         self._set_workspace_controls()
         self._configure_text_presentation()
+        self._refresh_status_filter_choices()
+        self._init_inherited_state_choices()
+        self._refresh_search_completion_index()
         self.refresh_all()
         self.show_list_mode()
         self.stack_main.setCurrentIndex(1)
@@ -2644,6 +2709,7 @@ class MainWindowController(QObject):
             self._refresh_tone_choices()
         self.workspace_service.set_active_language(workspace.language_code if workspace is not None else None)
         self.units = list(self.workspace_service.units(workspace)) if workspace is not None else list(self.workspace_service.source_units())
+        self._refresh_search_completion_index()
         self._sync_workspace_language_ui()
         self.focus_controller.current_unit = None
         self.focus_controller.focus_current_page = 1
@@ -2658,7 +2724,7 @@ class MainWindowController(QObject):
     def _set_workspace_controls(self) -> None:
         enabled = self.active_workspace is not None
         self.edit_translation.setReadOnly(not enabled)
-        for widget in (self.button_ai_translate, self.button_ai_translate_all_models,
+        for widget in (self.frame_ai_translate_split, self.button_ai_translate, self.button_ai_translate_all_models,
                        self.button_copy_source, self.button_save_split, self.button_revert):
             widget.setEnabled(enabled)
         for action in (self.action_translate_all, self.action_translate_selected,
@@ -2666,6 +2732,39 @@ class MainWindowController(QObject):
             action.setEnabled(enabled)
         self.translation_controller._update_translation_button_state()
         self._update_status_bar_counts()
+
+    def _save_search_history(self, history: list[str]) -> None:
+        try:
+            save_search_history(history)
+        except OSError:
+            logging.getLogger(__name__).warning("検索履歴の保存に失敗しました。", exc_info=True)
+
+    def _refresh_search_completion_index(self) -> None:
+        files = tuple(sorted({
+            name for name in (
+                *(source.name for source in self.project.sources),
+                *(self.source_name_for_unit(unit) for unit in self.units),
+            )
+            if name
+        }))
+        statuses_list: list[str] = []
+        seen_statuses: set[str] = set()
+        for label in (
+            *(tr("MainWindow", spec.label) for spec in UNIT_STATUS_SPECS),
+            tr("MainWindow", "未確定"),
+            tr("MainWindow", "原文更新・要確認"),
+        ):
+            if label and label not in seen_statuses:
+                seen_statuses.add(label)
+                statuses_list.append(label)
+        keys = tuple(sorted({unit.label for unit in self.units if unit.label}))
+        contexts = tuple(sorted({unit.context for unit in self.units if unit.context}))
+        self.search_completion.set_index(CompletionIndex(
+            files=files,
+            statuses=tuple(statuses_list),
+            keys=keys,
+            contexts=contexts,
+        ))
 
     def _workspace_is_alive(self, workspace: Workspace) -> bool:
         return self.workspace_service.workspaces.get(workspace.language_code) is workspace
@@ -2725,13 +2824,21 @@ class MainWindowController(QObject):
             )
         except SearchSyntaxError as error:
             self._search_error = str(error)
+        selected_key = self.status_filter.currentData()
         selected_status = self.status_filter.currentText()
+
+        def _matches_selected_status(unit: TranslationUnit) -> bool:
+            if selected_key == "all":
+                return True
+            if isinstance(selected_key, str) and selected_key in STATUS_MATCHERS:
+                return STATUS_MATCHERS[selected_key](unit)
+            return selected_status == tr("MainWindow", "すべて") or self.unit_matches_status(unit, selected_status)
 
         self.filtered_units = [
             unit
             for unit in self.units
             if not self._search_error and unit.id not in self.imported.excluded_unit_ids
-            and (selected_status == tr("MainWindow", "すべて") or self.unit_matches_status(unit, selected_status))
+            and _matches_selected_status(unit)
             and self._text_search.matches(
                 unit, file_name=self.source_name_for_unit(unit), status=self.status_text(unit),
             )
@@ -2997,6 +3104,7 @@ class MainWindowController(QObject):
         self.frame_files.setVisible(focus)
         self._animate_segment_indicator(button)
         self.chat_dock.context_changed()
+        self.translation_controller._update_translation_button_state()
 
     def show_dashboard_mode(self) -> None:
         self._show_translation_mode(self.page_dashboard, self.button_dashboard_mode)
@@ -3115,53 +3223,24 @@ class MainWindowController(QObject):
         return previous
 
     def _confirmed_status_text(self, unit: TranslationUnit, *, show_issues: bool = True) -> str:
-        if unit.state == UnitState.REVIEW_ISSUES:
-            return tr("MainWindow", "校閲指摘あり")
-        if unit.state == UnitState.TRANSLATION_ERROR:
-            return tr("MainWindow", "翻訳エラー")
-        if unit.state == UnitState.REVIEW_ERROR:
-            return tr("MainWindow", "校閲エラー")
+        if unit.state in {UnitState.REVIEW_ISSUES, UnitState.TRANSLATION_ERROR, UnitState.REVIEW_ERROR}:
+            return unit_state_label(unit.state)
         if show_issues and unit.source_changed:
             return tr("MainWindow", "原文更新・要確認")
         if unit.hidden or unit.state == UnitState.HIDDEN:
-            return tr("MainWindow", "非表示")
+            return unit_state_label(UnitState.HIDDEN)
         if unit.locked or unit.state == UnitState.LOCKED:
-            return tr("MainWindow", "ロック")
+            return unit_state_label(UnitState.LOCKED)
         if show_issues and unit.issues:
             return tr("MainWindow", "問題あり")
-        if unit.state == UnitState.DOUBTFUL:
-            return tr("MainWindow", "疑問あり")
-        if unit.state == UnitState.AI_REVIEWED:
-            return tr("MainWindow", "AIによる校閲")
-        if unit.state == UnitState.HUMAN_REVIEWED:
-            return tr("MainWindow", "人間による校閲")
-        if unit.state == UnitState.AI_TRANSLATED:
-            return tr("MainWindow", "AIによる翻訳")
-        if unit.state == UnitState.HUMAN_TRANSLATED:
-            return tr("MainWindow", "人間による翻訳")
-        return tr("MainWindow", "未翻訳")
+        return unit_state_label(unit.state)
 
     def unit_matches_status(self, unit: TranslationUnit, status: str) -> bool:
         matcher = self.status_matchers_by_label().get(status)
         return matcher(unit) if matcher is not None else False
 
     def status_matchers_by_label(self) -> dict[str, Callable[[TranslationUnit], bool]]:
-        return {
-            tr("MainWindow", "原文更新・要確認"): STATUS_MATCHERS["source_changed"],
-            tr("MainWindow", "未確定"): STATUS_MATCHERS["pending"],
-            tr("MainWindow", "非表示"): STATUS_MATCHERS["hidden"],
-            tr("MainWindow", "ロック"): STATUS_MATCHERS["locked"],
-            tr("MainWindow", "問題あり"): STATUS_MATCHERS["has_issues"],
-            tr("MainWindow", "疑問あり"): STATUS_MATCHERS["doubtful"],
-            tr("MainWindow", "翻訳エラー"): STATUS_MATCHERS["translation_error"],
-            tr("MainWindow", "校閲エラー"): STATUS_MATCHERS["review_error"],
-            tr("MainWindow", "校閲指摘あり"): STATUS_MATCHERS["review_issues"],
-            tr("MainWindow", "AIによる校閲"): STATUS_MATCHERS["ai_reviewed"],
-            tr("MainWindow", "人間による校閲"): STATUS_MATCHERS["human_reviewed"],
-            tr("MainWindow", "AIによる翻訳"): STATUS_MATCHERS["ai_translated"],
-            tr("MainWindow", "人間による翻訳"): STATUS_MATCHERS["human_translated"],
-            tr("MainWindow", "未翻訳"): STATUS_MATCHERS["untranslated"],
-        }
+        return build_status_matchers_by_label()
 
     def source_name_for_unit(self, unit: TranslationUnit) -> str:
         ref = self.imported.source_refs.get(unit.id)

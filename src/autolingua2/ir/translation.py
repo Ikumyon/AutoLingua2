@@ -10,6 +10,8 @@ import re
 
 from autolingua2.ir.filter_rules import TagKind, TagRules
 
+MAX_CONCURRENCY = 256
+
 
 class LowModelRange(str, Enum):
     NARROW = "narrow"
@@ -25,10 +27,19 @@ class LowModelRange(str, Enum):
         }[self]
 
 
+class ThinkingLevel(str, Enum):
+    AUTO = "auto"
+    OFF = "off"
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
 @dataclass(frozen=True, slots=True)
 class ModelSelection:
     provider_id: str
     model_id: str
+    thinking: ThinkingLevel = ThinkingLevel.AUTO
 
 
 @dataclass(frozen=True, slots=True)

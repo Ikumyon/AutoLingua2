@@ -5,6 +5,8 @@ receive snapshots; confirmation and undo never replace unrelated records.
 """
 from __future__ import annotations
 
+from autolingua2.ir.translation import ThinkingLevel
+
 from autolingua2.infrastructure.automation_activity import AutomationActivity, begin_activity
 
 from collections import Counter
@@ -342,8 +344,8 @@ class ApplicationOperations(QObject):
                        for language in service.languages.values()]
             current = {"language": service.imported.project.target_language, "project_id": self.project_id}
         query = arguments.get("query", "").casefold()
-        options = sorted((item for item in options if not query or query in item["code"].casefold()
-                          or query in item["name"].casefold()), key=lambda item: item["code"])
+        options = sorted((item for item in options if not query or query in str(item["code"]).casefold()
+                          or query in str(item["name"]).casefold()), key=lambda item: str(item["code"]))
         offset, limit = arguments.get("offset", 0), arguments.get("limit", 50)
         return {"scope": scope, "current": current, "total": len(options), "items": options[offset:offset + limit],
                 "next_offset": offset + limit if offset + limit < len(options) else None}
@@ -357,7 +359,9 @@ class ApplicationOperations(QObject):
             if resolved == "ja" and match is None:
                 match = {"code": "ja", "name": "日本語", "native": True, "dictionary_files": 0}
             selectable = (code == "system" or resolved in fallback_tags(code)) and match is not None
-            available = match is not None and (match["native"] or match["dictionary_files"] > 0)
+            available = match is not None and (
+                bool(match["native"]) or (isinstance(match["dictionary_files"], int) and match["dictionary_files"] > 0)
+            )
             return {"scope": scope, "requested_language": requested, "resolved_language": resolved,
                     "selectable": selectable, "supported": selectable and available,
                     "dictionary_available": available, "name": match["name"] if selectable and match is not None else "",
@@ -1110,9 +1114,14 @@ class ApplicationOperations(QObject):
             self._updates[job.id] = (value, revision)
             changes = []
             for change in value.changes:
-                row = asdict(change)
-                row["old_translations"] = {code: workspace.records[change.unit_id].target_text
-                    for code, workspace in snapshot.workspaces.items() if change.unit_id in workspace.records}
+                row: dict[str, Any] = {
+                    **asdict(change),
+                    "old_translations": {
+                        code: workspace.records[change.unit_id].target_text
+                        for code, workspace in snapshot.workspaces.items()
+                        if change.unit_id in workspace.records
+                    },
+                }
                 changes.append(row)
             job.results.append({"update_id": job.id, "changes": changes})
         return self._worker_job("source_changes", lambda: prepare_update(snapshot, target, adapter), accepted, revision=revision)
@@ -1246,7 +1255,7 @@ class ApplicationOperations(QObject):
                 raise ValueError("使用するプロバイダー・モデル・APIキーを設定してください。")
             if not any(item.model == model_id and item.enabled for item in settings.models.get(provider_id, [])):
                 raise ValueError("有効な登録済みモデルを指定してください。")
-            return TranslationModel(provider, key, model_id)
+            return TranslationModel(provider, key, model_id, selection.thinking if selection is not None else ThinkingLevel.AUTO)
         tones = self.tones.load()
         selected = next((tone for tone in tones if tone.id == workspace.tone_id), None)
         return TranslationOptions(model(settings.high_model), model(settings.low_model),

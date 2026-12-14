@@ -4,12 +4,15 @@ from autolingua2.infrastructure.automation_activity import activity_callback, ob
 
 import json
 import logging
+import re
 from collections import deque
 from collections.abc import Callable
 from dataclasses import asdict
 from typing import Any, Literal
 from PySide6.QtCore import QByteArray, QObject, QTimer, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
+
+from autolingua2.ir.translation import ThinkingLevel
 
 from autolingua2.services.ai_providers.base import AiProviderPlugin, BaseHttpTranslator, TRANSLATION_INSTRUCTIONS
 from autolingua2.services.ai_providers.chat import ChatContextExceeded, ChatFailure, ChatMessage
@@ -25,6 +28,49 @@ def _unique_translation_object(pairs: list[tuple[str, object]]) -> dict[str, obj
             raise ValueError(f"翻訳応答のJSONキーが重複しています: {key}")
         result[key] = value
     return result
+
+
+def response_excerpt(text: str, limit: int = 300) -> str:
+    excerpt = repr(text[:limit])
+    if len(text) > limit:
+        return f"{excerpt}... (len={len(text)})"
+    return excerpt
+
+
+def parse_json_object_response(
+    text: str,
+    *,
+    object_pairs_hook: Callable[[list[tuple[str, object]]], dict[str, object]] | None = None,
+) -> object:
+    stripped = text.strip()
+    try:
+        return json.loads(stripped, object_pairs_hook=object_pairs_hook)
+    except json.JSONDecodeError as exc:
+        first_error = exc
+
+    for match in re.finditer(r"```(?:json)?\s*(.*?)```", stripped, flags=re.IGNORECASE | re.DOTALL):
+        candidate = match.group(1).strip()
+        if not candidate:
+            continue
+        try:
+            parsed = json.loads(candidate, object_pairs_hook=object_pairs_hook)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+
+    start = stripped.find("{")
+    end = stripped.rfind("}")
+    if 0 <= start < end:
+        try:
+            parsed = json.loads(stripped[start : end + 1], object_pairs_hook=object_pairs_hook)
+        except json.JSONDecodeError:
+            pass
+        else:
+            if isinstance(parsed, dict):
+                return parsed
+
+    raise first_error
 
 
 class AiNetworkClient(QObject):
@@ -200,6 +246,7 @@ class AiNetworkClient(QObject):
         review_feedback: tuple[tuple[str, str, str], ...] = (),
         additional_instructions: str = "",
         current_translation: str = "",
+        thinking: ThinkingLevel = ThinkingLevel.AUTO,
     ) -> None:
         """指定されたプロバイダとモデルを用いて単一テキストを完全非同期で翻訳します。"""
         if not self.translation_slots.acquire(request_id):
@@ -210,6 +257,7 @@ class AiNetworkClient(QObject):
                 purpose=purpose,
                 review_feedback=review_feedback,
                 additional_instructions=additional_instructions, current_translation=current_translation,
+                thinking=thinking,
             ))
             self.translation_slots.notify_ready()
             return
@@ -221,6 +269,7 @@ class AiNetworkClient(QObject):
                 return
 
             translator: BaseHttpTranslator = raw_translator
+            translator.thinking = thinking
             source_description = f"{source_language_name}[{source_language}]" if source_language_name else source_language
             target_description = f"{target_language_name}[{target_language}]" if target_language_name else target_language
             if purpose == "ui":
@@ -373,6 +422,7 @@ class AiNetworkClient(QObject):
             raw_text = raw_bytes.decode("utf-8", errors="replace")
 
             if reply.error() == QNetworkReply.NetworkError.NoError and 200 <= http_status < 300:
+                extracted_text: str | None = None
                 try:
                     data = translator.decode_response(raw_text)
                     if not isinstance(data, dict):
@@ -384,8 +434,9 @@ class AiNetworkClient(QObject):
                         self.chat_completed.emit(request_id, translator.extract_chat_reply(data))
                     else:
                         translated = translator.extract_translation(data)
+                        extracted_text = translated
                         if structured:
-                            result = json.loads(translated, object_pairs_hook=_unique_translation_object)
+                            result = parse_json_object_response(translated, object_pairs_hook=_unique_translation_object)
                             if (not isinstance(result, dict) or result.get("id") != request_id
                                     or not isinstance(result.get("translation"), str)
                                     or set(result) != {"id", "translation"}):
@@ -397,6 +448,14 @@ class AiNetworkClient(QObject):
                 except ChatContextExceeded as exc:
                     failed(str(exc), context_exceeded=True)
                 except Exception as exc:
+                    logger.warning(
+                        "AI応答の解析・検証失敗 (request_id=%s, model=%s, chat=%s): %s | response=%s",
+                        request_id,
+                        translator.model,
+                        chat,
+                        exc,
+                        response_excerpt(extracted_text if extracted_text is not None else raw_text),
+                    )
                     if chat:
                         failed(f"レスポンス解析失敗: {exc}")
                     else:
