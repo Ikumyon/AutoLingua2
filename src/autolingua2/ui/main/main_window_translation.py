@@ -8,11 +8,14 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QObject, Qt, QTimer
-from PySide6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QMessageBox, QVBoxLayout
+from PySide6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QMenu, QMessageBox, QVBoxLayout
 
 from autolingua2.ir import UnitState
 from autolingua2.ir.workspace import UnitView as TranslationUnit, Workspace, WorkspaceUnit, is_pending_translation, is_translating
 from autolingua2.services.translation.translation import TranslationOptions, TranslationService, tone_context
+from autolingua2.services.translation.batch_service import BatchTranslationService
+from autolingua2.services.ai_providers.base import BaseHttpTranslator
+from autolingua2.ui.dialogs.batch_jobs import BatchJobsDialogController
 from autolingua2.services.translation.translation import TranslationTextContext
 from autolingua2.services.translation.translation_execution import TranslationModel
 from autolingua2.ir.filter_rules import TagRules
@@ -46,6 +49,16 @@ class MainWindowTranslationController(QObject):
             host.ai_client, host._workspace_is_alive, self._options, self,
             get_tone_context=lambda unit: tone_context(host.imported, unit),
         )
+        self.batch_service = BatchTranslationService(
+            host.provider_registry,
+            self.service,
+            get_tone_context=lambda unit: tone_context(host.imported, unit),
+            get_api_keys=lambda: host.ai_settings.api_keys,
+            parent=self,
+        )
+        self.batch_service.memory_applied.connect(self._on_batch_memory_applied)
+        self.batch_service.job_applied.connect(self._on_batch_job_applied)
+        self.batch_service.job_failed.connect(self._on_batch_job_failed)
         self.service.unit_translated.connect(self._unit_translated)
         self.service.translation_failed.connect(self._translation_failed)
         self.service.progress_changed.connect(self._progress_changed)
@@ -677,3 +690,195 @@ class MainWindowTranslationController(QObject):
 
     def _start_batch_translation_untranslated(self) -> None:
         self._start_batch_translation(self._filtered_untranslated_units())
+
+    def _filtered_all_translatable_units(self) -> list[TranslationUnit]:
+        return [
+            u for u in self.host.filtered_units
+            if not u.hidden and not u.locked and not is_pending_translation(u) and not is_translating(u)
+            and u.source_text.strip()
+        ]
+
+    def _supports_batch(self, options: TranslationOptions | None) -> tuple[bool, str]:
+        if options is None:
+            return False, tr("MainWindow", "AI設定が未完了です。")
+        for label, model in (("高モデル", options.high), ("低モデル", options.low)):
+            try:
+                t = model.provider.create(model.api_key, model.model)
+            except Exception as exc:
+                return False, str(exc)
+            if not isinstance(t, BaseHttpTranslator) or not t.supports_batch:
+                return False, tr("MainWindow", "{label}（{provider}）は Batch API に非対応です。").format(
+                    label=label, provider=model.provider.display_name,
+                )
+        return True, ""
+
+    def setup_translate_menu(self) -> None:
+        menu = QMenu(self.host.button_translate_all)
+        self._act_normal_untranslated = menu.addAction(tr("MainWindow", "未翻訳を翻訳"))
+        self._act_normal_all = menu.addAction(tr("MainWindow", "絞り込み結果をすべて翻訳…"))
+        menu.addSeparator()
+        self._act_batch_untranslated = menu.addAction(tr("MainWindow", "バッチ翻訳：未翻訳 / 選択項目"))
+        self._act_batch_all = menu.addAction(tr("MainWindow", "バッチ翻訳：絞り込み結果をすべて…"))
+        menu.addSeparator()
+        self._act_batch_jobs = menu.addAction(tr("MainWindow", "バッチジョブの管理・回収…"))
+
+        self._act_normal_untranslated.triggered.connect(self._start_batch_translation_all)
+        self._act_normal_all.triggered.connect(lambda: self._translate_all_filtered(use_batch=False))
+        self._act_batch_untranslated.triggered.connect(self._start_api_batch_default)
+        self._act_batch_all.triggered.connect(lambda: self._translate_all_filtered(use_batch=True))
+        self._act_batch_jobs.triggered.connect(self._open_batch_jobs_dialog)
+        menu.aboutToShow.connect(self._refresh_translate_menu)
+        self.host.button_translate_all.setMenu(menu)
+
+    def _refresh_translate_menu(self) -> None:
+        is_ws = self.host.active_workspace is not None
+        busy = self.service.busy
+        untranslated_cnt = len(self._filtered_untranslated_units())
+        all_cnt = len(self._filtered_all_translatable_units())
+        selected_rows = self._selected_table_rows()
+
+        self._act_normal_untranslated.setText(
+            tr("MainWindow", "未翻訳を翻訳 ({count}件)").format(count=untranslated_cnt)
+        )
+        self._act_normal_untranslated.setEnabled(is_ws and not busy and untranslated_cnt > 0)
+
+        self._act_normal_all.setText(
+            tr("MainWindow", "絞り込み結果をすべて翻訳 ({count}件)…").format(count=all_cnt)
+        )
+        self._act_normal_all.setEnabled(is_ws and not busy and all_cnt > 0)
+
+        options = self._options(warn=False)
+        batch_ok, reason = self._supports_batch(options)
+        target_label = (
+            tr("MainWindow", "選択項目 ({count}件)").format(count=len(selected_rows))
+            if selected_rows else tr("MainWindow", "未翻訳 ({count}件)").format(count=untranslated_cnt)
+        )
+        self._act_batch_untranslated.setText(
+            tr("MainWindow", "バッチ翻訳：{target}").format(target=target_label)
+        )
+        self._act_batch_untranslated.setEnabled(is_ws and batch_ok and (bool(selected_rows) or untranslated_cnt > 0))
+        self._act_batch_untranslated.setToolTip(reason)
+
+        self._act_batch_all.setText(
+            tr("MainWindow", "バッチ翻訳：絞り込み結果をすべて ({count}件)…").format(count=all_cnt)
+        )
+        self._act_batch_all.setEnabled(is_ws and batch_ok and all_cnt > 0)
+        self._act_batch_all.setToolTip(reason)
+
+        proj_key = self.host.project.memory_id or str(self.host.project_path or "")
+        self.batch_service.set_project_key(proj_key)
+        pending_jobs = self.batch_service.active_or_ready_count(proj_key)
+        self._act_batch_jobs.setText(
+            tr("MainWindow", "バッチジョブの管理・回収 ({count}件)…").format(count=pending_jobs)
+            if pending_jobs else tr("MainWindow", "バッチジョブの管理・回収…")
+        )
+
+    def _translate_all_filtered(self, *, use_batch: bool) -> None:
+        workspace = self.host.active_workspace
+        if workspace is None:
+            return
+        options = self._options(warn=True)
+        if options is None:
+            return
+        targets = self._filtered_all_translatable_units()
+        if not targets:
+            QMessageBox.information(self.host.window, tr("MainWindow", "翻訳"), tr("MainWindow", "翻訳対象の項目がありません。"))
+            return
+        untranslated = [
+            u for u in targets
+            if not is_pending_translation(u) and u.state == UnitState.UNTRANSLATED and not u.target_text.strip()
+        ]
+        instructions = ""
+        if len(untranslated) < len(targets):
+            dialog = RetranslationDialog([u.label for u in targets], len(untranslated), self.host.window)
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return
+            if self.host.active_workspace is not workspace or not self.host._workspace_is_alive(workspace):
+                return
+            targets = untranslated if dialog.untranslated_only else targets
+            instructions = dialog.additional_instructions()
+        if not targets:
+            return
+        if use_batch:
+            self._submit_api_batch(workspace, targets, options, additional_instructions=instructions)
+        else:
+            self._start_batch_translation(targets, additional_instructions=instructions)
+
+    def _start_api_batch_default(self) -> None:
+        workspace = self.host.active_workspace
+        if workspace is None:
+            return
+        options = self._options(warn=True)
+        if options is None:
+            return
+        selected_rows = self._selected_table_rows()
+        if selected_rows:
+            selected_units = [self.host.filtered_units[r] for r in selected_rows if 0 <= r < len(self.host.filtered_units)]
+            targets = [u for u in selected_units if u.source_text.strip()]
+            untranslated = [u for u in targets if not is_pending_translation(u)
+                            and u.state == UnitState.UNTRANSLATED and not u.target_text.strip()]
+            instructions = ""
+            if len(untranslated) < len(targets):
+                dialog = RetranslationDialog([u.label for u in targets], len(untranslated), self.host.window)
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return
+                targets = untranslated if dialog.untranslated_only else targets
+                instructions = dialog.additional_instructions()
+            if targets:
+                self._submit_api_batch(workspace, targets, options, additional_instructions=instructions)
+        else:
+            targets = self._filtered_untranslated_units()
+            if targets:
+                self._submit_api_batch(workspace, targets, options)
+
+    def _submit_api_batch(
+        self,
+        workspace: Workspace,
+        targets: list[TranslationUnit],
+        options: TranslationOptions,
+        *,
+        additional_instructions: str = "",
+    ) -> None:
+        proj_key = self.host.project.memory_id or str(self.host.project_path or "")
+        job = self.batch_service.submit_batch(
+            proj_key, workspace, targets, self.host.imported.classification, options,
+            additional_instructions=additional_instructions,
+        )
+        if job is None:
+            QMessageBox.information(self.host.window, tr("MainWindow", "バッチ翻訳"),
+                                    tr("MainWindow", "翻訳メモリから即時反映されたか、送信対象がありませんでした。"))
+            return
+        self.host.window.statusBar().showMessage(
+            tr("MainWindow", "Batch API ジョブ（{count}件）を送信しました。").format(count=job.total_count), 5000
+        )
+
+    def _open_batch_jobs_dialog(self) -> None:
+        proj_key = self.host.project.memory_id or str(self.host.project_path or "")
+        self.batch_service.set_project_key(proj_key)
+        dialog = BatchJobsDialogController(
+            self.batch_service,
+            lambda: self.host.active_workspace,
+            lambda: {u.id: u for u in self.host.units},
+            lambda: self._options(warn=True),
+            self.host.window,
+        )
+        dialog.exec()
+
+    def _on_batch_memory_applied(self, workspace: Workspace, unit: TranslationUnit) -> None:
+        if self.host.active_workspace is workspace:
+            if unit in self.host.filtered_units:
+                self.host.table_controller._sync_unit_row_content(self.host.filtered_units.index(unit), unit)
+            self.host.focus_controller.refresh_unit_status(unit)
+
+    def _on_batch_job_applied(self, _job_id: str, applied: int, failed: int, skipped: int) -> None:
+        self.host.overview_controller.invalidate()
+        self.host._update_status_bar_counts()
+        self.host.window.statusBar().showMessage(
+            tr("MainWindow", "バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。").format(
+                a=applied, f=failed, s=skipped,
+            ),
+            6000,
+        )
+
+    def _on_batch_job_failed(self, _job_id: str, error: str) -> None:
+        QMessageBox.warning(self.host.window, tr("MainWindow", "バッチ翻訳エラー"), error)

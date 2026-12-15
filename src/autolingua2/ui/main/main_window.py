@@ -15,7 +15,7 @@ import sys
 from typing import Callable
 
 from PySide6.QtCore import QByteArray, QEasingCurve, QEvent, QModelIndex, QObject, QPoint, QPropertyAnimation, QSize, Qt, QSignalBlocker, QTimer, QLocale, QItemSelection, QItemSelectionModel
-from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QContextMenuEvent, QIcon, QImage, QMouseEvent, QPixmap, QSyntaxHighlighter
+from PySide6.QtGui import QAction, QActionGroup, QCloseEvent, QContextMenuEvent, QIcon, QImage, QMouseEvent, QPixmap, QSyntaxHighlighter, QTextDocument
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -690,6 +690,7 @@ class MainWindowController(QObject):
         self.action_translate_untranslated = require_child(self.window, QAction, "actionTranslateUntranslated")
         self.action_pause_translation = require_child(self.window, QAction, "actionPauseTranslation")
         self.action_stop_translation = require_child(self.window, QAction, "actionStopTranslation")
+        self.action_batch_jobs = require_child(self.window, QAction, "actionBatchJobs")
         self.action_settings = require_child(self.window, QAction, "actionSettings")
         self.action_initial_setup = require_child(self.window, QAction, "actionInitialSetup")
         self.check_project_notification = require_child(self.window, QCheckBox, "checkProjectNotification")
@@ -706,7 +707,7 @@ class MainWindowController(QObject):
         self.dock_ai_settings = require_child(self.window, QDockWidget, "dockAiSettings")
         self.action_toggle_ai_panel = require_child(self.window, QAction, "actionToggleAiPanel")
         self.label_source_language_work = require_child(self.window, QLabel, "labelSourceLanguageWork")
-        self.button_translate_all = require_child(self.window, QPushButton, "buttonTranslateAll")
+        self.button_translate_all = require_child(self.window, QToolButton, "buttonTranslateAll")
         self.button_translate_all.setIcon(self.icon_manager.get_icon("play"))
         self.label_translation_models = require_child(self.window, QLabel, "labelTranslationModels")
         self.button_translation_settings = require_child(self.window, QPushButton, "buttonTranslationSettings")
@@ -970,10 +971,12 @@ class MainWindowController(QObject):
         self.stack_main.currentChanged.connect(self._on_main_page_changed)
 
         self.button_translate_all.clicked.connect(self.translation_controller._on_translate_button_clicked)
+        self.translation_controller.setup_translate_menu()
         self.action_translate_all.triggered.connect(self.translation_controller._start_batch_translation_all)
         self.action_translate_selected.triggered.connect(self.translation_controller._start_batch_translation_selected)
         self.action_translate_untranslated.triggered.connect(self.translation_controller._start_batch_translation_untranslated)
         self.action_stop_translation.triggered.connect(self.translation_controller._stop_batch_translation)
+        self.action_batch_jobs.triggered.connect(self.translation_controller._open_batch_jobs_dialog)
         self.combo_target_slot.currentIndexChanged.connect(self._on_target_slot_changed)
         self.combo_target_language.currentIndexChanged.connect(self._on_workspace_selected)
         self.button_add_language.clicked.connect(self._open_workspace_languages)
@@ -1466,8 +1469,6 @@ class MainWindowController(QObject):
             self._settings_dialog = None
 
         self._refresh_glossary_choices()
-        self._refresh_tone_choices()
-        self._refresh_project_notification()
 
     def show_initial_setup_if_needed(self) -> None:
         from autolingua2.services.settings.settings_store import initial_setup_seen
@@ -1512,41 +1513,47 @@ class MainWindowController(QObject):
                 controller.deleteLater()
 
     def _apply_settings(self, controller: SettingsDialogController) -> None:
-        self.ai_settings = deepcopy(controller.ai_page.settings())
-        self._refresh_ai_choices()
-        self.chat_dock.refresh_choices()
-        _, icon_theme = load_theme_settings()
-        self.icon_manager.set_current_iconset(icon_theme)
-        self.chat_dock.refresh_icons()
-        self.search_bar.set_icons(self.icon_manager.get_icon)
-        self.button_replace.setIcon(self.icon_manager.get_icon("replace"))
-        self.button_replace_all.setIcon(self.icon_manager.get_icon("replace-all"))
-        self.automation_dialog.refresh_icons()
-        self._refresh_drop_actions()
-        self._refresh_save_button_icon()
-        self.translation_controller._update_translation_button_state()
-        self.chat_dock.refresh_voice_input()
-        self._configure_mcp()
-        if self.active_creation_panel:
-            from PySide6.QtCore import QCoreApplication
-            QCoreApplication.sendEvent(self.active_creation_panel, QEvent(QEvent.Type.LanguageChange))
-        if (self.project.adapter_id, self.project.game_id) in controller.filter_rules_page.changed_keys:
+        if controller.ai_page.changed:
+            self.ai_settings = deepcopy(controller.ai_page.settings())
+            self._refresh_ai_choices()
+            self.chat_dock.refresh_choices()
+            controller.general_page.self_translation.refresh_ai()
+        if controller.general_page.icon_changed:
+            _, icon_theme = load_theme_settings()
+            self.icon_manager.set_current_iconset(icon_theme)
+            self.chat_dock.refresh_icons()
+            self.search_bar.set_icons(self.icon_manager.get_icon)
+            self.button_replace.setIcon(self.icon_manager.get_icon("replace"))
+            self.button_replace_all.setIcon(self.icon_manager.get_icon("replace-all"))
+            self.automation_dialog.refresh_icons()
+            self._refresh_drop_actions()
+            self._refresh_save_button_icon()
+            self.translation_controller._update_translation_button_state()
+        if controller.general_page.voice_changed:
+            self.chat_dock.refresh_voice_input()
+        if controller.mcp_page.changed:
+            self._configure_mcp()
+        filter_changed = (self.project.adapter_id, self.project.game_id) in controller.filter_rules_page.changed_keys
+        if filter_changed:
             self._refresh_source_rules()
-        new_wrap = load_table_wrap_text()
-        wrap_changed = new_wrap != self.wrap_table_text
-        if wrap_changed:
+        if controller.general_page.wrap_changed:
+            new_wrap = load_table_wrap_text()
             self.wrap_table_text = new_wrap
             with QSignalBlocker(self.action_wrap_table_text):
                 self.action_wrap_table_text.setChecked(new_wrap)
             self.table_controller.apply_wrap_mode()
-        elif self.units:
-            self._refresh_status_filter_choices()
-        self._init_inherited_state_choices()
-        self._refresh_search_completion_index()
-        self.refresh_all()
-        self._refresh_glossary_choices()
-        self._refresh_tone_choices()
-        self._refresh_project_notification()
+        if controller.general_page.language_changed:
+            if self.active_creation_panel:
+                from PySide6.QtCore import QCoreApplication
+                QCoreApplication.sendEvent(self.active_creation_panel, QEvent(QEvent.Type.LanguageChange))
+            if self.units:
+                self._refresh_status_filter_choices()
+            self._init_inherited_state_choices()
+        if controller.general_page.language_changed or filter_changed:
+            self._refresh_search_completion_index()
+            self.refresh_all()
+        if controller.tone_page.saved_changes:
+            self._refresh_tone_choices()
 
     def _refresh_tone_choices(self) -> None:
         try:

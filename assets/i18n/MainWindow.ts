@@ -55,6 +55,10 @@
       <translation>AI設定</translation>
     </message>
     <message>
+      <source>AI設定が未完了です。</source>
+      <translation>AI設定が未完了です。</translation>
+    </message>
+    <message>
       <source>AI設定のガイド</source>
       <translation>AI設定のガイド</translation>
     </message>
@@ -65,6 +69,10 @@
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
+    </message>
+    <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch API ジョブ（{count}件）を送信しました。</translation>
     </message>
     <message>
       <source>Ctrl+N</source>
@@ -105,6 +113,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label}（{count}件）</translation>
+    </message>
+    <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label}（{provider}）は Batch API に非対応です。</translation>
     </message>
     <message>
       <source>{name}（言語不一致）</source>
@@ -305,6 +317,46 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>デバッグモードで再起動</source>
       <translation>デバッグモードで再起動</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>バッチジョブの管理…</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理・回収 ({count}件)…</source>
+      <translation>バッチジョブの管理・回収 ({count}件)…</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理・回収…</source>
+      <translation>バッチジョブの管理・回収…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>バッチ翻訳</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>バッチ翻訳エラー</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>バッチ翻訳：{target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>バッチ翻訳：未翻訳 / 選択項目</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>バッチ翻訳：絞り込み結果をすべて ({count}件)…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>バッチ翻訳：絞り込み結果をすべて…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -887,12 +939,24 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>未翻訳</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>未翻訳 ({count}件)</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>未翻訳に戻す</translation>
     </message>
     <message>
       <source>未翻訳のみ翻訳</source>
       <translation>未翻訳のみ翻訳</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳</source>
+      <translation>未翻訳を翻訳</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>未翻訳を翻訳 ({count}件)</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -1047,6 +1111,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>絞り込まない</translation>
     </message>
     <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>絞り込み結果をすべて翻訳 ({count}件)…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>絞り込み結果をすべて翻訳…</translation>
+    </message>
+    <message>
       <source>絞り込み結果を翻訳 ({count}件)</source>
       <translation>絞り込み結果を翻訳 ({count}件)</translation>
     </message>
@@ -1113,6 +1185,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>翻訳ファイルの出力先フォルダを選択</source>
       <translation>翻訳ファイルの出力先フォルダを選択</translation>
+    </message>
+    <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>翻訳メモリから即時反映されたか、送信対象がありませんでした。</translation>
     </message>
     <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
@@ -1321,6 +1397,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>選択行を翻訳</source>
       <translation>選択行を翻訳</translation>
+    </message>
+    <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>選択項目 ({count}件)</translation>
     </message>
     <message>
       <source>集中</source>

@@ -32,35 +32,62 @@ class GeneralSettingsPageController(QObject):
         self._setup_themes_and_icons()
         self.check_wrap_table = require_child(self.dialog, QCheckBox, "checkWrapTable")
         self.check_wrap_table.setChecked(load_table_wrap_text())
+        self._saved_language = load_ui_language()
+        self._saved_voice_provider = load_voice_input_provider()
+        self._saved_theme_id, self._saved_icon_id = load_theme_settings()
+        self._saved_wrap_table = self.check_wrap_table.isChecked()
+        self.theme_changed = False
+        self.icon_changed = False
+        self.language_changed = False
+        self.voice_changed = False
+        self.wrap_changed = False
         self.self_translation = SelfTranslationController(entrance, dialog)
         container = require_child(dialog, QWidget, "selfTranslationContainer")
         require_child(container, QVBoxLayout, "layoutSelfTranslationContainer").addWidget(self.self_translation.widget)
         self.self_translation.applied.connect(self._language_created)
 
     def save(self) -> None:
-        old_language = load_ui_language()
         new_language = str(self.combo_ui_language.currentData() or "")
         voice_provider = self.combo_voice_input.currentData()
         if not isinstance(voice_provider, str):
             raise TypeError("Voice input provider ID must be a string")
-        save_ui_language(new_language)
-        save_voice_input_provider(voice_provider)
+
+        self.language_changed = new_language != self._saved_language
+        if self.language_changed:
+            save_ui_language(new_language)
+            self._saved_language = new_language
+
+        self.voice_changed = voice_provider != self._saved_voice_provider
+        if self.voice_changed:
+            save_voice_input_provider(voice_provider)
+            self._saved_voice_provider = voice_provider
 
         theme_item = self.list_themes.currentItem()
         theme_id = str(theme_item.data(Qt.ItemDataRole.UserRole)) if theme_item else "system"
         icon_item = self.list_icon_themes.currentItem()
         icon_id = str(icon_item.data(Qt.ItemDataRole.UserRole)) if icon_item else "default"
-        save_theme_settings(theme_id, icon_id)
-        save_table_wrap_text(self.check_wrap_table.isChecked())
-        self.theme_manager.apply_theme(theme_id)
-        self.icon_manager.set_current_iconset(icon_id)
+        self.theme_changed = theme_id != self._saved_theme_id
+        self.icon_changed = icon_id != self._saved_icon_id
+        if self.theme_changed or self.icon_changed:
+            save_theme_settings(theme_id, icon_id)
+        if self.theme_changed:
+            self.theme_manager.apply_theme(theme_id)
+            self._saved_theme_id = theme_id
+        if self.icon_changed:
+            self.icon_manager.set_current_iconset(icon_id)
+            self._saved_icon_id = icon_id
 
-        if new_language != old_language:
+        wrap_table = self.check_wrap_table.isChecked()
+        self.wrap_changed = wrap_table != self._saved_wrap_table
+        if self.wrap_changed:
+            save_table_wrap_text(wrap_table)
+            self._saved_wrap_table = wrap_table
+
+        if self.language_changed:
             app = QCoreApplication.instance()
             if app is None:
                 raise RuntimeError("QCoreApplication インスタンスが存在しません")
             self.localization.apply_language(app, new_language)
-        self.self_translation.refresh_ai()
 
     def _language_created(self, tag: str) -> None:
         self._setup_ui_language()

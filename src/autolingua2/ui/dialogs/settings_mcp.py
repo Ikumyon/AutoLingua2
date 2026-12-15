@@ -25,6 +25,8 @@ class McpSettingsPage(QWidget):
         super().__init__(parent)
         self.server = server
         self.settings = load_mcp_settings()
+        self._saved_settings = deepcopy(self.settings)
+        self.changed = False
         self.connections = deepcopy(self.settings.connections)
         self.tester = McpClient(self)
         layout = QVBoxLayout(self)
@@ -177,7 +179,11 @@ class McpSettingsPage(QWidget):
         token = self.token.text().strip()
         if self.enabled.isChecked() and not token:
             raise ValueError(tr("SettingsDialog", "接続トークンを入力してください。"))
-        self.settings = McpSettings(self.enabled.isChecked(), self.port.value(), token,
+        new_settings = McpSettings(self.enabled.isChecked(), self.port.value(), token,
             [permission for permission, checkbox in self.permissions.items() if checkbox.isChecked()],
             deepcopy(self.connections))
-        save_mcp_settings(self.settings)
+        self.changed = new_settings != self._saved_settings
+        self.settings = new_settings
+        if self.changed:
+            save_mcp_settings(self.settings)
+            self._saved_settings = deepcopy(self.settings)

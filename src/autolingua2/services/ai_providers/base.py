@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from dataclasses import dataclass
 import hashlib
 import json
@@ -11,6 +12,7 @@ import urllib.error
 import urllib.request
 
 from autolingua2.infrastructure.filesystem import DATA_DIR
+from autolingua2.ir.batch_translation import BatchJobStatus, BatchRequestItem, BatchResultItem
 from autolingua2.ir.translation import ThinkingLevel
 from autolingua2.services.ai_providers.chat import ChatCapacity, ChatMessage, ChatReply, ChatToolCall
 from autolingua2.services.settings.language_tags import is_default_language, system_language
@@ -210,6 +212,23 @@ class BaseHttpTranslator(TextTranslator, ABC):
 
     supports_chat = False
     chat_image_types: tuple[str, ...] = ()
+    supports_batch = False
+
+    def submit_batch(self, items: Sequence[BatchRequestItem], *, display_name: str = "") -> str:
+        """バッチリクエストを投入し、プロバイダ側のバッチIDを返します。"""
+        raise NotImplementedError("このプロバイダは Batch API に対応していません。")
+
+    def poll_batch(self, batch_id: str) -> BatchJobStatus:
+        """バッチジョブの現在の状態を取得して返します。"""
+        raise NotImplementedError("このプロバイダは Batch API に対応していません。")
+
+    def fetch_batch_results(self, batch_id: str) -> list[BatchResultItem]:
+        """完了したバッチジョブの結果一覧を取得して返します。"""
+        raise NotImplementedError("このプロバイダは Batch API に対応していません。")
+
+    def cancel_batch(self, batch_id: str) -> None:
+        """実行中のバッチジョブをキャンセルします。"""
+        raise NotImplementedError("このプロバイダは Batch API に対応していません。")
 
     @property
     def chat_model_endpoint(self) -> str | None:

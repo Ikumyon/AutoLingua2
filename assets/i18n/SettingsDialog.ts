@@ -37,6 +37,44 @@
       <translation>{name}（未登録・利用不可）</translation>
     </message>
     <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>※各モデル行にマウスを合わせると詳細な理由を確認できます。</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>【その他のエラー】</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>【以下のモデルが見つかりませんでした】</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>この設定のガイド</translation>
     </message>
@@ -109,12 +147,24 @@
       <translation>ポート</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>モデル確認</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>ローカルプロセス</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>一部のモデル</translation>
     </message>
     <message>
       <source>中</source>
@@ -169,6 +219,10 @@
       <translation>利用不可：{provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>利用可能: {success} 件 / エラー・無効: {error} 件</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>削除</translation>
     </message>
@@ -215,6 +269,18 @@
     <message>
       <source>接続テスト</source>
       <translation>接続テスト</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>接続テストが完了しました。</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</translation>
     </message>
     <message>
       <source>接続トークン</source>
@@ -381,6 +447,10 @@
     <message>
       <source>設定項目</source>
       <translation>設定項目</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>詳細: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>

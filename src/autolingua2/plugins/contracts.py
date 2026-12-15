@@ -5,6 +5,7 @@ These are the host's actual types, not copies or compatibility implementations.
 """
 from autolingua2 import __version__ as HOST_APP_VERSION
 from autolingua2.adapters.base import EmbeddedTranslationAdapter, FileAdapter, KeyConflictAdapter, SupportedLanguagesAdapter, TranslationTextAdapter
+from autolingua2.ir.batch_translation import BatchJobState, BatchJobStatus, BatchRequestItem, BatchResultItem
 from autolingua2.ir.translation import TranslationTextRules
 from autolingua2.services.settings.glossary_format import (
     GlossaryFormat, GlossaryImportData, GlossaryExportData, GlossaryTerm, TermSide, DirectedTerm,
@@ -46,6 +47,7 @@ __all__ = [
     "EmbeddedTranslationAdapter", "FileAdapter", "KeyConflictAdapter", "SupportedLanguagesAdapter", "KeyEntry", "KeyFile",
     "TranslationTextAdapter", "TranslationTextRules",
     "AiProviderPlugin", "TextTranslator", "TranslationProviderError",
+    "BatchJobState", "BatchJobStatus", "BatchRequestItem", "BatchResultItem",
     "BaseHttpTranslator", "BaseAiProvider",
     "TranslationUsage", "usage_number",
     "Issue", "TranslationProject", "TranslationSource", "TranslationUnit", "UnitState",

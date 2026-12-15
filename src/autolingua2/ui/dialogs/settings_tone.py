@@ -30,6 +30,7 @@ class TonePageController:
         self.store = ToneStore()
         self.tones: list[Tone] = []
         self.dirty = False
+        self.saved_changes = False
         self.load_error = ""
         self.creating = False
         self.tree = require_child(page, QTreeWidget, "treeToneBranches")
@@ -353,6 +354,7 @@ class TonePageController:
         return not self.dirty or self._validate_draft()
 
     def save(self) -> bool:
+        self.saved_changes = False
         if not self.validate():
             return False
         if not self.dirty:
@@ -363,4 +365,5 @@ class TonePageController:
             self.error.setText(str(exc))
             return False
         self.dirty = False
+        self.saved_changes = True
         return True

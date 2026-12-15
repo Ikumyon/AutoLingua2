@@ -826,12 +826,18 @@ QFrame#frameSegmentMode QToolButton:checked {
                </spacer>
               </item>
               <item>
-               <widget class="QPushButton" name="buttonTranslateAll">
+               <widget class="QToolButton" name="buttonTranslateAll">
                 <property name="styleSheet">
                  <string notr="true">font-weight: bold; padding: 4px 14px;</string>
                 </property>
                 <property name="text">
                  <string>全翻訳</string>
+                </property>
+                <property name="popupMode">
+                 <enum>QToolButton::MenuButtonPopup</enum>
+                </property>
+                <property name="toolButtonStyle">
+                 <enum>Qt::ToolButtonTextBesideIcon</enum>
                 </property>
                </widget>
               </item>
@@ -1619,6 +1625,8 @@ QTableCornerButton::section {
     <addaction name="separator"/>
     <addaction name="actionTranslateSelected"/>
     <addaction name="actionTranslateUntranslated"/>
+    <addaction name="separator"/>
+    <addaction name="actionBatchJobs"/>
    </widget>
    <widget class="QMenu" name="menuView">
     <property name="title">
@@ -2347,6 +2355,11 @@ QPushButton#buttonChatModel::menu-indicator {
   <action name="actionTranslateUntranslated">
    <property name="text">
     <string>未翻訳のみ翻訳</string>
+   </property>
+  </action>
+  <action name="actionBatchJobs">
+   <property name="text">
+    <string>バッチジョブの管理…</string>
    </property>
   </action>
   <action name="actionDashboardMode">

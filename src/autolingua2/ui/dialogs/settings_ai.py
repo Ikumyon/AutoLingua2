@@ -164,10 +164,12 @@ class AiSettingsPageController(QObject):
 
     def save(self) -> None:
         settings = self.settings()
+        self.changed = settings != self._saved_settings
         for panel in self._plugin_panels.values():
             panel.save_settings()
-        save_ai_settings(settings)
-        self._saved_settings = deepcopy(settings)
+        if self.changed:
+            save_ai_settings(settings)
+            self._saved_settings = deepcopy(settings)
 
     def cancel(self) -> None:
         self._stop_connection_test()

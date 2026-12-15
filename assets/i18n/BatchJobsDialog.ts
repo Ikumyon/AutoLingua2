@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TS version="2.1" language="ja" sourcelanguage="ja">
+  <context>
+    <name>BatchJobsDialog</name>
+    <message>
+      <source>ジョブをキャンセル</source>
+      <translation>ジョブをキャンセル</translation>
+    </message>
+    <message>
+      <source>バッチ結果反映</source>
+      <translation>バッチ結果反映</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳ジョブの管理</source>
+      <translation>バッチ翻訳ジョブの管理</translation>
+    </message>
+    <message>
+      <source>モデル</source>
+      <translation>モデル</translation>
+    </message>
+    <message>
+      <source>ワークスペースまたはAI設定が利用できません。</source>
+      <translation>ワークスペースまたはAI設定が利用できません。</translation>
+    </message>
+    <message>
+      <source>件数</source>
+      <translation>件数</translation>
+    </message>
+    <message>
+      <source>作成日時</source>
+      <translation>作成日時</translation>
+    </message>
+    <message>
+      <source>完了済みを削除</source>
+      <translation>完了済みを削除</translation>
+    </message>
+    <message>
+      <source>段階</source>
+      <translation>段階</translation>
+    </message>
+    <message>
+      <source>状態</source>
+      <translation>状態</translation>
+    </message>
+    <message>
+      <source>状態を更新</source>
+      <translation>状態を更新</translation>
+    </message>
+    <message>
+      <source>結果を反映</source>
+      <translation>結果を反映</translation>
+    </message>
+    <message>
+      <source>詳細</source>
+      <translation>詳細</translation>
+    </message>
+    <message>
+      <source>送信済みの Batch API ジョブの状態確認と結果反映を行います。</source>
+      <translation>送信済みの Batch API ジョブの状態確認と結果反映を行います。</translation>
+    </message>
+    <message>
+      <source>閉じる</source>
+      <translation>閉じる</translation>
+    </message>
+  </context>
+</TS>
