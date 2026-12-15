@@ -352,10 +352,17 @@ class TranslationTableController(QObject):
     def _on_table_status_delegate_changed(self, unit: TranslationUnit, data: object) -> None:
         if self.host.translation_controller._workspace_for_unit(unit) is None:
             return
-        if not isinstance(data, UnitState):
+        if isinstance(data, UnitState):
+            desired = data
+        elif isinstance(data, str):
+            try:
+                desired = UnitState(data)
+            except ValueError:
+                return
+        else:
             return
         self.host.translation_controller.confirm_manual_translation(
-            unit, target_text=unit.target_text, state=data, deferred=True,
+            unit, target_text=unit.target_text, state=desired, deferred=True,
         )
 
     def _on_table_action_delegate_clicked(self, row: int) -> None:

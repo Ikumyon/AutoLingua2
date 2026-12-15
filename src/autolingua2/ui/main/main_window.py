@@ -690,6 +690,7 @@ class MainWindowController(QObject):
         self.action_translate_untranslated = require_child(self.window, QAction, "actionTranslateUntranslated")
         self.action_pause_translation = require_child(self.window, QAction, "actionPauseTranslation")
         self.action_stop_translation = require_child(self.window, QAction, "actionStopTranslation")
+        self.action_review_only = require_child(self.window, QAction, "actionReviewOnly")
         self.action_batch_jobs = require_child(self.window, QAction, "actionBatchJobs")
         self.action_settings = require_child(self.window, QAction, "actionSettings")
         self.action_initial_setup = require_child(self.window, QAction, "actionInitialSetup")
@@ -976,6 +977,7 @@ class MainWindowController(QObject):
         self.action_translate_selected.triggered.connect(self.translation_controller._start_batch_translation_selected)
         self.action_translate_untranslated.triggered.connect(self.translation_controller._start_batch_translation_untranslated)
         self.action_stop_translation.triggered.connect(self.translation_controller._stop_batch_translation)
+        self.action_review_only.triggered.connect(self.translation_controller._start_review_only)
         self.action_batch_jobs.triggered.connect(self.translation_controller._open_batch_jobs_dialog)
         self.combo_target_slot.currentIndexChanged.connect(self._on_target_slot_changed)
         self.combo_target_language.currentIndexChanged.connect(self._on_workspace_selected)
@@ -2356,7 +2358,14 @@ class MainWindowController(QObject):
 
     def _init_inherited_state_choices(self) -> None:
         current_state = self.combo_inherit_state.currentData()
-        target_state = current_state if isinstance(current_state, UnitState) else UnitState.HUMAN_REVIEWED
+        try:
+            target_state = (
+                current_state if isinstance(current_state, UnitState)
+                else UnitState(current_state) if isinstance(current_state, str)
+                else UnitState.HUMAN_REVIEWED
+            )
+        except ValueError:
+            target_state = UnitState.HUMAN_REVIEWED
         with QSignalBlocker(self.combo_inherit_state):
             self.combo_inherit_state.clear()
             for spec in UNIT_STATUS_SPECS:
@@ -2394,7 +2403,14 @@ class MainWindowController(QObject):
         )
 
         state_data = self.combo_inherit_state.currentData()
-        inherited_state = state_data if isinstance(state_data, UnitState) else UnitState.HUMAN_REVIEWED
+        try:
+            inherited_state = (
+                state_data if isinstance(state_data, UnitState)
+                else UnitState(state_data) if isinstance(state_data, str)
+                else UnitState.HUMAN_REVIEWED
+            )
+        except ValueError:
+            inherited_state = UnitState.HUMAN_REVIEWED
 
         worker = ImportWorker(
             adapter,

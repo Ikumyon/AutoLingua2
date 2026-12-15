@@ -231,15 +231,18 @@ class WorkspaceService:
         return True
 
     def confirm_translation(self, workspace: Workspace, unit_id: str,
-                            target_text: str, state: UnitState, tone: ToneItem) -> None:
+                            target_text: str, state: UnitState, tone: ToneItem | None) -> None:
         if self.workspaces.get(workspace.language_code) is not workspace:
             raise ValueError("確定先の翻訳ワークスペースが見つかりません。")
-        if not tone.id or not tone.name.strip() or not tone.prompt.strip():
+        if tone is None:
+            if target_text.strip():
+                raise ValueError("口調を指定してください。")
+        elif not tone.id or not tone.name.strip() or not tone.prompt.strip():
             raise ValueError("口調を指定してください。")
         record = workspace.records[unit_id]
         record.target_text = target_text
         record.state = state
-        record.tone = replace(tone)
+        record.tone = replace(tone) if tone is not None else None
         record.pending_confirmation = None
         record.generation += 1
         if state in {UnitState.HUMAN_REVIEWED, UnitState.AI_REVIEWED}:

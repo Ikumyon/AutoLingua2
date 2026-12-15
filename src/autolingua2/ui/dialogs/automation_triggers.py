@@ -95,7 +95,8 @@ class AutomationTriggers(QObject):
         self.automation.execution_finished.connect(self._finished)
         host.translation_controller.service.batch_finished.connect(lambda *_: self.emit_event("translation_completed"))
         app = QApplication.instance()
-        app.aboutToQuit.connect(self.shutdown)
+        if app is not None:
+            app.aboutToQuit.connect(self.shutdown)
 
     def _bind_ui(self) -> None:
         dialog = self.automation.dialog
@@ -392,7 +393,8 @@ class AutomationTriggers(QObject):
         except (OSError, ValueError, RuntimeError, RecursionError) as exc:
             self.automation.external_execution = False
             self.automation._file_changed()
-            message = f"{self.current.definition.name}: {path}\n{exc}"
+            name = self.current.definition.name if self.current is not None else ""
+            message = f"{name}: {path}\n{exc}"
             self._log(message)
             self.active_paths.clear()
             self.executing = False
@@ -402,7 +404,8 @@ class AutomationTriggers(QObject):
     def _finished(self, message: str, error: bool) -> None:
         if not self.executing:
             return
-        self._log(f"{self.current.definition.name}: {message}")
+        name = self.current.definition.name if self.current is not None else ""
+        self._log(f"{name}: {message}")
         self.automation._file_changed()
         if error or message != "完了しました。":
             self.active_paths.clear()

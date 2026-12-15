@@ -59,7 +59,8 @@ def guide_target(widget: QWidget | None) -> tuple[str, str]:
             if stack is not None and stack.currentIndex() == 0:
                 return "first-translation", ""
             view = current.findChild(QStackedWidget, "stackTranslationView")
-            return ("projects", "dashboard") if view is not None and view.currentWidget().objectName() == "pageDashboard" else ("translation", "")
+            current_view = view.currentWidget() if view is not None else None
+            return ("projects", "dashboard") if current_view is not None and current_view.objectName() == "pageDashboard" else ("translation", "")
         if form == "dialogs/settings/SettingsDialog.ui":
             stack = current.findChild(QStackedWidget, "stackSettings")
             selected = stack.currentWidget() if stack is not None else None
@@ -98,8 +99,9 @@ class _GuideKeys(QObject):
             if event.type() == QEvent.Type.KeyPress:
                 if not event.isAutoRepeat():
                     app = QApplication.instance()
-                    target = app.activeModalWidget() or app.focusWidget() or app.activeWindow()
-                    open_guide(target)
+                    if isinstance(app, QApplication):
+                        target = app.activeModalWidget() or app.focusWidget() or app.activeWindow()
+                        open_guide(target)
                 return True
         return super().eventFilter(watched, event)
 

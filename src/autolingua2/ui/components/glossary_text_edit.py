@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import cast
 
 from PySide6.QtCore import QEvent, QPoint, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QContextMenuEvent, QMouseEvent, QPainter, QPaintEvent, QPen
@@ -104,8 +105,8 @@ class GlossaryTextEdit(QPlainTextEdit):
                             seg_end = min(rel_end, line_end)
                             if seg_start >= seg_end:
                                 continue
-                            x1 = line.cursorToX(seg_start)[0] + content_offset.x()
-                            x2 = line.cursorToX(seg_end)[0] + content_offset.x()
+                            x1 = cast(tuple[float, int], line.cursorToX(seg_start))[0] + content_offset.x()
+                            x2 = cast(tuple[float, int], line.cursorToX(seg_end))[0] + content_offset.x()
                             if x2 <= x1:
                                 continue
                             line_bottom = int(block_top + line.y() + line.height()) - 1

@@ -23,7 +23,9 @@ class ParadoxExportWidget(QWidget):
                    in {"zh", "ja", "ko"} for project in eu4_projects):
                 encoding.setCurrentIndex(1)
             self.eu4_encoding = encoding
-        self.setLayout(panel.layout())
+        panel_layout = panel.layout()
+        if panel_layout is not None:
+            self.setLayout(panel_layout)
         panel.deleteLater()
 
 

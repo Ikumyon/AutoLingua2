@@ -32,7 +32,9 @@ class ThumbnailExportDialog(ExportDestinationDialog):
         layout.addWidget(panel)
         self.formats = require_child(panel, QComboBox, "comboImageFormat")
         old_formats = require_child(self.dialog, QComboBox, "comboFileFormat")
-        panel.layout().removeWidget(self.formats)
+        panel_layout = panel.layout()
+        if panel_layout is not None:
+            panel_layout.removeWidget(self.formats)
         output_layout = require_child(self.dialog, QFormLayout, "layoutFileOutput")
         output_layout.replaceWidget(old_formats, self.formats)
         old_formats.hide()

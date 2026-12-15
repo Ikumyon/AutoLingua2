@@ -337,21 +337,23 @@ class MainWindowTranslationController(QObject):
         if record.target_text != target_text:
             return False
         desired = state if state is not None else UnitState.HUMAN_TRANSLATED if target_text.strip() else UnitState.UNTRANSLATED
-        tones = [tone for tone in host.tone_choices if isinstance(tone, ToneItem)]
-        if not tones:
-            QMessageBox.warning(host.window, tr("MainWindow", "口調"),
-                                tr("MainWindow", "個別口調を登録してから確定してください。"))
-            return False
-        before = (record.target_text, record.state, record.tone, record.pending_confirmation)
-        dialog = TranslationToneDialog(unit.source_text, target_text, tones, host.window)
-        accepted = dialog.exec() == QDialog.DialogCode.Accepted
-        tone = dialog.selected_tone()
-        dialog.deleteLater()
-        if not accepted or tone is None:
-            return False
-        if (self._workspace_for_unit(unit) is not workspace
-                or (record.target_text, record.state, record.tone, record.pending_confirmation) != before):
-            return False
+        tone: ToneItem | None = None
+        if target_text.strip():
+            tones = [t for t in host.tone_choices if isinstance(t, ToneItem)]
+            if not tones:
+                QMessageBox.warning(host.window, tr("MainWindow", "口調"),
+                                    tr("MainWindow", "個別口調を登録してから確定してください。"))
+                return False
+            before = (record.target_text, record.state, record.tone, record.pending_confirmation)
+            dialog = TranslationToneDialog(unit.source_text, target_text, tones, host.window)
+            accepted = dialog.exec() == QDialog.DialogCode.Accepted
+            tone = dialog.selected_tone()
+            dialog.deleteLater()
+            if not accepted or tone is None:
+                return False
+            if (self._workspace_for_unit(unit) is not workspace
+                    or (record.target_text, record.state, record.tone, record.pending_confirmation) != before):
+                return False
         pending = record.pending_confirmation
         if pending is not None:
             self._confirmed_values[(workspace.language_code, unit.id)] = (
@@ -720,12 +722,15 @@ class MainWindowTranslationController(QObject):
         self._act_batch_untranslated = menu.addAction(tr("MainWindow", "バッチ翻訳：未翻訳 / 選択項目"))
         self._act_batch_all = menu.addAction(tr("MainWindow", "バッチ翻訳：絞り込み結果をすべて…"))
         menu.addSeparator()
+        self._act_review_only = menu.addAction(tr("MainWindow", "絞り込み結果をAI校閲"))
+        menu.addSeparator()
         self._act_batch_jobs = menu.addAction(tr("MainWindow", "バッチジョブの管理・回収…"))
 
         self._act_normal_untranslated.triggered.connect(self._start_batch_translation_all)
         self._act_normal_all.triggered.connect(lambda: self._translate_all_filtered(use_batch=False))
         self._act_batch_untranslated.triggered.connect(self._start_api_batch_default)
         self._act_batch_all.triggered.connect(lambda: self._translate_all_filtered(use_batch=True))
+        self._act_review_only.triggered.connect(self._start_review_only)
         self._act_batch_jobs.triggered.connect(self._open_batch_jobs_dialog)
         menu.aboutToShow.connect(self._refresh_translate_menu)
         self.host.button_translate_all.setMenu(menu)
@@ -764,6 +769,18 @@ class MainWindowTranslationController(QObject):
         )
         self._act_batch_all.setEnabled(is_ws and batch_ok and all_cnt > 0)
         self._act_batch_all.setToolTip(reason)
+
+        review_units = self._review_only_units()
+        review_ok = self._review_only_options(warn=False) is not None
+        review_label = (
+            tr("MainWindow", "選択項目をAI校閲 ({count}件)").format(count=len(review_units))
+            if selected_rows else tr("MainWindow", "絞り込み結果をAI校閲 ({count}件)").format(count=len(review_units))
+        )
+        self._act_review_only.setText(review_label)
+        self._act_review_only.setEnabled(is_ws and not busy and review_ok and bool(review_units))
+        self._act_review_only.setToolTip(
+            "" if review_ok else tr("MainWindow", "校閲モデルとAPIキーを設定してください。")
+        )
 
         proj_key = self.host.project.memory_id or str(self.host.project_path or "")
         self.batch_service.set_project_key(proj_key)
@@ -882,3 +899,84 @@ class MainWindowTranslationController(QObject):
 
     def _on_batch_job_failed(self, _job_id: str, error: str) -> None:
         QMessageBox.warning(self.host.window, tr("MainWindow", "バッチ翻訳エラー"), error)
+
+    def _review_only_units(self) -> list[TranslationUnit]:
+        selected_rows = self._selected_table_rows()
+        pool = (
+            [self.host.filtered_units[r] for r in selected_rows if 0 <= r < len(self.host.filtered_units)]
+            if selected_rows else self.host.filtered_units
+        )
+        return [
+            u for u in pool
+            if not u.hidden and not u.locked and not is_pending_translation(u) and not is_translating(u)
+            and u.source_text.strip() and u.target_text.strip()
+        ]
+
+    def _review_only_options(self, *, warn: bool = False) -> TranslationOptions | None:
+        host = self.host
+        selection = host.ai_settings.review_model
+        if selection is None:
+            if warn:
+                QMessageBox.warning(host.window, tr("MainWindow", "AI校閲"),
+                                    tr("MainWindow", "校閲モデルが未設定です。"))
+            return None
+        provider = host.plugins.providers.get(selection.provider_id)
+        if provider is None or not any(
+            item.enabled and item.model == selection.model_id
+            for item in host.ai_settings.models.get(selection.provider_id, [])
+        ):
+            if warn:
+                QMessageBox.warning(host.window, tr("MainWindow", "AI校閲"),
+                                    tr("MainWindow", "校閲モデルが利用できません。"))
+            return None
+        api_key = host.ai_settings.api_keys.get(selection.provider_id, "")
+        if not api_key:
+            if warn:
+                QMessageBox.warning(host.window, tr("MainWindow", "AI校閲"),
+                                    tr("MainWindow", "校閲モデルのAPIキーが未設定です。"))
+            return None
+        review_model = TranslationModel(provider, api_key, selection.model_id, selection.thinking)
+        try:
+            context = self._text_context()
+        except ValueError as exc:
+            if warn:
+                QMessageBox.warning(host.window, tr("MainWindow", "AI校閲"), str(exc))
+            return None
+        source = host.project.source_language
+        target = host.project.target_language
+        return TranslationOptions(
+            review_model, review_model, source, target, context,
+            workspace_language_name(host.workspace_service, source)
+            if source in host.workspace_service.languages else "",
+            workspace_language_name(host.workspace_service, target),
+            tone=next((tone for tone in host.tone_choices if tone.id == host.selected_tone_id), None),
+            tone_items=tuple(tone for tone in host.tone_choices if isinstance(tone, ToneItem)),
+            low_model_range=host.ai_settings.low_model_range,
+            concurrency=host.ai_settings.concurrency,
+            review_model=review_model,
+        )
+
+    def _start_review_only(self) -> None:
+        workspace = self.host.active_workspace
+        if workspace is None:
+            return
+        options = self._review_only_options(warn=True)
+        if options is None:
+            return
+        targets = self._review_only_units()
+        if not targets:
+            QMessageBox.information(self.host.window, tr("MainWindow", "AI校閲"),
+                                    tr("MainWindow", "校閲対象の訳文がありません。"))
+            return
+        items: list[tuple[TranslationUnit, ToneItem | None, str]] = []
+        for unit in targets:
+            tone = (
+                self.service.resolved_tone(unit, options.tone, options.tone_items)
+                if options.tone is not None else workspace.records[unit.id].tone
+            )
+            bare = options.text_context.tags.analyze(unit.target_text)[0]
+            items.append((unit, tone, bare))
+        self.service.enqueue_reviews(workspace, items, options)
+        self.host.window.statusBar().showMessage(
+            tr("MainWindow", "{count}件のAI校閲を開始しました。").format(count=len(items)), 5000
+        )

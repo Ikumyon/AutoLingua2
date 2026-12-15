@@ -15,7 +15,9 @@ class BmFontExportWidget(QWidget):
         super().__init__(parent)
         panel = load_ui("dialogs/BmFontExportSettings.ui", self)
         self.combo_target = require_child(panel, QComboBox, "comboTarget")
-        self.setLayout(panel.layout())
+        panel_layout = panel.layout()
+        if panel_layout is not None:
+            self.setLayout(panel_layout)
         panel.deleteLater()
         self.combo_target.setItemData(0, "target")
         self.combo_target.setItemData(1, "source")
