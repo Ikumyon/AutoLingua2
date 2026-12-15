@@ -398,5 +398,91 @@ Ort: {path}</translation>
       <source>除外ルール</source>
       <translation>Ausschlussregeln</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Fra</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Lav</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Mellem</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Høj</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Forbindelsestesten lykkedes.
+
+Legitimationsoplysninger og alle målmodeller ({count}) er tilgængelige.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Kontogodkendelse mislykkedes]
+
+Log venligst ind på din konto igen.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ugyldig API-nøgle]
+
+Den indtastede API-nøgle blev afvist af udbyderen.
+Indtast venligst en gyldig API-nøgle.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detaljer: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Forbindelsestest fuldført.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Følgende modeller blev ikke fundet]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Andre fejl]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Tilgængelig: {success} / Fejl eller ugyldig: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Hold musen over hver modelrække for at se detaljerede fejlårsager.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>nogle modeller</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modellerne {models} var ikke tilgængelige.
+
+Deaktiver dem og gem?</translation>
+    </message>
   </context>
 </TS>

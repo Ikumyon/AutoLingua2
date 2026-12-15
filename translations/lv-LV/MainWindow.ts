@@ -1200,5 +1200,289 @@ Zemākais modelis: nav iestatīts</translation>
       <source>［条件付き］</source>
       <translation>[Nosacīts]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Notīrīt vēsturi</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Noņemt šo vēstures ierakstu</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Nesenie meklējumi</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Meklēšanas sintakse</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtrēt pēc šī termina</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Atbilstošie ieteikumi</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Sintakse</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Vēsture</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Konteksts</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtrēt pēc faila nosaukuma</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtrēt pēc atslēgas</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtrēt pēc avota teksta</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtrēt pēc tulkojuma</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtrēt pēc konteksta</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtrēt pēc statusa</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtrēt pēc regulārās izteiksmes</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Atbilst abiem</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Atbilst jebkuram</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Izslēgt nosacījumu</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Faila nosaukums</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Atslēga</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Pievienot glosārijam…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Ievietot tulkojumu</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopēt tulkojumu</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Rediģēt šo terminu…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glosārijs: nav</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Atlasiet terminu, lai skatītu detalizētu informāciju</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Atbilst avotam ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Visi ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianti: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Piezīme: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definēts: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (valodu neatbilstība)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nevar ielādēt glosāriju: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Domāšana:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glosārijs</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Pievienot</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Pārvaldīt…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Atbilst avotam (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Visi (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtrēt terminus…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Tulkojums</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Vārdšķira</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Glosārija panelis</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Aplauzt šūnu tekstu</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Izveidojiet projektu un sāciet tulkošanu</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Gatavs: varat izveidot projektu</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Automātiski</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Izslēgts</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Zems</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Vidējs</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Augsts</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Lūdzu, uzgaidiet, līdz ielāde būs pabeigta</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Pievienojiet avota failus vai mapes cilnē “Avots”</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Atlasiet avota valodu</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Pārmantot tulkojumus (nepieciešama iestatīšana)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Ir vienumi, kas nav saderīgi ar atlasīto formātu, vai konfigurācijas kļūdas</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Cilnē “Pārmantot tulkojumus” atlasiet mērķa valodu (ir pievienoti faili ar tulkojumiem)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Cilnē “Pārmantot tulkojumus” atlasiet mērķa valodu</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Nevar izveidot projektu:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Nevar tulkot ar MI, jo avota teksts ir tukšs.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Nevar tulkot ar MI, jo šis vienums ir bloķēts.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Nevar tulkot ar MI, jo šis vienums ir paslēpts.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Jau tiek tulkots.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Nevar tulkot ar MI, jo nav teksta tulkošanai.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Apturēt pašreizējo tulkošanu.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Tulkot tabulā atlasītos vienumus ({count}).</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Tulkot filtrētos ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Pakešveidā tulkot neiztulkotos vienumus ({count}), kas atbilst pašreizējiem meklēšanas un filtra kritērijiem.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Tulkot visu ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Pakešveidā tulkot visus neiztulkotos vienumus ({count}) pašreizējā darbvietā.</translation>
+    </message>
   </context>
 </TS>

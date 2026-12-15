@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Modelo avanzado</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Razonamiento</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Estrecho</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Estándar</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Amplio</translation>
+    </message>
   </context>
 </TS>

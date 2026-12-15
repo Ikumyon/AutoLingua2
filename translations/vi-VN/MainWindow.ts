@@ -1200,5 +1200,289 @@ Mô hình thấp: Chưa đặt</translation>
       <source>［条件付き］</source>
       <translation>[Có điều kiện]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Xóa lịch sử</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Xóa mục lịch sử này</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Tìm kiếm gần đây</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Cú pháp tìm kiếm</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Lọc theo từ này</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Gợi ý phù hợp</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Cú pháp</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Lịch sử</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Ngữ cảnh</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Lọc theo tên tệp</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Lọc theo khóa</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Lọc theo văn bản gốc</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Lọc theo bản dịch</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Lọc theo ngữ cảnh</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Lọc theo trạng thái</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Lọc theo biểu thức chính quy</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Khớp cả hai</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Khớp một trong hai</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Loại trừ điều kiện</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Tên tệp</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Khóa</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Thêm vào bảng thuật ngữ...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Chèn bản dịch</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Sao chép bản dịch</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Chỉnh sửa thuật ngữ này...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Bảng thuật ngữ: Không có</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Chọn một thuật ngữ để xem chi tiết</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Khớp với văn bản gốc ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Tất cả ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Biến thể: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Ghi chú: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Định nghĩa trong: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (không khớp ngôn ngữ)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Không thể tải bảng thuật ngữ: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Suy luận:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Bảng thuật ngữ</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Thêm</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Quản lý...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Khớp với văn bản gốc (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Tất cả (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Lọc thuật ngữ...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Bản dịch</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Từ loại</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Bảng thuật ngữ</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Ngắt dòng văn bản trong ô</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Tạo dự án và bắt đầu dịch</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Sẵn sàng: bạn có thể tạo dự án</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Tự động</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Tắt</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Thấp</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Trung bình</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Cao</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Vui lòng đợi quá trình tải hoàn tất</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Thêm tệp hoặc thư mục nguồn trong tab "Văn bản gốc"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Chọn ngôn ngữ gốc</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Kế thừa bản dịch (cần thiết lập)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Có mục không tương thích với định dạng đã chọn hoặc có lỗi cấu hình</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Chọn ngôn ngữ đích trong tab "Kế thừa bản dịch" (đã thêm tệp chứa bản dịch)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Chọn ngôn ngữ đích trong tab "Kế thừa bản dịch"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Không thể tạo dự án:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Không thể dịch bằng AI vì văn bản gốc trống.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Không thể dịch bằng AI vì mục này đã bị khóa.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Không thể dịch bằng AI vì mục này đang bị ẩn.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Đang dịch rồi.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Không thể dịch bằng AI vì không có văn bản để dịch.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Dừng quá trình dịch đang chạy.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Dịch các mục đã chọn ({count}) trong bảng.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Dịch kết quả đã lọc ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Dịch hàng loạt các mục chưa dịch ({count}) khớp với điều kiện tìm kiếm và lọc hiện tại.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Dịch tất cả ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Dịch hàng loạt tất cả các mục chưa dịch ({count}) trong không gian làm việc hiện tại.</translation>
+    </message>
   </context>
 </TS>

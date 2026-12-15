@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Fejlett modell</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Gondolkodás</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Szűk</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Normál</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Széles</translation>
+    </message>
   </context>
 </TS>

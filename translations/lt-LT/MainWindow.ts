@@ -1200,5 +1200,289 @@ Perrašyti ir išversti iš naujo?</translation>
       <source>［条件付き］</source>
       <translation>[Sąlyginis]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Išvalyti istoriją</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Pašalinti šį istorijos įrašą</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Naujausios paieškos</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Paieškos sintaksė</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtruoti pagal šį terminą</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Atitinkantys pasiūlymai</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Sintaksė</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Istorija</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Kontekstas</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtruoti pagal failo pavadinimą</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtruoti pagal raktą</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtruoti pagal šaltinio tekstą</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtruoti pagal vertimą</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtruoti pagal kontekstą</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtruoti pagal būseną</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtruoti pagal reguliarųjį reiškinį</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Atitinka abu</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Atitinka bet kurį</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Neįtraukti sąlygos</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Failo pavadinimas</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Raktas</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Pridėti į žodyną…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Įterpti vertimą</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopijuoti vertimą</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Redaguoti šį terminą…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Žodynas: nėra</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Pasirinkite terminą, kad pamatytumėte išsamią informaciją</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Atitinka šaltinį ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Visi ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Variantai: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Pastaba: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Apibrėžta: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (kalbų neatitikimas)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nepavyksta įkelti žodyno: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Mąstymas:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Žodynas</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Pridėti</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Tvarkyti…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Atitinka šaltinį (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Visi (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtruoti terminus…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Vertimas</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Kalbos dalis</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Žodyno skydelis</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Laužyti langelių tekstą</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Sukurkite projektą ir pradėkite versti</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Paruošta: galite sukurti projektą</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Automatinis</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Išjungta</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Žemas</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Vidutinis</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Aukštas</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Palaukite, kol baigsis įkėlimas</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Pridėkite šaltinio failus arba aplankus skirtuke „Šaltinis“</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Pasirinkite šaltinio kalbą</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Paveldėti vertimus (būtina konfigūruoti)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Yra elementų, nesuderinamų su pasirinktu formatu, arba konfigūracijos klaidų</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Skirtuke „Paveldėti vertimus“ pasirinkite tikslinę kalbą (pridėti failai su vertimais)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Skirtuke „Paveldėti vertimus“ pasirinkite tikslinę kalbą</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Nepavyksta sukurti projekto:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Negalima versti su DI, nes šaltinio tekstas tuščias.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Negalima versti su DI, nes šis elementas užrakintas.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Negalima versti su DI, nes šis elementas paslėptas.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Jau verčiama.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Negalima versti su DI, nes nėra teksto vertimui.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Sustabdyti vykstantį vertimą.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Versti lentelėje pasirinktus elementus ({count}).</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Versti išfiltruotus ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Paketu versti neišverstus elementus ({count}), atitinkančius dabartinius paieškos ir filtro kriterijus.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Versti viską ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Paketu versti visus neišverstus elementus ({count}) dabartinėje darbo srityje.</translation>
+    </message>
   </context>
 </TS>

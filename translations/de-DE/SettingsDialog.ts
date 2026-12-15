@@ -398,5 +398,91 @@ Ort: {path}</translation>
       <source>除外ルール</source>
       <translation>Ausschlussregeln</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Aus</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Niedrig</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Mittel</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Hoch</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Verbindungstest erfolgreich.
+
+Anmeldedaten und alle Zielmodelle ({count}) sind verfügbar.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Kontoauthentifizierung fehlgeschlagen]
+
+Bitte melden Sie sich erneut bei Ihrem Konto an.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ungültiger API-Schlüssel]
+
+Der eingegebene API-Schlüssel wurde vom Anbieter abgelehnt.
+Bitte geben Sie einen gültigen API-Schlüssel ein.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Details: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Verbindungstest abgeschlossen.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Die folgenden Modelle wurden nicht gefunden]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Sonstige Fehler]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Verfügbar: {success} / Fehler oder ungültig: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Fahren Sie mit der Maus über eine Modellzeile, um detaillierte Fehlergründe anzuzeigen.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>einige Modelle</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Die Modelle {models} waren nicht verfügbar.
+
+Möchten Sie sie deaktivieren und speichern?</translation>
+    </message>
   </context>
 </TS>

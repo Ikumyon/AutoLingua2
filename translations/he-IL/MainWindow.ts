@@ -1200,5 +1200,289 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <source>［条件付き］</source>
       <translation>[מותנה]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>נקה היסטוריה</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>הסר פריט היסטוריה זה</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>חיפושים אחרונים</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>תחביר חיפוש</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>סנן לפי מונח זה</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>הצעות תואמות</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>תחביר</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>היסטוריה</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>הקשר</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>סנן לפי שם קובץ</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>סנן לפי מפתח</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>סנן לפי טקסט מקור</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>סנן לפי תרגום</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>סנן לפי הקשר</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>סנן לפי סטטוס</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>סנן לפי ביטוי רגולרי</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>התאם לשניהם</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>התאם לאחד מהם</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>אל תכלול תנאי</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>שם קובץ</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>מפתח</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>הוסף למילון מונחים…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>הוסף תרגום</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>העתק תרגום</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>ערוך מונח זה…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>מילון מונחים: ללא</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>בחר מונח כדי להציג פרטים</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>תואם למקור ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>הכול ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>צורות נוספות: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>הערה: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>הוגדר ב: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (אי-התאמת שפה)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>לא ניתן לטעון את מילון המונחים: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>חשיבה:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>מילון מונחים</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ הוסף</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>נהל…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>תואם למקור (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>הכול (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>סנן מונחים…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>תרגום</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>חלק דיבר</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>חלונית מילון מונחים</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>גלישת טקסט בתא</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>צור את הפרויקט והתחל לתרגם</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>מוכן: ניתן ליצור את הפרויקט</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>אוטומטי</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>כבוי</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>נמוך</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>בינוני</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>גבוה</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>אנא המתן לסיום הטעינה</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>הוסף קובצי מקור או תיקיות בלשונית "מקור"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>בחר את שפת המקור</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>ירש תרגומים (נדרשת הגדרה)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>קיימים פריטים שאינם תואמים לפורמט שנבחר או שגיאות הגדרה</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>בחר את שפת היעד בלשונית "ירש תרגומים" (נוספו קבצים המכילים תרגומים)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>בחר את שפת היעד בלשונית "ירש תרגומים"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>לא ניתן ליצור פרויקט:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שטקסט המקור ריק.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה נעול.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה מוסתר.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>כבר בתהליך תרגום.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שאין טקסט לתרגום.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>עצור את התרגום הפעיל.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>תרגם את הפריטים שנבחרו ({count}) בטבלה.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>תרגם מסוננים ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>תרגם באצווה פריטים שלא תורגמו ({count}) התואמים לקריטריוני החיפוש והסינון הנוכחיים.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>תרגם הכול ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>תרגם באצווה את כל הפריטים שלא תורגמו ({count}) בסביבת העבודה הנוכחית.</translation>
+    </message>
   </context>
 </TS>

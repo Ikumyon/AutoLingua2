@@ -398,5 +398,91 @@ Location: {path}</translation>
       <source>除外ルール</source>
       <translation>Μετάφραση Exclusion rules</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Ανενεργό</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Χαμηλό</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Μεσαίο</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Υψηλό</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Η δοκιμή σύνδεσης πέτυχε.
+
+Τα διαπιστευτήρια και όλα τα μοντέλα προορισμού ({count}) είναι διαθέσιμα.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Αποτυχία ελέγχου ταυτότητας λογαριασμού]
+
+Συνδεθείτε ξανά στον λογαριασμό σας.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Μη έγκυρο κλειδί API]
+
+Το κλειδί API που εισαγάγατε απορρίφθηκε από τον πάροχο.
+Εισαγάγετε ένα έγκυρο κλειδί API.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Λεπτομέρειες: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Η δοκιμή σύνδεσης ολοκληρώθηκε.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Τα παρακάτω μοντέλα δεν βρέθηκαν]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Άλλα σφάλματα]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Διαθέσιμα: {success} / Σφάλματα ή μη έγκυρα: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Περάστε τον δείκτη πάνω από κάθε γραμμή μοντέλου για να δείτε λεπτομερείς λόγους σφάλματος.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>ορισμένα μοντέλα</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Τα μοντέλα {models} δεν ήταν διαθέσιμα.
+
+Θέλετε να τα απενεργοποιήσετε και να αποθηκεύσετε;</translation>
+    </message>
   </context>
 </TS>

@@ -153,20 +153,39 @@ class MainWindowTranslationController(QObject):
         if workspace is None:
             return
         options = self._options(warn=True)
-        if options is None or not unit.source_text.strip():
+        if options is None:
             return
-        if (unit.hidden or unit.locked or is_pending_translation(unit)
-                or self.service.is_translating(workspace, unit.id)
-                or options.text_context.tags.analyze(unit.source_text)[2]):
+        if not unit.source_text.strip():
+            host.window.statusBar().showMessage(tr("MainWindow", "原文が空のためAI翻訳できません。"), 4000)
+            return
+        if unit.locked:
+            host.window.statusBar().showMessage(tr("MainWindow", "ロックされているためAI翻訳できません。"), 4000)
+            return
+        if unit.hidden:
+            host.window.statusBar().showMessage(tr("MainWindow", "非表示のためAI翻訳できません。"), 4000)
+            return
+        if self.service.is_translating(workspace, unit.id):
+            host.window.statusBar().showMessage(tr("MainWindow", "すでに翻訳中です。"), 4000)
+            return
+        if options.text_context.tags.analyze(unit.source_text)[2]:
+            host.window.statusBar().showMessage(tr("MainWindow", "翻訳対象のテキストがないためAI翻訳できません。"), 4000)
             return
         instructions = ""
-        if unit.target_text.strip() or unit.state != UnitState.UNTRANSLATED:
+        needs_confirmation = (
+            bool(unit.target_text.strip())
+            or unit.state != UnitState.UNTRANSLATED
+            or is_pending_translation(unit)
+        )
+        if needs_confirmation:
             dialog = RetranslationDialog([unit.label], 0, host.window)
             if dialog.exec() != QDialog.DialogCode.Accepted:
                 return
             if host.active_workspace is not workspace or not host._workspace_is_alive(workspace):
                 return
             instructions = dialog.additional_instructions()
+            if is_pending_translation(unit):
+                self.cancel_deferred_confirmation(unit)
+                workspace.records[unit.id].pending_confirmation = None
         host.window.statusBar().showMessage(tr("MainWindow", "[{label}] を翻訳中...").format(label=unit.label), 3000)
         self.service.translate_single(workspace, unit, options, additional_instructions=instructions)
 

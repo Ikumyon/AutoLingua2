@@ -91,9 +91,11 @@ from autolingua2.services.ai.ai_chat import ChatFile, ChatReference
 from autolingua2.services.operations.application_operations import ApplicationOperations
 from autolingua2.services.integration.mcp_server import McpServer
 from autolingua2.services.integration.mcp_client import McpClient
-from autolingua2.services.settings.settings_store import load_mcp_settings, load_search_history, save_search_history
+from autolingua2.services.settings.settings_store import load_mcp_settings
 from autolingua2.ir.validation import array as json_array, text as json_text
 from autolingua2.ui.chat.ai_chat_dock import AiChatDockController
+from autolingua2.ui.components.glossary_text_edit import GlossaryTextEdit
+from autolingua2.ui.main.glossary_dock import GlossaryDockController
 from autolingua2.ui.components.chat_composer import ChatReferenceTable
 from autolingua2.ui.components.drop_zone import DropZone
 from autolingua2.services.settings.filter_rules import get_filter_config
@@ -117,6 +119,7 @@ from autolingua2.services.exporting.export import export_translation
 from autolingua2.ui.export.export_dialog import ExportDialog
 from autolingua2.services.projects.project_archive import ProjectArchive, load_project, project_snapshot, save_project
 from autolingua2.services.projects.recent_projects import load_recent_projects, remember_project
+from autolingua2.services.projects.search_history import load_search_history, save_search_history
 from autolingua2.services.translation.source_updates import (
     AppliedUpdate, SourceUpdate, apply_update, ensure_watcher, pending_target, prepare_update,
     notification_target, notifications_available, set_project_notification, import_notification_target,
@@ -357,6 +360,8 @@ class MainWindowController(QObject):
         require_child(self.window, ChatReferenceTable, "tableTranslations").reference_supplier = self.chat_dock.selected_attachment
         self.chat_dock.voice_button.setIcon(self.icon_manager.get_icon("microphone"))
         self.window.tabifyDockWidget(self.dock_ai_settings, self.chat_dock.dock)
+        self.glossary_dock = GlossaryDockController(self)
+        self.window.tabifyDockWidget(self.chat_dock.dock, self.glossary_dock.dock)
         self.plugins.on_display_changed(self._on_plugin_display_changed)
         self._configure_text_presentation()
         self._connect_actions()
@@ -473,7 +478,7 @@ class MainWindowController(QObject):
                         if selection_model is not None and selection_model.isRowSelected(row, QModelIndex()):
                             visible_cols = self.table_controller.visible_columns()
                             col_id = visible_cols[index.column()].id if 0 <= index.column() < len(visible_cols) else ""
-                            if col_id not in {"status", "actions"}:
+                            if col_id not in {"status", "actions", "target_text"}:
                                 table.clearSelection()
                                 table.setCurrentItem(None)
                                 return True
@@ -555,6 +560,12 @@ class MainWindowController(QObject):
             on_history_changed=self._save_search_history,
         )
         self.search_completion.set_history(load_search_history())
+        self._search_debounce_timer = QTimer(self.window)
+        self._search_debounce_timer.setSingleShot(True)
+        self._search_debounce_timer.setInterval(180)
+        self._search_debounce_timer.timeout.connect(self.apply_filters)
+        self._table_dirty = False
+        self._focus_dirty = False
         self.status_filter = require_child(self.window, QComboBox, "comboStatusFilter")
         self._refresh_status_filter_choices(selected_key=UnitState.UNTRANSLATED.value)
         self.stack = require_child(self.window, QStackedWidget, "stackTranslationView")
@@ -670,7 +681,7 @@ class MainWindowController(QObject):
 
         self.edit_key = require_child(self.window, QLineEdit, "editKey")
         self.edit_file = require_child(self.window, QLineEdit, "editFile")
-        self.edit_source = require_child(self.window, QPlainTextEdit, "editSource")
+        self.edit_source = require_child(self.window, GlossaryTextEdit, "editSource")
         self.edit_translation = require_child(self.window, QPlainTextEdit, "editTranslation")
         self.label_position = require_child(self.window, QLabel, "labelPosition")
         self.action_exit = require_child(self.window, QAction, "actionExit")
@@ -772,6 +783,7 @@ class MainWindowController(QObject):
         self.action_delegate = ActionButtonDelegate(self.icon_manager.get_icon, self.table)
         self.action_delegate.action_clicked.connect(self.table_controller._on_table_action_delegate_clicked)
         self.action_delegate.action_all_models_clicked.connect(self._on_table_action_all_models_clicked)
+        self.source_text_delegate = MultiLineTextDelegate(self.table, wrap_text=self.wrap_table_text)
         self.target_text_delegate = MultiLineTextDelegate(self.table, wrap_text=self.wrap_table_text)
         self.target_text_delegate.text_edited.connect(self.table_controller._on_table_target_text_edited)
         self.target_text_delegate.editing_started.connect(self.table_controller._on_table_target_editing_started)
@@ -984,7 +996,8 @@ class MainWindowController(QObject):
         self.focus_controller._setup_save_button_menu()
         self.button_save_split.clicked.connect(self.focus_controller.save_and_next)
 
-        self.search.textChanged.connect(self.apply_filters)
+        self.search.textChanged.connect(self._schedule_search_filter)
+        self.search.returnPressed.connect(self._flush_search_filter)
         for button in (self.search_case, self.search_word, self.search_regex):
             button.toggled.connect(self.apply_filters)
         self.button_replace.clicked.connect(lambda: self._replace_matches(all_matches=False))
@@ -1560,11 +1573,17 @@ class MainWindowController(QObject):
     def _refresh_glossary_choices(self) -> None:
         self.glossary_choices = []
         try:
-            if self.project.adapter_id and self.project.game_id:
-                self.glossary_choices = self.glossary_store.list_glossaries(
-                    self.project.adapter_id, self.project.game_id)
+            self.glossary_choices = self.glossary_store.list_all_glossaries()
+            current_key = (self.project.adapter_id, self.project.game_id)
+            ordered = sorted(
+                self.glossary_choices,
+                key=lambda item: (
+                    0 if (item.adapter_id, item.game_id) == current_key else 1,
+                    " → ".join(g.name for g in glossary_chain(self.glossary_choices, item.id)),
+                ),
+            )
             labels = [(item.id, " → ".join(g.name for g in glossary_chain(self.glossary_choices, item.id)))
-                      for item in self.glossary_choices]
+                      for item in ordered]
         except STORAGE_ERRORS as exc:
             QMessageBox.warning(self.window, tr("MainWindow", "用語集を読み込めません"), str(exc))
             labels = []
@@ -1576,7 +1595,7 @@ class MainWindowController(QObject):
                 self.combo_glossary.addItem(label, glossary_id)
             selected = self.combo_glossary.findData(self.selected_glossary_id)
             self.combo_glossary.setCurrentIndex(max(0, selected))
-        self.combo_glossary.setEnabled(bool(self.project.adapter_id and self.project.game_id))
+        self.combo_glossary.setEnabled(True)
         self._on_glossary_changed()
 
     def _on_glossary_changed(self, _index: int = 0) -> None:
@@ -1586,6 +1605,8 @@ class MainWindowController(QObject):
                 self.active_workspace.generation += 1
             self.active_workspace.glossary_id = self.selected_glossary_id
         self.label_glossary_chain.setText(self.combo_glossary.currentText())
+        if hasattr(self, "glossary_dock"):
+            self.glossary_dock.refresh_glossary_terms()
 
     def _refresh_ai_choices(self) -> None:
         def describe(selection: ModelSelection | None) -> str:
@@ -2479,6 +2500,7 @@ class MainWindowController(QObject):
             self.splitter_focus.restoreState(QByteArray.fromHex(layout.splitter_focus.encode("ascii")))
         self.frame_files.setVisible(self.stack.currentWidget() is self.page_focus)
         self._ai_dock_workspace_visible = layout.ai_panel_visible
+        self.glossary_dock.workspace_visible = layout.glossary_panel_visible
         self._on_main_page_changed(self.stack_main.currentIndex())
 
     def _save_window_layout(self) -> None:
@@ -2492,6 +2514,7 @@ class MainWindowController(QObject):
             splitter_main=sp_main,
             splitter_focus=sp_focus,
             ai_panel_visible=self._ai_dock_workspace_visible,
+            glossary_panel_visible=self.glossary_dock.workspace_visible,
             dock_tab_position=self._dock_tab_position,
             dock_tab_vertical_text=self._dock_tab_vertical_text,
         ))
@@ -2584,6 +2607,7 @@ class MainWindowController(QObject):
         else:
             self.overview_controller.leave()
         self.chat_dock.set_workspace_page(index != 0)
+        self.glossary_dock.set_workspace_page(index != 0)
         if index == 0:
             self.dock_ai_settings.setVisible(False)
             self.action_toggle_ai_panel.setEnabled(False)
@@ -2773,6 +2797,7 @@ class MainWindowController(QObject):
         self.apply_filters()
 
     def _replace_matches(self, *, all_matches: bool) -> None:
+        self._flush_search_filter()
         workspace = self.active_workspace
         if workspace is None or self._search_error or not self._text_search.can_replace:
             return
@@ -2815,7 +2840,16 @@ class MainWindowController(QObject):
         self.button_replace.setEnabled(enabled)
         self.button_replace_all.setEnabled(enabled)
 
+    def _schedule_search_filter(self, _text: str = "") -> None:
+        self._search_debounce_timer.start()
+
+    def _flush_search_filter(self) -> None:
+        if self._search_debounce_timer.isActive():
+            self._search_debounce_timer.stop()
+            self.apply_filters()
+
     def apply_filters(self) -> None:
+        self._search_debounce_timer.stop()
         self._search_error = ""
         try:
             self._text_search = TextSearch(
@@ -2852,9 +2886,19 @@ class MainWindowController(QObject):
             self.focus_controller.current_unit = self.filtered_units[0]
         elif not self.filtered_units:
             self.focus_controller.current_unit = None
-        self.table_controller.refresh_table()
-        self.focus_controller.refresh_focus_unit_list()
-        self.focus_controller.refresh_focus()
+        current_page = self.stack.currentWidget()
+        if current_page is self.page_list:
+            self.table_controller.refresh_table()
+            self._table_dirty = False
+            self._focus_dirty = True
+        elif current_page is self.page_focus:
+            self.focus_controller.refresh_focus_unit_list()
+            self.focus_controller.refresh_focus()
+            self._focus_dirty = False
+            self._table_dirty = True
+        else:
+            self._table_dirty = True
+            self._focus_dirty = True
         self._update_status_bar_counts()
         self.translation_controller._update_translation_button_state()
 
@@ -2867,6 +2911,10 @@ class MainWindowController(QObject):
                     highlighter.deleteLater()
         self.source_highlighter = None
         self.translation_highlighter = None
+        for delegate_attr in ("source_text_delegate", "target_text_delegate"):
+            delegate = getattr(self, delegate_attr, None)
+            if delegate is not None:
+                delegate.set_highlighter_builder(None)
 
     def _default_status_filter_label(self) -> str:
         has_visible = any(unit.id not in self.imported.excluded_unit_ids for unit in self.units)
@@ -2891,6 +2939,7 @@ class MainWindowController(QObject):
         self._dispose_highlighters()
         self._text_presentation = None
         plugin_presentation: GameTextPresentation | None = None
+        table_builder = None
         try:
             plugin_presentation = self.plugins.get_text_presentation(
                 self.project.adapter_id, self.project.game_id)
@@ -2910,9 +2959,19 @@ class MainWindowController(QObject):
                         self.source_highlighter = highlighter
                     else:
                         self.translation_highlighter = highlighter
+                game_id = self.project.game_id
+                def build_plugin_highlighter(doc: QTextDocument) -> QSyntaxHighlighter | None:
+                    return factory(
+                        game_id,
+                        doc,
+                        lambda: self.highlight_translation_tags,
+                        lambda: self.apply_color_tags,
+                    )
+                table_builder = build_plugin_highlighter
         except Exception as exc:
             self._dispose_highlighters()
             plugin_presentation = None
+            table_builder = None
             self.plugins.report_error(self.project.adapter_id, exc)
 
         presentation = plugin_presentation if plugin_presentation is not None else default_text_presentation()
@@ -2934,6 +2993,18 @@ class MainWindowController(QObject):
                         self.source_highlighter = highlighter
                     else:
                         self.translation_highlighter = highlighter
+            def build_generic_highlighter(doc: QTextDocument) -> QSyntaxHighlighter:
+                return GenericTagHighlighter(
+                    doc,
+                    lambda: self.highlight_translation_tags,
+                    lambda: self.apply_color_tags,
+                )
+            table_builder = build_generic_highlighter
+
+        self.source_text_delegate.set_highlighter_builder(table_builder)
+        self.target_text_delegate.set_highlighter_builder(table_builder)
+        if self.table.viewport() is not None:
+            self.table.viewport().update()
 
         has_highlighter = self.source_highlighter is not None and self.translation_highlighter is not None
         self.action_render_newlines.setEnabled(presentation.newline_codec is not None)
@@ -3113,7 +3184,7 @@ class MainWindowController(QObject):
     def show_list_mode(self) -> None:
         was_focus = self.stack.currentWidget() is self.page_focus
         self._show_translation_mode(self.page_list, self.button_list_mode)
-        if was_focus:
+        if was_focus or self._table_dirty or self._search_debounce_timer.isActive():
             self.apply_filters()
 
     def _animate_segment_indicator(self, target_btn: QToolButton) -> None:
@@ -3164,6 +3235,10 @@ class MainWindowController(QObject):
             self.source_highlighter.rehighlight()
         if self.translation_highlighter is not None:
             self.translation_highlighter.rehighlight()
+        self.source_text_delegate.rehighlight()
+        self.target_text_delegate.rehighlight()
+        if self.table.viewport() is not None:
+            self.table.viewport().update()
 
     def _on_toggle_apply_color_tags(self, enabled: bool) -> None:
         self.apply_color_tags = enabled
@@ -3172,6 +3247,10 @@ class MainWindowController(QObject):
             self.source_highlighter.rehighlight()
         if self.translation_highlighter is not None:
             self.translation_highlighter.rehighlight()
+        self.source_text_delegate.rehighlight()
+        self.target_text_delegate.rehighlight()
+        if self.table.viewport() is not None:
+            self.table.viewport().update()
 
     def _on_toggle_wrap_table_text(self, enabled: bool) -> None:
         self.wrap_table_text = enabled
@@ -3188,7 +3267,7 @@ class MainWindowController(QObject):
             self.focus_controller.current_unit = self.filtered_units[0]
         self._show_translation_mode(self.page_focus, self.button_focus_mode)
         self.focus_controller._ensure_focus_sidebar_minimum_width()
-        if not was_focus:
+        if not was_focus or self._focus_dirty or self._search_debounce_timer.isActive():
             self.apply_filters()
         else:
             self.focus_controller.refresh_focus()

@@ -398,5 +398,91 @@ Vị trí: {path}</translation>
       <source>除外ルール</source>
       <translation>Quy tắc loại trừ</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Tắt</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Thấp</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Trung bình</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Cao</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Kiểm tra kết nối thành công.
+
+Thông tin xác thực và tất cả mô hình đích ({count}) đều khả dụng.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Xác thực tài khoản thất bại]
+
+Vui lòng đăng nhập lại vào tài khoản của bạn.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Khóa API không hợp lệ]
+
+Khóa API đã nhập không được nhà cung cấp xác thực.
+Vui lòng nhập khóa API hợp lệ.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Chi tiết: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Đã hoàn tất kiểm tra kết nối.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Không tìm thấy các mô hình sau]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Lỗi khác]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Khả dụng: {success} / Lỗi hoặc không hợp lệ: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Di chuột qua từng hàng mô hình để xem lý do lỗi chi tiết.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>một số mô hình</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Các mô hình {models} không khả dụng.
+
+Bạn có muốn tắt chúng và lưu không?</translation>
+    </message>
   </context>
 </TS>

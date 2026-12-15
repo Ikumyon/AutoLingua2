@@ -517,7 +517,7 @@ class ApplicationOperations(QObject):
 
     def _text_context(self, service: WorkspaceService, workspace: Workspace) -> TranslationTextContext:
         project, adapter = service.imported.project, self._adapter(service)
-        glossaries = self.glossaries.list_glossaries(project.adapter_id, project.game_id)
+        glossaries = self.glossaries.list_all_glossaries()
         terms = tuple(self.glossaries.effective_terms(glossaries, workspace.glossary_id,
                       project.source_language, workspace.language_code)) if workspace.glossary_id else ()
         sentences = adapter.translation_text_rules if isinstance(adapter, TranslationTextAdapter) else TranslationTextRules()
@@ -809,7 +809,7 @@ class ApplicationOperations(QObject):
 
     def _configuration_revision(self, service: WorkspaceService) -> str:
         project = service.imported.project
-        glossaries = self.glossaries.list_glossaries(project.adapter_id, project.game_id)
+        glossaries = self.glossaries.list_all_glossaries()
         return fingerprint([self.project_id, [asdict(item) for item in glossaries],
             [[asdict(term) for term in self.glossaries.list_terms(item.id)] for item in glossaries],
             [asdict(tone) for tone in self.tones.load()],
@@ -821,7 +821,7 @@ class ApplicationOperations(QObject):
     def _get_glossaries(self, arguments: dict[str, Any]) -> dict[str, Any]:
         service, workspace = self._workspace(arguments)
         project = service.imported.project
-        glossaries = self.glossaries.list_glossaries(project.adapter_id, project.game_id)
+        glossaries = self.glossaries.list_all_glossaries()
         glossary_id = arguments.get("glossary_id", workspace.glossary_id)
         return {"glossaries": [asdict(item) for item in glossaries], "selected": workspace.glossary_id,
                 "terms": [asdict(term) for term in self.glossaries.effective_terms(glossaries, glossary_id,
@@ -831,13 +831,13 @@ class ApplicationOperations(QObject):
     def _edit_glossary(self, arguments: dict[str, Any]) -> dict[str, Any]:
         service = self._service(arguments)
         project = service.imported.project
-        items = self.glossaries.list_glossaries(project.adapter_id, project.game_id)
+        items = self.glossaries.list_all_glossaries()
         action = arguments["action"]
         item = next((item for item in items if item.id == arguments.get("id")), None)
         if action != "create" and item is None:
             raise ValueError("対象用語集がありません。")
         if action == "create" and arguments.get("parent_id") not in {item.id for item in items}:
-            raise ValueError("このゲームの親用語集を指定してください。")
+            raise ValueError("親用語集を指定してください。")
         if action != "delete" and not text(arguments.get("name", "")).strip():
             raise ValueError("用語集名を指定してください。")
         if action == "delete" and item is not None:
@@ -878,9 +878,9 @@ class ApplicationOperations(QObject):
         service, workspace = self._workspace(arguments)
         project = service.imported.project
         glossary_id = arguments["glossary_id"]
-        glossaries = self.glossaries.list_glossaries(project.adapter_id, project.game_id)
+        glossaries = self.glossaries.list_all_glossaries()
         if glossary_id not in {item.id for item in glossaries}:
-            raise ValueError("このゲームの用語集を指定してください。")
+            raise ValueError("対象の用語集がありません。")
         old = next((term for term in self.glossaries.list_terms(glossary_id) if term.id == arguments.get("id")), None)
         if arguments.get("id") and old is None:
             raise ValueError("指定用語集に対象の用語がありません。")
@@ -958,7 +958,7 @@ class ApplicationOperations(QObject):
         project = service.imported.project
         before = (workspace.glossary_id, workspace.tone_id)
         after = (arguments.get("glossary_id", before[0]), arguments.get("tone_id", before[1]))
-        if after[0] and after[0] not in {item.id for item in self.glossaries.list_glossaries(project.adapter_id, project.game_id)}:
+        if after[0] and after[0] not in {item.id for item in self.glossaries.list_all_glossaries()}:
             raise ValueError("対象の用語集がありません。")
         if after[1] and after[1] not in {item.id for item in self.tones.load()}:
             raise ValueError("対象の口調がありません。")

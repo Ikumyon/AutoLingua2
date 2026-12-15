@@ -48,10 +48,9 @@ KEY_WINDOW_STATE = "window_state"
 KEY_SPLITTER_MAIN = "splitter_main"
 KEY_SPLITTER_FOCUS = "splitter_focus"
 KEY_AI_PANEL_VISIBLE = "ai_panel_visible"
+KEY_GLOSSARY_PANEL_VISIBLE = "glossary_panel_visible"
 KEY_DOCK_TAB_POSITION = "dock_tab_position"
 KEY_DOCK_TAB_VERTICAL_TEXT = "dock_tab_vertical_text"
-KEY_SEARCH_HISTORY = "search_history"
-MAX_SEARCH_HISTORY = 20
 DockTabPosition = Literal["top", "bottom", "left", "right"]
 SETTINGS_ENV_VAR = "AUTOLINGUA_SETTINGS_PATH"
 SETTINGS_FILE_NAME = "settings.json"
@@ -359,6 +358,7 @@ class WindowLayout:
     splitter_main: str = ""
     splitter_focus: str = ""
     ai_panel_visible: bool = True
+    glossary_panel_visible: bool = True
     dock_tab_position: DockTabPosition = "bottom"
     dock_tab_vertical_text: bool = True
 
@@ -382,6 +382,7 @@ def load_window_layout() -> WindowLayout:
         splitter_main=str(ui_settings.get(KEY_SPLITTER_MAIN) or ""),
         splitter_focus=str(ui_settings.get(KEY_SPLITTER_FOCUS) or ""),
         ai_panel_visible=bool(ui_settings.get(KEY_AI_PANEL_VISIBLE, True)),
+        glossary_panel_visible=bool(ui_settings.get(KEY_GLOSSARY_PANEL_VISIBLE, True)),
         dock_tab_position=tab_position,
         dock_tab_vertical_text=bool(ui_settings.get(KEY_DOCK_TAB_VERTICAL_TEXT, True)),
     )
@@ -397,6 +398,7 @@ def save_window_layout(layout: WindowLayout) -> None:
     ui_settings[KEY_SPLITTER_MAIN] = layout.splitter_main
     ui_settings[KEY_SPLITTER_FOCUS] = layout.splitter_focus
     ui_settings[KEY_AI_PANEL_VISIBLE] = layout.ai_panel_visible
+    ui_settings[KEY_GLOSSARY_PANEL_VISIBLE] = layout.glossary_panel_visible
     ui_settings[KEY_DOCK_TAB_POSITION] = layout.dock_tab_position
     ui_settings[KEY_DOCK_TAB_VERTICAL_TEXT] = layout.dock_tab_vertical_text
     settings[GROUP_UI] = ui_settings
@@ -635,34 +637,3 @@ def settings_path() -> Path:
         return Path(override)
 
     return DATA_DIR / SETTINGS_FILE_NAME
-
-
-def _normalize_search_history(items: list[str]) -> list[str]:
-    normalized: list[str] = []
-    seen: set[str] = set()
-    for item in items:
-        text_value = item.strip()
-        if not text_value or text_value in seen:
-            continue
-        seen.add(text_value)
-        normalized.append(text_value)
-        if len(normalized) >= MAX_SEARCH_HISTORY:
-            break
-    return normalized
-
-
-def load_search_history() -> list[str]:
-    ui_settings = _read_settings_file().get(GROUP_UI, {})
-    if not isinstance(ui_settings, dict):
-        return []
-    return _normalize_search_history(_string_list(ui_settings.get(KEY_SEARCH_HISTORY, [])))
-
-
-def save_search_history(history: list[str]) -> None:
-    settings = _read_settings_file()
-    ui_settings = settings.get(GROUP_UI, {})
-    if not isinstance(ui_settings, dict):
-        ui_settings = {}
-    ui_settings[KEY_SEARCH_HISTORY] = _normalize_search_history(history)
-    settings[GROUP_UI] = ui_settings
-    _write_settings_file(settings)

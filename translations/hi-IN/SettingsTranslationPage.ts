@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>उच्च मॉडल</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>विचार</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>संकीर्ण</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>मानक</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>विस्तृत</translation>
+    </message>
   </context>
 </TS>

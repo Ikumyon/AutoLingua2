@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>बहिष्करण नियम</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>बंद</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>कम</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>मध्यम</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>उच्च</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>कनेक्शन परीक्षण सफल रहा।
+
+क्रेडेंशियल और सभी लक्ष्य मॉडल ({count}) उपलब्ध हैं।</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[खाता प्रमाणीकरण विफल रहा]
+
+कृपया अपने खाते में फिर से साइन इन करें।
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[अमान्य API कुंजी]
+
+दर्ज की गई API कुंजी प्रदाता द्वारा अस्वीकार कर दी गई।
+कृपया एक मान्य API कुंजी दर्ज करें।
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>विवरण: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>कनेक्शन परीक्षण पूरा हुआ।</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[निम्नलिखित मॉडल नहीं मिले]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[अन्य त्रुटियां]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>उपलब्ध: {success} / त्रुटियां या अमान्य: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* विस्तृत त्रुटि कारण देखने के लिए प्रत्येक मॉडल पंक्ति पर माउस ले जाएं।</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>कुछ मॉडल</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>मॉडल {models} अनुपलब्ध थे।
+
+क्या उन्हें अक्षम करके सहेजें?</translation>
+    </message>
   </context>
 </TS>

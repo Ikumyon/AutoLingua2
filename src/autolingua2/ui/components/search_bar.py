@@ -35,6 +35,8 @@ class SearchBar(QWidget):
         self.editor = require_child(self.frame, QLineEdit, "editSearch")
         self._search_action = QAction(self.editor)
         self.editor.addAction(self._search_action, QLineEdit.ActionPosition.LeadingPosition)
+        self.editor.textChanged.connect(self._update_search_icon_visibility)
+        self._update_search_icon_visibility(self.editor.text())
         self.case_button = require_child(self.frame, QToolButton, "buttonSearchCase")
         self.word_button = require_child(self.frame, QToolButton, "buttonSearchWord")
         self.regex_button = require_child(self.frame, QToolButton, "buttonSearchRegex")
@@ -52,6 +54,9 @@ class SearchBar(QWidget):
         self.regex_button.setIcon(get_icon("regex"))
         self._fold_icons = (get_icon("chevron-right"), get_icon("chevron-down"))
         self._update_replace_icon(self.replace_toggle.isChecked())
+
+    def _update_search_icon_visibility(self, text: str) -> None:
+        self._search_action.setVisible(not bool(text))
 
     def _update_replace_icon(self, expanded: bool) -> None:
         self.replace_toggle.setIcon(self._fold_icons[int(expanded)])

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QObject, QSignalBlocker, QTimer, Qt
 from PySide6.QtGui import QBrush
-from PySide6.QtWidgets import QGroupBox, QHeaderView, QLabel, QProgressBar, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QHeaderView, QLabel, QProgressBar, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
 
 from autolingua2.ir import UnitState
 from autolingua2.ui.components.status_donut import StatusDonut
@@ -45,7 +45,8 @@ class OverviewController(QObject):
         self.workspaces.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         self.workspaces.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         for column in (2, 3, 4):
-            self.workspaces.horizontalHeader().setSectionResizeMode(column, QHeaderView.ResizeMode.ResizeToContents)
+            self.workspaces.horizontalHeader().setSectionResizeMode(column, QHeaderView.ResizeMode.Fixed)
+            self.workspaces.setColumnWidth(column, 100)
         self.statuses.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         for column in (1, 2):
             self.statuses.horizontalHeader().setSectionResizeMode(column, QHeaderView.ResizeMode.ResizeToContents)
@@ -106,14 +107,28 @@ class OverviewController(QObject):
                 item = QTableWidgetItem(f"{workspace_language_name(service, summary.language_code)} ({summary.language_code})")
                 item.setData(Qt.ItemDataRole.UserRole, summary.language_code)
                 self.workspaces.setItem(row, 0, item)
-                progress = QProgressBar(self.workspaces)
+                self.workspaces.setItem(row, 1, QTableWidgetItem(""))
+                progress_cell = QWidget(self.workspaces)
+                progress_cell.setObjectName("cellDashboardProgress")
+                progress_layout = QHBoxLayout(progress_cell)
+                progress_layout.setContentsMargins(8, 0, 8, 0)
+                progress_layout.setSpacing(10)
+                progress = QProgressBar(progress_cell)
+                progress.setObjectName("progressDashboardWorkspace")
                 progress.setRange(0, 1000)
                 progress.setValue(round(summary.progress * 1000))
-                progress.setFormat(f"{summary.progress * 100:.1f}%")
-                self.workspaces.setCellWidget(row, 1, progress)
+                progress.setTextVisible(False)
+                percent_label = QLabel(f"{summary.progress * 100:.1f}%", progress_cell)
+                percent_label.setObjectName("labelDashboardWorkspacePercent")
+                percent_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                progress_layout.addWidget(progress, 1)
+                progress_layout.addWidget(percent_label)
+                self.workspaces.setCellWidget(row, 1, progress_cell)
                 for column, count in enumerate((summary.counts[UnitState.UNTRANSLATED], summary.reviewed,
                                                  summary.counts[UnitState.DOUBTFUL]), start=2):
-                    self.workspaces.setItem(row, column, QTableWidgetItem(f"{count:,}"))
+                    count_item = QTableWidgetItem(f"{count:,}")
+                    count_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                    self.workspaces.setItem(row, column, count_item)
                 if summary.language_code == active_code:
                     selected_row = row
             self.workspaces.setCurrentCell(selected_row, 0)

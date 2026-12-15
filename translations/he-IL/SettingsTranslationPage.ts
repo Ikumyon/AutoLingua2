@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>מודל מתקדם</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>חשיבה</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>צר</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>רגיל</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>רחב</translation>
+    </message>
   </context>
 </TS>

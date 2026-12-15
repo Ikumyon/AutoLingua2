@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Advanced na modelo</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Pag-iisip</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Makitid</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Karaniwan</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Malawak</translation>
+    </message>
   </context>
 </TS>

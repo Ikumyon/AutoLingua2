@@ -398,5 +398,91 @@ Lokasyon: {path}</translation>
       <source>除外ルール</source>
       <translation>Mga panuntunan ng pagbubukod</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Naka-off</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Mababa</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Katamtaman</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Mataas</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Nagtagumpay ang pagsubok sa koneksyon.
+
+Magagamit ang mga kredensyal at lahat ng target na modelo ({count}).</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Nabigo ang pagpapatotoo ng account]
+
+Mangyaring mag-sign in muli sa iyong account.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Di-wastong API key]
+
+Tinanggihan ng provider ang inilagay na API key.
+Mangyaring maglagay ng wastong API key.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Mga detalye: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Tapos na ang pagsubok sa koneksyon.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Hindi nahanap ang mga sumusunod na modelo]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Iba pang mga error]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Magagamit: {success} / Mga error o di-wasto: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Itapat ang mouse sa bawat row ng modelo upang makita ang detalyadong dahilan ng error.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>ilang modelo</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Hindi magamit ang mga modelong {models}.
+
+I-disable ang mga ito at i-save?</translation>
+    </message>
   </context>
 </TS>

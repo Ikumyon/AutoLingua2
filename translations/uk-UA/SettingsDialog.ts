@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Вимкнено</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Низький</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Середній</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високий</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Тест з'єднання успішний.
+
+Облікові дані та всі цільові моделі ({count}) доступні.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Помилка автентифікації облікового запису]
+
+Будь ласка, увійдіть у свій обліковий запис ще раз.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Недійсний ключ API]
+
+Введений ключ API не був підтверджений постачальником.
+Будь ласка, введіть дійсний ключ API.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Деталі: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Тест з'єднання завершено.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Наступні моделі не знайдено]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Інші помилки]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Доступно: {success} / Помилки або недійсні: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Наведіть курсор на рядок кожної моделі, щоб побачити детальну причину помилки.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>деякі моделі</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Моделі {models} недоступні.
+
+Вимкнути їх і зберегти?</translation>
+    </message>
   </context>
 </TS>

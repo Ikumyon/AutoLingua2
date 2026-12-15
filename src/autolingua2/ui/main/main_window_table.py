@@ -37,6 +37,7 @@ class TranslationTableController(QObject):
         self._drag_start_global_pos: QPoint | None = None
         self._status_editing_unit: TranslationUnit | None = None
         self.row_menu_open = False
+        self._last_column_layout: tuple[tuple[str, ...], bool] | None = None
 
     def refresh_columns(self) -> None:
         self.columns = default_translation_table_columns(self.host.status_text)
@@ -231,6 +232,7 @@ class TranslationTableController(QObject):
 
     def apply_wrap_mode(self) -> None:
         wrap = self.host.wrap_table_text
+        self.host.source_text_delegate.set_wrap_text(wrap)
         self.host.target_text_delegate.set_wrap_text(wrap)
         self.host.table.setWordWrap(wrap)
         self.host.table.setTextElideMode(
@@ -240,79 +242,99 @@ class TranslationTableController(QObject):
         self.refresh_table()
 
     def refresh_table(self) -> None:
+        table = self.host.table
         wrap = self.host.wrap_table_text
         visible_columns = self.visible_columns()
-        self.host.table.clear()
-        self.host.table.setColumnCount(len(visible_columns))
-        self.host.table.setHorizontalHeaderLabels([column.label for column in visible_columns])
-        self.host.table.setRowCount(len(self.host.filtered_units))
-        self.host.table.setWordWrap(wrap)
-        self.host.table.setTextElideMode(
-            Qt.TextElideMode.ElideNone if wrap else Qt.TextElideMode.ElideRight
+        layout_key = (tuple(column.id for column in visible_columns), wrap)
+        preserve_widths = (
+            self._last_column_layout == layout_key and table.columnCount() == len(visible_columns)
         )
-        self.host.table.verticalHeader().setDefaultSectionSize(60 if wrap else 38)
+        saved_widths = [table.columnWidth(i) for i in range(len(visible_columns))] if preserve_widths else []
 
-        # カラムIDに基づいてDelegateを動的バインド（列番号のハードコードなし）
-        default_delegate = self.host.table.itemDelegate()
-        for col_idx, col in enumerate(visible_columns):
-            if col.id == "status":
-                self.host.table.setItemDelegateForColumn(col_idx, self.host.status_delegate)
-            elif col.id == "actions":
-                self.host.table.setItemDelegateForColumn(col_idx, self.host.action_delegate)
-            elif col.id == "target_text":
-                self.host.table.setItemDelegateForColumn(col_idx, self.host.target_text_delegate)
-            else:
-                self.host.table.setItemDelegateForColumn(col_idx, default_delegate)
+        table.setUpdatesEnabled(False)
+        try:
+            table.clear()
+            table.setColumnCount(len(visible_columns))
+            table.setHorizontalHeaderLabels([column.label for column in visible_columns])
+            table.setRowCount(len(self.host.filtered_units))
+            table.setWordWrap(wrap)
+            table.setTextElideMode(
+                Qt.TextElideMode.ElideNone if wrap else Qt.TextElideMode.ElideRight
+            )
+            table.verticalHeader().setDefaultSectionSize(60 if wrap else 38)
 
-        for row, unit in enumerate(self.host.filtered_units):
-            for column_index, column in enumerate(visible_columns):
-                item = QTableWidgetItem()
-                item.setData(Qt.ItemDataRole.UserRole, unit)
-
-                if column.id == "target_text":
-                    item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable |
-                                  (Qt.ItemFlag.ItemIsEditable if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
-                    display_text = unit.target_text
-                    if self.host.render_literal_newlines:
-                        display_text = self.host._expand_display_text(display_text)
-                    item.setText(display_text)
-                elif column.id == "actions":
-                    item.setFlags(Qt.ItemFlag.ItemIsSelectable |
-                                  (Qt.ItemFlag.ItemIsEnabled if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
-                    item.setText("")
-                elif column.id == "status":
-                    item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable |
-                                  (Qt.ItemFlag.ItemIsEditable if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
-                    item.setText(self.host.status_text(unit))
-                    item.setToolTip(self.host.status_text(unit))
-                    item.setIcon(self.status_icon(unit))
+            # カラムIDに基づいてDelegateを動的バインド（列番号のハードコードなし）
+            default_delegate = table.itemDelegate()
+            for col_idx, col in enumerate(visible_columns):
+                if col.id == "status":
+                    table.setItemDelegateForColumn(col_idx, self.host.status_delegate)
+                elif col.id == "actions":
+                    table.setItemDelegateForColumn(col_idx, self.host.action_delegate)
+                elif col.id == "source_text":
+                    table.setItemDelegateForColumn(col_idx, self.host.source_text_delegate)
+                elif col.id == "target_text":
+                    table.setItemDelegateForColumn(col_idx, self.host.target_text_delegate)
                 else:
-                    item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
-                    value = column.value_for(unit, self.host.source_name_for_unit)
-                    if self.host.render_literal_newlines and column.id == "source_text":
-                        value = self.host._expand_display_text(value)
-                    if not wrap and column.id in {"label", "source_text", "file"}:
-                        value = " ".join(value.splitlines()) if value else ""
-                    item.setText(value)
+                    table.setItemDelegateForColumn(col_idx, default_delegate)
 
-                self.host.table.setItem(row, column_index, item)
+            for row, unit in enumerate(self.host.filtered_units):
+                for column_index, column in enumerate(visible_columns):
+                    item = QTableWidgetItem()
+                    item.setData(Qt.ItemDataRole.UserRole, unit)
 
-        self.apply_header_visual_order()
-        self.host.table.resizeColumnsToContents()
-        h_header = self.host.table.horizontalHeader()
-        for col_idx, col in enumerate(visible_columns):
-            h_header.setSectionResizeMode(col_idx, QHeaderView.ResizeMode.Interactive)
-            width = self.host.table.columnWidth(col_idx)
-            if col.id == "actions":
-                if width < 104:
-                    self.host.table.setColumnWidth(col_idx, 104)
-            elif col.id == "status":
-                if width < 140:
-                    self.host.table.setColumnWidth(col_idx, 140)
-            elif col.id in {"source_text", "target_text"}:
-                self.host.table.setColumnWidth(col_idx, max(220, min(width, 420)))
-            elif col.id in {"label", "file"}:
-                self.host.table.setColumnWidth(col_idx, max(120, min(width, 260)))
+                    if column.id == "target_text":
+                        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable |
+                                      (Qt.ItemFlag.ItemIsEditable if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
+                        display_text = unit.target_text
+                        if self.host.render_literal_newlines:
+                            display_text = self.host._expand_display_text(display_text)
+                        item.setText(display_text)
+                    elif column.id == "actions":
+                        item.setFlags(Qt.ItemFlag.ItemIsSelectable |
+                                      (Qt.ItemFlag.ItemIsEnabled if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
+                        item.setText("")
+                    elif column.id == "status":
+                        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable |
+                                      (Qt.ItemFlag.ItemIsEditable if self.host.active_workspace is not None and not is_translating(unit) else Qt.ItemFlag.NoItemFlags))
+                        item.setText(self.host.status_text(unit))
+                        item.setToolTip(self.host.status_text(unit))
+                        item.setIcon(self.status_icon(unit))
+                    else:
+                        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
+                        value = column.value_for(unit, self.host.source_name_for_unit)
+                        if self.host.render_literal_newlines and column.id == "source_text":
+                            value = self.host._expand_display_text(value)
+                        if not wrap and column.id in {"label", "source_text", "file"}:
+                            value = " ".join(value.splitlines()) if value else ""
+                        item.setText(value)
+
+                    table.setItem(row, column_index, item)
+
+            self.apply_header_visual_order()
+            h_header = table.horizontalHeader()
+            if preserve_widths:
+                for col_idx in range(len(visible_columns)):
+                    h_header.setSectionResizeMode(col_idx, QHeaderView.ResizeMode.Interactive)
+                    if saved_widths[col_idx] > 0:
+                        table.setColumnWidth(col_idx, saved_widths[col_idx])
+            else:
+                table.resizeColumnsToContents()
+                for col_idx, col in enumerate(visible_columns):
+                    h_header.setSectionResizeMode(col_idx, QHeaderView.ResizeMode.Interactive)
+                    width = table.columnWidth(col_idx)
+                    if col.id == "actions":
+                        if width < 104:
+                            table.setColumnWidth(col_idx, 104)
+                    elif col.id == "status":
+                        if width < 140:
+                            table.setColumnWidth(col_idx, 140)
+                    elif col.id in {"source_text", "target_text"}:
+                        table.setColumnWidth(col_idx, max(220, min(width, 420)))
+                    elif col.id in {"label", "file"}:
+                        table.setColumnWidth(col_idx, max(120, min(width, 260)))
+                self._last_column_layout = layout_key
+        finally:
+            table.setUpdatesEnabled(True)
 
     def status_icon(self, unit: TranslationUnit) -> QIcon:
         icon = self._unit_status_icon(unit)
@@ -402,6 +424,8 @@ class TranslationTableController(QObject):
     def _sync_unit_row_content(self, row: int, unit: TranslationUnit, *, sync_target: bool = True) -> None:
         visible_columns = self.visible_columns()
         for col_idx, col in enumerate(visible_columns):
+            if col.id == "target_text" and not sync_target:
+                continue
             item = self.host.table.item(row, col_idx)
             if item is None:
                 continue

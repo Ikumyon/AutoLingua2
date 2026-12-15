@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Старшая модель</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Razmišljanje</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Usko</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Standardno</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Široko</translation>
+    </message>
   </context>
 </TS>

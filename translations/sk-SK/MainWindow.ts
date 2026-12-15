@@ -1200,5 +1200,289 @@ Hľadať ограничен фильтром статуса. Замена дос
       <source>［条件付き］</source>
       <translation>[Условный]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Vymazať históriu</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Odstrániť túto položku histórie</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Nedávne vyhľadávania</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Syntax vyhľadávania</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtrovať podľa tohto výrazu</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Zodpovedajúce návrhy</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Syntax</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>História</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Kontext</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtrovať podľa názvu súboru</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtrovať podľa kľúča</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtrovať podľa zdrojového textu</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtrovať podľa prekladu</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtrovať podľa kontextu</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtrovať podľa stavu</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtrovať podľa regulárneho výrazu</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Zhoduje sa s oboma</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Zhoduje sa s ktorýmkoľvek</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Vylúčiť podmienku</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Názov súboru</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Kľúč</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Pridať do slovníka...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Vložiť preklad</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopírovať preklad</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Upraviť tento výraz...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Slovník: žiadny</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Vyberte výraz pre zobrazenie podrobností</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Zhoduje sa so zdrojom ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Všetko ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianty: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Poznámka: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definované v: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (nezhoda jazyka)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nepodarilo sa načítať slovník: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Uvažovanie:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Slovník</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Pridať</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Spravovať...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Zhoduje sa so zdrojom (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Všetko (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtrovať výrazy...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Preklad</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Slovný druh</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Panel slovníka</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Zalamovať text v bunkách</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Vytvoriť projekt a začať prekladať</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Pripravené: môžete vytvoriť projekt</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Auto</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Vypnuté</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Nízka</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Stredná</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Vysoká</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Počkajte prosím na dokončenie načítania</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Pridajte zdrojové súbory alebo priečinky na karte „Zdroj“</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Vyberte zdrojový jazyk</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Zdediť preklady (vyžaduje nastavenie)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Existujú položky nekompatibilné s vybraným formátom alebo chyby konfigurácie</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Vyberte cieľový jazyk na karte „Zdediť preklady“ (boli pridané súbory obsahujúce preklady)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Vyberte cieľový jazyk na karte „Zdediť preklady“</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Nepodarilo sa vytvoriť projekt:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Nie je možné preložiť pomocou AI, pretože zdrojový text je prázdny.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Nie je možné preložiť pomocou AI, pretože táto položka je uzamknutá.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Nie je možné preložiť pomocou AI, pretože táto položka je skrytá.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Preklad už prebieha.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Nie je možné preložiť pomocou AI, pretože nie je žiadny text na preklad.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Zastaviť prebiehajúci preklad.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Preložiť vybrané položky ({count}) v tabuľke.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Preložiť filtrované ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Hromadne preložiť nepreložené položky ({count}) zodpovedajúce aktuálnym podmienkam vyhľadávania a filtra.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Preložiť všetko ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Hromadne preložiť všetky nepreložené položky ({count}) v aktuálnom pracovnom priestore.</translation>
+    </message>
   </context>
 </TS>

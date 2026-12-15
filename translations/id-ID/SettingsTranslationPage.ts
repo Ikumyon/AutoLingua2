@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Terjemahan High model</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Berpikir</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Sempit</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Standar</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Lebar</translation>
+    </message>
   </context>
 </TS>

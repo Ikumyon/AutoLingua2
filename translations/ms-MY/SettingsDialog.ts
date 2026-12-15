@@ -398,5 +398,91 @@ Lokasi: {path}</translation>
       <source>除外ルール</source>
       <translation>Peraturan pengecualian</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Mati</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Rendah</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Sederhana</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Tinggi</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Ujian sambungan berjaya.
+
+Kelayakan dan semua model sasaran ({count}) tersedia.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Pengesahan akaun gagal]
+
+Sila log masuk ke akaun anda semula.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Kunci API tidak sah]
+
+Kunci API yang dimasukkan ditolak oleh penyedia.
+Sila masukkan kunci API yang sah.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Butiran: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Ujian sambungan selesai.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Model berikut tidak ditemui]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Ralat lain]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Tersedia: {success} / Ralat atau tidak sah: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Arahkan tetikus ke setiap baris model untuk melihat sebab ralat terperinci.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>beberapa model</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Model {models} tidak tersedia.
+
+Lumpuhkan dan simpan?</translation>
+    </message>
   </context>
 </TS>

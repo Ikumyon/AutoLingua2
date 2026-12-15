@@ -1200,5 +1200,289 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <source>［条件付き］</source>
       <translation>[Условный]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Изчистване на историята</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Премахване на този запис</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Скорошни търсения</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Синтаксис на търсене</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Филтриране с този термин</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Съвпадащи предложения</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Синтаксис</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>История</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Контекст</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Филтриране по име на файл</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Филтриране по ключ</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Филтриране по изходен текст</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Филтриране по превод</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Филтриране по контекст</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Филтриране по статус</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Филтриране по регулярен израз</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Съвпадение с двете</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Съвпадение с едно от двете</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Изключване на условие</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Име на файл</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Ключ</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Добавяне в речника...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Вмъкване на превод</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Копиране на превод</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Редактиране на този термин...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Речник: Няма</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Изберете термин, за да видите подробности</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Съвпада с изходния текст ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Всички ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Варианти: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Бележка: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Дефинирано в: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (несъответствие на езика)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Не може да се зареди речникът: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Разсъждение:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Речник</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Добавяне</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Управление...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Съвпада с изходния текст (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Всички (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Филтриране на термини...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Превод</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Част на речта</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Панел с речник</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Пренасяне на текста в клетката</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Създайте проекта и започнете превода</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Готово: можете да създадете проекта</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Автоматично</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Изкл.</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Средно</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високо</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Моля, изчакайте зареждането да приключи</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Добавете изходни файлове или папки в раздела „Изходен текст“</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Изберете изходния език</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Наследяване на преводи (изисква настройка)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Има елементи, несъвместими с избрания формат, или грешки в настройките</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Изберете целевия език в раздела „Наследяване на преводи“ (добавени са файлове с преводи)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Изберете целевия език в раздела „Наследяване на преводи“</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Проектът не може да бъде създаден:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като изходният текст е празен.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като елементът е заключен.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като елементът е скрит.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Вече се превежда.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като няма текст за превод.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Спиране на текущия превод.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Превежда избраните елементи ({count}) в таблицата.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Превод на филтрираните ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетно превежда непреведените елементи ({count}), отговарящи на текущите критерии за търсене и филтриране.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Превод на всички ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетно превежда всички непреведени елементи ({count}) в текущото работно пространство.</translation>
+    </message>
   </context>
 </TS>

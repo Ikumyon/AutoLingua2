@@ -1200,5 +1200,289 @@ Sparmodell: Nicht festgelegt</translation>
       <source>［条件付き］</source>
       <translation>[Bedingt]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>ล้างประวัติ</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>ลบรายการประวัตินี้</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>การค้นหาล่าสุด</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>ไวยากรณ์การค้นหา</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>กรองด้วยคำนี้</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>คำแนะนำที่ตรงกัน</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>ไวยากรณ์</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>ประวัติ</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>บริบท</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>กรองตามชื่อไฟล์</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>กรองตามคีย์</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>กรองตามข้อความต้นฉบับ</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>กรองตามคำแปล</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>กรองตามบริบท</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>กรองตามสถานะ</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>กรองตามนิพจน์ทั่วไป</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>ตรงกันทั้งคู่</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>ตรงกันอย่างใดอย่างหนึ่ง</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>ยกเว้นเงื่อนไข</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>ชื่อไฟล์</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>คีย์</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>เพิ่มลงในอภิธานศัพท์...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>แทรกคำแปล</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>คัดลอกคำแปล</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>แก้ไขคำศัพท์นี้...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>อภิธานศัพท์: ไม่มี</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>เลือกคำศัพท์เพื่อดูรายละเอียด</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>ตรงกับต้นฉบับ ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>ทั้งหมด ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>รูปแบบอื่น: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>หมายเหตุ: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>กำหนดไว้ใน: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (ภาษาไม่ตรงกัน)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>ไม่สามารถโหลดอภิธานศัพท์: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>การคิด:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>อภิธานศัพท์</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ เพิ่ม</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>จัดการ...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>ตรงกับต้นฉบับ (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>ทั้งหมด (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>กรองคำศัพท์...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>คำแปล</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>ชนิดของคำ</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>แผงอภิธานศัพท์</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>ตัดข้อความในเซลล์</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>สร้างโปรเจกต์และเริ่มการแปล</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>พร้อมแล้ว: สามารถสร้างโปรเจกต์ได้</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>ปิด</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>ต่ำ</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>ปานกลาง</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>สูง</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>โปรดรอให้การโหลดเสร็จสมบูรณ์</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>เพิ่มไฟล์หรือโฟลเดอร์ต้นฉบับในแท็บ "ต้นฉบับ"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>เลือกภาษาต้นฉบับ</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>สืบทอดคำแปล (ต้องตั้งค่า)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>มีรายการที่ไม่รองรับรูปแบบที่เลือก หรือมีข้อผิดพลาดในการตั้งค่า</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>เลือกภาษาเป้าหมายในแท็บ "สืบทอดคำแปล" (มีการเพิ่มไฟล์ที่มีคำแปลอยู่)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>เลือกภาษาเป้าหมายในแท็บ "สืบทอดคำแปล"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>ไม่สามารถสร้างโปรเจกต์ได้:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>ไม่สามารถแปลด้วย AI ได้เนื่องจากข้อความต้นฉบับว่างเปล่า</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>ไม่สามารถแปลด้วย AI ได้เนื่องจากรายการนี้ถูกล็อกอยู่</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>ไม่สามารถแปลด้วย AI ได้เนื่องจากรายการนี้ถูกซ่อนอยู่</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>กำลังแปลอยู่แล้ว</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>ไม่สามารถแปลด้วย AI ได้เนื่องจากไม่มีข้อความให้แปล</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>หยุดการแปลที่กำลังทำงานอยู่</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>แปลรายการที่เลือก ({count}) ในตาราง</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>แปลรายการที่กรอง ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>แปลแบบกลุ่มสำหรับรายการที่ยังไม่แปล ({count}) ที่ตรงกับเงื่อนไขการค้นหาและการกรองปัจจุบัน</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>แปลทั้งหมด ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>แปลแบบกลุ่มสำหรับรายการที่ยังไม่แปลทั้งหมด ({count}) ในพื้นที่ทำงานปัจจุบัน</translation>
+    </message>
   </context>
 </TS>

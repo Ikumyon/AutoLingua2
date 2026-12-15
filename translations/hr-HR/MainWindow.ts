@@ -1200,5 +1200,289 @@ Traži ограничен фильтром статуса. Замена дост
       <source>［条件付き］</source>
       <translation>[Условный]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Očisti povijest</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Ukloni ovu stavku povijesti</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Nedavna pretraživanja</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Sintaksa pretraživanja</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtriraj ovim pojmom</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Podudarni prijedlozi</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Sintaksa</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Povijest</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Kontekst</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtriraj po nazivu datoteke</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtriraj po ključu</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtriraj po izvornom tekstu</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtriraj po prijevodu</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtriraj po kontekstu</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtriraj po statusu</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtriraj regularnim izrazom</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Podudara se s oba</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Podudara se s bilo kojim</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Isključi uvjet</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Naziv datoteke</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Ključ</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Dodaj u pojmovnik…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Umetni prijevod</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopiraj prijevod</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Uredi ovaj pojam…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Pojmovnik: Nema</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Odaberite pojam za prikaz detalja</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Podudara se s izvorom ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Sve ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varijante: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Bilješka: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definirano u: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (neusklađenost jezika)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nije moguće učitati pojmovnik: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Razmišljanje:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Pojmovnik</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Dodaj</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Upravljaj…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Podudara se s izvorom (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Sve (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtriraj pojmove…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Prijevod</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Vrsta riječi</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Ploča pojmovnika</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Prelomi tekst ćelije</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Stvorite projekt i započnite s prevođenjem</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Spremno: možete stvoriti projekt</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Automatski</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Isključeno</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Nisko</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Srednje</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Visoko</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Pričekajte da učitavanje završi</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Dodajte izvorne datoteke ili mape na kartici "Izvor"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Odaberite izvorni jezik</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Naslijedi prijevode (potrebno postavljanje)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Postoje stavke nekompatibilne s odabranim formatom ili pogreške konfiguracije</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Odaberite ciljni jezik na kartici "Naslijedi prijevode" (dodane su datoteke s prijevodima)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Odaberite ciljni jezik na kartici "Naslijedi prijevode"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Nije moguće stvoriti projekt:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>AI prijevod nije moguć jer je izvorni tekst prazan.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>AI prijevod nije moguć jer je ova stavka zaključana.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>AI prijevod nije moguć jer je ova stavka skrivena.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Već se prevodi.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>AI prijevod nije moguć jer nema teksta za prijevod.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Zaustavi tekući prijevod.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Prevedi odabrane stavke ({count}) u tablici.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Prevedi filtrirano ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Skupno prevedi neprevedene stavke ({count}) koje odgovaraju trenutnim kriterijima pretraživanja i filtriranja.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Prevedi sve ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Skupno prevedi sve neprevedene stavke ({count}) u trenutnom radnom prostoru.</translation>
+    </message>
   </context>
 </TS>

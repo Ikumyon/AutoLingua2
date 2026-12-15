@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>قواعد استثنا</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>خاموش</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>کم</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>زیاد</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>آزمایش اتصال موفقیت‌آمیز بود.
+
+اطلاعات احراز هویت و تمام مدل‌های هدف ({count}) در دسترس هستند.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[احراز هویت حساب ناموفق بود]
+
+لطفاً دوباره به حساب خود وارد شوید.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[کلید API نامعتبر است]
+
+کلید API واردشده توسط ارائه‌دهنده تأیید نشد.
+لطفاً یک کلید API معتبر وارد کنید.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>جزئیات: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>آزمایش اتصال تکمیل شد.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[مدل‌های زیر یافت نشدند]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[سایر خطاها]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>در دسترس: {success} / خطا یا نامعتبر: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* برای مشاهده دلایل دقیق خطا، نشانگر ماوس را روی هر ردیف مدل ببرید.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>برخی مدل‌ها</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>مدل‌های {models} در دسترس نبودند.
+
+آیا غیرفعال و ذخیره شوند؟</translation>
+    </message>
   </context>
 </TS>

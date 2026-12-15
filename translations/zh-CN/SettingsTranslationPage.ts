@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>高阶模型</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>思考</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>窄</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>标准</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>宽</translation>
+    </message>
   </context>
 </TS>

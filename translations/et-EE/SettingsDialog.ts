@@ -398,5 +398,91 @@ Asukoht: {path}</translation>
       <source>除外ルール</source>
       <translation>Välistusreeglid</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Väljas</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Madal</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Keskmine</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Kõrge</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Ühenduse test õnnestus.
+
+Kinnitustunnused ja kõik sihtmudelid ({count}) on saadaval.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Konto autentimine ebaõnnestus]
+
+Logi oma kontole uuesti sisse.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Vigane API-võti]
+
+Teenusepakkuja lükkas sisestatud API-võtme tagasi.
+Sisesta kehtiv API-võti.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Üksikasjad: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Ühenduse test on lõppenud.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Järgmisi mudeleid ei leitud]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Muud vead]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Saadaval: {success} / Vead või vigased: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Üksikasjalike veapõhjuste nägemiseks liiguta kursor iga mudeli rea kohale.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>mõned mudelid</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Mudelid {models} polnud saadaval.
+
+Kas soovid need keelata ja salvestada?</translation>
+    </message>
   </context>
 </TS>

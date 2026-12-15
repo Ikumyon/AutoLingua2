@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Isključeno</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Nisko</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Srednje</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Visoko</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Test povezivanja uspio.
+
+Vjerodajnice i svi ciljni modeli ({count}) su dostupni.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Autentifikacija računa nije uspjela]
+
+Ponovno se prijavite na svoj račun.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Nevažeći API ključ]
+
+Uneseni API ključ pružatelj je odbio.
+Unesite važeći API ključ.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detalji: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Test povezivanja dovršen.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Sljedeći modeli nisu pronađeni]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Ostale pogreške]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Dostupno: {success} / Pogreške ili nevažeće: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Zadržite pokazivač iznad retka svakog modela za detaljne razloge pogreške.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>neki modeli</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modeli {models} nisu bili dostupni.
+
+Onemogućiti ih i spremiti?</translation>
+    </message>
   </context>
 </TS>

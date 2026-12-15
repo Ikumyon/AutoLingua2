@@ -161,7 +161,7 @@ def import_mod_file(path: Path, context: PluginContext) -> None:
         info = parse_mod_file(path, lambda p: context.files.read_text_auto(p)[0])
     except Exception as exc:
         parent = None
-        QMessageBox.warning(parent, tr("ParadoxPlugin", "エラー"), tr("ParadoxPlugin", f".modファイルの読み込みに失敗しました: {exc}"))
+        QMessageBox.warning(parent, tr("ParadoxPlugin", "エラー"), tr("ParadoxPlugin", ".modファイルの読み込みに失敗しました: {error}").format(error=exc))
         return
 
     if info.name:

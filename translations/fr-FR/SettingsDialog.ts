@@ -398,5 +398,91 @@ Emplacement : {path}</translation>
       <source>除外ルール</source>
       <translation>Règles d’exclusion</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Désactivé</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Faible</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Moyen</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Élevé</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Le test de connexion a réussi.
+
+Les identifiants et tous les modèles cibles ({count}) sont disponibles.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Échec de l’authentification du compte]
+
+Veuillez vous reconnecter à votre compte.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Clé API invalide]
+
+La clé API saisie a été rejetée par le fournisseur.
+Veuillez saisir une clé API valide.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Détails : {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Test de connexion terminé.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Les modèles suivants sont introuvables]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Autres erreurs]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Disponibles : {success} / Erreurs ou invalides : {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Survolez chaque ligne de modèle pour afficher le détail de l’erreur.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>certains modèles</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Les modèles {models} étaient indisponibles.
+
+Les désactiver et enregistrer ?</translation>
+    </message>
   </context>
 </TS>

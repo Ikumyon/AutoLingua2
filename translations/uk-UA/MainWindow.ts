@@ -1200,5 +1200,289 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <source>［条件付き］</source>
       <translation>[Условный]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Очистити історію</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Видалити цей запис історії</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Останні пошуки</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Синтаксис пошуку</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Фільтрувати за цим терміном</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Відповідні пропозиції</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Синтаксис</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Історія</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Контекст</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Фільтрувати за назвою файлу</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Фільтрувати за ключем</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Фільтрувати за оригіналом</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Фільтрувати за перекладом</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Фільтрувати за контекстом</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Фільтрувати за статусом</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Фільтрувати за регулярним виразом</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Відповідає обом</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Відповідає будь-якому</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Виключити умову</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Назва файлу</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Ключ</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Додати до глосарія...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Вставити переклад</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Копіювати переклад</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Редагувати цей термін...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Глосарій: Немає</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Виберіть термін, щоб переглянути деталі</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Збіги з оригіналом ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Усі ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Варіанти: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Примітка: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Визначено в: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (невідповідність мови)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Не вдалося завантажити глосарій: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Міркування:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Глосарій</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Додати</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Керування...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Збіги з оригіналом (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Усі (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Фільтрувати терміни...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Переклад</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Частина мови</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Панель глосарія</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Переносити текст у клітинках</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Створіть проєкт і почніть переклад</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Готово: ви можете створити проєкт</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Авто</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Вимкнено</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Низький</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Середній</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високий</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Будь ласка, зачекайте завершення завантаження</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Додайте файли або папки для перекладу на вкладці «Оригінал»</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Виберіть мову оригіналу</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Успадкувати переклади (потрібне налаштування)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Є елементи, несумісні з вибраним форматом, або помилки налаштування</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Виберіть цільову мову на вкладці «Успадкувати переклади» (додано файли з перекладами)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Виберіть цільову мову на вкладці «Успадкувати переклади»</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Не вдалося створити проєкт:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Неможливо виконати ШІ-переклад, оскільки текст оригіналу порожній.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Неможливо виконати ШІ-переклад, оскільки цей елемент заблоковано.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Неможливо виконати ШІ-переклад, оскільки цей елемент приховано.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Переклад уже виконується.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Неможливо виконати ШІ-переклад, оскільки немає тексту для перекладу.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Зупинити поточний переклад.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Перекласти вибрані в таблиці елементи ({count}).</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Перекласти відфільтровані ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетний переклад неперекладених елементів ({count}), що відповідають поточним умовам пошуку та фільтрації.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Перекласти все ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетний переклад усіх неперекладених елементів ({count}) у поточній робочій області.</translation>
+    </message>
   </context>
 </TS>

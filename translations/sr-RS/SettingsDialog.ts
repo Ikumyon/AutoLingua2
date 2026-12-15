@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>Правила изузимања</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Искључено</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Средње</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високо</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Тест везе је успео.
+
+Акредитиви и сви циљни модели ({count}) су доступни.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Провера идентитета налога није успела]
+
+Пријавите се поново на свој налог.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Неважећи API кључ]
+
+Добављач није прихватио унети API кључ.
+Унесите важећи API кључ.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Детаљи: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Тест везе је завршен.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Следећи модели нису пронађени]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Остале грешке]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Доступно: {success} / Грешке или неважеће: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Пређите курсором преко реда модела да бисте видели детаљан разлог.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>неки модели</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Модели {models} нису били доступни.
+
+Онемогућити их и сачувати?</translation>
+    </message>
   </context>
 </TS>

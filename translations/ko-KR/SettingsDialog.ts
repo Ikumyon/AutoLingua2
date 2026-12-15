@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>제외 규칙</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>끔</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>낮음</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>중간</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>높음</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>연결 테스트에 성공했습니다.
+
+인증 정보 및 대상 모델({count}개) 모두 정상적으로 사용할 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[계정 인증에 실패했습니다]
+
+계정에 다시 로그인해 주세요.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[API 키가 유효하지 않습니다]
+
+입력한 API 키가 제공업체에서 인증되지 않았습니다.
+올바른 API 키를 입력해 주세요.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>세부 정보: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>연결 테스트가 완료되었습니다.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[다음 모델을 찾을 수 없습니다]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[기타 오류]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>사용 가능: {success}개 / 오류·사용 불가: {error}개</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>※ 각 모델 행에 마우스를 올리면 자세한 이유를 확인할 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>일부 모델</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>모델 {models}을(를) 사용할 수 없습니다.
+
+해당 모델을 비활성화하고 저장하시겠습니까?</translation>
+    </message>
   </context>
 </TS>

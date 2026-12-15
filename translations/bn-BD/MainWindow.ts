@@ -1200,5 +1200,289 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <source>［条件付き］</source>
       <translation>[শর্তসাপেক্ষ]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>ইতিহাস পরিষ্কার করুন</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>এই ইতিহাস আইটেমটি সরান</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>সাম্প্রতিক অনুসন্ধান</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>অনুসন্ধান সিনট্যাক্স</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>এই শব্দ দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>মিলে যাওয়া পরামর্শ</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>সিনট্যাক্স</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>ইতিহাস</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>প্রসঙ্গ</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>ফাইলের নাম দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>কী দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>উৎস পাঠ্য দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>অনুবাদ দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>প্রসঙ্গ দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>অবস্থা দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>রেগুলার এক্সপ্রেশন দিয়ে ফিল্টার করুন</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>উভয়ের সাথে মিল</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>যেকোনো একটির সাথে মিল</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>শর্ত বাদ দিন</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>ফাইলের নাম</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>কী</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>শব্দকোষে যোগ করুন...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>অনুবাদ সন্নিবেশ করুন</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>অনুবাদ কপি করুন</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>এই শব্দটি সম্পাদনা করুন...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>শব্দকোষ: নেই</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>বিস্তারিত দেখতে একটি শব্দ নির্বাচন করুন</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>উৎস পাঠ্যের সাথে মিলে ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>সব ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>অন্যান্য রূপ: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>নোট: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>সংজ্ঞায়িত: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (ভাষার অমিল)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>শব্দকোষ লোড করা যাচ্ছে না: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>চিন্তা:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>শব্দকোষ</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ যোগ করুন</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>পরিচালনা...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>উৎস পাঠ্যের সাথে মিলে (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>সব (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>শব্দ ফিল্টার করুন...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>অনুবাদ</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>পদ</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>শব্দকোষ প্যানেল</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>সেলের পাঠ্য মোড়ান</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>প্রকল্প তৈরি করুন এবং অনুবাদ শুরু করুন</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>প্রস্তুত: আপনি প্রকল্প তৈরি করতে পারেন</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>স্বয়ংক্রিয়</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>বন্ধ</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>নিম্ন</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>মাঝারি</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>উচ্চ</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>লোডিং সম্পন্ন হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>"উৎস" ট্যাবে উৎস ফাইল বা ফোল্ডার যোগ করুন</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>উৎস ভাষা নির্বাচন করুন</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>অনুবাদ উত্তরাধিকারসূত্রে নিন (সেটআপ প্রয়োজন)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>নির্বাচিত ফরম্যাটের সাথে অসামঞ্জস্যপূর্ণ আইটেম বা কনফিগারেশন ত্রুটি রয়েছে</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন (অনুবাদযুক্ত ফাইল যোগ করা হয়েছে)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>প্রকল্প তৈরি করা যাচ্ছে না:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>উৎস পাঠ্য খালি থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>এই আইটেমটি লক করা থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>এই আইটেমটি লুকানো থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>ইতিমধ্যেই অনুবাদ চলছে।</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>অনুবাদ করার মতো কোনো পাঠ্য না থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>চলমান অনুবাদ বন্ধ করুন।</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>টেবিলে নির্বাচিত আইটেমগুলো ({count}) অনুবাদ করুন।</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>ফিল্টার করা ফলাফল অনুবাদ করুন ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>বর্তমান অনুসন্ধান ও ফিল্টারের শর্তের সাথে মেলা অননূদিত আইটেমগুলো ({count}) একসাথে অনুবাদ করুন।</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>সব অনুবাদ করুন ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>বর্তমান ওয়ার্কস্পেসের সমস্ত অননূদিত আইটেম ({count}) একসাথে অনুবাদ করুন।</translation>
+    </message>
   </context>
 </TS>

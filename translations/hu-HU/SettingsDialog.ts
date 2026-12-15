@@ -398,5 +398,91 @@ Hely: {path}</translation>
       <source>除外ルール</source>
       <translation>Kizárási szabályok</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Ki</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Alacsony</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Közepes</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Magas</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>A kapcsolódási teszt sikeres volt.
+
+A hitelesítő adatok és az összes célmodell ({count}) elérhető.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[A fiók hitelesítése sikertelen]
+
+Kérjük, jelentkezzen be újra a fiókjába.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Érvénytelen API-kulcs]
+
+A megadott API-kulcsot a szolgáltató elutasította.
+Kérjük, adjon meg egy érvényes API-kulcsot.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Részletek: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>A kapcsolódási teszt befejeződött.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[A következő modellek nem találhatók]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Egyéb hibák]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Elérhető: {success} / Hibás vagy érvénytelen: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Vigye az egeret az egyes modellsorok fölé a részletes hibaokok megtekintéséhez.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>néhány modell</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>A(z) {models} modell(ek) nem voltak elérhetők.
+
+Letiltja őket és menti?</translation>
+    </message>
   </context>
 </TS>

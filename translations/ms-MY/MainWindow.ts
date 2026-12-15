@@ -1200,5 +1200,289 @@ Model ekonomi: Belum ditetapkan</translation>
       <source>［条件付き］</source>
       <translation>[Bersyarat]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Kosongkan sejarah</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Buang item sejarah ini</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Carian terkini</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Sintaks carian</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Tapis dengan istilah ini</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Cadangan yang sepadan</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Sintaks</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Sejarah</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Konteks</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Tapis mengikut nama fail</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Tapis mengikut kunci</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Tapis mengikut teks sumber</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Tapis mengikut terjemahan</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Tapis mengikut konteks</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Tapis mengikut status</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Tapis mengikut ungkapan nalar</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Padan kedua-duanya</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Padan salah satu</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Kecualikan syarat</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Nama fail</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Kunci</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Tambah ke glosari…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Sisipkan terjemahan</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Salin terjemahan</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Edit istilah ini…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glosari: Tiada</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Pilih istilah untuk melihat butiran</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Padan dengan sumber ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Semua ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varian: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Nota: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Ditakrifkan dalam: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (ketidakpadanan bahasa)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Tidak dapat memuatkan glosari: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Pemikiran:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glosari</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Tambah</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Urus…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Padan dengan sumber (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Semua (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Tapis istilah…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Terjemahan</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Golongan kata</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Panel glosari</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Balut teks sel</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Cipta projek dan mula menterjemah</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Sedia: anda boleh mencipta projek</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Auto</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Mati</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Rendah</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Sederhana</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Tinggi</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Sila tunggu sehingga pemuatan selesai</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Tambah fail atau folder sumber dalam tab "Sumber"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Pilih bahasa sumber</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Warisi terjemahan (tetapan diperlukan)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Terdapat item yang tidak serasi dengan format yang dipilih atau ralat konfigurasi</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Pilih bahasa sasaran dalam tab "Warisi terjemahan" (fail yang mengandungi terjemahan telah ditambah)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Pilih bahasa sasaran dalam tab "Warisi terjemahan"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Tidak dapat mencipta projek:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Tidak dapat terjemah AI kerana teks sumber kosong.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Tidak dapat terjemah AI kerana item ini dikunci.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Tidak dapat terjemah AI kerana item ini tersembunyi.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Sedang menterjemah.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Tidak dapat terjemah AI kerana tiada teks untuk diterjemah.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Hentikan terjemahan yang sedang berjalan.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Terjemah item yang dipilih ({count}) dalam jadual.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Terjemah yang ditapis ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Terjemah secara kelompok item yang belum diterjemah ({count}) yang sepadan dengan kriteria carian dan penapisan semasa.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Terjemah semua ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Terjemah secara kelompok semua item yang belum diterjemah ({count}) dalam ruang kerja semasa.</translation>
+    </message>
   </context>
 </TS>

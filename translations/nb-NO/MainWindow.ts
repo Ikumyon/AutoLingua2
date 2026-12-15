@@ -1200,5 +1200,289 @@ Sparmodell: Nicht festgelegt</translation>
       <source>［条件付き］</source>
       <translation>[Bedingt]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Tøm historikk</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Fjern dette historikkelementet</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Nylige søk</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Søkesyntaks</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtrer med dette uttrykket</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Matchende forslag</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Syntaks</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Historikk</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Kontekst</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtrer etter filnavn</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtrer etter nøkkel</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtrer etter kildetekst</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtrer etter oversettelse</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtrer etter kontekst</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtrer etter status</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtrer etter regulært uttrykk</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Match begge</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Match en av dem</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Ekskluder betingelse</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Filnavn</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Nøkkel</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Legg til i ordliste…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Sett inn oversettelse</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopier oversettelse</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Rediger dette uttrykket…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Ordliste: Ingen</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Velg et uttrykk for å se detaljer</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Matcher kilde ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Alle ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianter: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Merknad: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definert i: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (språkmismatch)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Kan ikke laste ordliste: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Tenking:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Ordliste</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Legg til</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Administrer…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Matcher kilde (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Alle (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtrer uttrykk…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Oversettelse</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Ordklasse</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Ordlistepanel</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Bryt celletekst</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Opprett prosjektet og begynn å oversette</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Klar: du kan opprette prosjektet</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Automatisk</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Av</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Lav</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Middels</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Høy</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Vent til innlastingen er fullført</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Legg til kildefiler eller mapper i fanen «Kilde»</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Velg kildespråk</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Arv oversettelser (oppsett kreves)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Det finnes elementer som ikke er kompatible med valgt format eller konfigurasjonsfeil</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Velg målspråk i fanen «Arv oversettelser» (filer med oversettelser er lagt til)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Velg målspråk i fanen «Arv oversettelser»</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Kan ikke opprette prosjekt:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversette fordi kildeteksten er tom.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversette fordi dette elementet er låst.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversette fordi dette elementet er skjult.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Oversetter allerede.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversette fordi det ikke finnes noen tekst å oversette.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Stopp pågående oversettelse.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Oversett de valgte elementene ({count}) i tabellen.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Oversett filtrerte ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Gruppeoversett uoversatte elementer ({count}) som samsvarer med gjeldende søke- og filterkriterier.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Oversett alle ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Gruppeoversett alle uoversatte elementer ({count}) i gjeldende arbeidsområde.</translation>
+    </message>
   </context>
 </TS>

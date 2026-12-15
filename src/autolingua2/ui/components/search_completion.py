@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QSize, Qt, QTimer
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtGui import QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -46,6 +46,8 @@ class SearchCompletionController(QObject):
         self._on_history_changed = on_history_changed
         self._index = CompletionIndex()
         self._history: list[str] = []
+        self._committing = False
+        self._pending_force_open = False
 
         self.popup = load_ui("components/SearchCompletionPopup.ui", parent_window)
         self.popup.setWindowFlags(Qt.WindowType.ToolTip | Qt.WindowType.FramelessWindowHint)
@@ -54,8 +56,7 @@ class SearchCompletionController(QObject):
         self.popup.hide()
 
         self.list_widget = require_child(self.popup, QListWidget, "listCompletions")
-        self.label_hint = require_child(self.popup, QLabel, "labelCompletionHint")
-        self.list_widget.itemClicked.connect(self._on_item_clicked)
+        self.list_widget.viewport().installEventFilter(self)
 
         self._history_timer = QTimer(self)
         self._history_timer.setSingleShot(True)
@@ -64,7 +65,11 @@ class SearchCompletionController(QObject):
 
         self.search_bar.editor.installEventFilter(self)
         self.parent_window.installEventFilter(self)
+        app = QApplication.instance()
+        if app is not None:
+            app.installEventFilter(self)
         self.search_bar.editor.textEdited.connect(self._on_text_edited)
+        self.search_bar.editor.textChanged.connect(self._on_text_changed)
         self.search_bar.regex_button.toggled.connect(self._on_regex_toggled)
 
     def set_index(self, index: CompletionIndex) -> None:
@@ -130,7 +135,13 @@ class SearchCompletionController(QObject):
 
     def _on_text_edited(self, _text: str) -> None:
         self._history_timer.start()
-        self._refresh_popup(force_open=True)
+        self._pending_force_open = True
+
+    def _on_text_changed(self, _text: str) -> None:
+        force_open = self._pending_force_open
+        self._pending_force_open = False
+        if not self._committing and (force_open or self.popup.isVisible()):
+            self._refresh_popup(force_open=force_open)
 
     def _on_regex_toggled(self, _checked: bool) -> None:
         if self.popup.isVisible():
@@ -166,10 +177,13 @@ class SearchCompletionController(QObject):
 
     def _add_section_header(self, title: str) -> None:
         header_item = QListWidgetItem(self.list_widget)
-        header_item.setFlags(Qt.ItemFlag.NoItemFlags)
+        header_item.setFlags(Qt.ItemFlag.ItemIsEnabled)
         header_item.setSizeHint(QSize(0, 24))
 
         container = QWidget(self.list_widget)
+        container.setObjectName("completionRowContainer")
+        container.setCursor(Qt.CursorShape.PointingHandCursor)
+        container.installEventFilter(self)
         layout = QHBoxLayout(container)
         layout.setContentsMargins(10, 4, 8, 2)
         layout.setSpacing(6)
@@ -186,7 +200,8 @@ class SearchCompletionController(QObject):
             clear_btn.setText(tr("MainWindow", "履歴をクリア"))
             clear_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             clear_btn.setAutoRaise(True)
-            clear_btn.clicked.connect(self.clear_history)
+            clear_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            clear_btn.installEventFilter(self)
             layout.addWidget(clear_btn)
 
         self.list_widget.setItemWidget(header_item, container)
@@ -197,6 +212,9 @@ class SearchCompletionController(QObject):
         row_item.setSizeHint(QSize(0, 28))
 
         container = QWidget(self.list_widget)
+        container.setObjectName("completionRowContainer")
+        container.setCursor(Qt.CursorShape.PointingHandCursor)
+        container.installEventFilter(self)
         layout = QHBoxLayout(container)
         layout.setContentsMargins(10, 2, 8, 2)
         layout.setSpacing(8)
@@ -226,8 +244,10 @@ class SearchCompletionController(QObject):
             delete_btn.setToolTip(tr("MainWindow", "この履歴を削除"))
             delete_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             delete_btn.setAutoRaise(True)
-            history_query = item.history_query
-            delete_btn.clicked.connect(lambda _checked=False, q=history_query: self.remove_history(q))
+            delete_btn.setFixedSize(22, 22)
+            delete_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            delete_btn.setProperty("history_query", item.history_query)
+            delete_btn.installEventFilter(self)
             layout.addWidget(delete_btn)
 
         self.list_widget.setItemWidget(row_item, container)
@@ -235,15 +255,20 @@ class SearchCompletionController(QObject):
     def _reposition_popup(self) -> None:
         frame = self.search_bar.frame
         width = max(320, frame.width())
-        row_heights = sum(
-            self.list_widget.sizeHintForRow(row)
-            for row in range(self.list_widget.count())
-        )
+        row_heights = 0
+        for row in range(self.list_widget.count()):
+            row_height = self.list_widget.sizeHintForRow(row)
+            if row_height <= 0:
+                item = self.list_widget.item(row)
+                row_height = item.sizeHint().height() if item is not None else 28
+            row_heights += row_height
         list_height = min(320, max(32, row_heights + 4))
         self.list_widget.setFixedHeight(list_height)
-        footer_height = self.label_hint.sizeHint().height() + 10
-        total_height = list_height + footer_height + 2
-        self.popup.resize(width, total_height)
+        total_height = list_height + 2
+        layout = self.popup.layout()
+        if layout is not None:
+            layout.activate()
+        self.popup.setFixedSize(width, total_height)
 
         below_pos = frame.mapToGlobal(QPoint(0, frame.height() + 2))
         screen = QApplication.screenAt(below_pos) or self.parent_window.screen()
@@ -290,16 +315,15 @@ class SearchCompletionController(QObject):
                     return data
         return None
 
-    def _on_item_clicked(self, list_item: QListWidgetItem) -> None:
-        data = list_item.data(Qt.ItemDataRole.UserRole)
-        if isinstance(data, CompletionItem):
-            self._commit_item(data)
-
     def _commit_item(self, item: CompletionItem) -> None:
         editor = self.search_bar.editor
         new_query, new_cursor = apply_completion(editor.text(), item)
-        editor.setText(new_query)
-        editor.setCursorPosition(new_cursor)
+        self._committing = True
+        try:
+            editor.setText(new_query)
+            editor.setCursorPosition(new_cursor)
+        finally:
+            self._committing = False
         editor.setFocus()
         if item.is_history:
             self.record_history(item.history_query)
@@ -309,6 +333,56 @@ class SearchCompletionController(QObject):
             self.hide_popup()
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if isinstance(watched, QToolButton) and watched.objectName() in {
+            "buttonDeleteSearchHistory",
+            "buttonClearSearchHistory",
+        }:
+            if event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+                if event.button() == Qt.MouseButton.LeftButton:
+                    event.accept()
+                    if watched.objectName() == "buttonClearSearchHistory":
+                        QTimer.singleShot(0, self.clear_history)
+                    else:
+                        query = watched.property("history_query")
+                        if isinstance(query, str) and query:
+                            QTimer.singleShot(0, lambda q=query: self.remove_history(q))
+                    return True
+            if event.type() == QEvent.Type.MouseButtonRelease:
+                event.accept()
+                return True
+            return super().eventFilter(watched, event)
+
+        if watched is self.list_widget.viewport() or (
+            isinstance(watched, QWidget) and watched.objectName() == "completionRowContainer"
+        ):
+            if event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+                if event.button() == Qt.MouseButton.LeftButton:
+                    viewport_pos = self.list_widget.viewport().mapFromGlobal(event.globalPosition().toPoint())
+                    list_item = self.list_widget.itemAt(viewport_pos)
+                    data = list_item.data(Qt.ItemDataRole.UserRole) if list_item is not None else None
+                    if isinstance(data, CompletionItem):
+                        event.accept()
+                        QTimer.singleShot(0, lambda ci=data: self._commit_item(ci))
+                        return True
+            if event.type() == QEvent.Type.MouseButtonRelease and isinstance(event, QMouseEvent):
+                if event.button() == Qt.MouseButton.LeftButton:
+                    event.accept()
+                    return True
+            return super().eventFilter(watched, event)
+
+        if self.popup.isVisible():
+            if event.type() == QEvent.Type.ApplicationDeactivate:
+                self.hide_popup()
+            elif event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+                global_pos = event.globalPosition().toPoint()
+                in_popup = self.popup.rect().contains(self.popup.mapFromGlobal(global_pos))
+                in_search_bar = self.search_bar.frame.rect().contains(
+                    self.search_bar.frame.mapFromGlobal(global_pos)
+                )
+                if not in_popup and not in_search_bar:
+                    self.hide_popup()
+                    self.record_current_query()
+
         if watched is self.parent_window:
             if event.type() in {
                 QEvent.Type.Move,
@@ -330,7 +404,8 @@ class SearchCompletionController(QObject):
             if self.search_bar.editor.hasFocus() and not self.popup.isVisible():
                 self._refresh_popup(force_open=True)
         elif event_type == QEvent.Type.FocusOut:
-            QTimer.singleShot(0, self._handle_focus_out)
+            self.hide_popup()
+            self.record_current_query()
         elif event_type == QEvent.Type.KeyPress and isinstance(event, QKeyEvent):
             if event.key() == Qt.Key.Key_Space and (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
                 self._refresh_popup(force_open=True)
@@ -362,12 +437,3 @@ class SearchCompletionController(QObject):
                 self.hide_popup()
                 return True
         return super().eventFilter(watched, event)
-
-    def _handle_focus_out(self) -> None:
-        focus_widget = QApplication.focusWidget()
-        if focus_widget is not None and (
-            focus_widget is self.popup or self.popup.isAncestorOf(focus_widget)
-        ):
-            return
-        self.hide_popup()
-        self.record_current_query()

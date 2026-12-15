@@ -1200,5 +1200,289 @@ Matipid na modelo: Hindi nakatakda</translation>
       <source>［条件付き］</source>
       <translation>[May kondisyon]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>I-clear ang history</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Alisin ang item na ito sa history</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Mga kamakailang paghahanap</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Syntax ng paghahanap</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>I-filter gamit ang terminong ito</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Mga tugmang mungkahi</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Syntax</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>History</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Konteksto</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>I-filter ayon sa pangalan ng file</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>I-filter ayon sa key</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>I-filter ayon sa pinagmulang teksto</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>I-filter ayon sa pagsasalin</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>I-filter ayon sa konteksto</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>I-filter ayon sa status</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>I-filter gamit ang regular expression</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Itugma sa pareho</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Itugma sa alinman</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Ibukod ang kundisyon</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Pangalan ng file</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Key</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Idagdag sa glossary…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Isingit ang pagsasalin</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopyahin ang pagsasalin</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>I-edit ang terminong ito…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glossary: Wala</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Pumili ng termino upang makita ang mga detalye</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Tugma sa pinagmulan ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Lahat ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Mga baryante: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Tala: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Tinukoy sa: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (hindi tugma ang wika)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Hindi ma-load ang glossary: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Pag-iisip:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glossary</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Idagdag</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Pamahalaan…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Tugma sa pinagmulan (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Lahat (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>I-filter ang mga termino…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Pagsasalin</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Bahagi ng pananalita</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Panel ng glossary</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>I-wrap ang teksto ng cell</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Gumawa ng proyekto at simulan ang pagsasalin</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Handa na: maaari ka nang gumawa ng proyekto</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Awtomatiko</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Naka-off</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Mababa</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Katamtaman</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Mataas</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Mangyaring maghintay hanggang matapos ang pag-load</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Magdagdag ng mga pinagmulang file o folder sa tab na "Pinagmulan"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Piliin ang pinagmulang wika</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Manahin ang mga pagsasalin (kailangan ng setup)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>May mga item na hindi tugma sa napiling format o mga error sa configuration</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin" (naidagdag na ang mga file na may pagsasalin)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Hindi makagawa ng proyekto:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil walang laman ang pinagmulang teksto.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil naka-lock ang item na ito.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil nakatago ang item na ito.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Kasalukuyang nagsasalin na.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil walang tekstong isasalin.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Ihinto ang kasalukuyang pagsasalin.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Isalin ang mga napiling item ({count}) sa talahanayan.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Isalin ang mga na-filter ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Isalin nang maramihan ang mga hindi pa naisaling item ({count}) na tumutugma sa kasalukuyang paghahanap at filter.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Isalin lahat ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Isalin nang maramihan ang lahat ng hindi pa naisaling item ({count}) sa kasalukuyang workspace.</translation>
+    </message>
   </context>
 </TS>

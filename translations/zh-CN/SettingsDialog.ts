@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>排除规则</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>高</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>连接测试成功。
+
+凭据及所有目标模型（{count} 个）均可用。</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>【账号认证失败】
+
+请重新登录您的账号。
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>【API 密钥无效】
+
+输入的 API 密钥未通过提供商验证。
+请输入有效的 API 密钥。
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>详细信息: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>连接测试已完成。</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>【未找到以下模型】</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>【其他错误】</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>可用: {success} / 错误或无效: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>※ 将鼠标悬停在各模型行上可查看详细错误原因。</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>部分模型</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>模型 {models} 不可用。
+
+是否禁用这些模型并保存？</translation>
+    </message>
   </context>
 </TS>

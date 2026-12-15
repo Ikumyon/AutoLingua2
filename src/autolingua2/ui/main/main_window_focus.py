@@ -187,6 +187,7 @@ class FocusEditorController(QObject):
                 self.host.label_position.setText("0 / 0")
                 if sync_list:
                     self._sync_focus_list_selection()
+                self.host.glossary_dock.refresh_source_matches()
                 return
 
             position = self.host.filtered_units.index(unit) + 1 if unit in self.host.filtered_units else 0
@@ -201,6 +202,7 @@ class FocusEditorController(QObject):
             target_display = self.host._expand_display_text(target_display)
             self.host.edit_source.setPlainText(source_display)
             self.host.edit_translation.setPlainText(target_display)
+            self.host.glossary_dock.refresh_source_matches()
             if sync_list:
                 unit_page = ((position - 1) // self.focus_page_size) + 1 if position > 0 else 1
                 if unit_page != self.focus_current_page:

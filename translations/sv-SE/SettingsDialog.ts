@@ -398,5 +398,91 @@ Plats: {path}</translation>
       <source>除外ルール</source>
       <translation>Undantagsregler</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Av</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Låg</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Medel</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Hög</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Anslutningstestet lyckades.
+
+Inloggningsuppgifter och alla målmodeller ({count}) är tillgängliga.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Kontoautentisering misslyckades]
+
+Logga in på ditt konto igen.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ogiltig API-nyckel]
+
+Den angivna API-nyckeln avvisades av leverantören.
+Ange en giltig API-nyckel.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detaljer: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Anslutningstestet slutfört.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Följande modeller hittades inte]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Övriga fel]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Tillgängliga: {success} / Fel eller ogiltiga: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Håll muspekaren över varje modellrad för att se detaljerade felorsaker.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>vissa modeller</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modellerna {models} var inte tillgängliga.
+
+Inaktivera dem och spara?</translation>
+    </message>
   </context>
 </TS>

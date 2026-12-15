@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>উন্নত মডেল</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>চিন্তা</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>সংকীর্ণ</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>সাধারণ</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>বিস্তৃত</translation>
+    </message>
   </context>
 </TS>

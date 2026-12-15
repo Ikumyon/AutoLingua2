@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Aukštesnis modelis</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Mąstymas</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Siaura</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Įprasta</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Plati</translation>
+    </message>
   </context>
 </TS>

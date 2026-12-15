@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Model avansat</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Raționament</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Îngust</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Standard</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Lat</translation>
+    </message>
   </context>
 </TS>

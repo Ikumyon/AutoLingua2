@@ -398,5 +398,91 @@ Sijainti: {path}</translation>
       <source>除外ルール</source>
       <translation>Poissulkusäännöt</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Pois</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Matala</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Keskitaso</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Korkea</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Yhteystesti onnistui.
+
+Tunnistetiedot ja kaikki kohdemallit ({count}) ovat käytettävissä.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Tilin todennus epäonnistui]
+
+Kirjaudu tilillesi uudelleen.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Virheellinen API-avain]
+
+Palveluntarjoaja hylkäsi syötetyn API-avaimen.
+Syötä kelvollinen API-avain.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Tiedot: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Yhteystesti valmis.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Seuraavia malleja ei löytynyt]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Muut virheet]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Käytettävissä: {success} / Virheet tai virheelliset: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Vie hiiri kunkin mallirivin päälle nähdäksesi tarkat virheen syyt.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>jotkin mallit</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Mallit {models} eivät olleet käytettävissä.
+
+Poistetaanko ne käytöstä ja tallennetaanko?</translation>
+    </message>
   </context>
 </TS>

@@ -70,6 +70,11 @@ class GlossaryStore:
             return [self._glossary(row) for row in connection.execute(
                 "SELECT * FROM glossaries WHERE adapter_id = ? AND game_id = ? ORDER BY name, id", (adapter_id, game_id))]
 
+    def list_all_glossaries(self) -> list[Glossary]:
+        with self._connection() as connection:
+            return [self._glossary(row) for row in connection.execute(
+                "SELECT * FROM glossaries ORDER BY adapter_id, game_id, name, id")]
+
     @staticmethod
     def _chain(connection: sqlite3.Connection, glossary_id: str) -> list[Glossary]:
         row = connection.execute("SELECT * FROM glossaries WHERE id = ?", (glossary_id,)).fetchone()

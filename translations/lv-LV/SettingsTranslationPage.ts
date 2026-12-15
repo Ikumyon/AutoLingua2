@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Augstākais modelis</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Domāšana</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Šaurs</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Standarta</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Plašs</translation>
+    </message>
   </context>
 </TS>

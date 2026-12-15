@@ -1200,5 +1200,289 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <source>［条件付き］</source>
       <translation>［條件式］</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>清除歷史記錄</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>刪除此歷史記錄</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>最近搜尋</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>搜尋語法</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>依此詞彙篩選</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>相符建議</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>語法</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>歷史記錄</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>上下文</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>依檔案名稱篩選</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>依索引鍵篩選</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>依原文篩選</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>依譯文篩選</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>依上下文篩選</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>依狀態篩選</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>依正規表達式篩選</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>同時符合</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>符合任一</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>排除條件</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>檔案名稱</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>索引鍵</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>新增至詞彙表...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>插入譯文</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>複製譯文</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>編輯此詞彙...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>詞彙表：無</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>選擇詞彙以檢視詳細資訊</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>符合原文 ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>全部 ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>其他形態: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>備註: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>定義來源: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name}（語言不符）</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>無法載入詞彙表：{error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>思考：</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>詞彙表</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ 新增</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>管理...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>符合原文 (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>全部 (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>篩選詞彙...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>譯文</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>詞性</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>詞彙表面板</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>儲存格文字自動換行</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>建立專案並開始翻譯</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>準備就緒：可以建立專案</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>自動</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>關閉</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>高</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>請等待載入完成</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>請在「原文」分頁中新增要翻譯的檔案或資料夾</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>請選擇原文語言</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>繼承翻譯（需要設定）</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>存在與所選格式不相容的項目，或有設定錯誤</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>請在「繼承翻譯」分頁中選擇目標語言（已新增包含譯文的檔案）</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>請在「繼承翻譯」分頁中選擇目標語言</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>無法建立專案:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>由於原文為空，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>由於此項目已鎖定，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>由於此項目已隱藏，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>正在翻譯中。</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>由於沒有可翻譯的文字，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>停止正在進行的翻譯。</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>翻譯表格中所選的項目（{count} 項）。</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>翻譯篩選結果 ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>批次翻譯符合目前搜尋與篩選條件的未翻譯項目（{count} 項）。</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>全部翻譯 ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>批次翻譯目前工作區中的所有未翻譯項目（{count} 項）。</translation>
+    </message>
   </context>
 </TS>

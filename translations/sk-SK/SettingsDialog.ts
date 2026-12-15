@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Vypnuté</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Nízka</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Stredná</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Vysoká</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Test pripojenia bol úspešný.
+
+Prihlasovacie údaje a všetky cieľové modely ({count}) sú dostupné.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Overenie účtu zlyhalo]
+
+Prihláste sa do svojho účtu znova.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Neplatný API kľúč]
+
+Zadaný API kľúč nebol poskytovateľom overený.
+Zadajte prosím platný API kľúč.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Podrobnosti: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Test pripojenia bol dokončený.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Nasledujúce modely sa nenašli]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Ďalšie chyby]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Dostupné: {success} / Chyby alebo neplatné: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Umiestnením kurzora na riadok modelu zobrazíte podrobný dôvod.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>niektoré modely</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modely {models} neboli dostupné.
+
+Chcete ich zakázať a uložiť?</translation>
+    </message>
   </context>
 </TS>

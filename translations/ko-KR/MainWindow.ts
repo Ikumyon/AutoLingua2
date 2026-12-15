@@ -1200,5 +1200,289 @@ status: 표시 상태 / regex:/패턴/플래그: 정규식
       <source>［条件付き］</source>
       <translation>[조건부]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>기록 지우기</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>이 기록 삭제</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>최근 검색</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>검색 구문</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>이 용어로 필터링</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>일치하는 추천 항목</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>구문</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>기록</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>컨텍스트</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>파일 이름으로 필터링</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>키 이름으로 필터링</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>원문으로 필터링</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>번역문으로 필터링</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>컨텍스트로 필터링</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>상태로 필터링</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>정규식으로 필터링</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>모두 일치</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>하나 이상 일치</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>조건 제외</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>파일 이름</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>키 이름</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>용어집에 추가…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>번역어 삽입</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>번역어 복사</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>이 용어 편집…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>용어집: 없음</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>용어를 선택하면 세부 정보가 표시됩니다</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>원문과 일치 ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>전체 ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>변형: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>메모: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>정의 위치: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (언어 불일치)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>용어집을 불러올 수 없습니다: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>추론:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>용어집</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ 추가</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>관리…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>원문과 일치 (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>전체 (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>용어 필터링…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>번역어</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>품사</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>용어집 패널</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>셀 텍스트 줄 바꿈</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>프로젝트를 만들고 번역을 시작합니다</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>준비 완료: 프로젝트를 만들 수 있습니다</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>자동</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>끔</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>낮음</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>중간</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>높음</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>불러오기가 완료될 때까지 기다려 주세요</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>'원문' 탭에서 번역할 파일 또는 폴더를 추가하세요</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>원문 언어를 선택하세요</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>번역 상속 (설정 필요)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>선택한 형식으로 불러올 수 없는 대상이 있거나 설정 오류가 있습니다</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>'번역 상속' 탭에서 번역문 언어를 선택하세요 (번역문이 포함된 파일이 추가되었습니다)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>'번역 상속' 탭에서 번역문 언어를 선택하세요</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>프로젝트를 만들 수 없습니다:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>원문이 비어 있어 AI 번역을 할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>잠겨 있어 AI 번역을 할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>숨겨져 있어 AI 번역을 할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>이미 번역 중입니다.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>번역할 텍스트가 없어 AI 번역을 할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>실행 중인 번역을 중지합니다.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>표에서 선택한 항목({count}개)을 번역합니다.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>필터링 결과 번역 ({count}개)</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>현재 검색 및 필터 조건과 일치하는 미번역 항목({count}개)을 일괄 번역합니다.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>전체 번역 ({count}개)</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>현재 작업 공간의 미번역 항목({count}개)을 일괄 번역합니다.</translation>
+    </message>
   </context>
 </TS>

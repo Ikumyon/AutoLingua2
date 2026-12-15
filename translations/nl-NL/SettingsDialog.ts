@@ -398,5 +398,91 @@ Locatie: {path}</translation>
       <source>除外ルール</source>
       <translation>Uitsluitingsregels</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Uit</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Laag</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Gemiddeld</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Hoog</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Verbindingstest geslaagd.
+
+Inloggegevens en alle doelmodellen ({count}) zijn beschikbaar.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Accountverificatie mislukt]
+
+Meld u opnieuw aan bij uw account.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ongeldige API-sleutel]
+
+De ingevoerde API-sleutel is geweigerd door de aanbieder.
+Voer een geldige API-sleutel in.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Details: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Verbindingstest voltooid.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[De volgende modellen zijn niet gevonden]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Overige fouten]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Beschikbaar: {success} / Fouten of ongeldig: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Beweeg de muisaanwijzer over een modelrij om de gedetailleerde reden te bekijken.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>sommige modellen</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modellen {models} waren niet beschikbaar.
+
+Wilt u deze uitschakelen en opslaan?</translation>
+    </message>
   </context>
 </TS>

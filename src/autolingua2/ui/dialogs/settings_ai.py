@@ -305,8 +305,8 @@ class AiSettingsPageController(QObject):
                 tr("SettingsDialog", "接続テスト"),
                 tr(
                     "SettingsDialog",
-                    f"接続テストに成功しました。\n\n認証情報および対象モデル（{success_count} 件）のすべてが正常に利用可能です。",
-                ),
+                    "接続テストに成功しました。\n\n認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。",
+                ).format(count=success_count),
             )
             return
 
@@ -321,20 +321,14 @@ class AiSettingsPageController(QObject):
         if all_auth_errors:
             first_msg = error_items[0][1]
             auth_message = (
-                "【アカウント認証に失敗しました】\n\n"
-                "アカウントに再度サインインしてください。\n\n"
+                tr("SettingsDialog", "【アカウント認証に失敗しました】\n\nアカウントに再度サインインしてください。\n\n")
                 if self._current_provider_id in self._plugin_panels else
-                "【APIキーが無効です】\n\n"
-                "入力されたAPIキーがプロバイダに認証されませんでした。\n"
-                "正しいAPIキーを入力してください。\n\n"
+                tr("SettingsDialog", "【APIキーが無効です】\n\n入力されたAPIキーがプロバイダに認証されませんでした。\n正しいAPIキーを入力してください。\n\n")
             )
             QMessageBox.critical(
                 self.dialog,
                 tr("SettingsDialog", "接続テスト"),
-                tr(
-                    "SettingsDialog",
-                    auth_message + f"詳細: {first_msg}",
-                ),
+                auth_message + tr("SettingsDialog", "詳細: {detail}").format(detail=first_msg),
             )
         else:
             missing_models = [
@@ -346,24 +340,29 @@ class AiSettingsPageController(QObject):
                 if m not in missing_models
             ]
 
-            lines = ["接続テストが完了しました。\n"]
+            lines = [tr("SettingsDialog", "接続テストが完了しました。") + "\n"]
             if missing_models:
-                lines.append("【以下のモデルが見つかりませんでした】")
+                lines.append(tr("SettingsDialog", "【以下のモデルが見つかりませんでした】"))
                 for m in missing_models:
                     lines.append(f"・{m}")
                 lines.append("")
             if other_errors:
-                lines.append("【その他のエラー】")
+                lines.append(tr("SettingsDialog", "【その他のエラー】"))
                 lines.extend(other_errors)
                 lines.append("")
 
-            lines.append(f"利用可能: {success_count} 件 / エラー・無効: {error_count} 件")
-            lines.append("※各モデル行にマウスを合わせると詳細な理由を確認できます。")
+            lines.append(
+                tr("SettingsDialog", "利用可能: {success} 件 / エラー・無効: {error} 件").format(
+                    success=success_count,
+                    error=error_count,
+                )
+            )
+            lines.append(tr("SettingsDialog", "※各モデル行にマウスを合わせると詳細な理由を確認できます。"))
 
             QMessageBox.warning(
                 self.dialog,
                 tr("SettingsDialog", "接続テスト"),
-                tr("SettingsDialog", "\n".join(lines)),
+                "\n".join(lines),
             )
 
     def validate_for_save(self) -> None:
@@ -407,15 +406,15 @@ class AiSettingsPageController(QObject):
 
             # 無効なモデルの一覧を取得
             invalid_rows = [r for r in self._unvalidated_models_for_save if r._status == "invalid"]
-            invalid_names = ", ".join(f"'{r.field_model.text().strip()}'" for r in invalid_rows) or "一部のモデル"
+            invalid_names = ", ".join(f"'{r.field_model.text().strip()}'" for r in invalid_rows) or tr("SettingsDialog", "一部のモデル")
 
             reply = QMessageBox.warning(
                 self.dialog,
                 tr("SettingsDialog", "モデル確認"),
                 tr(
                     "SettingsDialog",
-                    f"モデル {invalid_names} は利用できませんでした。\n\n該当モデルを無効化して保存しますか？",
-                ),
+                    "モデル {models} は利用できませんでした。\n\n該当モデルを無効化して保存しますか？",
+                ).format(models=invalid_names),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.Yes,
             )

@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>مدل پیشرفته</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>تفکر</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>باریک</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>استاندارد</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>عریض</translation>
+    </message>
   </context>
 </TS>

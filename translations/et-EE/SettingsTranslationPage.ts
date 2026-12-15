@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Kõrgem mudel</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Mõtlemine</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Kitsas</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Tavaline</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Lai</translation>
+    </message>
   </context>
 </TS>

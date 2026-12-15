@@ -120,13 +120,8 @@ QFrame#frameSearchCompletion QListWidget#listCompletions::item:selected {
 
 QFrame#frameSearchCompletion QLabel#labelCompletionSection,
 QFrame#frameSearchCompletion QLabel#labelCompletionDetail,
-QFrame#frameSearchCompletion QLabel#labelCompletionBadge,
-QFrame#frameSearchCompletion QLabel#labelCompletionHint {
+QFrame#frameSearchCompletion QLabel#labelCompletionBadge {
     color: #666666;
-}
-
-QFrame#frameSearchCompletion QFrame#frameCompletionFooter {
-    border-top: 1px solid #e0e0e0;
 }
 
 QFrame#frameDropZone,
@@ -334,4 +329,38 @@ QPushButton#buttonAiTranslateAllModels:pressed:enabled {
 QPushButton#buttonAiTranslate:disabled,
 QPushButton#buttonAiTranslateAllModels:disabled {
     color: #9ca3af;
+}
+
+
+QTableWidget#tableDashboardWorkspaces::item {
+    padding: 0 8px;
+    border: none;
+    border-radius: 0px;
+}
+
+QTableWidget#tableDashboardWorkspaces::item:selected {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #202020;
+}
+
+QTableWidget#tableDashboardWorkspaces QWidget#cellDashboardProgress,
+QTableWidget#tableDashboardWorkspaces QLabel#labelDashboardWorkspacePercent {
+    background-color: transparent;
+}
+
+QTableWidget#tableDashboardWorkspaces QLabel#labelDashboardWorkspacePercent {
+    min-width: 44px;
+}
+
+QTableWidget#tableDashboardWorkspaces QProgressBar#progressDashboardWorkspace {
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.22);
+    min-height: 10px;
+    max-height: 10px;
+}
+
+QTableWidget#tableDashboardWorkspaces QProgressBar#progressDashboardWorkspace::chunk {
+    background-color: #22c55e;
+    border-radius: 4px;
 }

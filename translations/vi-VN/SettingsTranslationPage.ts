@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Mô hình cao</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Suy luận</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Hẹp</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Tiêu chuẩn</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Rộng</translation>
+    </message>
   </context>
 </TS>

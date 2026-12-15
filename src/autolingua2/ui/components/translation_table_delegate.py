@@ -16,7 +16,21 @@ from PySide6.QtCore import (
     QTimer,
     Signal,
 )
-from PySide6.QtGui import QColor, QFont, QIcon, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPalette, QPen
+from PySide6.QtGui import (
+    QAbstractTextDocumentLayout,
+    QColor,
+    QFont,
+    QIcon,
+    QKeyEvent,
+    QMouseEvent,
+    QPainter,
+    QPainterPath,
+    QPalette,
+    QPen,
+    QSyntaxHighlighter,
+    QTextDocument,
+    QTextOption,
+)
 from PySide6.QtWidgets import (
     QAbstractItemDelegate,
     QAbstractItemView,
@@ -51,6 +65,10 @@ def _opt_palette(option: QStyleOptionViewItem) -> QPalette:
 def _opt_state(option: QStyleOptionViewItem) -> int:
     state = cast(Any, getattr(option, "state", 0))
     return int(getattr(state, "value", state))
+
+
+def _opt_font(option: QStyleOptionViewItem) -> QFont:
+    return cast(QFont, getattr(option, "font"))
 
 
 class StatusComboBoxDelegate(QStyledItemDelegate):
@@ -445,7 +463,40 @@ class MultiLineTextDelegate(QStyledItemDelegate):
     def __init__(self, parent: QObject | None = None, *, wrap_text: bool = True) -> None:
         super().__init__(parent)
         self._editor_units: dict[QWidget, UnitView] = {}
+        self._initialized_editors: set[QWidget] = set()
+        self._highlighter_builder: Callable[[QTextDocument], QSyntaxHighlighter | None] | None = None
+        self._render_doc = QTextDocument(self)
+        self._render_doc.setDocumentMargin(0)
+        self._render_highlighter: QSyntaxHighlighter | None = None
+        self._editor_highlighters: dict[QWidget, QSyntaxHighlighter] = {}
         self.wrap_text = wrap_text
+
+    def set_highlighter_builder(
+        self,
+        builder: Callable[[QTextDocument], QSyntaxHighlighter | None] | None,
+    ) -> None:
+        if self._render_highlighter is not None:
+            self._render_highlighter.setDocument(None)
+            self._render_highlighter.deleteLater()
+            self._render_highlighter = None
+        for highlighter in self._editor_highlighters.values():
+            highlighter.setDocument(None)
+            highlighter.deleteLater()
+        self._editor_highlighters.clear()
+        self._highlighter_builder = builder
+        if builder is not None:
+            self._render_highlighter = builder(self._render_doc)
+            for editor in self._editor_units:
+                if isinstance(editor, QPlainTextEdit) and editor.document() is not None:
+                    hl = builder(editor.document())
+                    if hl is not None:
+                        self._editor_highlighters[editor] = hl
+
+    def rehighlight(self) -> None:
+        if self._render_highlighter is not None:
+            self._render_highlighter.rehighlight()
+        for highlighter in self._editor_highlighters.values():
+            highlighter.rehighlight()
 
     def set_wrap_text(self, enabled: bool) -> None:
         self.wrap_text = enabled
@@ -475,7 +526,40 @@ class MultiLineTextDelegate(QStyledItemDelegate):
         raw_text = index.data(Qt.ItemDataRole.DisplayRole)
         display_text = str(raw_text) if raw_text is not None else ""
         padding_rect = opt_rect.adjusted(6, 4, -6, -4)
-        if self.wrap_text:
+        if self._render_highlighter is not None and display_text:
+            self._render_doc.setDefaultFont(_opt_font(option))
+            text_option = self._render_doc.defaultTextOption()
+            if self.wrap_text:
+                text_option.setWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+                render_text = display_text
+                text_width = max(1.0, float(padding_rect.width()))
+            else:
+                text_option.setWrapMode(QTextOption.WrapMode.NoWrap)
+                single_line = " ".join(display_text.splitlines())
+                render_text = painter.fontMetrics().elidedText(
+                    single_line,
+                    Qt.TextElideMode.ElideRight,
+                    max(0, padding_rect.width()),
+                )
+                text_width = -1.0
+            self._render_doc.setDefaultTextOption(text_option)
+            self._render_doc.setTextWidth(text_width)
+            self._render_doc.setPlainText(render_text)
+            ctx = QAbstractTextDocumentLayout.PaintContext()
+            ctx_palette = QPalette(palette)
+            ctx_palette.setColor(
+                QPalette.ColorRole.Text,
+                palette.highlightedText().color() if is_selected else palette.text().color(),
+            )
+            setattr(ctx, "palette", ctx_palette)
+            doc_height = self._render_doc.size().height()
+            y_offset = max(0.0, (padding_rect.height() - doc_height) / 2.0)
+            painter.setClipRect(padding_rect)
+            painter.translate(padding_rect.left(), padding_rect.top() + y_offset)
+            doc_layout = self._render_doc.documentLayout()
+            if doc_layout is not None:
+                doc_layout.draw(painter, ctx)
+        elif self.wrap_text:
             painter.drawText(
                 padding_rect,
                 Qt.TextFlag.TextWordWrap | Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
@@ -505,13 +589,20 @@ class MultiLineTextDelegate(QStyledItemDelegate):
         edit.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         edit.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         edit.setStyleSheet("QPlainTextEdit { border: 1px solid palette(highlight); background: palette(base); padding: 2px 4px; }")
+        if self._highlighter_builder is not None and edit.document() is not None:
+            hl = self._highlighter_builder(edit.document())
+            if hl is not None:
+                self._editor_highlighters[edit] = hl
         return edit
 
     def setEditorData(self, editor: QWidget, index: QModelIndex | QPersistentModelIndex) -> None:
         if isinstance(editor, QPlainTextEdit):
+            if editor in self._initialized_editors:
+                return
             text = index.data(Qt.ItemDataRole.DisplayRole) or ""
             with QSignalBlocker(editor):
                 editor.setPlainText(text)
+            self._initialized_editors.add(editor)
 
     def setModelData(self, editor: QWidget, model: QAbstractItemModel, index: QModelIndex | QPersistentModelIndex) -> None:
         if isinstance(editor, QPlainTextEdit):
@@ -532,6 +623,11 @@ class MultiLineTextDelegate(QStyledItemDelegate):
         return super().eventFilter(editor, event)
 
     def destroyEditor(self, editor: QWidget, index: QModelIndex | QPersistentModelIndex) -> None:
+        self._initialized_editors.discard(editor)
+        hl = self._editor_highlighters.pop(editor, None)
+        if hl is not None:
+            hl.setDocument(None)
+            hl.deleteLater()
         unit = self._editor_units.pop(editor, None)
         super().destroyEditor(editor, index)
         if unit is not None:

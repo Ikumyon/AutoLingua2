@@ -1200,5 +1200,289 @@ Sparmodell: Nicht festgelegt</translation>
       <source>［条件付き］</source>
       <translation>[Bedingt]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Ryd historik</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Fjern dette historikelement</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Seneste søgninger</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Søgesyntaks</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Filtrer med dette udtryk</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Matchende forslag</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Syntaks</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Historik</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Kontekst</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Filtrer efter filnavn</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Filtrer efter nøgle</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Filtrer efter kildetekst</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Filtrer efter oversættelse</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Filtrer efter kontekst</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Filtrer efter status</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Filtrer efter regulært udtryk</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Match begge</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Match enten</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Ekskluder betingelse</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Filnavn</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Nøgle</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Tilføj til ordliste...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Indsæt oversættelse</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopiér oversættelse</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Rediger dette udtryk...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Ordliste: Ingen</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Vælg et udtryk for at se detaljer</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Matcher kildetekst ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Alle ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianter: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Note: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Defineret i: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (sproguoverensstemmelse)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Kan ikke indlæse ordliste: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Tænkning:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Ordliste</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Tilføj</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Administrer...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Matcher kildetekst (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Alle (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtrer udtryk...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Oversættelse</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Ordklasse</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Ordlistepanel</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Ombryd celletekst</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Opret projektet og start oversættelsen</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Klar: Du kan oprette projektet</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Automatisk</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Fra</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Lav</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Mellem</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Høj</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Vent venligst på, at indlæsningen er færdig</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Tilføj kildefiler eller mapper under fanen "Kilde"</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Vælg kildesprog</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Nedarv oversættelser (opsætning påkrævet)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Der er elementer, der er inkompatible med det valgte format, eller konfigurationsfejl</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Vælg målsproget under fanen "Nedarv oversættelser" (filer med oversættelser er tilføjet)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Vælg målsproget under fanen "Nedarv oversættelser"</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Kan ikke oprette projekt:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversætte, fordi kildeteksten er tom.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversætte, fordi dette element er låst.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversætte, fordi dette element er skjult.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Oversætter allerede.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Kan ikke AI-oversætte, fordi der ikke er nogen tekst at oversætte.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Stop den igangværende oversættelse.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Oversæt de valgte elementer ({count}) i tabellen.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Oversæt filtrerede ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Masseoversæt ikke-oversatte elementer ({count}), der matcher de aktuelle søge- og filterkriterier.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Oversæt alle ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Masseoversæt alle ikke-oversatte elementer ({count}) i det aktuelle arbejdsområde.</translation>
+    </message>
   </context>
 </TS>

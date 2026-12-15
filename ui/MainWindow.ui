@@ -964,7 +964,7 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
                    <layout class="QVBoxLayout" name="layoutDashboardWorkspaces">
                     <item>
                      <layout class="QHBoxLayout" name="layoutDashboardWorkspacesHeader">
-                      <item><widget class="QLabel" name="labelDashboardWorkspaceHint"><property name="text"><string>言語を選択すると、ステータス内訳を表示します。</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+                      <item><widget class="QLabel" name="labelDashboardWorkspaceHint"><property name="text"><string>言語を選択すると、ステータス内訳を表示します。</string></property></widget></item>
                       <item><spacer name="spacerDashboardWorkspacesHeader"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
                       <item><widget class="QPushButton" name="buttonDashboardAddLanguage"><property name="text"><string>＋ 言語を追加</string></property></widget></item>
                      </layout>
@@ -981,8 +981,9 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
                       <property name="showGrid"><bool>false</bool></property>
                       <property name="columnCount"><number>5</number></property>
                       <attribute name="horizontalHeaderDefaultSectionSize"><number>140</number></attribute>
-                      <attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute>
+                      <attribute name="horizontalHeaderStretchLastSection"><bool>false</bool></attribute>
                       <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+                      <attribute name="verticalHeaderDefaultSectionSize"><number>36</number></attribute>
                       <column><property name="text"><string>言語</string></property></column>
                       <column><property name="text"><string>翻訳進捗</string></property></column>
                       <column><property name="text"><string>未翻訳</string></property></column>
@@ -1439,7 +1440,7 @@ QTableCornerButton::section {
                     </property>
                     <layout class="QVBoxLayout" name="layoutSource">
                      <item>
-                      <widget class="QPlainTextEdit" name="editSource">
+                      <widget class="GlossaryTextEdit" name="editSource">
                        <property name="readOnly">
                         <bool>true</bool>
                        </property>
@@ -1629,6 +1630,7 @@ QTableCornerButton::section {
     <addaction name="separator"/>
     <addaction name="actionToggleAiPanel"/>
     <addaction name="actionToggleAiChat"/>
+    <addaction name="actionToggleGlossaryDock"/>
    </widget>
    <widget class="QMenu" name="menuSettings">
     <property name="title">
@@ -2037,6 +2039,239 @@ QPushButton#buttonChatModel::menu-indicator {
     </layout>
    </widget>
   </widget>
+  <widget class="QDockWidget" name="dockGlossary">
+   <property name="minimumSize">
+    <size>
+     <width>240</width>
+     <height>300</height>
+    </size>
+   </property>
+   <property name="windowTitle">
+    <string>用語集</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockGlossaryContents">
+    <layout class="QVBoxLayout" name="layoutDockGlossary" stretch="0,0,0,1,0">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <property name="leftMargin">
+      <number>12</number>
+     </property>
+     <property name="topMargin">
+      <number>12</number>
+     </property>
+     <property name="rightMargin">
+      <number>12</number>
+     </property>
+     <property name="bottomMargin">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="labelGlossaryDockName">
+       <property name="text">
+        <string>用語集：なし</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="layoutGlossaryDockActions">
+       <item>
+        <widget class="QPushButton" name="buttonGlossaryDockAdd">
+         <property name="text">
+          <string>＋ 追加</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacerGlossaryDockHeader">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="buttonGlossaryDockManage">
+         <property name="text">
+          <string>管理…</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="layoutGlossaryFilter">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="layoutGlossaryFilterMode">
+         <item>
+          <widget class="QPushButton" name="buttonGlossaryFilterMatched">
+           <property name="text">
+            <string>原文に一致 (0)</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="buttonGlossaryFilterAll">
+           <property name="text">
+            <string>すべて (0)</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="editGlossarySearch">
+         <property name="placeholderText">
+          <string>用語を絞り込み…</string>
+         </property>
+         <property name="clearButtonEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QTableWidget" name="tableGlossaryDock">
+       <property name="editTriggers">
+        <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+       </property>
+       <property name="alternatingRowColors">
+        <bool>true</bool>
+       </property>
+       <property name="selectionMode">
+        <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+       </property>
+       <property name="selectionBehavior">
+        <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+       </property>
+       <attribute name="verticalHeaderVisible">
+        <bool>false</bool>
+       </attribute>
+       <column>
+        <property name="text">
+         <string>原文</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>訳語</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>品詞</string>
+        </property>
+       </column>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="frameGlossaryDetail">
+       <property name="frameShape">
+        <enum>QFrame::Shape::StyledPanel</enum>
+       </property>
+       <layout class="QVBoxLayout" name="layoutGlossaryDetail">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <property name="leftMargin">
+         <number>8</number>
+        </property>
+        <property name="topMargin">
+         <number>8</number>
+        </property>
+        <property name="rightMargin">
+         <number>8</number>
+        </property>
+        <property name="bottomMargin">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="labelGlossaryDetailHeader">
+          <property name="text">
+           <string>用語を選択すると詳細を表示します</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelGlossaryDetailMeta">
+          <property name="text">
+           <string/>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layoutGlossaryDetailButtons">
+          <item>
+           <widget class="QPushButton" name="buttonGlossaryInsert">
+            <property name="text">
+             <string>訳語を挿入</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacerGlossaryDetail">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="buttonGlossaryEdit">
+            <property name="text">
+             <string>編集</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
   <widget class="QStatusBar" name="statusBar">
    <widget class="QProgressBar" name="progressTranslation">
     <property name="geometry">
@@ -2182,6 +2417,17 @@ QPushButton#buttonChatModel::menu-indicator {
     <string>AI設定パネル</string>
    </property>
   </action>
+  <action name="actionToggleGlossaryDock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>用語集パネル</string>
+   </property>
+  </action>
   <action name="actionUserGuide">
    <property name="text"><string>ユーザーガイド</string></property>
    <property name="toolTip"><string>オンラインガイドをブラウザで開きます。</string></property>
@@ -2222,6 +2468,10 @@ QPushButton#buttonChatModel::menu-indicator {
    <class>DropZone</class>
    <extends>QWidget</extends>
    <header>autolingua2.ui.components.drop_zone</header>
+  </customwidget>
+  <customwidget>
+   <class>GlossaryTextEdit</class><extends>QPlainTextEdit</extends>
+   <header>autolingua2.ui.components.glossary_text_edit</header>
   </customwidget>
  </customwidgets>
  <resources/>

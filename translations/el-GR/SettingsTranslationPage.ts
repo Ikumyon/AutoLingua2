@@ -26,5 +26,21 @@
       <source>高モデル</source>
       <translation>Μετάφραση High model</translation>
     </message>
+    <message>
+      <source>思考</source>
+      <translation>Σκέψη</translation>
+    </message>
+    <message>
+      <source>狭い</source>
+      <translation>Στενό</translation>
+    </message>
+    <message>
+      <source>標準</source>
+      <translation>Τυπικό</translation>
+    </message>
+    <message>
+      <source>広い</source>
+      <translation>Ευρύ</translation>
+    </message>
   </context>
 </TS>

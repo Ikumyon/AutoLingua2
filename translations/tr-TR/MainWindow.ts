@@ -1200,5 +1200,289 @@ Sparmodell: Nicht festgelegt</translation>
       <source>［条件付き］</source>
       <translation>[Bedingt]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>Geçmişi temizle</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>Bu geçmiş öğesini sil</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>Son aramalar</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>Arama sözdizimi</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>Bu terimle filtrele</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>Eşleşen öneriler</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>Sözdizimi</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>Geçmiş</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>Bağlam</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>Dosya adına göre filtrele</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>Anahtara göre filtrele</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>Kaynak metne göre filtrele</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>Çeviriye göre filtrele</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>Bağlama göre filtrele</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>Duruma göre filtrele</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>Düzenli ifadeye göre filtrele</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>Her ikisiyle eşleş</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>Herhangi biriyle eşleş</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>Koşulu hariç tut</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>Dosya adı</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>Anahtar</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Sözlüğe ekle...</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Çeviriyi ekle</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Çeviriyi kopyala</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Bu terimi düzenle...</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Sözlük: Yok</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Ayrıntıları görmek için bir terim seçin</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Kaynakla eşleşen ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>Tümü ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>Varyantlar: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>Not: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Tanımlandığı yer: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (dil uyuşmazlığı)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Sözlük yüklenemiyor: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>Düşünme:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Sözlük</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Ekle</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>Yönet...</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Kaynakla eşleşen (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>Tümü (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>Terimleri filtrele...</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>Çeviri</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>Sözcük türü</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>Sözlük paneli</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Hücre metnini kaydır</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Projeyi oluşturun ve çeviriye başlayın</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Hazır: projeyi oluşturabilirsiniz</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>Otomatik</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Kapalı</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Düşük</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Orta</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Yüksek</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Lütfen yüklemenin tamamlanmasını bekleyin</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>"Kaynak" sekmesinde çevrilecek dosya veya klasörleri ekleyin</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Kaynak dili seçin</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Çevirileri devral (kurulum gerekli)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Seçili biçimle uyumsuz öğeler veya yapılandırma hataları var</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>"Çevirileri devral" sekmesinde hedef dili seçin (çeviri içeren dosyalar eklendi)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>"Çevirileri devral" sekmesinde hedef dili seçin</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Proje oluşturulamıyor:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Kaynak metin boş olduğu için yapay zeka çevirisi yapılamıyor.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Bu öğe kilitli olduğu için yapay zeka çevirisi yapılamıyor.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Bu öğe gizli olduğu için yapay zeka çevirisi yapılamıyor.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Zaten çevriliyor.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Çevrilecek metin olmadığı için yapay zeka çevirisi yapılamıyor.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Devam eden çeviriyi durdur.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Tabloda seçilen öğeleri ({count}) çevir.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Filtrelenenleri çevir ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Mevcut arama ve filtre ölçütleriyle eşleşen çevrilmemiş öğeleri ({count}) toplu çevir.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Tümünü çevir ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Mevcut çalışma alanındaki tüm çevrilmemiş öğeleri ({count}) toplu çevir.</translation>
+    </message>
   </context>
 </TS>

@@ -398,5 +398,91 @@
       <source>除外ルール</source>
       <translation>قواعد الاستبعاد</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>إيقاف</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>منخفض</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>عالي</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>نجح اختبار الاتصال.
+
+بيانات الاعتماد وجميع النماذج المستهدفة ({count}) متاحة للاستخدام.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[فشل التحقق من الحساب]
+
+يرجى تسجيل الدخول إلى حسابك مرة أخرى.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[مفتاح API غير صالح]
+
+لم يعتمد المزوّد مفتاح API المدخل.
+يرجى إدخال مفتاح API صحيح.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>التفاصيل: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>اكتمل اختبار الاتصال.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[لم يتم العثور على النماذج التالية]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[أخطاء أخرى]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>متاح: {success} / أخطاء أو غير صالح: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* مرّر المؤشر فوق كل صف نموذج لعرض أسباب الخطأ التفصيلية.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>بعض النماذج</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>النماذج {models} غير متاحة.
+
+هل تريد تعطيلها وحفظ الإعدادات؟</translation>
+    </message>
   </context>
 </TS>

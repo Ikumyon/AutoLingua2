@@ -398,5 +398,91 @@ Vieta: {path}</translation>
       <source>除外ルール</source>
       <translation>Izslēgšanas noteikumi</translation>
     </message>
+    <message>
+      <source>オフ</source>
+      <translation>Izslēgts</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Zems</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Vidējs</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Augsts</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Savienojuma tests izdevās.
+
+Akreditācijas dati un visi mērķa modeļi ({count}) ir pieejami.</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Konta autentifikācija neizdevās]
+
+Lūdzu, pierakstieties savā kontā vēlreiz.
+
+</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Nederīga API atslēga]
+
+Pakalpojumu sniedzējs noraidīja ievadīto API atslēgu.
+Lūdzu, ievadiet derīgu API atslēgu.
+
+</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detalizēta informācija: {detail}</translation>
+    </message>
+    <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Savienojuma tests pabeigts.</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Šie modeļi netika atrasti]</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Citas kļūdas]</translation>
+    </message>
+    <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Pieejami: {success} / Kļūdas vai nederīgi: {error}</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Novietojiet kursoru uz katras modeļa rindas, lai redzētu detalizētus kļūdas iemeslus.</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>daži modeļi</translation>
+    </message>
+    <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modeļi {models} nebija pieejami.
+
+Atspējot tos un saglabāt?</translation>
+    </message>
   </context>
 </TS>

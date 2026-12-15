@@ -1200,5 +1200,289 @@ status: وضعیت نمایشی / regex:/الگو/پرچم‌ها: عبارت م
       <source>［条件付き］</source>
       <translation>[شرطی]</translation>
     </message>
+    <message>
+      <source>履歴をクリア</source>
+      <translation>پاک کردن تاریخچه</translation>
+    </message>
+    <message>
+      <source>この履歴を削除</source>
+      <translation>حذف این مورد تاریخچه</translation>
+    </message>
+    <message>
+      <source>最近の検索</source>
+      <translation>جستجوهای اخیر</translation>
+    </message>
+    <message>
+      <source>検索構文</source>
+      <translation>نحو جستجو</translation>
+    </message>
+    <message>
+      <source>この語で絞り込む</source>
+      <translation>فیلتر با این عبارت</translation>
+    </message>
+    <message>
+      <source>一致する候補</source>
+      <translation>پیشنهادهای منطبق</translation>
+    </message>
+    <message>
+      <source>構文</source>
+      <translation>نحو</translation>
+    </message>
+    <message>
+      <source>履歴</source>
+      <translation>تاریخچه</translation>
+    </message>
+    <message>
+      <source>コンテキスト</source>
+      <translation>زمینه</translation>
+    </message>
+    <message>
+      <source>ファイル名で絞り込み</source>
+      <translation>فیلتر بر اساس نام فایل</translation>
+    </message>
+    <message>
+      <source>キー名で絞り込み</source>
+      <translation>فیلتر بر اساس کلید</translation>
+    </message>
+    <message>
+      <source>原文で絞り込み</source>
+      <translation>فیلتر بر اساس متن مبدأ</translation>
+    </message>
+    <message>
+      <source>訳文で絞り込み</source>
+      <translation>فیلتر بر اساس ترجمه</translation>
+    </message>
+    <message>
+      <source>コンテキストで絞り込み</source>
+      <translation>فیلتر بر اساس زمینه</translation>
+    </message>
+    <message>
+      <source>ステータスで絞り込み</source>
+      <translation>فیلتر بر اساس وضعیت</translation>
+    </message>
+    <message>
+      <source>正規表現で絞り込み</source>
+      <translation>فیلتر با عبارت باقاعده</translation>
+    </message>
+    <message>
+      <source>両方に一致</source>
+      <translation>انطباق با هر دو</translation>
+    </message>
+    <message>
+      <source>いずれかに一致</source>
+      <translation>انطباق با هر یک</translation>
+    </message>
+    <message>
+      <source>条件を除外</source>
+      <translation>استثنا کردن شرط</translation>
+    </message>
+    <message>
+      <source>ファイル名</source>
+      <translation>نام فایل</translation>
+    </message>
+    <message>
+      <source>キー名</source>
+      <translation>کلید</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>افزودن به واژه‌نامه…</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>درج ترجمه</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>کپی ترجمه</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>ویرایش این اصطلاح…</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>واژه‌نامه: هیچ‌کدام</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>برای مشاهده جزئیات، یک اصطلاح را انتخاب کنید</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>منطبق با مبدأ ({count})</translation>
+    </message>
+    <message>
+      <source>すべて ({count})</source>
+      <translation>همه ({count})</translation>
+    </message>
+    <message>
+      <source>他形態: {variants}</source>
+      <translation>گونه‌های دیگر: {variants}</translation>
+    </message>
+    <message>
+      <source>メモ: {memo}</source>
+      <translation>یادداشت: {memo}</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>تعریف‌شده در: {name}</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (عدم تطابق زبان)</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>امکان بارگذاری واژه‌نامه وجود ندارد: {error}</translation>
+    </message>
+    <message>
+      <source>思考：</source>
+      <translation>تفکر:</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>واژه‌نامه</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ افزودن</translation>
+    </message>
+    <message>
+      <source>管理…</source>
+      <translation>مدیریت…</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>منطبق با مبدأ (0)</translation>
+    </message>
+    <message>
+      <source>すべて (0)</source>
+      <translation>همه (0)</translation>
+    </message>
+    <message>
+      <source>用語を絞り込み…</source>
+      <translation>فیلتر اصطلاحات…</translation>
+    </message>
+    <message>
+      <source>訳語</source>
+      <translation>ترجمه</translation>
+    </message>
+    <message>
+      <source>品詞</source>
+      <translation>نقش دستوری</translation>
+    </message>
+    <message>
+      <source>用語集パネル</source>
+      <translation>پنل واژه‌نامه</translation>
+    </message>
+    <message>
+      <source>セルの文章を折り返す</source>
+      <translation>شکستن خط متن سلول</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>ایجاد پروژه و شروع ترجمه</translation>
+    </message>
+    <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>آماده: می‌توانید پروژه را ایجاد کنید</translation>
+    </message>
+    <message>
+      <source>自動</source>
+      <translation>خودکار</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>خاموش</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>کم</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>زیاد</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>لطفاً منتظر بمانید تا بارگذاری به پایان برسد</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>فایل‌ها یا پوشه‌های مبدأ را در زبانه «مبدأ» اضافه کنید</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>زبان مبدأ را انتخاب کنید</translation>
+    </message>
+    <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>ارث‌بری ترجمه‌ها (نیازمند تنظیم)</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>مواردی ناسازگار با قالب انتخاب‌شده یا خطاهای پیکربندی وجود دارد</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>زبان مقصد را در زبانه «ارث‌بری ترجمه‌ها» انتخاب کنید (فایل‌های دارای ترجمه اضافه شده‌اند)</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>زبان مقصد را در زبانه «ارث‌بری ترجمه‌ها» انتخاب کنید</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>امکان ایجاد پروژه وجود ندارد:</translation>
+    </message>
+    <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>ترجمه با هوش مصنوعی ممکن نیست زیرا متن مبدأ خالی است.</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>ترجمه با هوش مصنوعی ممکن نیست زیرا این مورد قفل شده است.</translation>
+    </message>
+    <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>ترجمه با هوش مصنوعی ممکن نیست زیرا این مورد پنهان است.</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>در حال ترجمه است.</translation>
+    </message>
+    <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>ترجمه با هوش مصنوعی ممکن نیست زیرا متنی برای ترجمه وجود ندارد.</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>توقف ترجمه در حال اجرا.</translation>
+    </message>
+    <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>ترجمه موارد انتخاب‌شده ({count}) در جدول.</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>ترجمه نتایج فیلترشده ({count})</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>ترجمه دسته‌ای موارد ترجمه‌نشده ({count}) منطبق با معیارهای جستجو و فیلتر فعلی.</translation>
+    </message>
+    <message>
+      <source>全翻訳 ({count}件)</source>
+      <translation>ترجمه همه ({count})</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>ترجمه دسته‌ای تمام موارد ترجمه‌نشده ({count}) در فضای کاری فعلی.</translation>
+    </message>
   </context>
 </TS>
