@@ -46,7 +46,7 @@ def main() -> int:
         app.setDesktopFileName("autolingua-desktop")
         from .infrastructure.filesystem import ASSETS_DIR, PROJECT_ROOT
         entrance = ExtensionEntrance()
-        app_icon_path = ASSETS_DIR / "images" / "app.ico"
+        app_icon_path = ASSETS_DIR / "images" / "app.svg"
         if app_icon_path.exists():
             app.setWindowIcon(entrance.icons.load_icon(app_icon_path))
         startup.phase("plugins", "拡張を読み込んでいます…")

@@ -303,6 +303,7 @@ class MainWindowController(QObject):
         self._panel_valid = False
         self._close_after_import = False
         self._ai_dock_workspace_visible: bool = True
+        self._changing_ai_dock_visibility: bool = False
         render_newlines, highlight_tags, apply_colors = load_ui_display_flags()
         self.render_literal_newlines: bool = render_newlines
         self.highlight_translation_tags: bool = highlight_tags
@@ -968,7 +969,7 @@ class MainWindowController(QObject):
         self.action_focus_mode.triggered.connect(self.show_focus_mode)
         self.list_focus_units.currentRowChanged.connect(self.focus_controller._on_focus_unit_selected)
         self.action_toggle_ai_panel.triggered.connect(self._on_action_toggle_ai_panel_triggered)
-        self.dock_ai_settings.visibilityChanged.connect(self._on_dock_ai_visibility_changed)
+        self.dock_ai_settings.toggleViewAction().toggled.connect(self._on_dock_ai_toggled)
         self.stack_main.currentChanged.connect(self._on_main_page_changed)
 
         self.button_translate_all.clicked.connect(self.translation_controller._on_translate_button_clicked)
@@ -2618,11 +2619,14 @@ class MainWindowController(QObject):
         if self.stack_main.currentIndex() != 0:
             self._ai_dock_workspace_visible = checked
             self.dock_ai_settings.setVisible(checked)
+            if checked:
+                self.dock_ai_settings.raise_()
 
-    def _on_dock_ai_visibility_changed(self, visible: bool) -> None:
-        if self.stack_main.currentIndex() != 0:
-            self._ai_dock_workspace_visible = visible
-            self.action_toggle_ai_panel.setChecked(visible)
+    def _on_dock_ai_toggled(self, visible: bool) -> None:
+        if self._changing_ai_dock_visibility or self.stack_main.currentIndex() == 0:
+            return
+        self._ai_dock_workspace_visible = visible
+        self.action_toggle_ai_panel.setChecked(visible)
 
     def _on_main_page_changed(self, index: int) -> None:
         if self.stack_main.currentWidget() is self.page_workspace and self.stack.currentWidget() is self.page_dashboard:
@@ -2631,13 +2635,17 @@ class MainWindowController(QObject):
             self.overview_controller.leave()
         self.chat_dock.set_workspace_page(index != 0)
         self.glossary_dock.set_workspace_page(index != 0)
-        if index == 0:
-            self.dock_ai_settings.setVisible(False)
-            self.action_toggle_ai_panel.setEnabled(False)
-        else:
-            self.action_toggle_ai_panel.setEnabled(True)
-            self.action_toggle_ai_panel.setChecked(self._ai_dock_workspace_visible)
-            self.dock_ai_settings.setVisible(self._ai_dock_workspace_visible)
+        self._changing_ai_dock_visibility = True
+        try:
+            if index == 0:
+                self.dock_ai_settings.setVisible(False)
+                self.action_toggle_ai_panel.setEnabled(False)
+            else:
+                self.action_toggle_ai_panel.setEnabled(True)
+                self.action_toggle_ai_panel.setChecked(self._ai_dock_workspace_visible)
+                self.dock_ai_settings.setVisible(self._ai_dock_workspace_visible)
+        finally:
+            self._changing_ai_dock_visibility = False
 
     def load_import(self, imported: ImportedTranslation, service: WorkspaceService | None = None) -> None:
         self.chat_dock.reset()

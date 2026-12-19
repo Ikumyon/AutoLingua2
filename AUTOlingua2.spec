@@ -54,8 +54,8 @@ a = Analysis(
     pathex=['src', '.', 'build/native'],
     binaries=[(str(lrelease_binary), 'PySide6')] + linux_ime_binaries,
     datas=[('VERSION', '.'), ('assets/images/app.ico', 'assets/images'),
-           ('assets/images/app.png', 'assets/images'), ('assets/i18n', 'assets/i18n'),
-           ('assets/chat', 'assets/chat')]
+           ('assets/images/app.png', 'assets/images'), ('assets/images/app.svg', 'assets/images'),
+           ('assets/i18n', 'assets/i18n'), ('assets/chat', 'assets/chat')]
           + plugin_datas + linux_ime_datas,
     hiddenimports=['autolingua2_native'] + ui_imports + plugin_imports,
     hookspath=[],

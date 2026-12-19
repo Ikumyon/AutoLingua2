@@ -35,6 +35,14 @@
       <translation>AIチャット</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI校閲</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>AI校閲を実行</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>AI確認済み</translation>
     </message>
@@ -105,6 +113,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
 空白を含む語は引用符で囲みます。バックスラッシュで特殊文字をエスケープできます。
 正規表現ボタンONでは入力全体を正規表現として扱います。
 状態フィルターの範囲内で検索します。置換は単一条件で指定なし、または target: の場合に利用できます。</translation>
+    </message>
+    <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>{count}件のAI校閲を開始しました。</translation>
     </message>
     <message>
       <source>{count}箇所を置換（{units}件）</source>
@@ -971,8 +983,28 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>校閲エラー</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>校閲モデルが利用できません。</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>校閲モデルが未設定です。</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>校閲モデルとAPIキーを設定してください。</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>校閲モデルのAPIキーが未設定です。</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>校閲モデル：</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>校閲対象の訳文がありません。</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -1109,6 +1141,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>絞り込まない</source>
       <translation>絞り込まない</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>絞り込み結果をAI校閲</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>絞り込み結果をAI校閲 ({count}件)</translation>
     </message>
     <message>
       <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
@@ -1401,6 +1441,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>選択項目 ({count}件)</source>
       <translation>選択項目 ({count}件)</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>選択項目をAI校閲 ({count}件)</translation>
     </message>
     <message>
       <source>集中</source>

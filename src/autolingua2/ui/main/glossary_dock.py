@@ -54,6 +54,7 @@ class GlossaryDockController(QObject):
 
         self.workspace_visible = True
         self._in_workspace = False
+        self._changing_visibility = False
         self._terms: list[DirectedTerm] = []
         self._terms_by_id: dict[str, DirectedTerm] = {}
         self._glossary_names: dict[str, str] = {}
@@ -63,7 +64,7 @@ class GlossaryDockController(QObject):
         self._matched_term_ids: dict[str, None] = {}
 
         self.action.triggered.connect(self._on_action_toggled)
-        self.dock.visibilityChanged.connect(self._on_visibility_changed)
+        self.dock.toggleViewAction().toggled.connect(self._on_dock_toggled)
         self.button_add.clicked.connect(lambda: self.open_add_term_dialog())
         self.button_manage.clicked.connect(lambda: self.host.open_settings("glossary"))
         self.button_matched.toggled.connect(lambda checked: self._rebuild_table() if checked else None)
@@ -81,23 +82,30 @@ class GlossaryDockController(QObject):
 
     def set_workspace_page(self, in_workspace: bool) -> None:
         self._in_workspace = in_workspace
-        if not in_workspace:
-            self.dock.setVisible(False)
-            self.action.setEnabled(False)
-        else:
-            self.action.setEnabled(True)
-            self.action.setChecked(self.workspace_visible)
-            self.dock.setVisible(self.workspace_visible)
+        self._changing_visibility = True
+        try:
+            if not in_workspace:
+                self.dock.setVisible(False)
+                self.action.setEnabled(False)
+            else:
+                self.action.setEnabled(True)
+                self.action.setChecked(self.workspace_visible)
+                self.dock.setVisible(self.workspace_visible)
+        finally:
+            self._changing_visibility = False
 
     def _on_action_toggled(self, checked: bool) -> None:
         if self._in_workspace:
             self.workspace_visible = checked
             self.dock.setVisible(checked)
+            if checked:
+                self.dock.raise_()
 
-    def _on_visibility_changed(self, visible: bool) -> None:
-        if self._in_workspace:
-            self.workspace_visible = visible
-            self.action.setChecked(visible)
+    def _on_dock_toggled(self, visible: bool) -> None:
+        if self._changing_visibility or not self._in_workspace:
+            return
+        self.workspace_visible = visible
+        self.action.setChecked(visible)
 
     def refresh_glossary_terms(self) -> None:
         self._terms = []

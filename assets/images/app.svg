@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>AUTOlingua2 App Icon</title>
+  <defs>
+    <linearGradient id="penguinBody" x1="16" y1="12" x2="92" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e40af" />
+      <stop offset="0.55" stop-color="#172d47" />
+      <stop offset="1" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="penguinGlow" cx="36" cy="22" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3bd5ff" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#3bd5ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="penguinBelly" x1="54" y1="28" x2="54" y2="111" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="goggleFrame" x1="16" y1="31" x2="92" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9" />
+      <stop offset="0.5" stop-color="#00bdeb" />
+      <stop offset="1" stop-color="#0078d4" />
+    </linearGradient>
+    <linearGradient id="goggleVisor" x1="21" y1="36" x2="87" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0c4a6e" />
+      <stop offset="1" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="penguinBeak" x1="42" y1="58" x2="66" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fef08a" />
+      <stop offset="0.45" stop-color="#f59e0b" />
+      <stop offset="1" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="badgeBg" x1="68" y1="68" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c084fc" />
+      <stop offset="0.55" stop-color="#8b5cf6" />
+      <stop offset="1" stop-color="#6d28d9" />
+    </linearGradient>
+    <radialGradient id="badgeGlow" cx="78" cy="76" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="aiSpark" x1="94" y1="10" x2="116" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fef08a" />
+      <stop offset="1" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- 左フリッパー -->
+  <path d="M18 65 C7 74 7 92 17 99 C22 102 27 95 27 82 Z" fill="url(#penguinBody)" />
+
+  <!-- 本体 -->
+  <path d="M54 12 C28 12 16 34 16 72 C16 98 28 112 54 112 C80 112 92 98 92 72 C92 34 80 12 54 12 Z" fill="url(#penguinBody)" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" />
+  <path d="M54 12 C28 12 16 34 16 72 C16 98 28 112 54 112 C80 112 92 98 92 72 C92 34 80 12 54 12 Z" fill="url(#penguinGlow)" />
+
+  <!-- 白い顔〜お腹 -->
+  <path d="M40 28 C32 28 28 36 30 45 C30 55 27 72 27 91 C27 104 39 111 54 111 C69 111 81 104 81 91 C81 72 78 55 78 45 C80 36 76 28 68 28 C62 28 57 33 54 37 C51 33 46 28 40 28 Z" fill="url(#penguinBelly)" />
+
+  <!-- ゴーグルサイドバンド -->
+  <rect x="12" y="39" width="8" height="14" rx="4" fill="#00bdeb" />
+  <rect x="88" y="39" width="8" height="14" rx="4" fill="#0078d4" />
+
+  <!-- ゴーグル外枠 -->
+  <rect x="16" y="31" width="76" height="30" rx="15" fill="url(#goggleFrame)" />
+
+  <!-- ゴーグル内面 -->
+  <rect x="21" y="36" width="66" height="20" rx="10" fill="url(#goggleVisor)" />
+
+  <!-- レンズ反射 -->
+  <path d="M27 39 H45 C42 42 32 45 25 46 Z" fill="#e0f2fe" fill-opacity="0.2" />
+
+  <!-- 発光する目＋キャッチライト -->
+  <circle cx="40" cy="46" r="5" fill="#3bd5ff" />
+  <circle cx="68" cy="46" r="5" fill="#3bd5ff" />
+  <circle cx="38.5" cy="44.2" r="1.8" fill="#e0f2fe" />
+  <circle cx="66.5" cy="44.2" r="1.8" fill="#e0f2fe" />
+
+  <!-- くちばし -->
+  <path d="M42 61 C42 58 66 58 66 61 C66 69 58 76 54 76 C50 76 42 69 42 61 Z" fill="url(#penguinBeak)" />
+
+  <!-- AIスパーク（大小） -->
+  <path d="M104 11 L107.5 19.5 L116 23 L107.5 26.5 L104 35 L100.5 26.5 L92 23 L100.5 19.5 Z" fill="url(#aiSpark)" />
+  <path d="M114 36 L115.8 40.2 L120 42 L115.8 43.8 L114 48 L112.2 43.8 L108 42 L112.2 40.2 Z" fill="url(#aiSpark)" opacity="0.9" />
+
+  <!-- 右下のパープル翻訳バッジ -->
+  <rect x="68" y="68" width="50" height="50" rx="14" fill="url(#badgeBg)" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.35" />
+  <rect x="68" y="68" width="50" height="50" rx="14" fill="url(#badgeGlow)" />
+  <path d="M81 103 L93 79 L105 103 M85 96 H101" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>
