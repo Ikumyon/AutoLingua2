@@ -421,6 +421,7 @@ class TranslationTableController(QObject):
         self.host.focus_controller.sync_focus_from_table()
         self.host._update_status_bar_counts()
         self.host.translation_controller._update_translation_button_state()
+        self.host.review_dock.refresh()
 
     def _get_selected_rows(self) -> list[int]:
         selection_model = self.host.table.selectionModel()

@@ -1,125 +1,174 @@
-"""送信済み Batch API ジョブの管理・回収ダイアログ。"""
+"""バッチ翻訳の進捗・履歴ダイアログ（タスクカードUI）。"""
 from __future__ import annotations
 
-from collections.abc import Callable
-
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHeaderView, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QWidget
+from PySide6.QtWidgets import (
+    QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
+)
 
-from autolingua2.ir.workspace import UnitView, Workspace
-from autolingua2.services.translation.batch_service import ACTIVE_BATCH_STATES, BatchTranslationService
-from autolingua2.services.translation.batch_store import PersistedBatchJob
-from autolingua2.services.translation.translation import TranslationOptions
+from autolingua2.services.translation.batch_service import BatchRunSummary, BatchTranslationService
 from autolingua2.ui.resources.i18n import tr
 from .base import SimpleDialogController, require_child
 
-_STATE_LABELS = {
-    "submitting": "送信中",
-    "queued": "待機中",
-    "running": "処理中",
-    "ready_to_apply": "反映待ち",
-    "applied": "反映済み",
-    "failed": "失敗",
-    "cancelled": "キャンセル済み",
-    "expired": "期限切れ",
+_STATUS_BADGES: dict[str, tuple[str, str]] = {
+    "submitting": ("送信中", "#3b82f6"),
+    "queued": ("待機中", "#3b82f6"),
+    "running": ("処理中", "#2563eb"),
+    "applying": ("反映中", "#0ea5e9"),
+    "waiting_workspace": ("切替待ち", "#d97706"),
+    "completed": ("完了", "#16a34a"),
+    "failed": ("失敗", "#dc2626"),
+    "cancelled": ("キャンセル", "#6b7280"),
+    "expired": ("期限切れ", "#6b7280"),
 }
 
 
 class BatchJobsDialogController(SimpleDialogController):
-    def __init__(
-        self,
-        service: BatchTranslationService,
-        get_workspace: Callable[[], Workspace | None],
-        get_units_by_id: Callable[[], dict[str, UnitView]],
-        get_options: Callable[[], TranslationOptions | None],
-        parent: QWidget | None = None,
-    ) -> None:
+    """送信済みバッチ翻訳タスクをカード形式で表示・管理するダイアログ。"""
+
+    def __init__(self, service: BatchTranslationService, parent: QWidget | None = None) -> None:
         super().__init__("dialogs/BatchJobsDialog.ui", parent)
         self.service = service
-        self._get_workspace = get_workspace
-        self._get_units_by_id = get_units_by_id
-        self._get_options = get_options
-        self.table = require_child(self.dialog, QTableWidget, "tableJobs")
-        self.btn_refresh = require_child(self.dialog, QPushButton, "buttonRefresh")
-        self.btn_apply = require_child(self.dialog, QPushButton, "buttonApply")
-        self.btn_cancel = require_child(self.dialog, QPushButton, "buttonCancelJob")
+        self.stack_content = require_child(self.dialog, QStackedWidget, "stackContent")
+        self.page_empty = require_child(self.dialog, QWidget, "pageEmpty")
+        self.page_list = require_child(self.dialog, QWidget, "pageList")
+        self.cards_container = require_child(self.dialog, QWidget, "scrollAreaWidgetContents")
+        self.layout_cards = require_child(self.dialog, QVBoxLayout, "layoutCards")
+        self.btn_refresh_all = require_child(self.dialog, QPushButton, "buttonRefreshAll")
         self.btn_clear = require_child(self.dialog, QPushButton, "buttonClearFinished")
         self.btn_close = require_child(self.dialog, QPushButton, "buttonClose")
 
-        header = self.table.horizontalHeader()
-        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        header.setStretchLastSection(True)
-
-        self.btn_refresh.clicked.connect(self._on_refresh)
-        self.btn_apply.clicked.connect(self._on_apply)
-        self.btn_cancel.clicked.connect(self._on_cancel)
-        self.btn_clear.clicked.connect(self.service.clear_finished_jobs)
+        self.btn_refresh_all.clicked.connect(self.service.refresh_all_active)
+        self.btn_clear.clicked.connect(self.service.clear_finished_runs)
         self.btn_close.clicked.connect(self.dialog.accept)
-        self.table.currentCellChanged.connect(lambda *_: self._update_buttons())
         self.service.jobs_changed.connect(self.refresh)
         self.refresh()
 
-    def _selected_job(self) -> PersistedBatchJob | None:
-        row = self.table.currentRow()
-        if row < 0:
-            return None
-        item = self.table.item(row, 0)
-        if item is None:
-            return None
-        job_id = item.data(Qt.ItemDataRole.UserRole)
-        return next((j for j in self.service.jobs() if j.job_id == job_id), None)
-
     def refresh(self) -> None:
-        jobs = self.service.jobs()
-        self.table.setRowCount(len(jobs))
-        for row, job in enumerate(jobs):
-            state_label = tr("BatchJobsDialog", _STATE_LABELS.get(job.state, job.state))
-            if job.state == "running" and job.total_count > 0 and job.succeeded_count > 0:
-                pct = round(job.succeeded_count * 100 / job.total_count)
-                state_label = f"{state_label} ({pct}%)"
-            stage_label = f"{job.stage}/2" if (job.stage == 1 and job.stage2_waiting) or job.stage == 2 else "1/1"
-            unit_count = sum(len(g.unit_ids) for g in job.groups)
-            count_text = f"{unit_count}件"
-            detail = job.error or (
-                f"反映: {job.applied_count}件 / スキップ: {job.skipped_conflict_count}件"
-                if job.state == "applied" else ""
+        while self.layout_cards.count():
+            item = self.layout_cards.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+
+        runs = self.service.runs()
+        self.btn_refresh_all.setEnabled(any(not r.is_finished for r in runs))
+        self.btn_clear.setEnabled(any(r.is_finished for r in runs))
+
+        if not runs:
+            self.stack_content.setCurrentWidget(self.page_empty)
+            return
+
+        self.stack_content.setCurrentWidget(self.page_list)
+        for summary in runs:
+            self.layout_cards.addWidget(self._build_card(summary))
+        self.layout_cards.addStretch(1)
+
+    def _build_card(self, summary: BatchRunSummary) -> QFrame:
+        card = QFrame(self.cards_container)
+        card.setObjectName("batchRunCard")
+        card.setFrameShape(QFrame.Shape.StyledPanel)
+        card.setStyleSheet(
+            "#batchRunCard {"
+            "  border: 1px solid palette(mid);"
+            "  border-radius: 6px;"
+            "  padding: 10px 12px;"
+            "}"
+        )
+        root = QVBoxLayout(card)
+        root.setSpacing(6)
+        root.setContentsMargins(10, 8, 10, 8)
+
+        # 上段: ステータスバッジ + 作成日時 + 言語/件数 + アクションボタン
+        top = QHBoxLayout()
+        top.setSpacing(8)
+        badge_text, badge_color = _STATUS_BADGES.get(summary.status, (summary.status, "#6b7280"))
+        badge = QLabel(tr("BatchJobsDialog", badge_text), card)
+        badge.setStyleSheet(
+            f"background-color: {badge_color}; color: white; font-weight: bold;"
+            "border-radius: 4px; padding: 2px 8px;"
+        )
+        top.addWidget(badge)
+
+        meta = QLabel(
+            f"{summary.created_at}   {summary.target_language_name} / "
+            + tr("BatchJobsDialog", "全 {count} 件").format(count=summary.total_units),
+            card,
+        )
+        top.addWidget(meta, 1)
+
+        if summary.can_cancel:
+            btn_cancel = QPushButton(tr("BatchJobsDialog", "キャンセル"), card)
+            btn_cancel.clicked.connect(lambda _=False, rid=summary.run_id: self.service.cancel_run(rid))
+            top.addWidget(btn_cancel)
+        elif summary.is_finished:
+            btn_del = QPushButton("×", card)
+            btn_del.setFixedWidth(28)
+            btn_del.setToolTip(tr("BatchJobsDialog", "この履歴を削除"))
+            btn_del.clicked.connect(lambda _=False, rid=summary.run_id: self.service.delete_run(rid))
+            top.addWidget(btn_del)
+        root.addLayout(top)
+
+        # 中段: 工程メッセージ + 進捗バー（進行中のみ）
+        detail = QLabel(self._detail_text(summary), card)
+        detail.setWordWrap(True)
+        detail.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        root.addWidget(detail)
+
+        if summary.status in {"submitting", "queued", "running", "applying"}:
+            bar = QProgressBar(card)
+            bar.setMaximumHeight(14)
+            if summary.status == "running" and summary.progress_total > 0:
+                bar.setRange(0, summary.progress_total)
+                bar.setValue(min(summary.progress_done, summary.progress_total))
+            else:
+                bar.setRange(0, 0)
+            root.addWidget(bar)
+
+        # 下段: 使用モデル
+        if summary.models:
+            models_lbl = QLabel(
+                tr("BatchJobsDialog", "モデル: {models}").format(models=", ".join(summary.models)),
+                card,
             )
-            values = [job.created_at, job.model_id, stage_label, state_label, count_text, detail]
-            for col, text in enumerate(values):
-                item = QTableWidgetItem(text)
-                if col == 0:
-                    item.setData(Qt.ItemDataRole.UserRole, job.job_id)
-                elif col == 4 and job.total_count > 0:
-                    item.setToolTip(f"APIリクエスト: {job.succeeded_count}/{job.total_count}")
-                elif col == 5 and job.remote_batch_id:
-                    item.setToolTip(job.remote_batch_id)
-                self.table.setItem(row, col, item)
-        self._update_buttons()
+            models_lbl.setStyleSheet("color: palette(placeholder-text); font-size: 11px;")
+            root.addWidget(models_lbl)
 
-    def _update_buttons(self) -> None:
-        job = self._selected_job()
-        self.btn_refresh.setEnabled(job is not None and job.state in {"queued", "running"})
-        self.btn_apply.setEnabled(job is not None and job.state == "ready_to_apply")
-        self.btn_cancel.setEnabled(job is not None and job.state in ACTIVE_BATCH_STATES and bool(job.remote_batch_id))
+        return card
 
-    def _on_refresh(self) -> None:
-        job = self._selected_job()
-        if job is not None:
-            self.service.refresh_job(job.job_id)
-
-    def _on_apply(self) -> None:
-        job = self._selected_job()
-        if job is None:
-            return
-        workspace = self._get_workspace()
-        options = self._get_options()
-        if workspace is None or options is None:
-            QMessageBox.warning(self.dialog, tr("BatchJobsDialog", "バッチ結果反映"),
-                                tr("BatchJobsDialog", "ワークスペースまたはAI設定が利用できません。"))
-            return
-        self.service.apply_job_results(job.job_id, workspace, self._get_units_by_id(), options)
-
-    def _on_cancel(self) -> None:
-        job = self._selected_job()
-        if job is not None:
-            self.service.cancel_job(job.job_id)
+    @staticmethod
+    def _detail_text(summary: BatchRunSummary) -> str:
+        stage_prefix = (
+            tr("BatchJobsDialog", "ステップ {cur}/2：").format(cur=summary.current_stage)
+            if summary.has_two_stages else ""
+        )
+        if summary.status == "submitting":
+            return stage_prefix + tr("BatchJobsDialog", "API へ送信しています…")
+        if summary.status == "queued":
+            return stage_prefix + tr("BatchJobsDialog", "API の順番待ち中です（自動で進みます）")
+        if summary.status == "running":
+            if summary.progress_total > 0:
+                return stage_prefix + tr("BatchJobsDialog", "翻訳を処理中 ({done}/{total})").format(
+                    done=summary.progress_done, total=summary.progress_total,
+                )
+            return stage_prefix + tr("BatchJobsDialog", "翻訳を処理中…")
+        if summary.status == "applying":
+            return stage_prefix + tr("BatchJobsDialog", "翻訳結果をワークスペースへ反映中…")
+        if summary.status == "waiting_workspace":
+            return tr("BatchJobsDialog", "対象言語（{lang}）のワークスペースに切り替えると自動で反映されます。").format(
+                lang=summary.target_language_name,
+            )
+        if summary.status == "completed":
+            parts = [tr("BatchJobsDialog", "反映 {count} 件").format(count=summary.applied_count)]
+            if summary.skipped_count > 0:
+                parts.append(tr("BatchJobsDialog", "手動編集スキップ {count} 件").format(count=summary.skipped_count))
+            if summary.failed_count > 0:
+                parts.append(tr("BatchJobsDialog", "失敗 {count} 件").format(count=summary.failed_count))
+            return " / ".join(parts)
+        if summary.status == "failed":
+            return summary.error or tr("BatchJobsDialog", "バッチ翻訳に失敗しました。")
+        if summary.status == "cancelled":
+            return tr("BatchJobsDialog", "ユーザーによりキャンセルされました。")
+        if summary.status == "expired":
+            return tr("BatchJobsDialog", "API ジョブの有効期限が切れました。")
+        return ""

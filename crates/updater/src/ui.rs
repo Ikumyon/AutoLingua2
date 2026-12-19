@@ -23,8 +23,35 @@ pub struct GuiParams {
     pub is_internal_apply: bool,
 }
 
+fn to_slint_color(c: autolingua2_native::slint_theme::Rgba) -> slint::Color {
+    slint::Color::from_argb_u8(c.a, c.r, c.g, c.b)
+}
+
+fn apply_theme(dialog: &UpdateProgressDialog, project_root: Option<&std::path::Path>) {
+    let root = autolingua2_native::slint_theme::resolve_project_root(project_root);
+    let os_is_dark = autolingua2_native::slint_theme::detect_os_is_dark(dialog.get_system_is_dark());
+    let colors = autolingua2_native::slint_theme::load_slint_theme(&root, os_is_dark);
+    let theme = dialog.global::<AppTheme>();
+    theme.set_is_dark(colors.is_dark);
+    theme.set_window_bg(to_slint_color(colors.window_bg));
+    theme.set_surface_bg(to_slint_color(colors.surface_bg));
+    theme.set_card_bg(to_slint_color(colors.card_bg));
+    theme.set_border(to_slint_color(colors.border));
+    theme.set_text_primary(to_slint_color(colors.text_primary));
+    theme.set_text_secondary(to_slint_color(colors.text_secondary));
+    theme.set_accent(to_slint_color(colors.accent));
+    theme.set_accent_text(to_slint_color(colors.accent_text));
+    theme.set_success(to_slint_color(colors.success));
+    theme.set_warning(to_slint_color(colors.warning));
+    theme.set_error(to_slint_color(colors.error));
+    theme.set_button_bg(to_slint_color(colors.button_bg));
+    theme.set_button_hover(to_slint_color(colors.button_hover));
+    theme.set_log_bg(to_slint_color(colors.log_bg));
+}
+
 pub fn run_preview() -> Result<(), String> {
     let dialog = UpdateProgressDialog::new().map_err(|e| format!("UIの初期化に失敗しました: {e}"))?;
+    apply_theme(&dialog, None);
     dialog.set_download_status("更新画面のプレビュー".into());
     dialog.set_download_version(include_str!("../../../VERSION").trim().into());
     dialog.set_ready_version(include_str!("../../../VERSION").trim().into());
@@ -60,6 +87,7 @@ pub fn run_preview() -> Result<(), String> {
 
 pub fn run_gui(params: GuiParams) -> Result<(), String> {
     let dialog = UpdateProgressDialog::new().map_err(|e| format!("UIの初期化に失敗しました: {e}"))?;
+    apply_theme(&dialog, Some(&params.project_root));
     let logger = ProcessLogger::new();
 
     let version_str = format!("{} → {}", params.current_version, params.new_version);

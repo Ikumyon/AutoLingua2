@@ -6,87 +6,134 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>780</width>
-    <height>460</height>
+    <width>680</width>
+    <height>480</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>バッチ翻訳ジョブの管理</string>
+   <string>バッチ翻訳</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>16</number>
+   </property>
+   <property name="topMargin">
+    <number>16</number>
+   </property>
+   <property name="rightMargin">
+    <number>16</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
    <item>
-    <widget class="QLabel" name="labelDescription">
-     <property name="text">
-      <string>送信済みの Batch API ジョブの状態確認と結果反映を行います。</string>
-     </property>
-     <property name="wordWrap">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QTableWidget" name="tableJobs">
-     <property name="editTriggers">
-      <set>QAbstractItemView::NoEditTriggers</set>
-     </property>
-     <property name="selectionBehavior">
-      <enum>QAbstractItemView::SelectRows</enum>
-     </property>
-     <property name="selectionMode">
-      <enum>QAbstractItemView::SingleSelection</enum>
-     </property>
-     <column>
-      <property name="text">
-       <string>作成日時</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>モデル</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>段階</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>状態</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>件数</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>詳細</string>
-      </property>
-     </column>
-    </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layoutActions">
+    <layout class="QHBoxLayout" name="layoutHeader">
      <item>
-      <widget class="QPushButton" name="buttonRefresh">
+      <widget class="QLabel" name="labelDescription">
        <property name="text">
-        <string>状態を更新</string>
+        <string>翻訳結果は自動で反映され、すべて完了するとデスクトップ通知でお知らせします。</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="buttonApply">
+      <widget class="QPushButton" name="buttonRefreshAll">
        <property name="text">
-        <string>結果を反映</string>
+        <string>今すぐ更新</string>
        </property>
       </widget>
      </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="stackContent">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="pageEmpty">
+      <layout class="QVBoxLayout" name="layoutEmpty">
+       <item>
+        <widget class="QLabel" name="labelEmpty">
+         <property name="text">
+          <string>実行中・履歴のバッチ翻訳はありません。
+翻訳ボタンのメニューから「バッチ翻訳」を実行すると、ここに進捗が表示されます。</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pageList">
+      <layout class="QVBoxLayout" name="layoutList">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="scrollAreaRuns">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>648</width>
+            <height>360</height>
+           </rect>
+          </property>
+          <layout class="QVBoxLayout" name="layoutCards">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layoutFooter">
      <item>
-      <widget class="QPushButton" name="buttonCancelJob">
+      <widget class="QPushButton" name="buttonClearFinished">
        <property name="text">
-        <string>ジョブをキャンセル</string>
+        <string>完了済みを整理</string>
        </property>
       </widget>
      </item>
@@ -102,13 +149,6 @@
         </size>
        </property>
       </spacer>
-     </item>
-     <item>
-      <widget class="QPushButton" name="buttonClearFinished">
-       <property name="text">
-        <string>完了済みを削除</string>
-       </property>
-      </widget>
      </item>
      <item>
       <widget class="QPushButton" name="buttonClose">

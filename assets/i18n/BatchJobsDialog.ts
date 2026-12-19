@@ -3,60 +3,94 @@
   <context>
     <name>BatchJobsDialog</name>
     <message>
-      <source>ジョブをキャンセル</source>
-      <translation>ジョブをキャンセル</translation>
+      <source>API の順番待ち中です（自動で進みます）</source>
+      <translation>API の順番待ち中です（自動で進みます）</translation>
     </message>
     <message>
-      <source>バッチ結果反映</source>
-      <translation>バッチ結果反映</translation>
+      <source>API へ送信しています…</source>
+      <translation>API へ送信しています…</translation>
     </message>
     <message>
-      <source>バッチ翻訳ジョブの管理</source>
-      <translation>バッチ翻訳ジョブの管理</translation>
+      <source>API ジョブの有効期限が切れました。</source>
+      <translation>API ジョブの有効期限が切れました。</translation>
     </message>
     <message>
-      <source>モデル</source>
-      <translation>モデル</translation>
+      <source>この履歴を削除</source>
+      <translation>この履歴を削除</translation>
     </message>
     <message>
-      <source>ワークスペースまたはAI設定が利用できません。</source>
-      <translation>ワークスペースまたはAI設定が利用できません。</translation>
+      <source>キャンセル</source>
+      <translation>キャンセル</translation>
     </message>
     <message>
-      <source>件数</source>
-      <translation>件数</translation>
+      <source>ステップ {cur}/2：</source>
+      <translation>ステップ {cur}/2：</translation>
     </message>
     <message>
-      <source>作成日時</source>
-      <translation>作成日時</translation>
+      <source>バッチ翻訳</source>
+      <translation>バッチ翻訳</translation>
     </message>
     <message>
-      <source>完了済みを削除</source>
-      <translation>完了済みを削除</translation>
+      <source>バッチ翻訳に失敗しました。</source>
+      <translation>バッチ翻訳に失敗しました。</translation>
     </message>
     <message>
-      <source>段階</source>
-      <translation>段階</translation>
+      <source>モデル: {models}</source>
+      <translation>モデル: {models}</translation>
     </message>
     <message>
-      <source>状態</source>
-      <translation>状態</translation>
+      <source>ユーザーによりキャンセルされました。</source>
+      <translation>ユーザーによりキャンセルされました。</translation>
     </message>
     <message>
-      <source>状態を更新</source>
-      <translation>状態を更新</translation>
+      <source>今すぐ更新</source>
+      <translation>今すぐ更新</translation>
     </message>
     <message>
-      <source>結果を反映</source>
-      <translation>結果を反映</translation>
+      <source>全 {count} 件</source>
+      <translation>全 {count} 件</translation>
     </message>
     <message>
-      <source>詳細</source>
-      <translation>詳細</translation>
+      <source>反映 {count} 件</source>
+      <translation>反映 {count} 件</translation>
     </message>
     <message>
-      <source>送信済みの Batch API ジョブの状態確認と結果反映を行います。</source>
-      <translation>送信済みの Batch API ジョブの状態確認と結果反映を行います。</translation>
+      <source>失敗 {count} 件</source>
+      <translation>失敗 {count} 件</translation>
+    </message>
+    <message>
+      <source>完了済みを整理</source>
+      <translation>完了済みを整理</translation>
+    </message>
+    <message>
+      <source>実行中・履歴のバッチ翻訳はありません。
+翻訳ボタンのメニューから「バッチ翻訳」を実行すると、ここに進捗が表示されます。</source>
+      <translation>実行中・履歴のバッチ翻訳はありません。
+翻訳ボタンのメニューから「バッチ翻訳」を実行すると、ここに進捗が表示されます。</translation>
+    </message>
+    <message>
+      <source>対象言語（{lang}）のワークスペースに切り替えると自動で反映されます。</source>
+      <translation>対象言語（{lang}）のワークスペースに切り替えると自動で反映されます。</translation>
+    </message>
+    <message>
+      <source>手動編集スキップ {count} 件</source>
+      <translation>手動編集スキップ {count} 件</translation>
+    </message>
+    <message>
+      <source>翻訳を処理中 ({done}/{total})</source>
+      <translation>翻訳を処理中 ({done}/{total})</translation>
+    </message>
+    <message>
+      <source>翻訳を処理中…</source>
+      <translation>翻訳を処理中…</translation>
+    </message>
+    <message>
+      <source>翻訳結果は自動で反映され、すべて完了するとデスクトップ通知でお知らせします。</source>
+      <translation>翻訳結果は自動で反映され、すべて完了するとデスクトップ通知でお知らせします。</translation>
+    </message>
+    <message>
+      <source>翻訳結果をワークスペースへ反映中…</source>
+      <translation>翻訳結果をワークスペースへ反映中…</translation>
     </message>
     <message>
       <source>閉じる</source>

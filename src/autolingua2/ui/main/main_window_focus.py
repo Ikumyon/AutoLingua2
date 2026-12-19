@@ -212,6 +212,7 @@ class FocusEditorController(QObject):
                     self._sync_focus_list_selection()
         finally:
             self._updating_focus = False
+        self.host.review_dock.refresh()
 
     def mark_focus_edited(self) -> None:
         if self._updating_focus or self.current_unit is None or self.host.active_workspace is None:

@@ -28,7 +28,7 @@ fn find_splash_folder() -> Option<PathBuf> {
 
 fn pick_random_splash_image(dir: &Path) -> Option<PathBuf> {
     let entries = std::fs::read_dir(dir).ok()?;
-    let supported_exts = ["png", "jpg", "jpeg", "webp", "bmp"];
+    let supported_exts = ["png", "jpg", "jpeg", "webp", "bmp", "gif"];
     let mut images = Vec::new();
     for entry in entries.flatten() {
         let path = entry.path();
@@ -100,8 +100,35 @@ fn apply_splash_image(splash: &SplashWindow) {
     splash.window().set_size(slint::LogicalSize::new(target_w, target_h));
 }
 
+fn to_slint_color(c: autolingua2_native::slint_theme::Rgba) -> slint::Color {
+    slint::Color::from_argb_u8(c.a, c.r, c.g, c.b)
+}
+
+fn apply_theme(splash: &SplashWindow) {
+    let root = autolingua2_native::slint_theme::resolve_project_root(None);
+    let os_is_dark = autolingua2_native::slint_theme::detect_os_is_dark(splash.get_system_is_dark());
+    let colors = autolingua2_native::slint_theme::load_slint_theme(&root, os_is_dark);
+    let theme = splash.global::<AppTheme>();
+    theme.set_is_dark(colors.is_dark);
+    theme.set_window_bg(to_slint_color(colors.window_bg));
+    theme.set_surface_bg(to_slint_color(colors.surface_bg));
+    theme.set_card_bg(to_slint_color(colors.card_bg));
+    theme.set_border(to_slint_color(colors.border));
+    theme.set_text_primary(to_slint_color(colors.text_primary));
+    theme.set_text_secondary(to_slint_color(colors.text_secondary));
+    theme.set_accent(to_slint_color(colors.accent));
+    theme.set_accent_text(to_slint_color(colors.accent_text));
+    theme.set_success(to_slint_color(colors.success));
+    theme.set_warning(to_slint_color(colors.warning));
+    theme.set_error(to_slint_color(colors.error));
+    theme.set_button_bg(to_slint_color(colors.button_bg));
+    theme.set_button_hover(to_slint_color(colors.button_hover));
+    theme.set_log_bg(to_slint_color(colors.log_bg));
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let splash = SplashWindow::new()?;
+    apply_theme(&splash);
     apply_splash_image(&splash);
     let cancel = Arc::new(AtomicBool::new(false));
     let cancel_clicked = cancel.clone();

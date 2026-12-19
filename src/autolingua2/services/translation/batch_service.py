@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime
 import logging
 import re
@@ -34,6 +34,31 @@ from autolingua2.services.translation.translation_memory import TranslationMemor
 logger = logging.getLogger(__name__)
 
 ACTIVE_BATCH_STATES = {"submitting", "queued", "running"}
+FINISHED_BATCH_STATES = {"applied", "failed", "cancelled", "expired"}
+
+
+@dataclass(slots=True)
+class BatchRunSummary:
+    """1 回のバッチ送信（Stage 1/2 統合）を表すサマリー。"""
+
+    run_id: str
+    created_at: str
+    language_code: str
+    target_language_name: str
+    models: list[str]
+    total_units: int
+    has_two_stages: bool
+    current_stage: int
+    status: str
+    progress_done: int
+    progress_total: int
+    applied_count: int
+    skipped_count: int
+    failed_count: int
+    error: str
+    job_ids: list[str]
+    can_cancel: bool
+    is_finished: bool
 
 
 class _BatchWorker(QThread):
@@ -56,6 +81,7 @@ class BatchTranslationService(QObject):
     job_applied = Signal(str, int, int, int)  # job_id, applied, failed, skipped_conflicts
     job_failed = Signal(str, str)
     memory_applied = Signal(object, object)  # workspace, unit
+    run_completed = Signal(object)  # BatchRunSummary
 
     def __init__(
         self,
@@ -76,14 +102,35 @@ class BatchTranslationService(QObject):
         self.store = store or BatchJobStore()
         self.memory = memory or translation_service.memory
         self._workers: dict[str, _BatchWorker] = {}
+        self._applying_job_ids: set[str] = set()
+        self._notified_runs: set[str] = set()
+        self._get_workspace: Callable[[], Workspace | None] | None = None
+        self._get_units_by_id: Callable[[], dict[str, UnitView]] | None = None
+        self._get_options: Callable[[], TranslationOptions | None] | None = None
         self._poll_timer = QTimer(self)
         self._poll_timer.setInterval(30_000)
         self._poll_timer.timeout.connect(self._poll_active_jobs)
         self._project_key: str | None = None
 
+    def set_apply_context_provider(
+        self,
+        get_workspace: Callable[[], Workspace | None],
+        get_units_by_id: Callable[[], dict[str, UnitView]],
+        get_options: Callable[[], TranslationOptions | None],
+    ) -> None:
+        self._get_workspace = get_workspace
+        self._get_units_by_id = get_units_by_id
+        self._get_options = get_options
+
     def set_project_key(self, project_key: str | None) -> None:
         self._project_key = project_key
         self._sync_poll_timer()
+        self.try_auto_apply_ready_jobs()
+        self.jobs_changed.emit()
+
+    def on_workspace_changed(self) -> None:
+        self._sync_poll_timer()
+        self.try_auto_apply_ready_jobs()
         self.jobs_changed.emit()
 
     def jobs(self, project_key: str | None = None) -> list[PersistedBatchJob]:
@@ -92,6 +139,117 @@ class BatchTranslationService(QObject):
 
     def active_or_ready_count(self, project_key: str | None = None) -> int:
         return sum(1 for j in self.jobs(project_key) if j.state in (*ACTIVE_BATCH_STATES, "ready_to_apply"))
+
+    def active_or_ready_run_count(self, project_key: str | None = None) -> int:
+        return sum(1 for r in self.runs(project_key) if not r.is_finished)
+
+    def runs(self, project_key: str | None = None) -> list[BatchRunSummary]:
+        jobs = self.jobs(project_key)
+        grouped: dict[str, list[PersistedBatchJob]] = {}
+        for job in jobs:
+            rid = job.run_id or job.job_id
+            grouped.setdefault(rid, []).append(job)
+
+        summaries = [self._summarize_run(rid, r_jobs) for rid, r_jobs in grouped.items()]
+        summaries.sort(key=lambda s: s.created_at, reverse=True)
+        return summaries
+
+    def _summarize_run(self, run_id: str, r_jobs: list[PersistedBatchJob]) -> BatchRunSummary:
+        ordered = sorted(r_jobs, key=lambda j: (j.created_at, j.stage))
+        first = ordered[0]
+        models = list(dict.fromkeys(j.model_id for j in ordered if j.model_id))
+        total_units = max((j.total_units for j in ordered if j.total_units > 0), default=0)
+        if total_units <= 0:
+            total_units = sum(len(g.unit_ids) for j in ordered for g in j.groups)
+        has_two_stages = any(j.stage == 2 or bool(j.stage2_waiting) for j in ordered)
+        current_stage = 2 if any(j.stage == 2 for j in ordered) else 1
+        stage_jobs = [j for j in ordered if j.stage == current_stage] or ordered
+
+        applied_count = sum(j.applied_count for j in ordered)
+        skipped_count = sum(j.skipped_conflict_count for j in ordered)
+        failed_count = sum(j.applied_failed_count for j in ordered)
+        error = next((j.error for j in reversed(ordered) if j.error), "")
+        progress_done = sum(j.succeeded_count for j in stage_jobs)
+        progress_total = sum(j.total_count for j in stage_jobs)
+
+        active_ws = self._get_workspace() if self._get_workspace is not None else None
+        ws_matches = active_ws is not None and active_ws.language_code == first.language_code
+
+        if any(j.job_id in self._applying_job_ids for j in ordered):
+            status = "applying"
+        elif any(j.state == "ready_to_apply" for j in ordered):
+            status = "applying" if ws_matches else "waiting_workspace"
+        elif any(j.state == "running" for j in stage_jobs):
+            status = "running"
+        elif any(j.state == "queued" for j in stage_jobs):
+            status = "queued"
+        elif any(j.state == "submitting" for j in stage_jobs):
+            status = "submitting"
+        elif any(j.state == "failed" for j in ordered):
+            status = "failed"
+        elif any(j.state == "expired" for j in ordered):
+            status = "expired"
+        elif any(j.state == "cancelled" for j in ordered):
+            status = "cancelled"
+        else:
+            status = "completed"
+
+        is_finished = all(j.state in FINISHED_BATCH_STATES for j in ordered) and not any(
+            j.state == "applied" and j.stage == 1 and bool(j.stage2_waiting) and current_stage == 1
+            for j in ordered
+        )
+        can_cancel = any(j.state in ACTIVE_BATCH_STATES and bool(j.remote_batch_id) for j in ordered)
+        return BatchRunSummary(
+            run_id=run_id,
+            created_at=first.created_at,
+            language_code=first.language_code,
+            target_language_name=first.target_language_name or first.language_code,
+            models=models,
+            total_units=total_units,
+            has_two_stages=has_two_stages,
+            current_stage=current_stage,
+            status=status,
+            progress_done=progress_done,
+            progress_total=progress_total,
+            applied_count=applied_count,
+            skipped_count=skipped_count,
+            failed_count=failed_count,
+            error=error,
+            job_ids=[j.job_id for j in ordered],
+            can_cancel=can_cancel,
+            is_finished=is_finished,
+        )
+
+    def _emit_if_run_finished(self, run_id: str) -> None:
+        if not run_id or run_id in self._notified_runs:
+            return
+        all_jobs = [j for j in self.store.load_all() if (j.run_id or j.job_id) == run_id]
+        if not all_jobs:
+            return
+        summary = self._summarize_run(run_id, all_jobs)
+        if summary.is_finished:
+            self._notified_runs.add(run_id)
+            self.run_completed.emit(summary)
+
+    def try_auto_apply_ready_jobs(self) -> None:
+        if self._get_workspace is None or self._get_units_by_id is None or self._get_options is None:
+            return
+        workspace = self._get_workspace()
+        if workspace is None:
+            return
+        options = self._get_options()
+        if options is None:
+            return
+        units_by_id = self._get_units_by_id()
+        for job in self.jobs():
+            if (
+                job.state == "ready_to_apply"
+                and job.language_code == workspace.language_code
+                and job.remote_batch_id
+                and job.job_id not in self._workers
+                and job.job_id not in self._applying_job_ids
+            ):
+                self.apply_job_results(job.job_id, workspace, units_by_id, options)
 
     def _sync_poll_timer(self) -> None:
         has_active = any(j.state in {"queued", "running"} for j in self.jobs())
@@ -158,6 +316,7 @@ class BatchTranslationService(QObject):
                     )
                 )
                 item_id = f"{group.group_id}:{part_idx}"
+                feedback = tuple((a, b, c) for a, b, c in group.review_feedback if len((a, b, c)) == 3)
                 system_prompt, payload_text = build_structured_translation_request(
                     request_id=item_id,
                     source_language=options.source_language,
@@ -169,6 +328,7 @@ class BatchTranslationService(QObject):
                     terms=terms,
                     reference_translation=group.reference_translation,
                     changes=changes,
+                    review_feedback=feedback,
                     additional_instructions=options.additional_instructions,
                     current_translation=(
                         group.previous_snapshots[rep.id].target_text
@@ -198,8 +358,13 @@ class BatchTranslationService(QObject):
         options: TranslationOptions,
         *,
         additional_instructions: str = "",
+        include_review_feedback: bool = True,
     ) -> PersistedBatchJob | None:
-        options = replace(options, additional_instructions=additional_instructions.strip())
+        options = replace(
+            options,
+            additional_instructions=additional_instructions.strip(),
+            include_review_feedback=include_review_feedback,
+        )
         selected = [
             u for u in targets
             if u.source_text.strip() and not u.hidden and not u.locked
@@ -237,9 +402,18 @@ class BatchTranslationService(QObject):
             )
             cond = memory_conditions(options.source_language, options.target_language, tone, options.text_context)
 
+            feedback = (
+                [
+                    [u.source_text, workspace.records[u.id].target_text, workspace.records[u.id].notes.review]
+                    for u in ordered
+                    if workspace.records[u.id].notes.review
+                ]
+                if options.include_review_feedback else []
+            )
+
             # DB (翻訳メモリ) 照合：完全一致なら即適用、タグ構成違いなら参考訳として保持
             ref_translation: str | None = None
-            if not options.additional_instructions and len(parts) == 1:
+            if not options.additional_instructions and not feedback and len(parts) == 1:
                 bare_src = protected.bare(parts[0].strip(), rep.id)
                 try:
                     mem = self.memory.lookup(
@@ -278,6 +452,7 @@ class BatchTranslationService(QObject):
                 request_mappings=[],
                 reference_source=rep.source_text if ref_translation is not None else None,
                 reference_translation=ref_translation,
+                review_feedback=feedback,
             )
             all_groups.append(grp)
             for u in ordered:
@@ -315,8 +490,11 @@ class BatchTranslationService(QObject):
         stage2_waiting = [g for g in all_groups if g.group_id in stage2_groups]
 
         req_items = self._build_group_requests(stage1_groups, units_by_id, options)
+        job_id = uuid4().hex[:12]
+        run_id = uuid4().hex[:12]
+        total_units = sum(len(g.unit_ids) for g in all_groups)
         job = PersistedBatchJob(
-            job_id=uuid4().hex[:12],
+            job_id=job_id,
             created_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             project_key=project_key,
             language_code=workspace.language_code,
@@ -337,6 +515,8 @@ class BatchTranslationService(QObject):
             groups=stage1_groups,
             stage2_waiting=stage2_waiting,
             total_count=len(req_items),
+            run_id=run_id,
+            total_units=total_units,
         )
         self.store.save(job)
         self.jobs_changed.emit()
@@ -358,6 +538,7 @@ class BatchTranslationService(QObject):
                 job.error = str(worker.error)
                 self.store.save(job)
                 self.job_failed.emit(job.job_id, job.error)
+                self._emit_if_run_finished(job.run_id or job.job_id)
             else:
                 job.remote_batch_id = str(worker.result)
                 job.state = "queued"
@@ -402,6 +583,10 @@ class BatchTranslationService(QObject):
             self._sync_poll_timer()
             self.job_updated.emit(job.job_id)
             self.jobs_changed.emit()
+            if job.state == "ready_to_apply":
+                self.try_auto_apply_ready_jobs()
+            elif job.state in FINISHED_BATCH_STATES:
+                self._emit_if_run_finished(job.run_id or job.job_id)
 
         worker.finished.connect(done)
         worker.finished.connect(worker.deleteLater)
@@ -449,12 +634,16 @@ class BatchTranslationService(QObject):
             translator = self._translator_for(job.provider_id, job.model_id, job.thinking)
             return translator.fetch_batch_results(job.remote_batch_id)
 
+        self._applying_job_ids.add(job.job_id)
+        self.jobs_changed.emit()
         worker = _BatchWorker(work, self)
         self._workers[job.job_id] = worker
 
         def done() -> None:
             self._workers.pop(job.job_id, None)
+            self._applying_job_ids.discard(job.job_id)
             if worker.error is not None:
+                self.jobs_changed.emit()
                 self.job_failed.emit(job.job_id, str(worker.error))
                 return
             results: list[BatchResultItem] = worker.result
@@ -562,6 +751,7 @@ class BatchTranslationService(QObject):
                     review_queue.append((unit, tone_item, protected.bare(joined, uid)))
 
         job.applied_count = applied
+        job.applied_failed_count = failed
         job.skipped_conflict_count = skipped
         job.state = "applied"
         self.store.save(job)
@@ -575,6 +765,8 @@ class BatchTranslationService(QObject):
 
         if job.stage == 1 and job.stage2_waiting:
             self._launch_stage2(job, rep_translations, units_by_id, options)
+        else:
+            self._emit_if_run_finished(job.run_id or job.job_id)
 
     def _launch_stage2(
         self,
@@ -630,13 +822,39 @@ class BatchTranslationService(QObject):
                 groups=grp_list,
                 stage2_waiting=[],
                 total_count=len(req_items),
+                run_id=parent_job.run_id or parent_job.job_id,
+                total_units=parent_job.total_units,
             )
             self.store.save(s2_job)
             self.jobs_changed.emit()
             self._start_submit_worker(s2_job, req_items)
 
+    def refresh_all_active(self) -> None:
+        self._poll_active_jobs()
+        self.try_auto_apply_ready_jobs()
+
+    def cancel_run(self, run_id: str) -> None:
+        for job in self.jobs():
+            if (job.run_id or job.job_id) != run_id:
+                continue
+            if job.state in ACTIVE_BATCH_STATES and job.remote_batch_id:
+                self.cancel_job(job.job_id)
+
+    def delete_run(self, run_id: str) -> None:
+        for job in self.jobs():
+            if (job.run_id or job.job_id) == run_id and job.state in FINISHED_BATCH_STATES:
+                self.store.delete(job.job_id)
+        self.jobs_changed.emit()
+
+    def clear_finished_runs(self) -> None:
+        for summary in self.runs():
+            if summary.is_finished:
+                for job_id in summary.job_ids:
+                    self.store.delete(job_id)
+        self.jobs_changed.emit()
+
     def clear_finished_jobs(self) -> None:
         for job in self.jobs():
-            if job.state in {"applied", "failed", "cancelled", "expired"}:
+            if job.state in FINISHED_BATCH_STATES:
                 self.store.delete(job.job_id)
         self.jobs_changed.emit()

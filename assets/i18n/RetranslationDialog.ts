@@ -3,6 +3,14 @@
   <context>
     <name>RetranslationDialog</name>
     <message>
+      <source>AI 校閲の指摘を再翻訳に引き継ぐ</source>
+      <translation>AI 校閲の指摘を再翻訳に引き継ぐ</translation>
+    </message>
+    <message>
+      <source>AI 校閲の指摘を再翻訳に引き継ぐ（{count}件に指摘あり）</source>
+      <translation>AI 校閲の指摘を再翻訳に引き継ぐ（{count}件に指摘あり）</translation>
+    </message>
+    <message>
       <source>すべて再翻訳</source>
       <translation>すべて再翻訳</translation>
     </message>

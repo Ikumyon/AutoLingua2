@@ -3,12 +3,20 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>1ページの表示件数</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>AI からの指摘内容</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -41,6 +49,10 @@
     <message>
       <source>AI校閲を実行</source>
       <translation>AI校閲を実行</translation>
+    </message>
+    <message>
+      <source>AI校閲パネル</source>
+      <translation>AI校閲パネル</translation>
     </message>
     <message>
       <source>AI確認済み</source>
@@ -87,6 +99,10 @@
       <translation>Ctrl+N</translation>
     </message>
     <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>[{label}] のAI校閲を開始しました。</translation>
+    </message>
+    <message>
       <source>[{label}] の翻訳が完了しました。</source>
       <translation>[{label}] の翻訳が完了しました。</translation>
     </message>
@@ -117,6 +133,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>{count}件のAI校閲を開始しました。</source>
       <translation>{count}件のAI校閲を開始しました。</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>{count}件を反映</translation>
     </message>
     <message>
       <source>{count}箇所を置換（{units}件）</source>
@@ -159,6 +179,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>▶ 選択項目を翻訳 ({count}件)</translation>
     </message>
     <message>
+      <source>◀ 前</source>
+      <translation>◀ 前</translation>
+    </message>
+    <message>
       <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
       <translation>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</translation>
     </message>
@@ -177,6 +201,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>この履歴を削除</source>
       <translation>この履歴を削除</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>この指摘を踏まえて再翻訳</translation>
     </message>
     <message>
       <source>この環境では更新通知を利用できません。</source>
@@ -207,6 +235,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
 適用した項目の状態は「人間による翻訳」になります。</source>
       <translation>この訳文を適用する対象を選んでください。
 適用した項目の状態は「人間による翻訳」になります。</translation>
+    </message>
+    <message>
+      <source>この項目を再校閲</source>
+      <translation>この項目を再校閲</translation>
     </message>
     <message>
       <source>この項目を削除</source>
@@ -307,6 +339,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>ショートカット設定</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>スキップ {count}件</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>ステータス</translation>
     </message>
@@ -335,20 +371,32 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>バッチジョブの管理…</translation>
     </message>
     <message>
-      <source>バッチジョブの管理・回収 ({count}件)…</source>
-      <translation>バッチジョブの管理・回収 ({count}件)…</translation>
-    </message>
-    <message>
-      <source>バッチジョブの管理・回収…</source>
-      <translation>バッチジョブの管理・回収…</translation>
-    </message>
-    <message>
       <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
       <translation>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</translation>
     </message>
     <message>
       <source>バッチ翻訳</source>
       <translation>バッチ翻訳</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>バッチ翻訳が失敗しました。</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>バッチ翻訳が完了しました</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>バッチ翻訳が完了しました（{detail}）</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>バッチ翻訳の進捗・履歴 ({count}件)…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>バッチ翻訳の進捗・履歴…</translation>
     </message>
     <message>
       <source>バッチ翻訳エラー</source>
@@ -799,6 +847,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>問題一覧</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>失敗 {count}件</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>完全一致する項目への適用</translation>
     </message>
@@ -849,6 +901,14 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>手動翻訳済み</source>
       <translation>手動翻訳済み</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>指摘あり: 0件</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>指摘あり: {count}件</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -979,6 +1039,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
       <translation>未選択</translation>
     </message>
     <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>校閲による指摘はありません。</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>校閲エラー</translation>
     </message>
@@ -1033,6 +1097,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
     <message>
       <source>横表示</source>
       <translation>横表示</translation>
+    </message>
+    <message>
+      <source>次 ▶</source>
+      <translation>次 ▶</translation>
     </message>
     <message>
       <source>次のページ</source>
@@ -1489,6 +1557,10 @@ status: 表示ステータス / regex:/パターン/フラグ: 正規表現
 低モデル：未設定</source>
       <translation>高モデル：未設定
 低モデル：未設定</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>（項目未選択）</translation>
     </message>
     <message>
       <source>＋ 言語を追加</source>

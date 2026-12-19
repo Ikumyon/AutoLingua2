@@ -1,32 +1,135 @@
 // This file contains the UI only. Update operations are implemented by the Rust updater.
 // page: 0 = download, 1 = ready, 2 = apply, 3 = error.
 
-import { Button, ProgressIndicator, TextEdit } from "std-widgets.slint";
+import { Palette, TextEdit } from "std-widgets.slint";
+
+export global AppTheme {
+    in-out property <bool> is-dark: true;
+    in-out property <color> window-bg: #181825;
+    in-out property <color> surface-bg: #1e1e2e;
+    in-out property <color> card-bg: #24273a;
+    in-out property <color> border: #45475a;
+    in-out property <color> text-primary: #cdd6f4;
+    in-out property <color> text-secondary: #a6adc8;
+    in-out property <color> accent: #89b4fa;
+    in-out property <color> accent-text: #11111b;
+    in-out property <color> success: #a6e3a1;
+    in-out property <color> warning: #f9e2af;
+    in-out property <color> error: #f38ba8;
+    in-out property <color> button-bg: #313244;
+    in-out property <color> button-hover: #45475a;
+    in-out property <color> log-bg: #11111b;
+}
+
+component UpdaterButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    callback clicked();
+
+    height: 32px;
+    min-width: 84px;
+    border-radius: 7px;
+    border-width: root.primary ? 0px : 1px;
+    border-color: AppTheme.border;
+    background: root.primary
+        ? (touch.pressed ? AppTheme.accent.darker(0.15) : (touch.has-hover ? AppTheme.accent.brighter(0.08) : AppTheme.accent))
+        : (touch.pressed ? AppTheme.button-hover.darker(0.1) : (touch.has-hover ? AppTheme.button-hover : AppTheme.button-bg));
+    animate background { duration: 120ms; easing: ease-out; }
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        Text {
+            text: root.text;
+            font-size: 12px;
+            font-weight: root.primary ? 600 : 500;
+            color: root.primary ? AppTheme.accent-text : AppTheme.text-primary;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
 
 component PercentProgress inherits HorizontalLayout {
     in property <int> percent: 0; // 0..100
+    in property <color> bar-color: AppTheme.accent;
 
-    spacing: 8px;
+    spacing: 10px;
 
-    ProgressIndicator {
+    Rectangle {
         horizontal-stretch: 1;
-        progress: root.percent / 100.0;
+        height: 8px;
+        y: (parent.height - self.height) / 2;
+        background: AppTheme.button-bg;
+        border-radius: 4px;
+        clip: true;
+
+        Rectangle {
+            x: 0;
+            width: parent.width * Math.clamp(root.percent / 100.0, 0.0, 1.0);
+            height: parent.height;
+            background: root.bar-color;
+            border-radius: 4px;
+            animate width { duration: 220ms; easing: ease-out; }
+        }
     }
 
     Text {
         text: root.percent + "%";
+        font-size: 13px;
+        font-weight: 700;
+        color: root.bar-color;
+        vertical-alignment: center;
+        min-width: 38px;
+        horizontal-alignment: right;
+    }
+}
+
+component StepPill inherits Rectangle {
+    in property <string> label;
+    in property <bool> active: false;
+    in property <bool> completed: false;
+    in property <bool> errored: false;
+
+    horizontal-stretch: 1;
+    height: 26px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: root.errored
+        ? AppTheme.error
+        : (root.completed ? AppTheme.success : (root.active ? AppTheme.accent : AppTheme.border));
+    background: root.errored
+        ? AppTheme.card-bg
+        : (root.completed ? AppTheme.card-bg : (root.active ? AppTheme.card-bg : AppTheme.surface-bg));
+
+    Text {
+        text: root.label;
+        font-size: 12px;
+        font-weight: (root.active || root.completed || root.errored) ? 600 : 400;
+        color: root.errored
+            ? AppTheme.error
+            : (root.completed ? AppTheme.success : (root.active ? AppTheme.accent : AppTheme.text-secondary));
+        horizontal-alignment: center;
         vertical-alignment: center;
     }
 }
 
 export component UpdateProgressDialog inherits Window {
     title: "AutoLingua Desktop の更新";
+    icon: @image-url("../../../assets/images/app.ico");
     preferred-width: 520px;
-    preferred-height: root.log-expanded ? 520px : 320px;
+    preferred-height: root.log-expanded ? 540px : 340px;
     min-width: 460px;
-    min-height: root.log-expanded ? 520px : 320px;
+    min-height: root.log-expanded ? 520px : 340px;
+    background: AppTheme.window-bg;
 
     in-out property <int> page: 0;
+    out property <bool> system-is-dark: Palette.color-scheme == ColorScheme.dark;
 
     // Download page (page == 0)
     in-out property <string> download-status: "更新をダウンロードしています";
@@ -61,130 +164,273 @@ export component UpdateProgressDialog inherits Window {
     callback retry();
 
     VerticalLayout {
-        padding-left: 24px;
-        padding-top: 24px;
-        padding-right: 24px;
-        padding-bottom: 20px;
-        spacing: 10px;
+        padding: 20px;
+        spacing: 14px;
 
-        // Main content.
-        VerticalLayout {
-            vertical-stretch: 1;
-            spacing: 0px;
-
-            if root.page == 0 : VerticalLayout {
-                spacing: 12px;
-
-                Text {
-                    text: root.download-status;
-                    wrap: word-wrap;
-                }
-                Text {
-                    text: root.download-version;
-                }
-                PercentProgress {
-                    percent: root.download-percent;
-                }
-                Text {
-                    text: root.download-bytes;
-                }
-                Text {
-                    text: root.download-speed-and-time;
-                    wrap: word-wrap;
-                }
-                Rectangle {
-                    background: transparent;
-                    vertical-stretch: 1;
-                }
-            }
-
-            if root.page == 1 : VerticalLayout {
-                spacing: 12px;
-
-                Text {
-                    text: root.ready-status;
-                    wrap: word-wrap;
-                }
-                Text {
-                    text: root.ready-version;
-                }
-                PercentProgress {
-                    percent: 100;
-                }
-                Rectangle {
-                    background: transparent;
-                    vertical-stretch: 1;
-                }
-            }
-
-            if root.page == 2 : VerticalLayout {
-                spacing: 12px;
-
-                Text {
-                    text: root.apply-status;
-                    wrap: word-wrap;
-                }
-                Text {
-                    text: root.apply-version;
-                }
-                PercentProgress {
-                    percent: root.apply-percent;
-                }
-                Text {
-                    text: root.apply-phase;
-                    wrap: word-wrap;
-                }
-                Rectangle {
-                    background: transparent;
-                    vertical-stretch: 1;
-                }
-            }
-
-            if root.page == 3 : VerticalLayout {
-                spacing: 12px;
-
-                Text {
-                    text: root.error-status;
-                    wrap: word-wrap;
-                }
-                TextEdit {
-                    text: root.error-detail;
-                    read-only: true;
-                    vertical-stretch: 1;
-                }
-            }
-        }
-
-        // Process log toggle.
+        // ヘッダー（アイコン + タイトル + バージョンバッジ）
         HorizontalLayout {
-            spacing: 0px;
+            spacing: 10px;
             vertical-stretch: 0;
 
-            Button {
-                text: root.log-expanded ? "▼ 処理ログ" : "▶ 処理ログ";
-                clicked => {
-                    root.log-expanded = !root.log-expanded;
+            Rectangle {
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
+                background: AppTheme.card-bg;
+                border-width: 1px;
+                border-color: AppTheme.border;
+
+                Image {
+                    source: @image-url("../../../assets/images/app.png");
+                    width: 18px;
+                    height: 18px;
+                    image-fit: contain;
                 }
             }
-            Rectangle {
-                background: transparent;
+
+            Text {
+                text: "AutoLingua Desktop の更新";
+                font-size: 14px;
+                font-weight: 700;
+                color: AppTheme.text-primary;
+                vertical-alignment: center;
                 horizontal-stretch: 1;
             }
+
+            Rectangle {
+                height: 24px;
+                width: ver-text.preferred-width + 18px;
+                border-radius: 12px;
+                background: AppTheme.card-bg;
+                border-width: 1px;
+                border-color: AppTheme.border;
+
+                ver-text := Text {
+                    text: root.page == 1 ? root.ready-version : (root.page == 2 ? root.apply-version : root.download-version);
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: AppTheme.accent;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
         }
 
-        // Process log.
-        if root.log-expanded : TextEdit {
-            min-height: 180px;
-            text: root.process-log;
-            read-only: true;
-            wrap: no-wrap;
+        // 3段階ステッパー
+        HorizontalLayout {
+            spacing: 8px;
+            vertical-stretch: 0;
+
+            StepPill {
+                label: "1. ダウンロード";
+                active: root.page == 0;
+                completed: root.page == 1 || root.page == 2;
+                errored: root.page == 3;
+            }
+            StepPill {
+                label: "2. 準備完了";
+                active: root.page == 1;
+                completed: root.page == 2;
+            }
+            StepPill {
+                label: "3. 適用";
+                active: root.page == 2;
+            }
         }
 
-        // Actions for the current page.
+        // メインコンテンツカード
+        Rectangle {
+            vertical-stretch: 1;
+            border-radius: 10px;
+            background: AppTheme.surface-bg;
+            border-width: 1px;
+            border-color: root.page == 3 ? AppTheme.error : AppTheme.border;
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+
+                if root.page == 0 : VerticalLayout {
+                    spacing: 12px;
+
+                    Text {
+                        text: root.download-status;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: AppTheme.text-primary;
+                        wrap: word-wrap;
+                    }
+                    PercentProgress {
+                        percent: root.download-percent;
+                        bar-color: AppTheme.accent;
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        Text {
+                            text: root.download-bytes;
+                            font-size: 12px;
+                            color: AppTheme.text-secondary;
+                            horizontal-stretch: 1;
+                        }
+                        Text {
+                            text: root.download-speed-and-time;
+                            font-size: 12px;
+                            color: AppTheme.text-secondary;
+                            wrap: word-wrap;
+                            horizontal-alignment: right;
+                        }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                }
+
+                if root.page == 1 : VerticalLayout {
+                    spacing: 12px;
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Rectangle {
+                            width: ready-badge.preferred-width + 14px;
+                            height: 22px;
+                            border-radius: 11px;
+                            background: AppTheme.card-bg;
+                            border-width: 1px;
+                            border-color: AppTheme.success;
+                            ready-badge := Text {
+                                text: "準備完了";
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: AppTheme.success;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                        Text {
+                            text: root.ready-status;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: AppTheme.text-primary;
+                            vertical-alignment: center;
+                            wrap: word-wrap;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                    PercentProgress {
+                        percent: 100;
+                        bar-color: AppTheme.success;
+                    }
+                    Text {
+                        text: "「本体を終了して更新」をクリックすると、最新のファイルを配置して再起動します。";
+                        font-size: 12px;
+                        color: AppTheme.text-secondary;
+                        wrap: word-wrap;
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                }
+
+                if root.page == 2 : VerticalLayout {
+                    spacing: 12px;
+
+                    Text {
+                        text: root.apply-status;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: AppTheme.text-primary;
+                        wrap: word-wrap;
+                    }
+                    PercentProgress {
+                        percent: root.apply-percent;
+                        bar-color: AppTheme.accent;
+                    }
+                    Rectangle {
+                        border-radius: 6px;
+                        background: AppTheme.card-bg;
+                        border-width: 1px;
+                        border-color: AppTheme.border;
+                        VerticalLayout {
+                            padding: 10px;
+                            Text {
+                                text: root.apply-phase;
+                                font-size: 12px;
+                                color: AppTheme.text-secondary;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                }
+
+                if root.page == 3 : VerticalLayout {
+                    spacing: 10px;
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Rectangle {
+                            width: err-badge.preferred-width + 14px;
+                            height: 22px;
+                            border-radius: 11px;
+                            background: AppTheme.card-bg;
+                            border-width: 1px;
+                            border-color: AppTheme.error;
+                            err-badge := Text {
+                                text: "エラー";
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: AppTheme.error;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                        Text {
+                            text: root.error-status;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: AppTheme.error;
+                            vertical-alignment: center;
+                            wrap: word-wrap;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                    TextEdit {
+                        text: root.error-detail;
+                        read-only: true;
+                        vertical-stretch: 1;
+                    }
+                }
+            }
+        }
+
+        // 処理ログトグル
+        HorizontalLayout {
+            vertical-stretch: 0;
+            UpdaterButton {
+                text: root.log-expanded ? "▼ 処理ログ" : "▶ 処理ログ";
+                clicked => { root.log-expanded = !root.log-expanded; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+
+        // 処理ログ
+        if root.log-expanded : Rectangle {
+            min-height: 170px;
+            border-radius: 8px;
+            background: AppTheme.log-bg;
+            border-width: 1px;
+            border-color: AppTheme.border;
+            VerticalLayout {
+                padding: 4px;
+                TextEdit {
+                    text: root.process-log;
+                    read-only: true;
+                    wrap: no-wrap;
+                }
+            }
+        }
+
+        // フッターアクション
         if root.page == 0 : HorizontalLayout {
             vertical-stretch: 0;
-            Rectangle { background: transparent; horizontal-stretch: 1; }
-            Button {
+            Rectangle { horizontal-stretch: 1; }
+            UpdaterButton {
                 text: "キャンセル";
                 clicked => { root.cancel-download(); }
             }
@@ -193,32 +439,33 @@ export component UpdateProgressDialog inherits Window {
         if root.page == 1 : HorizontalLayout {
             vertical-stretch: 0;
             spacing: 8px;
-            Rectangle { background: transparent; horizontal-stretch: 1; }
-            Button {
+            Rectangle { horizontal-stretch: 1; }
+            UpdaterButton {
                 text: "あとで";
                 clicked => { root.later(); }
             }
-            Button {
+            UpdaterButton {
                 text: "本体を終了して更新";
+                primary: true;
                 clicked => { root.apply-update(); }
             }
         }
 
         if root.page == 2 : Rectangle {
-            height: 36px;
-            background: transparent;
+            height: 32px;
         }
 
         if root.page == 3 : HorizontalLayout {
             vertical-stretch: 0;
             spacing: 8px;
-            Rectangle { background: transparent; horizontal-stretch: 1; }
-            Button {
+            Rectangle { horizontal-stretch: 1; }
+            UpdaterButton {
                 text: "閉じる";
                 clicked => { root.close-requested(); }
             }
-            Button {
+            UpdaterButton {
                 text: "再試行";
+                primary: true;
                 clicked => { root.retry(); }
             }
         }

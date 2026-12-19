@@ -53,6 +53,7 @@ class PersistedBatchGroup:
     reference_source: str | None = None
     reference_translation: str | None = None
     part_results: dict[int, str] = field(default_factory=dict)
+    review_feedback: list[list[str]] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -83,6 +84,9 @@ class PersistedBatchJob:
     applied_count: int = 0
     skipped_conflict_count: int = 0
     error: str = ""
+    run_id: str = ""
+    total_units: int = 0
+    applied_failed_count: int = 0
 
 
 def _parse_tone(raw: Any) -> PersistedTone | None:
@@ -97,6 +101,11 @@ def _parse_group(raw: dict[str, Any]) -> PersistedBatchGroup:
         for uid, snap in dict(raw.get("previous_snapshots", {})).items()
     }
     part_results = {int(k): str(v) for k, v in dict(raw.get("part_results", {})).items()}
+    review_feedback = [
+        [str(x) for x in entry]
+        for entry in raw.get("review_feedback", [])
+        if isinstance(entry, list) and len(entry) == 3
+    ]
     return PersistedBatchGroup(
         group_id=str(raw["group_id"]),
         unit_ids=[str(x) for x in raw.get("unit_ids", [])],
@@ -113,12 +122,20 @@ def _parse_group(raw: dict[str, Any]) -> PersistedBatchGroup:
         reference_source=str(raw["reference_source"]) if raw.get("reference_source") is not None else None,
         reference_translation=str(raw["reference_translation"]) if raw.get("reference_translation") is not None else None,
         part_results=part_results,
+        review_feedback=review_feedback,
     )
 
 
 def _parse_job(raw: dict[str, Any]) -> PersistedBatchJob:
+    groups = [_parse_group(g) for g in raw.get("groups", [])]
+    stage2_waiting = [_parse_group(g) for g in raw.get("stage2_waiting", [])]
+    job_id = str(raw["job_id"])
+    run_id = str(raw.get("run_id") or job_id)
+    total_units = int(raw.get("total_units") or 0)
+    if total_units <= 0:
+        total_units = sum(len(g.unit_ids) for g in groups) + sum(len(g.unit_ids) for g in stage2_waiting)
     return PersistedBatchJob(
-        job_id=str(raw["job_id"]),
+        job_id=job_id,
         created_at=str(raw["created_at"]),
         project_key=str(raw["project_key"]),
         language_code=str(raw["language_code"]),
@@ -136,14 +153,17 @@ def _parse_job(raw: dict[str, Any]) -> PersistedBatchJob:
         game_id=str(raw["game_id"]),
         additional_instructions=str(raw.get("additional_instructions", "")),
         review_enabled=bool(raw.get("review_enabled", False)),
-        groups=[_parse_group(g) for g in raw.get("groups", [])],
-        stage2_waiting=[_parse_group(g) for g in raw.get("stage2_waiting", [])],
+        groups=groups,
+        stage2_waiting=stage2_waiting,
         total_count=int(raw.get("total_count", 0)),
         succeeded_count=int(raw.get("succeeded_count", 0)),
         failed_count=int(raw.get("failed_count", 0)),
         applied_count=int(raw.get("applied_count", 0)),
         skipped_conflict_count=int(raw.get("skipped_conflict_count", 0)),
         error=str(raw.get("error", "")),
+        run_id=run_id,
+        total_units=total_units,
+        applied_failed_count=int(raw.get("applied_failed_count", 0)),
     )
 
 

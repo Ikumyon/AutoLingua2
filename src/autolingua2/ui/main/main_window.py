@@ -96,6 +96,7 @@ from autolingua2.ir.validation import array as json_array, text as json_text
 from autolingua2.ui.chat.ai_chat_dock import AiChatDockController
 from autolingua2.ui.components.glossary_text_edit import GlossaryTextEdit
 from autolingua2.ui.main.glossary_dock import GlossaryDockController
+from autolingua2.ui.main.review_dock import ReviewDockController
 from autolingua2.ui.components.chat_composer import ChatReferenceTable
 from autolingua2.ui.components.drop_zone import DropZone
 from autolingua2.services.settings.filter_rules import get_filter_config
@@ -363,6 +364,8 @@ class MainWindowController(QObject):
         self.window.tabifyDockWidget(self.dock_ai_settings, self.chat_dock.dock)
         self.glossary_dock = GlossaryDockController(self)
         self.window.tabifyDockWidget(self.chat_dock.dock, self.glossary_dock.dock)
+        self.review_dock = ReviewDockController(self)
+        self.window.tabifyDockWidget(self.glossary_dock.dock, self.review_dock.dock)
         self.plugins.on_display_changed(self._on_plugin_display_changed)
         self._configure_text_presentation()
         self._connect_actions()
@@ -453,6 +456,7 @@ class MainWindowController(QObject):
             self.automation_dialog.shutdown()
             self.chat_dock.close()
             self.mcp_server.close()
+            self.translation_controller.shutdown()
             self.mcp_client.close()
             self.operations.close()
             self._dispose_highlighters()
@@ -2525,6 +2529,7 @@ class MainWindowController(QObject):
         self.frame_files.setVisible(self.stack.currentWidget() is self.page_focus)
         self._ai_dock_workspace_visible = layout.ai_panel_visible
         self.glossary_dock.workspace_visible = layout.glossary_panel_visible
+        self.review_dock.workspace_visible = layout.review_panel_visible
         self._on_main_page_changed(self.stack_main.currentIndex())
 
     def _save_window_layout(self) -> None:
@@ -2539,6 +2544,7 @@ class MainWindowController(QObject):
             splitter_focus=sp_focus,
             ai_panel_visible=self._ai_dock_workspace_visible,
             glossary_panel_visible=self.glossary_dock.workspace_visible,
+            review_panel_visible=self.review_dock.workspace_visible,
             dock_tab_position=self._dock_tab_position,
             dock_tab_vertical_text=self._dock_tab_vertical_text,
         ))
@@ -2635,6 +2641,7 @@ class MainWindowController(QObject):
             self.overview_controller.leave()
         self.chat_dock.set_workspace_page(index != 0)
         self.glossary_dock.set_workspace_page(index != 0)
+        self.review_dock.set_workspace_page(index != 0)
         self._changing_ai_dock_visibility = True
         try:
             if index == 0:
@@ -2773,6 +2780,8 @@ class MainWindowController(QObject):
             self.status_filter.setCurrentText(self._default_status_filter_label())
         self._set_workspace_controls()
         self.apply_filters()
+        self.translation_controller.on_workspace_changed()
+        self.review_dock.refresh()
         if not keep_overview:
             self.show_list_mode()
 

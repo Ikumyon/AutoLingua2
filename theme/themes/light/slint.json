@@ -1,0 +1,16 @@
+{
+  "window_bg": "#f3f4f6",
+  "surface_bg": "#ffffff",
+  "card_bg": "#f9fafb",
+  "border": "#d1d5db",
+  "text_primary": "#111827",
+  "text_secondary": "#4b5563",
+  "accent": "#0078d7",
+  "accent_text": "#ffffff",
+  "success": "#16a34a",
+  "warning": "#d97706",
+  "error": "#dc2626",
+  "button_bg": "#e5e7eb",
+  "button_hover": "#d1d5db",
+  "log_bg": "#f3f4f6"
+}

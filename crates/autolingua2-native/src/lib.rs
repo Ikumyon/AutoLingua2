@@ -7,6 +7,7 @@ pub mod encoding;
 #[cfg(feature = "python")]
 pub mod classification;
 pub mod platform;
+pub mod slint_theme;
 pub mod source_watch;
 
 #[cfg(feature = "python")]

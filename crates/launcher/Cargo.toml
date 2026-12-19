@@ -4,12 +4,12 @@ publish = false
 edition = "2024"
 
 [dependencies]
-slint = "1"
+slint = "1.19.1"
 autolingua2-native = { path = "../autolingua2-native", default-features = false }
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 
 [build-dependencies]
-slint-build = "1"
+slint-build = "1.19.1"
 
 [target.'cfg(windows)'.build-dependencies]
 winres = "0.1"

@@ -1640,6 +1640,7 @@ QTableCornerButton::section {
     <addaction name="actionToggleAiPanel"/>
     <addaction name="actionToggleAiChat"/>
     <addaction name="actionToggleGlossaryDock"/>
+    <addaction name="actionToggleReviewDock"/>
    </widget>
    <widget class="QMenu" name="menuSettings">
     <property name="title">
@@ -2281,6 +2282,129 @@ QPushButton#buttonChatModel::menu-indicator {
     </layout>
    </widget>
   </widget>
+  <widget class="QDockWidget" name="dockReview">
+   <property name="minimumSize">
+    <size>
+     <width>240</width>
+     <height>300</height>
+    </size>
+   </property>
+   <property name="windowTitle">
+    <string>AI校閲</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockReviewContents">
+    <layout class="QVBoxLayout" name="layoutDockReview" stretch="0,0,0,0,1,0">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <property name="leftMargin">
+      <number>12</number>
+     </property>
+     <property name="topMargin">
+      <number>12</number>
+     </property>
+     <property name="rightMargin">
+      <number>12</number>
+     </property>
+     <property name="bottomMargin">
+      <number>12</number>
+     </property>
+     <item>
+      <layout class="QHBoxLayout" name="layoutReviewHeader">
+       <item>
+        <widget class="QLabel" name="labelReviewSummary">
+         <property name="text">
+          <string>指摘あり: 0件</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacerReviewHeader">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="buttonReviewPrev">
+         <property name="text">
+          <string>◀ 前</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="buttonReviewNext">
+         <property name="text">
+          <string>次 ▶</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelReviewUnitKey">
+       <property name="text">
+        <string>（項目未選択）</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelReviewStatus">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelReviewNoteTitle">
+       <property name="text">
+        <string>AI からの指摘内容</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPlainTextEdit" name="editReviewDockNote">
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="layoutReviewActions">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="buttonReviewRetranslate">
+         <property name="text">
+          <string>この指摘を踏まえて再翻訳</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="buttonReviewRecheck">
+         <property name="text">
+          <string>この項目を再校閲</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+  </widget>
   <widget class="QStatusBar" name="statusBar">
    <widget class="QProgressBar" name="progressTranslation">
     <property name="geometry">
@@ -2445,6 +2569,17 @@ QPushButton#buttonChatModel::menu-indicator {
    </property>
    <property name="text">
     <string>用語集パネル</string>
+   </property>
+  </action>
+  <action name="actionToggleReviewDock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>AI校閲パネル</string>
    </property>
   </action>
   <action name="actionUserGuide">

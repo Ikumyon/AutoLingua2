@@ -1,4 +1,60 @@
-import { Button } from "std-widgets.slint";
+import { Palette } from "std-widgets.slint";
+
+export global AppTheme {
+    in-out property <bool> is-dark: true;
+    in-out property <color> window-bg: #181825;
+    in-out property <color> surface-bg: #1e1e2e;
+    in-out property <color> card-bg: #24273a;
+    in-out property <color> border: #45475a;
+    in-out property <color> text-primary: #cdd6f4;
+    in-out property <color> text-secondary: #a6adc8;
+    in-out property <color> accent: #89b4fa;
+    in-out property <color> accent-text: #11111b;
+    in-out property <color> success: #a6e3a1;
+    in-out property <color> warning: #f9e2af;
+    in-out property <color> error: #f38ba8;
+    in-out property <color> button-bg: #313244;
+    in-out property <color> button-hover: #45475a;
+    in-out property <color> log-bg: #11111b;
+}
+
+component SplashButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <bool> danger: false;
+    callback clicked();
+
+    height: 28px;
+    min-width: 72px;
+    border-radius: 6px;
+    border-width: root.primary || root.danger ? 0px : 1px;
+    border-color: AppTheme.border;
+    background: root.danger
+        ? (touch.pressed ? AppTheme.error.darker(0.15) : (touch.has-hover ? AppTheme.error.brighter(0.08) : AppTheme.error))
+        : (root.primary
+            ? (touch.pressed ? AppTheme.accent.darker(0.15) : (touch.has-hover ? AppTheme.accent.brighter(0.08) : AppTheme.accent))
+            : (touch.pressed ? AppTheme.button-hover.darker(0.1) : (touch.has-hover ? AppTheme.button-hover : AppTheme.button-bg)));
+    animate background { duration: 120ms; easing: ease-out; }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        Text {
+            text: root.text;
+            font-size: 12px;
+            font-weight: root.primary || root.danger ? 600 : 500;
+            color: (root.primary || root.danger) ? AppTheme.accent-text : AppTheme.text-primary;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
 export component SplashWindow inherits Window {
     title: "AutoLingua Desktop";
     icon: @image-url("../../../assets/images/app.ico");
@@ -8,17 +64,21 @@ export component SplashWindow inherits Window {
     in-out property <length> window-height: 300px;
     width: root.window-width;
     height: root.window-height;
-    background: #181825;
+    background: AppTheme.window-bg;
+
     in property <string> status-text: "起動を準備しています…";
     in property <string> detail: "";
     in property <bool> failed: false;
     in property <bool> delayed: false;
     in property <bool> can-cancel: false;
     in property <float> progress: 0;
+    out property <bool> system-is-dark: Palette.color-scheme == ColorScheme.dark;
+
     callback cancel();
     callback dismiss();
     callback open-logs();
 
+    // カスタム画像背景
     if root.has-custom-image: Image {
         source: root.custom-image;
         width: 100%;
@@ -26,52 +86,169 @@ export component SplashWindow inherits Window {
         image-fit: cover;
     }
 
+    // カスタム画像時の左上ブランドピルバッジ
     if root.has-custom-image: Rectangle {
-        property <float> fade-end: 60px / self.height;
-        y: progress-bar.y - 60px;
-        width: 100%;
-        height: root.height - self.y;
-        background: @linear-gradient(180deg,
-            rgba(24, 24, 37, 0.0) 0%,
-            rgba(24, 24, 37, 0.95) self.fade-end,
-            rgba(24, 24, 37, 0.95) 100%);
-    }
-    VerticalLayout {
-        padding: 24px;
-        spacing: 12px;
-        Text { text: "AutoLingua Desktop"; font-size: 28px; font-weight: 700; color: #cdd6f4; }
-        
-        Rectangle { vertical-stretch: 1; }
+        x: 16px;
+        y: 16px;
+        width: badge-layout.preferred-width;
+        height: 32px;
+        border-radius: 8px;
+        background: AppTheme.window-bg.with-alpha(0.45);
+        border-width: 1px;
+        border-color: AppTheme.text-primary.with-alpha(0.22);
+        backdrop-blur: 3px;
 
-        progress-bar := Rectangle {
-            height: 6px;
-            background: #313244;
-            border-radius: 3px;
-            clip: true;
-            Rectangle {
-                x: 0;
-                width: parent.width * root.progress;
-                height: parent.height;
-                background: root.failed ? #f38ba8 : #89b4fa;
-                border-radius: 3px;
+        badge-layout := HorizontalLayout {
+            padding-left: 10px;
+            padding-right: 12px;
+            spacing: 8px;
+            alignment: center;
+
+            Image {
+                source: @image-url("../../../assets/images/app.png");
+                width: 16px;
+                height: 16px;
+                image-fit: contain;
+                y: (parent.height - self.height) / 2;
+            }
+            Text {
+                text: "AutoLingua Desktop";
+                font-size: 12px;
+                font-weight: 700;
+                color: AppTheme.text-primary;
+                vertical-alignment: center;
             }
         }
+    }
 
-        HorizontalLayout {
-            spacing: 12px;
-            Text {
-                text: root.failed ? (root.detail != "" ? root.detail : root.status-text)
-                    : (root.delayed ? "起動に時間がかかっています。このまま待機できます。" : root.status-text);
-                color: root.failed ? #f38ba8 : #cdd6f4;
-                wrap: word-wrap;
-                vertical-alignment: center;
-                horizontal-stretch: 1;
-            }
+    // デフォルト背景（カスタム画像なし）
+    if !root.has-custom-image: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: @linear-gradient(150deg, AppTheme.log-bg 0%, AppTheme.surface-bg 58%, AppTheme.window-bg 100%);
+
+        VerticalLayout {
+            padding-bottom: 84px;
+            alignment: center;
+            spacing: 10px;
+
             HorizontalLayout {
-                spacing: 8px;
-                if root.failed: Button { text: "ログを開く"; clicked => { root.open-logs(); } }
-                if root.failed: Button { text: "閉じる"; clicked => { root.dismiss(); } }
-                if root.delayed && root.can-cancel: Button { text: "起動を中止"; clicked => { root.cancel(); } }
+                alignment: center;
+                Rectangle {
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 14px;
+                    background: AppTheme.card-bg;
+                    border-width: 1px;
+                    border-color: AppTheme.border;
+
+                    Image {
+                        source: @image-url("../../../assets/images/app.png");
+                        width: 32px;
+                        height: 32px;
+                        image-fit: contain;
+                    }
+                }
+            }
+
+            Text {
+                text: "AutoLingua Desktop";
+                font-size: 22px;
+                font-weight: 700;
+                color: AppTheme.text-primary;
+                horizontal-alignment: center;
+            }
+
+            Text {
+                text: "Paradox Localization Translation Editor";
+                font-size: 12px;
+                color: AppTheme.text-secondary;
+                horizontal-alignment: center;
+            }
+        }
+    }
+
+    // 下部フローティンググラスカード
+    Rectangle {
+        x: 12px;
+        y: root.height - self.height - 12px;
+        width: root.width - 24px;
+        height: footer-layout.preferred-height;
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: root.failed
+            ? AppTheme.error
+            : (root.delayed ? AppTheme.warning : (root.has-custom-image ? AppTheme.text-primary.with-alpha(0.22) : AppTheme.border));
+        background: root.has-custom-image
+            ? AppTheme.window-bg.with-alpha(0.45)
+            : AppTheme.card-bg;
+        backdrop-blur: root.has-custom-image ? 3px : 0px;
+
+        footer-layout := VerticalLayout {
+            padding: 14px;
+            spacing: 10px;
+
+            // プログレスバー + パーセント
+            HorizontalLayout {
+                spacing: 10px;
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                    height: 6px;
+                    y: (parent.height - self.height) / 2;
+                    background: AppTheme.button-bg;
+                    border-radius: 3px;
+                    clip: true;
+
+                    Rectangle {
+                        x: 0;
+                        width: parent.width * Math.clamp(root.progress, 0.0, 1.0);
+                        height: parent.height;
+                        background: root.failed ? AppTheme.error : (root.delayed ? AppTheme.warning : AppTheme.accent);
+                        border-radius: 3px;
+                        animate width { duration: 220ms; easing: ease-out; }
+                    }
+                }
+
+                Text {
+                    text: Math.round(Math.clamp(root.progress, 0.0, 1.0) * 100) + "%";
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: AppTheme.text-secondary;
+                    vertical-alignment: center;
+                }
+            }
+
+            // ステータス + アクションボタン
+            HorizontalLayout {
+                spacing: 10px;
+
+                Text {
+                    text: root.failed ? (root.detail != "" ? root.detail : root.status-text)
+                        : (root.delayed ? "起動に時間がかかっています。このまま待機できます。" : root.status-text);
+                    font-size: 12px;
+                    color: root.failed ? AppTheme.error : (root.delayed ? AppTheme.warning : AppTheme.text-primary);
+                    wrap: word-wrap;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+
+                if root.failed || (root.delayed && root.can-cancel): HorizontalLayout {
+                    spacing: 8px;
+                    if root.failed: SplashButton {
+                        text: "ログを開く";
+                        clicked => { root.open-logs(); }
+                    }
+                    if root.failed: SplashButton {
+                        text: "閉じる";
+                        danger: true;
+                        clicked => { root.dismiss(); }
+                    }
+                    if !root.failed && root.delayed && root.can-cancel: SplashButton {
+                        text: "起動を中止";
+                        clicked => { root.cancel(); }
+                    }
+                }
             }
         }
     }
