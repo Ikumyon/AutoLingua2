@@ -7,6 +7,14 @@
       <translation>Μετάφραση Later</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Αποτυχία εκκίνησης του προγράμματος ενημέρωσης: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Έλεγχος ενημερώσεων εφαρμογής</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Άνοιγμα the online guide in your browser.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Μετάφραση Release notes</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Η απόκριση από τον έλεγχο ενημερώσεων δεν είναι αντικείμενο JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Δεν υπήρξε απόκριση από τον έλεγχο ενημερώσεων.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Λείπουν οι απαιτούμενες πληροφορίες έκδοσης από την απόκριση ελέγχου ενημερώσεων.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Αποτυχία ελέγχου ενημερώσεων (κωδικός εξόδου: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Αποτυχία εκτέλεσης της διαδικασίας ελέγχου ενημερώσεων: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

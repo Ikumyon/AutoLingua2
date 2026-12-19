@@ -51,6 +51,10 @@
       <translation>Tetapkan semula semua</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Ralat</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Ubah saiz kanvas</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Ubah saiz kanvas
+Bingkai oren: kawasan baharu. Garis putus-putus biru: kanvas asal.
+Seret dalam bingkai untuk alih kanvas asal dan semua lapisan, seret pemegang untuk ubah saiz.
+Klik "Guna ubah saiz" untuk mengesahkan</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Kurangkan kelegapan sebanyak 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Alih kanvas asal dan semua lapisan secara menegak untuk melaras jidar atas/bawah</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Alih kanvas asal dan semua lapisan secara mendatar untuk melaras jidar kiri/kanan</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Imej asal</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Kembalikan kepada imej asal (buang semua suntingan)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Muat pada paparan</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Pangkas</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Pangkas: pangkas kanvas mengikut kawasan yang ditentukan</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Putaran</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Putaran: ubah sudut lapisan yang dipilih</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Tengahkan menegak</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Kedudukan menegak</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Lebar kanvas baharu</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Tinggi kanvas baharu</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Skala</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Skala: tetapkan lebar, tinggi, dan kaedah interpolasi untuk lapisan dipilih</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Jajar</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Jajar: selaraskan lapisan yang dipilih dengan kanvas</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Teks</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Teks "{text}"</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Warna teks</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Teks: klik kanvas untuk tambah atau sunting</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Kedudukan mendatar</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Imej ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Imej…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Tambah imej</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Alih</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Alih: ubah kedudukan lapisan yang dipilih</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Kaedah pensampelan semula</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Kaedah interpolasi
+Nearest: untuk seni piksel. Bilinear: ringan. Bicubic: licin.
+Lanczos: kekalkan butiran. BOX: purata. HAMMING: kecilkan dengan mengekalkan tepi.
+MKS2021: laras ketajaman. Area: kurangkan moiré semasa mengecilkan</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Sudut</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Guna</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Kelegapan lapisan yang dipilih</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Lebar lapisan yang dipilih</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Tinggi lapisan yang dipilih</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Bawa ke atas</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Hantar ke bawah</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Pilih imej lapisan atas</translation>
     </message>
     <message>
       <source>面積平均</source>

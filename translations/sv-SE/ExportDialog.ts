@@ -19,18 +19,6 @@
       <translation>…</translation>
     </message>
     <message>
-      <source>←</source>
-      <translation>←</translation>
-    </message>
-    <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>→</source>
-      <translation>→</translation>
-    </message>
-    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Öppna onlineguiden i webbläsaren.</translation>
     </message>

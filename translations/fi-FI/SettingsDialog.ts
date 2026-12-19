@@ -37,6 +37,52 @@
       <translation>{name} (ei rekisteröity / ei saatavilla)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (ei saatavilla)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Vie hiiri kunkin mallirivin päälle nähdäksesi tarkat virheen syyt.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Virheellinen API-avain]
+
+Palveluntarjoaja hylkäsi syötetyn API-avaimen.
+Syötä kelvollinen API-avain.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Muut virheet]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Tilin todennus epäonnistui]
+
+Kirjaudu tilillesi uudelleen.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Seuraavia malleja ei löytynyt]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Poista tämä malli</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Tämän asetuksen ohje</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Virheitä: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Pois</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Esimerkkejä: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Portti</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Mallit {models} eivät olleet käytettävissä.
+
+Poistetaanko ne käytöstä ja tallennetaanko?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Mallin nimi (esim. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Tarkista mallit</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Paikallinen prosessi</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>jotkin mallit</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Keskitaso</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Matala</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Esimerkkejä: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Ei saatavilla: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Käytettävissä: {success} / Virheet tai virheelliset: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Poista</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Selaa</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Esimerkkejä: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Testaa yhteys</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Yhteystesti valmis.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Yhteystesti onnistui.
+
+Tunnistetiedot ja kaikki kohdemallit ({count}) ovat käytettävissä.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Yhteystunniste</translation>
     </message>
@@ -241,8 +335,16 @@ Esimerkkejä: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Tarkista päivitykset</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Vie</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Käytössä</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Käytössä/Pois</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Esimerkkejä: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Poistettu käytöstä</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Poistettu käytöstä</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Esimerkkejä: §Y, §!, \n</translation>
       <translation>Muotoilutunnisteet</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Näyttönimi</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Asetukset</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Tallenna asetukset</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Asetusten tallentaminen epäonnistui.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Sijainti: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Asetusluokat</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Tiedot: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Sijainti: {path}</translation>
       <translation>Valittu palvelu ”{provider}” ei ole saatavilla.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Valittu palveluntarjoaja ei ole saatavilla: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Poissulkusäännöt</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Pois</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Matala</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Keskitaso</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Korkea</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Yhteystesti onnistui.
-
-Tunnistetiedot ja kaikki kohdemallit ({count}) ovat käytettävissä.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Tilin todennus epäonnistui]
-
-Kirjaudu tilillesi uudelleen.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Virheellinen API-avain]
-
-Palveluntarjoaja hylkäsi syötetyn API-avaimen.
-Syötä kelvollinen API-avain.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Tiedot: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Yhteystesti valmis.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Seuraavia malleja ei löytynyt]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Muut virheet]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Käytettävissä: {success} / Virheet tai virheelliset: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Vie hiiri kunkin mallirivin päälle nähdäksesi tarkat virheen syyt.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>jotkin mallit</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Mallit {models} eivät olleet käytettävissä.
-
-Poistetaanko ne käytöstä ja tallennetaanko?</translation>
     </message>
   </context>
 </TS>

@@ -63,9 +63,11 @@ class TonePageController:
         self.delete_branch = require_child(page, QPushButton, "buttonDeleteBranch")
         self.up = require_child(page, QPushButton, "buttonBranchUp")
         self.down = require_child(page, QPushButton, "buttonBranchDown")
+        self.up.setIcon(self.icon_manager.get_icon("arrow-up"))
+        self.down.setIcon(self.icon_manager.get_icon("arrow-down"))
         self.root_item: QTreeWidgetItem | None = None
         self.branches: list[tuple[QTreeWidgetItem, BranchLocation]] = []
-        self.rules = ToneRulesController(page, self._changed)
+        self.rules = ToneRulesController(page, self._changed, self.icon_manager)
         splitter = require_child(page, QSplitter, "splitterTones")
         splitter.setSizes([330, 430])
         splitter.setChildrenCollapsible(False)

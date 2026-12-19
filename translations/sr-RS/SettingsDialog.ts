@@ -37,6 +37,52 @@
       <translation>{name} (није регистровано / недоступно)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (недоступно)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Пређите курсором преко реда модела да бисте видели детаљан разлог.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Неважећи API кључ]
+
+Добављач није прихватио унети API кључ.
+Унесите важећи API кључ.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Остале грешке]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Провера идентитета налога није успела]
+
+Пријавите се поново на свој налог.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Следећи модели нису пронађени]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Обриши овај модел</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Водич за ово подешавање</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Грешака: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Искључено</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>Порт</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Модели {models} нису били доступни.
+
+Онемогућити их и сачувати?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Назив модела (нпр.: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Провери моделе</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Локални процес</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>неки модели</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Средње</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>Недоступно: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Доступно: {success} / Грешке или неважеће: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Избриши</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Прегледај</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>Провери везу</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Тест везе је завршен.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Тест везе је успео.
+
+Акредитиви и сви циљни модели ({count}) су доступни.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Токен везе</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>Прегледај ажурирања</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Извоз</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Омогућено</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Омогућено/Онемогућено</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@
     </message>
     <message>
       <source>無効</source>
+      <translation>Онемогућено</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Онемогућено</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@
       <translation>Ознаке форматирања</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Приказно име</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Подешавања</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Чување подешавања</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Подешавања нису могла бити сачувана.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>Категорије подешавања</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Детаљи: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>Изабрани провајдер '{provider}' није доступан.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Изабрани провајдер није доступан: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Правила изузимања</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Искључено</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Ниско</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Средње</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Високо</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Тест везе је успео.
-
-Акредитиви и сви циљни модели ({count}) су доступни.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Провера идентитета налога није успела]
-
-Пријавите се поново на свој налог.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Неважећи API кључ]
-
-Добављач није прихватио унети API кључ.
-Унесите важећи API кључ.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Детаљи: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Тест везе је завршен.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Следећи модели нису пронађени]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Остале грешке]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Доступно: {success} / Грешке или неважеће: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Пређите курсором преко реда модела да бисте видели детаљан разлог.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>неки модели</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Модели {models} нису били доступни.
-
-Онемогућити их и сачувати?</translation>
     </message>
   </context>
 </TS>

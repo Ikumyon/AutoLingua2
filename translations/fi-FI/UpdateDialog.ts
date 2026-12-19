@@ -7,6 +7,14 @@
       <translation>Myöhemmin</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Päivittäjän käynnistys epäonnistui: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Tarkista sovelluspäivitykset</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Avaa verkko-ohje selaimessa.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Julkaisutiedot</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Päivitystarkistuksen vastaus ei ole JSON-objekti.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Päivitystarkistuksesta ei saatu vastausta.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Päivitystarkistuksen vastauksesta puuttuu tarvittava versiotieto.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Päivitystarkistus epäonnistui (lopetuskoodi: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Päivitystarkistuksen suoritus epäonnistui: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

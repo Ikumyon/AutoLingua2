@@ -37,6 +37,52 @@
       <translation>{name} (غير مسجّل / غير متاح)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (غير متاح)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* مرّر المؤشر فوق كل صف نموذج لعرض أسباب الخطأ التفصيلية.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[مفتاح API غير صالح]
+
+لم يعتمد المزوّد مفتاح API المدخل.
+يرجى إدخال مفتاح API صحيح.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[أخطاء أخرى]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[فشل التحقق من الحساب]
+
+يرجى تسجيل الدخول إلى حسابك مرة أخرى.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[لم يتم العثور على النماذج التالية]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>حذف هذا النموذج</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>دليل هذا الإعداد</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>الأخطاء: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>إيقاف</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>المنفذ</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>النماذج {models} غير متاحة.
+
+هل تريد تعطيلها وحفظ الإعدادات؟</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>اسم النموذج (مثال: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>فحص النماذج</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>عملية محلية</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>بعض النماذج</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>منخفض</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>غير متاح: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>متاح: {success} / أخطاء أو غير صالح: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>حذف</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>استعراض</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>اختبار الاتصال</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>اكتمل اختبار الاتصال.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>نجح اختبار الاتصال.
+
+بيانات الاعتماد وجميع النماذج المستهدفة ({count}) متاحة للاستخدام.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>رمز الاتصال</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>مراجعة التحديثات</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>تصدير</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>مفعّل</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>تفعيل/تعطيل</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@
     </message>
     <message>
       <source>無効</source>
+      <translation>معطّل</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>معطّل</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@
       <translation>وسوم التنسيق</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>الاسم المعروض</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>الإعدادات</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>حفظ الإعدادات</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>تعذّر حفظ الإعدادات.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>فئات الإعدادات</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>التفاصيل: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>المزوّد المحدد «{provider}» غير متاح.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>المزوّد المحدد غير متاح: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>قواعد الاستبعاد</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>إيقاف</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>منخفض</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>متوسط</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>عالي</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>نجح اختبار الاتصال.
-
-بيانات الاعتماد وجميع النماذج المستهدفة ({count}) متاحة للاستخدام.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[فشل التحقق من الحساب]
-
-يرجى تسجيل الدخول إلى حسابك مرة أخرى.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[مفتاح API غير صالح]
-
-لم يعتمد المزوّد مفتاح API المدخل.
-يرجى إدخال مفتاح API صحيح.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>التفاصيل: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>اكتمل اختبار الاتصال.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[لم يتم العثور على النماذج التالية]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[أخطاء أخرى]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>متاح: {success} / أخطاء أو غير صالح: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* مرّر المؤشر فوق كل صف نموذج لعرض أسباب الخطأ التفصيلية.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>بعض النماذج</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>النماذج {models} غير متاحة.
-
-هل تريد تعطيلها وحفظ الإعدادات؟</translation>
     </message>
   </context>
 </TS>

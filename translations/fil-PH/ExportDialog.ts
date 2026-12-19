@@ -19,18 +19,6 @@
       <translation>…</translation>
     </message>
     <message>
-      <source>←</source>
-      <translation>←</translation>
-    </message>
-    <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>→</source>
-      <translation>→</translation>
-    </message>
-    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>

@@ -16,7 +16,7 @@ def register(context: PluginContext) -> None:
     def create_setup_panel(
         parent: QWidget, initial: AiSetupValues, callbacks: AiSetupCallbacks,
     ) -> AiSetupPanel:
-        return ChatGptSetupPanel(parent, initial, callbacks, auth)
+        return ChatGptSetupPanel(parent, initial, callbacks, auth, context.get_icon)
 
     context.register(
         PluginContribution(

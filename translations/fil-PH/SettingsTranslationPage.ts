@@ -19,28 +19,24 @@
       <translation>Mga sabayang kahilingan</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Makitid                Karaniwan                Malawak</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Advanced na modelo</translation>
+      <source>広い</source>
+      <translation>Malawak</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Pag-iisip</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Makitid</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Karaniwan</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Malawak</translation>
+      <source>狭い</source>
+      <translation>Makitid</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Advanced na modelo</translation>
     </message>
   </context>
 </TS>

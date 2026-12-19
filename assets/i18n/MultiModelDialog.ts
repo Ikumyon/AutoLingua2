@@ -11,6 +11,14 @@
       <translation>この訳を採用</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>エラー: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>全モデル翻訳</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>既定</translation>
     </message>

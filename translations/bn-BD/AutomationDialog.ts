@@ -11,6 +11,10 @@
       <translation>{count}টি মিল প্রতিস্থাপিত</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>{label} পরিচালনা করার জন্য অপেক্ষার সময়সীমা শেষ হয়েছে।</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>এই ট্যাবের নির্দেশিকা</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>পথ যোগ করুন…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>প্রধান উইন্ডোটি সক্রিয় হওয়ার জন্য অপেক্ষার সময়সীমা শেষ হয়েছে।</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>প্রধান উইন্ডোটি বন্ধ হওয়ায় বন্ধ করা হয়েছে।</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>সংরক্ষণ</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>থামান</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>বন্ধ হয়েছে।</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>প্রক্রিয়াকরণ</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>প্রক্রিয়াটি ব্যর্থ হয়েছে।</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>পরিবর্তন সংরক্ষণ করবেন?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>সম্পন্ন হয়েছে।</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>কার্যকরী উইন্ডোটি বন্ধ হওয়ায় বন্ধ করা হয়েছে।</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>চালানোর অবস্থান: {line} নম্বর লাইন</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>অপেক্ষায়: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>ম্যানুয়াল অপারেশন শনাক্ত হওয়ায় বন্ধ করা হয়েছে।</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>অপারেশনের লক্ষ্য</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>লক্ষ্য অ্যাপ স্ক্রিন</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>অপারেশনের পরের অ্যাপ স্ক্রিন</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>পরের মিল</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>নিশ্চিতকরণ স্ক্রিনে উত্তর</translation>
     </message>
     <message>
       <source>置換</source>

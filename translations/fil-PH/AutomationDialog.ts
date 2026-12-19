@@ -11,6 +11,10 @@
       <translation>Napalitan ang {count} tugma</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Nag-time out ang paghihintay hanggang sa magamit ang {label}.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Gabay sa tab na ito</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Magsingit ng path…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Nag-time out ang paghihintay hanggang sa maging aktibo ang pangunahing window.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Huminto dahil isinara ang pangunahing window.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>I-save</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Ihinto</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Huminto.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Pinoproseso</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Nabigo ang proseso.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>I-save ang mga pagbabago?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Tapos na.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Huminto dahil isinara ang execution window.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Posisyon ng pagpapatakbo: hilera {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Naghihintay: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Huminto dahil may natukoy na manu-manong operasyon.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Target ng operasyon</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Screen ng target na app</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Screen ng app pagkatapos ng operasyon</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Susunod na tugma</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Tugon sa screen ng kumpirmasyon</translation>
     </message>
     <message>
       <source>置換</source>

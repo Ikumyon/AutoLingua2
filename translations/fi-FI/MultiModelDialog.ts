@@ -11,6 +11,14 @@
       <translation>Käytä tätä käännöstä</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Virhe: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Käännä kaikilla malleilla</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Oletus</translation>
     </message>

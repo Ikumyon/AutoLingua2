@@ -11,6 +11,14 @@
       <translation>Usar esta tradução</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Erro: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Traduzir com todos os modelos</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Predefinido</translation>
     </message>

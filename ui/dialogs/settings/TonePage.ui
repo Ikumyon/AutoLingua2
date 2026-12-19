@@ -56,8 +56,8 @@
        <item><widget class="QPushButton" name="buttonAddToneBranch"><property name="text"><string>「もし～なら」を追加</string></property></widget></item>
        <item><layout class="QHBoxLayout" name="layoutBranchActions">
         <item><widget class="QPushButton" name="buttonDeleteBranch"><property name="text"><string>分岐を削除</string></property></widget></item>
-        <item><widget class="QPushButton" name="buttonBranchUp"><property name="text"><string>↑</string></property></widget></item>
-        <item><widget class="QPushButton" name="buttonBranchDown"><property name="text"><string>↓</string></property></widget></item>
+        <item><widget class="QPushButton" name="buttonBranchUp"><property name="text"><string></string></property></widget></item>
+        <item><widget class="QPushButton" name="buttonBranchDown"><property name="text"><string></string></property></widget></item>
        </layout></item>
        <item><widget class="QLabel" name="labelBranchDepth"><property name="text"><string/></property><property name="wordWrap"><bool>true</bool></property></widget></item>
       </layout></widget>
@@ -89,8 +89,8 @@
          <item><layout class="QHBoxLayout" name="layoutExpressionActions">
           <item><widget class="QPushButton" name="buttonToggleNot"><property name="text"><string>NOT</string></property><property name="toolTip"><string>NOTで囲む／解除</string></property></widget></item>
           <item><widget class="QPushButton" name="buttonDeleteExpression"><property name="text"><string>条件削除</string></property></widget></item>
-          <item><widget class="QPushButton" name="buttonExpressionUp"><property name="text"><string>↑</string></property></widget></item>
-          <item><widget class="QPushButton" name="buttonExpressionDown"><property name="text"><string>↓</string></property></widget></item>
+          <item><widget class="QPushButton" name="buttonExpressionUp"><property name="text"><string></string></property></widget></item>
+          <item><widget class="QPushButton" name="buttonExpressionDown"><property name="text"><string></string></property></widget></item>
          </layout></item>
          <item><layout class="QFormLayout" name="formPredicate">
           <item row="0" column="0"><widget class="QLabel" name="labelOperator"><property name="text"><string>演算子：</string></property></widget></item>

@@ -37,6 +37,52 @@
       <translation>{name}（未註冊／無法使用）</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id}（不可用）</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>※ 將滑鼠游標移至各模型列上可檢視詳細錯誤原因。</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>【API 金鑰無效】
+
+輸入的 API 金鑰未通過提供者驗證。
+請輸入有效的 API 金鑰。
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>【其他錯誤】</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>【帳號驗證失敗】
+
+請重新登入您的帳號。
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>【找不到以下模型】</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>刪除此模型</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>此設定的指南</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>錯誤：{count} 項</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>關閉</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>連接埠</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>模型 {models} 無法使用。
+
+是否停用這些模型並儲存？</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>模型名稱（例如: gpt-6.1-sol）</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>檢查模型</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>本機處理程序</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>部分模型</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>無法使用：{provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>可用: {success} / 錯誤或無效: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>刪除</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>瀏覽</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>測試連線</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>連線測試已完成。</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>連線測試成功。
+
+憑證及所有目標模型（{count} 個）皆可使用。</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>連線權杖</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>檢查更新</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>匯出</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>已啟用</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>啟用/停用</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@
     </message>
     <message>
       <source>無効</source>
+      <translation>已停用</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>已停用</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@
       <translation>格式標籤</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>顯示名稱</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>設定</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>儲存設定</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>無法儲存設定。</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>設定類別</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>詳細資訊: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>所選供應商「{provider}」無法使用。</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>所選提供者不可用: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>排除規則</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>關閉</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>低</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>中</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>高</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>連線測試成功。
-
-憑證及所有目標模型（{count} 個）皆可使用。</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>【帳號驗證失敗】
-
-請重新登入您的帳號。
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>【API 金鑰無效】
-
-輸入的 API 金鑰未通過提供者驗證。
-請輸入有效的 API 金鑰。
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>詳細資訊: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>連線測試已完成。</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>【找不到以下模型】</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>【其他錯誤】</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>可用: {success} / 錯誤或無效: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>※ 將滑鼠游標移至各模型列上可檢視詳細錯誤原因。</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>部分模型</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>模型 {models} 無法使用。
-
-是否停用這些模型並儲存？</translation>
     </message>
   </context>
 </TS>

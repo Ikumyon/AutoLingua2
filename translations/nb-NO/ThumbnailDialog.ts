@@ -51,6 +51,10 @@
       <translation>Alles zurücksetzen</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Feil</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Online-Anleitung im Browser öffnen.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Leinwandgröße ändern</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Endre størrelse på lerret
+Oransje ramme: nytt område. Blå stiplet linje: opprinnelig lerret.
+Dra inni rammen for å flytte opprinnelig lerret og alle lag, dra i håndtakene for å endre størrelse.
+Klikk «Bruk størrelsesendring» for å bekrefte</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Deckkraft um 1% verringern</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Flytt opprinnelig lerret og alle lag loddrett for å justere topp-/bunnmarg</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Flytt opprinnelig lerret og alle lag vannrett for å justere venstre-/høyremarg</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Originalbilde</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Tilbakestill til originalbilde (fjern alle redigeringer)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>An Ansicht anpassen</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Zuschneiden</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Beskjær: beskjær lerretet til valgt område</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Drehung</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Roter: endre vinkelen på valgt lag</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Vertikal zentrieren</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vertikale Position</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Ny lerretsbredde</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Ny lerretshøyde</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Skalieren</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Skaler: angi bredde, høyde og interpoleringsmetode for valgt lag</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Ausrichten</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Juster: juster valgt lag etter lerretet</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Text</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Tekst «{text}»</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Textfarbe</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Tekst: klikk på lerretet for å legge til eller redigere</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Horizontale Position</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Bilder ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Bild…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Legg til bilde</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Verschieben</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Flytt: endre posisjonen til valgt lag</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Resampling-Methode</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Interpoleringsmetode
+Nearest: for pikselkunst. Bilinear: lett. Bicubic: jevn.
+Lanczos: bevarer detaljer. BOX: gjennomsnitt. HAMMING: krymping med bevarte kanter.
+MKS2021: justerer skarphet. Area: reduserer moiré ved nedskalering</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Winkel</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Anwenden</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Gjennomsiktighet for valgt lag</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Bredde for valgt lag</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Høyde for valgt lag</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Flytt oppover</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Flytt nedover</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Velg overleggsbilde</translation>
     </message>
     <message>
       <source>面積平均</source>

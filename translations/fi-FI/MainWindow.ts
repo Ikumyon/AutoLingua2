@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Käännös:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Kohteita sivulla</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Tekoälyn huomautukset</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>Tekoälykeskustelu</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>Tekoälyoikoluku</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>Suorita tekoälyoikoluku</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Tekoälyn tarkistama</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>Tekoälyasetukset</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Tekoälyasetusten ohje</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Tekoälyasetukset ovat puutteelliset.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Tekoälyasetuspaneeli</translation>
+      <source>AI設定のガイド</source>
+      <translation>Tekoälyasetusten ohje</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch API -työ ({count} kohdetta) lähetetty.</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>Kohteen [{label}] tekoälyoikoluku aloitettu.</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>Käännetään [{label}]… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Käännös epäonnistui: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Kun regex-painike on päällä, koko syöte on säännöllinen lauseke.
 Haku noudattaa tilasuodatinta. Korvaus toimii yhdellä ehdolla ilman kenttää tai kentällä target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>Aloitettu {count} kohteen tekoälyoikoluku.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>Käytetty {count}</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>Korvattu {count} esiintymää {units} kohteessa</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Malli {label} ei ole saatavilla. Tarkista Asetukset → Käännös.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Mallia {label} ei ole määritetty. Valitse se kohdassa Asetukset → Käännös.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>Mallin {label} API-avainta ei ole määritetty. Aseta se kohdassa Asetukset → Tekoäly.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) ei tue Batch API:a.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (kieliristiriita)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>Ladattu {source_count} lähdettä / {unit_count} kohdetta</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Otetaanko tämä asetus käyttöön?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Edellinen</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ Haku noudattaa tilasuodatinta. Korvaus toimii yhdellä ehdolla ilman kenttää t
       <translation>■ Pysäytä</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Käännä kaikki</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Käännä valitut ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Lisää lähdetiedostot tai -kansiot ”Lähde”-välilehdellä</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Valitse kohdekieli ”Peri käännökset” -välilehdellä</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Valitse kohdekieli ”Peri käännökset” -välilehdellä (käännöksiä sisältäviä tiedostoja on lisätty)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Projektin ilmoitusasetukset</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Poista tämä historiamerkintä</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Käännä uudelleen näiden huomautusten perusteella</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Päivitysilmoitukset eivät ole käytettävissä tässä ympäristössä.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Muokkaa tätä termiä…</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ Tilaksi tulee ”Tekoälykäännös”.</translation>
 Tilaksi tulee ”Ihmisen käännös”.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Oikolue tämä kohde uudelleen</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Poista tämä kohde</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Käännös on jo käynnissä.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Kaikki</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Kaikki tiedostot (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Kaikki (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Käännä kaikki uudelleen (korvaa)</translation>
+      <source>すべて ({count})</source>
+      <translation>Kaikki ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Kaikki tiedostot (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Ei määritetty</translation>
       <translation>Virhe</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Pois</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Avaa verkko-ohje selaimessa.</translation>
     </message>
@@ -229,6 +341,20 @@ Ei määritetty</translation>
     <message>
       <source>キー</source>
       <translation>Avain</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Avain: {label}
+Tiedosto: {source}
+Tila: {status}
+
+Lähdeteksti:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Ei määritetty</translation>
       <translation>Pikanäppäinasetukset</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Ohitettu {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Tila</translation>
     </message>
@@ -267,8 +397,64 @@ Ei määritetty</translation>
       <translation>Tilajakauman rengaskaavio</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Rivitä solun teksti</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Käynnistä uudelleen virheenkorjaustilassa</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Hallitse erätöitä…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Erätulokset otettu käyttöön (Käytetty:{a} / Epäonnistui:{f} / Ohitettu käsin muokatut:{s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Eräkäännös</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Eräkäännös epäonnistui.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Eräkäännös valmis</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Eräkäännös valmis ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Eräkäännösten edistyminen ja historia ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Eräkäännösten edistyminen ja historia…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Eräkäännösvirhe</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Eräkäännös: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Eräkäännös: kääntämättömät / valitut</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Eräkäännös: kaikki suodatetut ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Eräkäännös: kaikki suodatetut…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Ei määritetty</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>Projektissa on tallentamattomia muutoksia. Tallennetaanko?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Luo projekti ja aloita kääntäminen</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Projektia ei voi luoda:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Ei määritetty</translation>
       <translation>Ohje (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Huomautus: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Valitse malli</translation>
     </message>
@@ -369,6 +567,10 @@ Ei määritetty</translation>
     <message>
       <source>ロック</source>
       <translation>Lukittu</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Tekoälykäännös ei onnistu, koska tämä kohde on lukittu.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Ei määritetty</translation>
       <translation>Alhaalla</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Keskitaso</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Ihmisen tarkistama</translation>
     </message>
@@ -443,12 +649,24 @@ Ei määritetty</translation>
       <translation>Tallenna ihmisen kääntämäksi</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Muunnelmat: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>kohdetta</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Määrä</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Matala</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Kevyt malli</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Ei määritetty</translation>
       <translation>Käännä kaikki</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Käännä uudelleen (korvaa)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Käännä kaikki ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Käsitellään…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Ei määritetty</translation>
       <translation>Rekisteröityjä malleja ei ole saatavilla. Tarkista malliasetukset.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Edellinen</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Edellinen sivu</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Edellinen</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Ei määritetty</translation>
       <translation>Lähdeteksti:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Tekoälykäännös ei onnistu, koska lähdeteksti on tyhjä.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Vastaa lähdetekstiä (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Vastaa lähdetekstiä ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Lähteen ParaTranz JSON -käännökset periytyvät myös tälle kielelle.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Lähdekieli:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Valitse lähdekieli</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Ei määritetty</translation>
       <translation>Nimetön</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Sanaluokka</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Ongelmia löytyi</translation>
     </message>
@@ -651,8 +901,20 @@ Ei määritetty</translation>
       <translation>Ongelmat</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Epäonnistui {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Käytä täsmäosumiin</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Määritelty kohteessa: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Pysäytä käynnissä oleva käännös.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Ei määritetty</translation>
       <translation>Historiaa ei voitu ladata</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Tyhjennä historia</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Vasen</translation>
     </message>
@@ -683,8 +949,20 @@ Ei määritetty</translation>
       <translation>Siirrä vasemmalle</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Päättely:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Käsin käännetty</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Huomautuksia: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Huomautuksia: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Ei määritetty</translation>
       <translation>Viimeinen sivu</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Viimeisimmät haut</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Viimeksi avatut projektit</translation>
     </message>
@@ -787,6 +1069,10 @@ Ei määritetty</translation>
       <translation>Kääntämätön</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Kääntämättä ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Merkitse kääntämättömäksi</translation>
     </message>
@@ -795,8 +1081,12 @@ Ei määritetty</translation>
       <translation>Käännä vain kääntämättömät</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Käännä vain kääntämättömät ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Käännä kääntämättömät</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Käännä kääntämättömät ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Ei määritetty</translation>
       <translation>Ei valittu</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Oikoluku</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Oikoluvussa ei löytynyt huomautuksia.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Tarkistusvirhe</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Oikolukumalli ei ole saatavilla.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Oikolukumallia ei ole määritetty.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Määritä oikolukumalli ja API-avain.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>Oikolukumallin API-avainta ei ole määritetty.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Tarkistusmalli:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Ei oikoluettavia käännöksiä.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Ei määritetty</translation>
       <translation>Vaaka-asettelu</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Seuraava</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Seuraava sivu</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Seuraava →</translation>
+      <source>次へ</source>
+      <translation>Seuraava</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Käytä takaisinviittauksia (\1, \g&lt;name&gt;) säännöllisissä lausekkeissa</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Valmis: voit luoda projektin</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Tila</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Käännä eränä kaikki nykyisen työtilan kääntämättömät kohteet ({count}).</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Käännä eränä nykyisiä haku- ja suodatusehtoja vastaavat kääntämättömät kohteet ({count}).</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Korvaa kaikkien nykyisten suodatettujen tulosten käännökset</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Suodata termejä…</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Valitse termi nähdäksesi tiedot</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Sanasto</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Sanastot…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Lisää sanastoon…</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Ei määritetty</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>Sanastoja ei voitu ladata</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Sanastoa ei voi ladata: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Sanasto: Ei mitään</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Ei määritetty</translation>
       <translation>Vahvistettu</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Hallitse…</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Lopeta</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Ei suodatusta</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>Oikolue suodatetut tekoälyllä</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>Oikolue suodatetut tekoälyllä ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Käännä kaikki suodatetut ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Käännä kaikki suodatetut…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Käännä suodatetut ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Ei määritetty</translation>
       <translation>Peri käännökset</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Peri käännökset (vaatii määrityksen)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Käännösvirhe</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Käännösvirhe: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Ei määritetty</translation>
       <translation>Valitse käännösten tuloskansio</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Kohteet otettiin heti käyttöön käännösmuistista tai lähetettävää ei ollut.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Käännösmuistia ei voitu tallentaa: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Tarkista lähdepäivitykset…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Ladataan lähdetiedostoja</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Ei määritetty</translation>
       <translation>Kohde:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Tekoälykäännös ei onnistu, koska käännettävää tekstiä ei ole.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Lisää lähdetiedostoja tai -kansioita.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Lisää lähdetiedostoja tai -kansioita (pakollinen)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Vahvista käännöskohteet</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Ei määritetty</translation>
       <translation>Käännöksen edistyminen</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Automaattinen</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Automaatiokomentosarjat…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Ei määritetty</translation>
       <translation>Rivejä ei ole valittu.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Käännä taulukosta valitut kohteet ({count}).</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Näytä</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Tarkistettava</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Analyysin ehdotukset</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Ei määritetty</translation>
       <translation>Vie käännökset…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Käännös</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopioi käännös</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Lisää käännös</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Ei osumia</translation>
     </message>
@@ -1079,8 +1501,16 @@ Ei määritetty</translation>
       <translation>Siirry sijaintiin</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Lataus keskeytetty. Vahvistetut tiedostomuutokset säilytetään.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Lukuvirhe</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Odota, että lataus valmistuu</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Ei määritetty</translation>
       <translation>Valitse…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Kaikki valitut kohteet ({count}) on jo käännetty.
-Korvataanko ja käännetäänkö uudelleen?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Valituilla riveillä ei ole kelvollista lähdetekstiä.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Valittu: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Valitun muodon kanssa yhteensopimattomia kohteita tai määritysvirheitä</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Korvataanko ja käännetäänkö uudelleen?</translation>
       <translation>Käännä valitut rivit</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Valitut kohteet ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>Oikolue valitut tekoälyllä ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Keskittyminen</translation>
     </message>
@@ -1169,12 +1609,24 @@ Korvataanko ja käännetäänkö uudelleen?</translation>
       <translation>Tallenna piilotettuna</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Tekoälykäännös ei onnistu, koska tämä kohde on piilotettu.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Avaa puhesyöte</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>Samankaltaisten kohteiden tekoälykäännös</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Korkea</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Tehokas malli</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Edullinen malli: {low}</translation>
 Edullinen malli: Ei määritetty</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation>(Ajattelu: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(Ei valintaa)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Lisää kieli</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Lisää</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Edullinen malli: Ei määritetty</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[Ehdollinen]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Tyhjennä historia</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Poista tämä historiamerkintä</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Viimeisimmät haut</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Hakusyntaksi</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Suodata tällä termillä</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Vastaavat ehdotukset</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Syntaksi</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Historia</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Konteksti</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Suodata tiedostonimen mukaan</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Suodata avaimen mukaan</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Suodata lähdetekstin mukaan</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Suodata käännöksen mukaan</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Suodata kontekstin mukaan</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Suodata tilan mukaan</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Suodata säännöllisellä lausekkeella</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Täsmää molempiin</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Täsmää jompaankumpaan</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Sulje ehto pois</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Tiedostonimi</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Avain</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Lisää sanastoon…</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Lisää käännös</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Kopioi käännös</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Muokkaa tätä termiä…</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Sanasto: Ei mitään</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Valitse termi nähdäksesi tiedot</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Vastaa lähdetekstiä ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Kaikki ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Muunnelmat: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Huomautus: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Määritelty kohteessa: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (kieliristiriita)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Sanastoa ei voi ladata: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Päättely:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Sanasto</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Lisää</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Hallitse…</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Vastaa lähdetekstiä (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Kaikki (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Suodata termejä…</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Käännös</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Sanaluokka</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Sanastopaneeli</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Rivitä solun teksti</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Luo projekti ja aloita kääntäminen</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Valmis: voit luoda projektin</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Automaattinen</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Pois</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Matala</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Keskitaso</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Korkea</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Odota, että lataus valmistuu</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Lisää lähdetiedostot tai -kansiot ”Lähde”-välilehdellä</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Valitse lähdekieli</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Peri käännökset (vaatii määrityksen)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Valitun muodon kanssa yhteensopimattomia kohteita tai määritysvirheitä</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Valitse kohdekieli ”Peri käännökset” -välilehdellä (käännöksiä sisältäviä tiedostoja on lisätty)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Valitse kohdekieli ”Peri käännökset” -välilehdellä</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Projektia ei voi luoda:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Tekoälykäännös ei onnistu, koska lähdeteksti on tyhjä.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Tekoälykäännös ei onnistu, koska tämä kohde on lukittu.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Tekoälykäännös ei onnistu, koska tämä kohde on piilotettu.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Käännös on jo käynnissä.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Tekoälykäännös ei onnistu, koska käännettävää tekstiä ei ole.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Pysäytä käynnissä oleva käännös.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Käännä taulukosta valitut kohteet ({count}).</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Käännä suodatetut ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Käännä eränä nykyisiä haku- ja suodatusehtoja vastaavat kääntämättömät kohteet ({count}).</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Käännä kaikki ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Käännä eränä kaikki nykyisen työtilan kääntämättömät kohteet ({count}).</translation>
     </message>
   </context>
 </TS>

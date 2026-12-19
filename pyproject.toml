@@ -27,3 +27,8 @@ extraPaths = ["src"]
 
 [tool.setuptools.dynamic]
 version = {file = "VERSION"}
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+]

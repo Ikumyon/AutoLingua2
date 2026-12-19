@@ -7,6 +7,14 @@
       <translation>بعداً</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>راه‌اندازی به‌روزرسان ناموفق بود: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>بررسی به‌روزرسانی‌های برنامه</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>بازکردن راهنمای آنلاین در مرورگر.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>یادداشت‌های انتشار</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>پاسخ بررسی به‌روزرسانی یک شیء JSON نیست.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>پاسخی از بررسی به‌روزرسانی دریافت نشد.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>اطلاعات نسخه مورد نیاز در پاسخ بررسی به‌روزرسانی وجود ندارد.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>بررسی به‌روزرسانی ناموفق بود (کد خروج: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>اجرای فرآیند بررسی به‌روزرسانی ناموفق بود: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

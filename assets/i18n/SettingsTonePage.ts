@@ -11,14 +11,6 @@
       <translation>NOTで囲む／解除</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>「もし～なら」を追加</translation>
     </message>

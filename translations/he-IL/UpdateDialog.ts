@@ -7,6 +7,14 @@
       <translation>מאוחר יותר</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>הפעלת המעדכן נכשלה: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>בדוק עדכוני אפליקציה</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>פתיחת המדריך המקוון בדפדפן.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>הערות גרסה</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>התגובה מבדיקת העדכון אינה אובייקט JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>לא התקבלה תגובה מבדיקת העדכון.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>בתגובה מבדיקת העדכון חסר מידע הגרסה הנדרש.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>בדיקת העדכון נכשלה (קוד יציאה: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>הרצת בדיקת העדכון נכשלה: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

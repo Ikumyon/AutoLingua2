@@ -11,6 +11,14 @@
       <translation>استخدام هذه الترجمة</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>خطأ: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>الترجمة بجميع النماذج</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>افتراضي</translation>
     </message>

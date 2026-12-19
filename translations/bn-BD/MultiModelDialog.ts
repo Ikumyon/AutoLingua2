@@ -11,6 +11,14 @@
       <translation>এই অনুবাদ ব্যবহার</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>ত্রুটি: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>সকল মডেলে অনুবাদ</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>ডিফল্ট</translation>
     </message>

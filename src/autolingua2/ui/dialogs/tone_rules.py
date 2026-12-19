@@ -17,6 +17,7 @@ from autolingua2.ir.tone import (
     ToneGroup, ToneItem, ToneOperator, validate_expression,
 )
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.resources.icons import IconManager
 from .base import require_child
 
 
@@ -89,7 +90,7 @@ def populate_branches(tree: QTreeWidget, block: ToneBlock, tones: list[ToneItem]
 class ToneRulesController:
     """Edit a selected branch's expression directly on the tone settings page."""
 
-    def __init__(self, page: QWidget, changed: Callable[[], None]) -> None:
+    def __init__(self, page: QWidget, changed: Callable[[], None], icon_manager: IconManager) -> None:
         self.page = page
         self.changed = changed
         self.branch: ToneBranch | None = None
@@ -114,6 +115,8 @@ class ToneRulesController:
         self.delete_expression = require_child(page, QPushButton, "buttonDeleteExpression")
         self.expression_up = require_child(page, QPushButton, "buttonExpressionUp")
         self.expression_down = require_child(page, QPushButton, "buttonExpressionDown")
+        self.expression_up.setIcon(icon_manager.get_icon("arrow-up"))
+        self.expression_down.setIcon(icon_manager.get_icon("arrow-down"))
         group_menu = QMenu(self.add_group)
         group_menu.addAction(tr('TonePage', 'AND'), lambda: self._add_group("and"))
         group_menu.addAction(tr('TonePage', 'OR'), lambda: self._add_group("or"))

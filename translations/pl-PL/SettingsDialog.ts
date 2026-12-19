@@ -37,6 +37,52 @@
       <translation>{name} (не зарегистрировано / недоступно)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (niedostępny)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Najedź kursorem na wiersz modelu, aby zobaczyć szczegółowy powód.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Nieprawidłowy klucz API]
+
+Wprowadzony klucz API został odrzucony przez dostawcę.
+Wprowadź prawidłowy klucz API.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Inne błędy]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Uwierzytelnianie konta nie powiodło się]
+
+Zaloguj się ponownie na swoje konto.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Nie znaleziono następujących modeli]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Usuń ten model</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Руководство по настройке</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Ошибок: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Wył.</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>Порт</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modele {models} były niedostępne.
+
+Wyłączyć je i zapisać?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Nazwa modelu (np. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Проверить модели</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Локальный процесс</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>niektóre modele</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Średni</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Niski</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>Недоступно: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Dostępne: {success} / Błędy lub nieprawidłowe: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Usuń</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Przeglądaj</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>Testuj połączenie</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Test połączenia zakończony.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Test połączenia powiódł się.
+
+Dane uwierzytelniające i wszystkie modele docelowe ({count}) są dostępne.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Токен подключения</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>Просмотреть обновления</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Eksportuj</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Włączone</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Włączony/Wyłączony</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>Wyłączone</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Wyłączono</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@
       <translation>Теги форматирования</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Nazwa wyświetlana</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Ustawienia</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Zapisz ustawienia</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Nie udało się zapisać ustawień.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ location: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Категории настроек</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Szczegóły: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ location: {path}</translation>
       <translation>Выбранный провайдер «{provider}» недоступен.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Wybrany dostawca jest niedostępny: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Wył.</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Niski</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Średni</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Wysoki</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Test połączenia powiódł się.
-
-Dane uwierzytelniające i wszystkie modele docelowe ({count}) są dostępne.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Uwierzytelnianie konta nie powiodło się]
-
-Zaloguj się ponownie na swoje konto.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Nieprawidłowy klucz API]
-
-Wprowadzony klucz API został odrzucony przez dostawcę.
-Wprowadź prawidłowy klucz API.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Szczegóły: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Test połączenia zakończony.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Nie znaleziono następujących modeli]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Inne błędy]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Dostępne: {success} / Błędy lub nieprawidłowe: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Najedź kursorem na wiersz modelu, aby zobaczyć szczegółowy powód.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>niektóre modele</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modele {models} były niedostępne.
-
-Wyłączyć je i zapisać?</translation>
     </message>
   </context>
 </TS>

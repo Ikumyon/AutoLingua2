@@ -51,6 +51,10 @@
       <translation>Đặt lại tất cả</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Lỗi</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Mở hướng dẫn trực tuyến trong trình duyệt.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Đổi cỡ khung vẽ</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Thay đổi kích thước vùng vẽ
+Khung màu cam: vùng mới. Đường nét đứt màu xanh: vùng vẽ gốc.
+Kéo bên trong khung để di chuyển vùng vẽ gốc và tất cả lớp, dùng tay nắm để thay đổi kích thước.
+Nhấn “Áp dụng thay đổi kích thước” để xác nhận</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Giảm độ đục 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Di chuyển vùng vẽ gốc và tất cả lớp theo chiều dọc để chỉnh lề trên và dưới</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Di chuyển vùng vẽ gốc và tất cả lớp theo chiều ngang để chỉnh lề trái và phải</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Ảnh gốc</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Khôi phục ảnh gốc (hủy tất cả chỉnh sửa)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Vừa khung nhìn</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Cắt</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Cắt ảnh: cắt vùng vẽ theo khu vực đã chọn</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Xoay</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Xoay: thay đổi góc của lớp đã chọn</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Căn giữa dọc</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vị trí dọc</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Chiều rộng vùng vẽ mới</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Chiều cao vùng vẽ mới</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Tỷ lệ</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Thu phóng: đặt chiều rộng, chiều cao và phương pháp nội suy cho lớp đã chọn</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Căn chỉnh</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Căn chỉnh: định vị lớp đã chọn theo vùng vẽ</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Văn bản</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Văn bản “{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Màu chữ</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Văn bản: nhấp vào vùng vẽ để thêm hoặc chỉnh sửa</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Vị trí ngang</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Hình ảnh ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Ảnh…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Thêm hình ảnh</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Di chuyển</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Di chuyển: thay đổi vị trí của lớp đã chọn</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Phương pháp lấy mẫu lại</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Phương pháp nội suy
+Lân cận gần nhất: phù hợp pixel art. Song tuyến tính: nhẹ. Song lập phương: mượt.
+Lanczos: giữ chi tiết. BOX: lấy trung bình. HAMMING: thu nhỏ giữ viền.
+MKS2021: điều chỉnh độ nét. Trung bình diện tích: giảm hiện tượng moiré khi thu nhỏ</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Góc</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Áp dụng</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Độ mờ đục của lớp đã chọn</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Chiều rộng của lớp đã chọn</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Chiều cao của lớp đã chọn</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Đưa lớp lên trên</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Đưa lớp xuống dưới</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Chọn hình ảnh để chèn chồng</translation>
     </message>
     <message>
       <source>面積平均</source>

@@ -19,18 +19,6 @@
       <translation>…</translation>
     </message>
     <message>
-      <source>←</source>
-      <translation>←</translation>
-    </message>
-    <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>→</source>
-      <translation>→</translation>
-    </message>
-    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>

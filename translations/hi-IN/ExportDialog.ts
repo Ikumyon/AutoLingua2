@@ -19,18 +19,6 @@
       <translation>…</translation>
     </message>
     <message>
-      <source>←</source>
-      <translation>←</translation>
-    </message>
-    <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>→</source>
-      <translation>→</translation>
-    </message>
-    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>ऑनलाइन मार्गदर्शिका ब्राउज़र में खोलें।</translation>
     </message>

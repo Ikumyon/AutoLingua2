@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Salin:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Mga item sa bawat pahina</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Mga puna mula sa AI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>Chat sa AI</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI Proofreading</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>Patakbuhin ang AI proofreading</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Nasuri ng AI</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>Mga setting ng AI</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Gabay sa mga setting ng AI</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Hindi kumpleto ang mga setting ng AI.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Panel ng mga setting ng AI</translation>
+      <source>AI設定のガイド</source>
+      <translation>Gabay sa mga setting ng AI</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Naipadala na ang Batch API job ({count} item).</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>Sinimulan ang AI proofreading para sa [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>Isinasalin ang [{label}]… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Nabigo ang pagsasalin: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Kapag aktibo ang regex button, regular expression ang buong input.
 Saklaw ng filter ng estado ang paghahanap. Puwede ang pagpapalit sa iisang kondisyon na walang field o may target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>Sinimulan ang AI proofreading para sa {count} item.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>Nailapat: {count}</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>Napalitan ang {count} tugma sa {units} entry</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Hindi magagamit ang modelong {label}. Pakisuri ang Mga Setting → Pagsasalin.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Hindi nakatakda ang modelong {label}. Pakipili ito sa Mga Setting → Pagsasalin.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>Hindi nakatakda ang API key ng modelong {label}. Pakitakda ito sa Mga Setting → AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>Hindi sinusuportahan ng {label} ({provider}) ang Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (hindi tugma ang wika)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>Na-load ang {source_count} orihinal / {unit_count} entry</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Ilapat ba ang setting na ito?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Nakaraan</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ Saklaw ng filter ng estado ang paghahanap. Puwede ang pagpapalit sa iisang kondi
       <translation>■ Ihinto</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Isalin lahat</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Isalin ang napili ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Magdagdag ng mga pinagmulang file o folder sa tab na "Pinagmulan"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin" (naidagdag na ang mga file na may pagsasalin)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Mga setting ng abiso ng proyektong ito</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Alisin ang item na ito sa history</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Isalin muli batay sa mga punang ito</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Hindi magagamit ang abiso ng update sa kapaligirang ito.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>I-edit ang terminong ito…</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ Magiging "Pagsasalin ng AI" ang estado.</translation>
 Magiging "Pagsasalin ng tao" ang estado.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>I-proofread muli ang item na ito</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Tanggalin ang item na ito</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Kasalukuyang nagsasalin na.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Lahat</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Lahat ng file (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Lahat (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Isalin muli ang lahat (patungan)</translation>
+      <source>すべて ({count})</source>
+      <translation>Lahat ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Lahat ng file (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Hindi nakatakda</translation>
       <translation>Error</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Naka-off</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
@@ -229,6 +341,20 @@ Hindi nakatakda</translation>
     <message>
       <source>キー</source>
       <translation>Key</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Key: {label}
+File: {source}
+Katayuan: {status}
+
+Orihinal:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Hindi nakatakda</translation>
       <translation>Mga setting ng shortcut</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Nilaktawan: {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Estado</translation>
     </message>
@@ -267,8 +397,64 @@ Hindi nakatakda</translation>
       <translation>Doughnut chart ng estado</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>I-wrap ang teksto ng cell</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>I-restart sa debug mode</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Pamahalaan ang mga batch job…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Nailapat ang mga resulta ng batch (Nailapat:{a} / Nabigo:{f} / Nilaktawan dahil manu-manong na-edit:{s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Batch na pagsasalin</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Nabigo ang batch na pagsasalin.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Tapos na ang batch na pagsasalin</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Tapos na ang batch na pagsasalin ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Progreso at kasaysayan ng batch na pagsasalin ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Progreso at kasaysayan ng batch na pagsasalin…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Error sa batch na pagsasalin</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Batch na pagsasalin: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Batch na pagsasalin: hindi pa naisalin / napili</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Batch na pagsasalin: lahat ng na-filter ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Batch na pagsasalin: lahat ng na-filter…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Hindi nakatakda</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>May mga hindi na-save na pagbabago sa proyekto. I-save?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Gumawa ng proyekto at simulan ang pagsasalin</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Hindi makagawa ng proyekto:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Hindi nakatakda</translation>
       <translation>Tulong (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Tala: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Pumili ng modelo</translation>
     </message>
@@ -369,6 +567,10 @@ Hindi nakatakda</translation>
     <message>
       <source>ロック</source>
       <translation>Naka-lock</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil naka-lock ang item na ito.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Hindi nakatakda</translation>
       <translation>Ibaba</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Katamtaman</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Nasuri ng tao</translation>
     </message>
@@ -443,12 +649,24 @@ Hindi nakatakda</translation>
       <translation>I-save bilang naisalin ng tao</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Mga baryante: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>mga entry</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Bilang</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Mababa</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Mababang modelo</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Hindi nakatakda</translation>
       <translation>Isalin lahat</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Isalin muli (patungan)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Isalin lahat ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Pinoproseso…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Hindi nakatakda</translation>
       <translation>Walang magagamit na nakarehistrong modelo. Suriin ang mga setting ng modelo.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Nakaraan</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Naunang pahina</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Nakaraan</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Hindi nakatakda</translation>
       <translation>Orihinal:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil walang laman ang pinagmulang teksto.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Tugma sa pinagmulan (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Tugma sa pinagmulan ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Mamanahin din ng wikang ito ang mga salin sa orihinal na ParaTranz JSON.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Wika ng orihinal:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Piliin ang pinagmulang wika</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Hindi nakatakda</translation>
       <translation>Walang pangalan</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Bahagi ng pananalita</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>May nakitang isyu</translation>
     </message>
@@ -651,8 +901,20 @@ Hindi nakatakda</translation>
       <translation>Mga problema</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Nabigo: {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Ilapat sa eksaktong mga tugma</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Tinukoy sa: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Ihinto ang kasalukuyang pagsasalin.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Hindi nakatakda</translation>
       <translation>Hindi ma-load ang kasaysayan</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>I-clear ang history</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Kaliwa</translation>
     </message>
@@ -683,8 +949,20 @@ Hindi nakatakda</translation>
       <translation>Ilipat pakaliwa</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Pag-iisip:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Manwal na naisalin</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Mga puna: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Mga puna: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Hindi nakatakda</translation>
       <translation>Huling pahina</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Mga kamakailang paghahanap</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Mga kamakailang proyekto</translation>
     </message>
@@ -787,6 +1069,10 @@ Hindi nakatakda</translation>
       <translation>Hindi pa naisalin</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Hindi pa naisalin ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Markahan bilang hindi pa naisalin</translation>
     </message>
@@ -795,8 +1081,12 @@ Hindi nakatakda</translation>
       <translation>Isalin lamang ang hindi pa naisalin</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Isalin lamang ang hindi pa naisalin ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Isalin ang hindi pa naisalin</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Isalin ang hindi pa naisalin ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Hindi nakatakda</translation>
       <translation>Hindi napili</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Proofread</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Walang nakitang puna sa proofreading.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Error sa pagsusuri</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Hindi magagamit ang modelo ng proofreading.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Hindi nakatakda ang modelo ng proofreading.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Pakitakda ang modelo ng proofreading at API key.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>Hindi nakatakda ang API key ng modelo ng proofreading.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Modelo sa pagsusuri:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Walang salin na susuriin.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Hindi nakatakda</translation>
       <translation>Pahalang na ayos</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Susunod</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Susunod na pahina</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Susunod →</translation>
+      <source>次へ</source>
+      <translation>Susunod</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Gumamit ng backreference (\1, \g&lt;name&gt;) sa regular expression</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Handa na: maaari ka nang gumawa ng proyekto</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Kalagayan</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Isalin nang maramihan ang lahat ng hindi pa naisaling item ({count}) sa kasalukuyang workspace.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Isalin nang maramihan ang mga hindi pa naisaling item ({count}) na tumutugma sa kasalukuyang paghahanap at filter.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Palitan ang lahat ng salin sa kasalukuyang na-filter na resulta</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>I-filter ang mga termino…</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Pumili ng termino upang makita ang mga detalye</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glossary</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Mga talahulugan…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Idagdag sa glossary…</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Hindi nakatakda</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>Hindi ma-load ang mga talahulugan</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Hindi ma-load ang glossary: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glossary: Wala</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Hindi nakatakda</translation>
       <translation>Nakumpirma</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Pamahalaan…</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Lumabas</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Walang filter</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>AI proofreading sa mga na-filter</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>AI proofreading sa mga na-filter ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Isalin lahat ng na-filter ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Isalin lahat ng na-filter…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Isalin ang mga na-filter ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Hindi nakatakda</translation>
       <translation>Manahin ang mga salin</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Manahin ang mga pagsasalin (kailangan ng setup)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Error sa pagsasalin</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Error sa pagsasalin: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Hindi nakatakda</translation>
       <translation>Pumili ng output na folder ng mga salin</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Agad na nailapat mula sa translation memory o walang item na ipapadala.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Hindi na-save ang translation memory: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Tingnan ang mga update sa orihinal…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Nilo-load ang mga source file</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Hindi nakatakda</translation>
       <translation>Target:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil walang tekstong isasalin.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Magdagdag ng mga orihinal na file o folder.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Magdagdag ng orihinal na file o folder (kailangan)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Kumpirmahin ang mga target ng pagsasalin</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Hindi nakatakda</translation>
       <translation>Progreso ng pagsasalin</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Awtomatiko</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Mga script ng automation…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Hindi nakatakda</translation>
       <translation>Walang napiling hilera.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Isalin ang mga napiling item ({count}) sa talahanayan.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Tingnan</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Kailangan ng pagsusuri</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Mga mungkahi ng pagsusuri</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Hindi nakatakda</translation>
       <translation>I-export ang mga salin…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Pagsasalin</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Kopyahin ang pagsasalin</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Isingit ang pagsasalin</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Walang tugma</translation>
     </message>
@@ -1079,8 +1501,16 @@ Hindi nakatakda</translation>
       <translation>Pumunta sa lokasyon</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Kinansela ang pag-load. Ang mga nakumpirmang pagbabago sa file ay pananatilihin.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Error sa pagbasa</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Mangyaring maghintay hanggang matapos ang pag-load</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Hindi nakatakda</translation>
       <translation>Piliin…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Naisalin na ang lahat ng napiling item ({count}).
-Patungan at isalin muli?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Walang wastong orihinal na teksto sa mga napiling hilera.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Napili: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>May mga item na hindi tugma sa napiling format o mga error sa configuration</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Patungan at isalin muli?</translation>
       <translation>Isalin ang mga napiling hilera</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Mga napiling item ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>AI proofreading sa napili ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Pokus</translation>
     </message>
@@ -1169,12 +1609,24 @@ Patungan at isalin muli?</translation>
       <translation>I-save bilang nakatago</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Hindi maisalin ng AI dahil nakatago ang item na ito.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Buksan ang voice input</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>Pagsasalin ng AI sa mga katulad na entry</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Mataas</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Mataas na modelo</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Matipid na modelo: {low}</translation>
 Matipid na modelo: Hindi nakatakda</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation>(Pag-iisip: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(Walang napiling item)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Magdagdag ng wika</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Idagdag</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Matipid na modelo: Hindi nakatakda</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[May kondisyon]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>I-clear ang history</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Alisin ang item na ito sa history</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Mga kamakailang paghahanap</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Syntax ng paghahanap</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>I-filter gamit ang terminong ito</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Mga tugmang mungkahi</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Syntax</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>History</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Konteksto</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>I-filter ayon sa pangalan ng file</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>I-filter ayon sa key</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>I-filter ayon sa pinagmulang teksto</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>I-filter ayon sa pagsasalin</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>I-filter ayon sa konteksto</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>I-filter ayon sa status</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>I-filter gamit ang regular expression</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Itugma sa pareho</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Itugma sa alinman</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Ibukod ang kundisyon</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Pangalan ng file</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Key</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Idagdag sa glossary…</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Isingit ang pagsasalin</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Kopyahin ang pagsasalin</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>I-edit ang terminong ito…</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Glossary: Wala</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Pumili ng termino upang makita ang mga detalye</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Tugma sa pinagmulan ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Lahat ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Mga baryante: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Tala: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Tinukoy sa: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (hindi tugma ang wika)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Hindi ma-load ang glossary: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Pag-iisip:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Glossary</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Idagdag</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Pamahalaan…</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Tugma sa pinagmulan (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Lahat (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>I-filter ang mga termino…</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Pagsasalin</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Bahagi ng pananalita</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Panel ng glossary</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>I-wrap ang teksto ng cell</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Gumawa ng proyekto at simulan ang pagsasalin</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Handa na: maaari ka nang gumawa ng proyekto</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Awtomatiko</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Naka-off</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Mababa</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Katamtaman</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Mataas</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Mangyaring maghintay hanggang matapos ang pag-load</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Magdagdag ng mga pinagmulang file o folder sa tab na "Pinagmulan"</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Piliin ang pinagmulang wika</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Manahin ang mga pagsasalin (kailangan ng setup)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>May mga item na hindi tugma sa napiling format o mga error sa configuration</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin" (naidagdag na ang mga file na may pagsasalin)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Piliin ang target na wika sa tab na "Manahin ang mga pagsasalin"</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Hindi makagawa ng proyekto:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Hindi maisalin ng AI dahil walang laman ang pinagmulang teksto.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Hindi maisalin ng AI dahil naka-lock ang item na ito.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Hindi maisalin ng AI dahil nakatago ang item na ito.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Kasalukuyang nagsasalin na.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Hindi maisalin ng AI dahil walang tekstong isasalin.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Ihinto ang kasalukuyang pagsasalin.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Isalin ang mga napiling item ({count}) sa talahanayan.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Isalin ang mga na-filter ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Isalin nang maramihan ang mga hindi pa naisaling item ({count}) na tumutugma sa kasalukuyang paghahanap at filter.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Isalin lahat ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Isalin nang maramihan ang lahat ng hindi pa naisaling item ({count}) sa kasalukuyang workspace.</translation>
     </message>
   </context>
 </TS>

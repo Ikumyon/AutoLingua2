@@ -211,7 +211,7 @@ class AiSettingsPageController(QObject):
         for plugin in self.registry.providers.values():
             self.combo_provider.addItem(plugin.display_name, plugin.id)
         if self.combo_provider.findData(provider_id) < 0:
-            self.combo_provider.addItem(f"{provider_id} (利用不可)", provider_id)
+            self.combo_provider.addItem(tr("SettingsDialog", "{provider_id} (利用不可)").format(provider_id=provider_id), provider_id)
         self.combo_provider.setCurrentIndex(self.combo_provider.findData(provider_id))
         self._current_provider_id = provider_id
         self._ensure_provider_api_key(provider_id)
@@ -316,7 +316,7 @@ class AiSettingsPageController(QObject):
         error_items = [(m, msg) for m, (is_valid, msg) in test_results.items() if not is_valid]
         all_auth_errors = (
             len(error_items) > 0
-            and all("APIキーが無効" in msg or "401" in msg for _, msg in error_items)
+            and all("APIキーが無効" in msg or "401" in msg for _, msg in error_items)  # noqa: i18n
             and success_count == 0
         )
 
@@ -335,10 +335,10 @@ class AiSettingsPageController(QObject):
         else:
             missing_models = [
                 m for m, msg in error_items
-                if "見つかりません" in msg or "404" in msg or "not found" in msg.lower()
+                if "見つかりません" in msg or "404" in msg or "not found" in msg.lower()  # noqa: i18n
             ]
             other_errors = [
-                f"・{m}: {msg}" for m, msg in error_items
+                f"・{m}: {msg}" for m, msg in error_items  # noqa: i18n
                 if m not in missing_models
             ]
 
@@ -346,7 +346,7 @@ class AiSettingsPageController(QObject):
             if missing_models:
                 lines.append(tr("SettingsDialog", "【以下のモデルが見つかりませんでした】"))
                 for m in missing_models:
-                    lines.append(f"・{m}")
+                    lines.append(f"・{m}")  # noqa: i18n
                 lines.append("")
             if other_errors:
                 lines.append(tr("SettingsDialog", "【その他のエラー】"))
@@ -448,7 +448,7 @@ class AiSettingsPageController(QObject):
     def _refresh_provider_errors(self) -> None:
         messages = list(self.registry.errors)
         if self._current_provider_id not in self.registry.providers:
-            messages.insert(0, f"選択中の Provider は利用できません: {self._current_provider_id}")
+            messages.insert(0, tr("SettingsDialog", "選択中の Provider は利用できません: {provider_id}").format(provider_id=self._current_provider_id))
         self.error_label.setText("\n".join(messages))
 
     def _save_current_ai_fields(self) -> None:

@@ -30,7 +30,7 @@ EVENT_LABELS = {
     "translation_completed": translation_source("AutomationTriggers", "翻訳完了時"),
     "schedule": translation_source("AutomationTriggers", "指定時刻"),
 }
-HELP = '''on app_started { run("D:/scripts/start.als") }
+HELP = '''on app_started { run("D:/scripts/start.als") }  # noqa: i18n
 on project_opened { run("D:/scripts/open.als") }
 on translation_completed {
     if project.is_open && project.target_language == "ja" {
@@ -407,6 +407,6 @@ class AutomationTriggers(QObject):
         name = self.current.definition.name if self.current is not None else ""
         self._log(f"{name}: {message}")
         self.automation._file_changed()
-        if error or message != "完了しました。":
+        if error or message != tr("AutomationDialog", "完了しました。"):
             self.active_paths.clear()
         QTimer.singleShot(0, self._next_script)

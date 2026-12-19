@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Превод:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Ставки по страници</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Примедбе од AI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>AI ћаскање</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI лектура</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>Покрени AI лектуру</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Проверено AI-јем</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>AI подешавања</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Водич за AI подешавања</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Подешавање AI није завршено.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Панел AI подешавања</translation>
+      <source>AI設定のガイド</source>
+      <translation>Водич за AI подешавања</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Послат је Batch API задатак ({count} ставки).</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>Покренута је AI лектура за [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>Превођење [{label}]... ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Превод није успео: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: приказани статус / regex:/образац/заставиц
 Претрага је ограничена филтером статуса. Замена је доступна за један услов без наведеног поља или са target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>Покренута је AI лектура за {count} ставки.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>Примени {count} ставки</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>Замењено појављивања: {count}, уноса: {units}</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} ставки</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Модел {label} није доступан. Проверите Подешавања → Превод.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Модел {label} није подешен. Изаберите га у Подешавања → Превод.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>API кључ за модел {label} није подешен. Подесите га у Подешавања → AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) не подржава Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (неслагање језика)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>Учитано извора: {source_count} / уноса: {unit_count}</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Да ли желите да примените ово подешавање?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Претходно</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} ставки</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: приказани статус / regex:/образац/заставиц
       <translation>■ Заустави</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Преведи све</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Преведи изабране ставке ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Додајте изворне датотеке или фасцикле на картици „Извор“</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Изаберите циљни језик на картици „Наследи преводе“</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Изаберите циљни језик на картици „Наследи преводе“ (додате су датотеке са преводима)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Подешавања обавештења за овај пројекат</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Уклони ову ставку историје</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Поново преведи узимајући у обзир ову примедбу</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Обавештења о ажурирању нису доступна у овом окружењу.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Уреди овај термин...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: приказани статус / regex:/образац/заставиц
 Примењени уноси ће имати статус „Људски превод“.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Поново лекториши ову ставку</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Избриши ову ставку</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Превођење је већ у току.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Све</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Све датотеке (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Све (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Поново преведи све (препиши)</translation>
+      <source>すべて ({count})</source>
+      <translation>Све ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Све датотеке (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Грешка</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Искључено</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Отвори онлајн водич у прегледачу.</translation>
     </message>
@@ -229,6 +341,20 @@ status: приказани статус / regex:/образац/заставиц
     <message>
       <source>キー</source>
       <translation>Кључ</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Кључ: {label}
+Датотека: {source}
+Статус: {status}
+
+Извор:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Подешавања пречица</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Прескочено {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Статус</translation>
     </message>
@@ -267,8 +397,64 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Прстенасти дијаграм статуса</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Преламај текст у ћелијама</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Поново покрени у режиму отклањања грешака</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Управљање групним задацима…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Групни резултати су примењени (примењено: {a} / неуспешно: {f} / ручно прескочено: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Групни превод</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Групни превод није успео.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Групни превод је завршен</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Групни превод је завршен ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Напредак и историја групног превода ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Напредак и историја групног превода…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Грешка групног превода</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Групни превод: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Групни превод: непреведено / изабрано</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Групни превод: сви филтрирани резултати ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Групни превод: сви филтрирани резултати…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: приказани статус / regex:/образац/заставиц
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>Пројекат има несачуване измене. Сачувати их?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Направите пројекат и започните превођење</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Није могуће направити пројекат:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Помоћ (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Напомена: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Изабери модел</translation>
     </message>
@@ -369,6 +567,10 @@ status: приказани статус / regex:/образац/заставиц
     <message>
       <source>ロック</source>
       <translation>Закључано</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Није могуће AI превођење јер је ова ставка закључана.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Дно</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Средње</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Проверио човек</translation>
     </message>
@@ -443,12 +649,24 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Сачувај као преведено од човека</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Варијанте: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>уноса</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Број</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Економични модел</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Преведи све</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Поново преведи (препиши)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Преведи све ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Обрада…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Ниједан регистровани модел није доступан. Проверите подешавања модела.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Назад</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Претходна страница</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Претходни</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Извор:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Није могуће AI превођење јер је изворни текст празан.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Подудара се са извором (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Подудара се са извором ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Преводе из изворног ParaTranz JSON-а наслеђује и овај језик.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Изворни језик:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Изаберите изворни језик</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Без назива</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Врста речи</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Пронађени проблеми</translation>
     </message>
@@ -651,8 +901,20 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Проблеми</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Неуспешно {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Примени на потпуна подударања</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Дефинисано у: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Заустави превођење у току.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Историја се не може учитати</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Обриши историју</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Лево</translation>
     </message>
@@ -683,8 +949,20 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Помери лево</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Размишљање:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Ручно преведено</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Са примедбама: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Са примедбама: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Последња страница</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Недавне претраге</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Недавно отворени пројекти</translation>
     </message>
@@ -787,6 +1069,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Непреведено</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Непреведено ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Означи као непреведено</translation>
     </message>
@@ -795,8 +1081,12 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Преведи само непреведено</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Преведи само непреведено ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Преведи непреведене</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Преведи непреведене ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Није изабрано</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Лектура</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Нема примедби из лектуре.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Грешка провере</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Модел за лектуру није доступан.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Модел за лектуру није подешен.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Подесите модел за лектуру и API кључ.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>API кључ за модел лектуре није подешен.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Модел за проверу:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Нема превода за лектуру.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Водоравни распоред</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Даље</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Следећа страница</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Следеће →</translation>
+      <source>次へ</source>
+      <translation>Следећи</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Користи повратне референце (\1, \g&lt;name&gt;) у регуларним изразима</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Спремно: можете направити пројекат</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Стање</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Групно преведи све непреведене ставке ({count}) у тренутном радном простору.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Групно преведи непреведене ставке ({count}) које одговарају тренутним условима претраге и филтера.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Замени све преводе у тренутним филтрираним резултатима</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Филтрирај термине...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Изаберите термин да бисте видели детаље</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Речник</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Речници…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Додај у речник...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: приказани статус / regex:/образац/заставиц
     <message>
       <source>用語集を読み込めません</source>
       <translation>Речници се не могу учитати</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Није могуће учитати речник: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Речник: нема</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Потврђено</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Управљај...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Изађи</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Без филтера</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>AI лектура филтрираних резултата</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>AI лектура филтрираних резултата ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Преведи све филтриране ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Преведи све филтриране…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Преведи филтрирано ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Наследи преводе</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Наследи преводе (потребно подешавање)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Грешка превода</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Грешка превода: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Изабери излазну фасциклу превода</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Преводи су одмах примењени из преводилачке меморије или није било ставки за слање.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Чување преводилачке меморије није успело: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Провери ажурирања извора…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Увези изворну датотеку</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Циљ:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Није могуће AI превођење јер нема текста за превод.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Додајте изворне датотеке или фасцикле.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Додај изворне датотеке или фасцикле (обавезно)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Потврди циљеве превођења</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Напредак превођења</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Ауто</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Скрипте за аутоматизацију…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Ниједан ред није изабран.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Преведи изабране ставке ({count}) у табели.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Приказ</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Потребна провера</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Предлози из анализе</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Извези преводе…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Превод</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Копирај превод</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Уметни превод</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Нема подударања</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Иди на место</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Увоз је заустављен. Већ потврђене измене датотека остају сачуване.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Грешка читања</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Сачекајте да се учитавање заврши</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Изабери...</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Све изабране ставке ({count}) су већ преведене.
-Преписати и поново превести?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Изабрани редови не садрже исправан изворни текст.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Изабрано: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Постоје ставке некомпатибилне са изабраним форматом или грешке у подешавању</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Преведи изабране редове</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Изабране ставке ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>AI лектура изабраних ставки ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Фокус</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: приказани статус / regex:/образац/заставиц
       <translation>Сачувај као скривено</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Није могуће AI превођење јер је ова ставка сакривена.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Отвори гласовни унос</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>AI превод сличних уноса</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високо</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Напредни модел</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: приказани статус / regex:/образац/заставиц
 Нижи модел: није подешен</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (Размишљање: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(Ниједна ставка није изабрана)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Додај језик</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Додај</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: приказани статус / regex:/образац/заставиц
     <message>
       <source>［条件付き］</source>
       <translation>[Условно]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Обриши историју</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Уклони ову ставку историје</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Недавне претраге</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Синтакса претраге</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Филтрирај овим термином</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Одговарајући предлози</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Синтакса</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Историја</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Контекст</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Филтрирај по имену датотеке</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Филтрирај по кључу</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Филтрирај по изворном тексту</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Филтрирај по преводу</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Филтрирај по контексту</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Филтрирај по статусу</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Филтрирај по регуларном изразу</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Подударање са оба</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Подударање са било којим</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Искључи услов</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Име датотеке</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Кључ</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Додај у речник...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Уметни превод</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Копирај превод</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Уреди овај термин...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Речник: нема</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Изаберите термин да бисте видели детаље</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Подудара се са извором ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Све ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Варијанте: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Напомена: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Дефинисано у: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (неслагање језика)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Није могуће учитати речник: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Размишљање:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Речник</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Додај</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Управљај...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Подудара се са извором (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Све (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Филтрирај термине...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Превод</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Врста речи</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Панел речника</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Преламај текст у ћелијама</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Направите пројекат и започните превођење</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Спремно: можете направити пројекат</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Ауто</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Искључено</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Ниско</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Средње</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Високо</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Сачекајте да се учитавање заврши</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Додајте изворне датотеке или фасцикле на картици „Извор“</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Изаберите изворни језик</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Наследи преводе (потребно подешавање)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Постоје ставке некомпатибилне са изабраним форматом или грешке у подешавању</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Изаберите циљни језик на картици „Наследи преводе“ (додате су датотеке са преводима)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Изаберите циљни језик на картици „Наследи преводе“</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Није могуће направити пројекат:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Није могуће AI превођење јер је изворни текст празан.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Није могуће AI превођење јер је ова ставка закључана.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Није могуће AI превођење јер је ова ставка сакривена.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Превођење је већ у току.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Није могуће AI превођење јер нема текста за превод.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Заустави превођење у току.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Преведи изабране ставке ({count}) у табели.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Преведи филтрирано ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Групно преведи непреведене ставке ({count}) које одговарају тренутним условима претраге и филтера.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Преведи све ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Групно преведи све непреведене ставке ({count}) у тренутном радном простору.</translation>
     </message>
   </context>
 </TS>

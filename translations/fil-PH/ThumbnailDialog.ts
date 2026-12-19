@@ -51,6 +51,10 @@
       <translation>Ibalik lahat</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Error</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Baguhin ang laki ng canvas</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Baguhin ang laki ng canvas
+Orange na frame: bagong saklaw. Asul na putol-putol na linya: orihinal na canvas.
+I-drag sa loob ng frame upang ilipat ang orihinal na canvas at lahat ng layer; gamitin ang mga handle upang baguhin ang laki.
+Kumpirmahin gamit ang "Ilapat ang pagbabago ng laki".</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Bawasan ng 1% ang opacity</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Ilipat ang orihinal na canvas at lahat ng layer nang patayo upang isaayos ang itaas at ibabang margin</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Ilipat ang orihinal na canvas at lahat ng layer nang pahalang upang isaayos ang kaliwa at kanang margin</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Orihinal na larawan</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Ibalik sa orihinal na larawan (alisin lahat ng pag-edit)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Iangkop sa view</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>I-crop</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>I-crop: i-crop ang canvas sa tinukoy na saklaw</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Pag-ikot</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>I-rotate: baguhin ang anggulo ng napiling layer</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Igitna nang patayo</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Patayong posisyon</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Lapad ng bagong canvas</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Taas ng bagong canvas</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Sukat</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>I-scale: itakda ang lapad, taas, at paraan ng interpolation ng napiling layer</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Ihanay</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Ihanay: ilagay ang napiling layer ayon sa canvas</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Teksto</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Teksto "{text}"</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Kulay ng teksto</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Teksto: i-click ang canvas upang magdagdag o mag-edit</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Pahalang na posisyon</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Mga larawan ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Larawan…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Magdagdag ng larawan</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Ilipat</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Ilipat: baguhin ang posisyon ng napiling layer</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Paraan ng resampling</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Paraan ng interpolation
+Nearest neighbor: para sa pixel art. Bilinear: magaan. Bicubic: makinis.
+Lanczos: pinapanatili ang detalye. BOX: averaging. HAMMING: pinapanatili ang talas ng gilid kapag pinaliit.
+MKS2021: inaayos ang talas. Area average: binabawasan ang moiré kapag pinaliit.</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Anggulo</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Ilapat</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Opacity ng napiling layer</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Lapad ng napiling layer</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Taas ng napiling layer</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Ilipat ang layer pataas</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Ilipat ang layer pababa</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Piliin ang larawang ipapatong</translation>
     </message>
     <message>
       <source>面積平均</source>

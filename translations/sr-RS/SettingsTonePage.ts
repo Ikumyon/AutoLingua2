@@ -11,14 +11,6 @@
       <translation>Обухвати са NOT / уклони NOT</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Додај услов „ако“</translation>
     </message>

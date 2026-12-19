@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from autolingua2.ui.dialogs.base import SimpleDialogController, require_child
+from autolingua2.ui.resources.icons import IconManager
 from autolingua2.ui.resources.i18n import tr
 
 
@@ -251,7 +252,8 @@ class ExportDestinationDialog(SimpleDialogController):
     """Reusable destination browser; subclasses supply format settings."""
 
     def __init__(self, directory: Path, parent: QWidget, *,
-                 mode: OutputMode = OutputMode.FOLDER, filename: str = "") -> None:
+                 mode: OutputMode = OutputMode.FOLDER, filename: str = "",
+                 icon_manager: IconManager | None = None) -> None:
         super().__init__("dialogs/ExportDialog.ui", parent)
         self._output_mode = mode
         self.filename = require_child(self.dialog, QLineEdit, "editFilename")
@@ -266,6 +268,10 @@ class ExportDestinationDialog(SimpleDialogController):
         self._back = require_child(self.dialog, QPushButton, "buttonBack")
         self._forward = require_child(self.dialog, QPushButton, "buttonForward")
         self._up = require_child(self.dialog, QPushButton, "buttonUp")
+        if icon_manager is not None:
+            self._back.setIcon(icon_manager.get_icon("arrow-left"))
+            self._forward.setIcon(icon_manager.get_icon("arrow-right"))
+            self._up.setIcon(icon_manager.get_icon("arrow-up"))
         self._model = QFileSystemModel(self.dialog)
         self._model.setFilter(QDir.Filter.AllDirs | QDir.Filter.NoDotAndDotDot | QDir.Filter.Drives)
         self._model.setReadOnly(True)
@@ -290,6 +296,7 @@ class ExportDestinationDialog(SimpleDialogController):
         self._history: list[Path] = []
         self._history_index = -1
         self._current = directory.resolve()
+        self.destination: Path | None = None
         self._address_bar = _AddressBar(self.dialog, self._model, self._navigate)
         self._model.setRootPath("")
         self._back.clicked.connect(lambda: self._move_history(-1))

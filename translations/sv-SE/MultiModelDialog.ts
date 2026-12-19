@@ -11,6 +11,14 @@
       <translation>Använd denna översättning</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Fel: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Översätt med alla modeller</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Standard</translation>
     </message>

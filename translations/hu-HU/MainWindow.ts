@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Fordítás:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Elemek oldalanként</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>AI megjegyzések</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>MI-csevegés</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI-lektorálás</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>AI-lektorálás futtatása</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>MI által ellenőrzött</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>MI-beállítások</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>MI-beállítási útmutató</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Az AI-beállítások hiányosak.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>MI-beállítások panelje</translation>
+      <source>AI設定のガイド</source>
+      <translation>MI-beállítási útmutató</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch API-feladat ({count} elem) elküldve.</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>A(z) [{label}] AI-lektorálása elindult.</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>[{label}] fordítása… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Fordítás sikertelen: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Bekapcsolt regex gombnál a teljes bemenet reguláris kifejezés.
 A keresés az állapotszűrőn belül történik. Csere egy feltétellel, mező nélkül vagy target: mezővel lehetséges.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>{count} elem AI-lektorálása elindult.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>{count} alkalmazása</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>{count} előfordulás lecserélve {units} elemben</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} elem</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>A(z) {label} modell nem érhető el. Ellenőrizze a Beállítások → Fordítás menüpontot.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>A(z) {label} modell nincs beállítva. Válasszon egyet a Beállítások → Fordítás menüpontban.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>A(z) {label} modell API-kulcsa nincs beállítva. Állítsa be a Beállítások → AI menüpontban.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>A(z) {label} ({provider}) nem támogatja a Batch API-t.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (nyelvi eltérés)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>{source_count} forrás / {unit_count} elem betöltve</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Alkalmazza ezt a beállítást?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Előző</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} elem</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ A keresés az állapotszűrőn belül történik. Csere egy feltétellel, mező 
       <translation>■ Leállítás</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Összes fordítása</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Kijelöltek fordítása ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Adjon hozzá forrásfájlokat vagy mappákat a „Forrás” lapon</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Válassza ki a célnyelvet a „Fordítások öröklése” lapon</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Válassza ki a célnyelvet a „Fordítások öröklése” lapon (fordításokat tartalmazó fájlok lettek hozzáadva)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>A projekt értesítési beállításai</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Előzményelem eltávolítása</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Újrafordítás a megjegyzés alapján</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Ebben a környezetben nem érhetők el frissítési értesítések.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Kifejezés szerkesztése…</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ Az eredmény állapota „MI-fordítás” lesz.</translation>
 Állapotuk „Emberi fordítás” lesz.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Elem újbóli lektorálása</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Elem törlése</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Már folyamatban van a fordítás.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Összes</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Minden fájl (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Összes (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Összes újrafordítása (felülírás)</translation>
+      <source>すべて ({count})</source>
+      <translation>Összes ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Minden fájl (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Nincs beállítva</translation>
       <translation>Hiba</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Ki</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
@@ -229,6 +341,20 @@ Nincs beállítva</translation>
     <message>
       <source>キー</source>
       <translation>Kulcs</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Kulcs: {label}
+Fájl: {source}
+Állapot: {status}
+
+Forrás:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Nincs beállítva</translation>
       <translation>Gyorsbillentyű-beállítások</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Kihagyva: {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Állapot</translation>
     </message>
@@ -267,8 +397,64 @@ Nincs beállítva</translation>
       <translation>Állapotmegoszlási gyűrűdiagram</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Cellaszöveg tördelése</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Újraindítás hibakeresési módban</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Kötegelt feladatok kezelése…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Kötegelt eredmények alkalmazva (alkalmazva: {a} / sikertelen: {f} / kézi szerkesztés kihagyva: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Kötegelt fordítás</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>A kötegelt fordítás sikertelen.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>A kötegelt fordítás befejeződött</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>A kötegelt fordítás befejeződött ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Kötegelt fordítás előrehaladása és előzményei ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Kötegelt fordítás előrehaladása és előzményei…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Kötegelt fordítási hiba</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Kötegelt fordítás: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Kötegelt fordítás: fordítatlan / kijelölt</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Kötegelt fordítás: összes szűrt eredmény ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Kötegelt fordítás: összes szűrt eredmény…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Nincs beállítva</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>A projekt nem mentett változásokat tartalmaz. Menti őket?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Projekt létrehozása és a fordítás indítása</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>A projekt nem hozható létre:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Nincs beállítva</translation>
       <translation>Súgó (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Megjegyzés: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Modell kiválasztása</translation>
     </message>
@@ -369,6 +567,10 @@ Nincs beállítva</translation>
     <message>
       <source>ロック</source>
       <translation>Zárolt</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Nem fordítható AI-val, mert ez az elem zárolva van.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Nincs beállítva</translation>
       <translation>Alul</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Közepes</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Ember által ellenőrzött</translation>
     </message>
@@ -443,12 +649,24 @@ Nincs beállítva</translation>
       <translation>Mentés ember által fordítottként</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Változatok: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>elem</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Darabszám</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Alacsony</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Alacsony modell</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Nincs beállítva</translation>
       <translation>Összes fordítása</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Újrafordítás (felülírás)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Összes fordítása ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Feldolgozás…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Nincs beállítva</translation>
       <translation>Nincs elérhető regisztrált modell. Ellenőrizze a modellbeállításokat.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Előző</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Előző oldal</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Előző</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Nincs beállítva</translation>
       <translation>Forrásszöveg:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Nem fordítható AI-val, mert a forrásszöveg üres.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Forrással egyező (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Forrással egyező ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>A forrás ParaTranz JSON fordításai is öröklődnek erre a nyelvre.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Forrásnyelv:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Válassza ki a forrásnyelvet</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Nincs beállítva</translation>
       <translation>Névtelen</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Szófaj</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Problémák találhatók</translation>
     </message>
@@ -651,8 +901,20 @@ Nincs beállítva</translation>
       <translation>Problémák</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Sikertelen: {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Alkalmazás pontos egyezésekre</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Meghatározva itt: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>A futó fordítás leállítása.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Nincs beállítva</translation>
       <translation>Az előzmények nem tölthetők be</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Előzmények törlése</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Bal</translation>
     </message>
@@ -683,8 +949,20 @@ Nincs beállítva</translation>
       <translation>Mozgatás balra</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Gondolkodás:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Kézzel fordított</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Megjegyzések: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Megjegyzések: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Nincs beállítva</translation>
       <translation>Utolsó oldal</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Legutóbbi keresések</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Legutóbb megnyitott projektek</translation>
     </message>
@@ -787,6 +1069,10 @@ Nincs beállítva</translation>
       <translation>Nincs lefordítva</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Fordítatlan ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Megjelölés lefordítatlanként</translation>
     </message>
@@ -795,8 +1081,12 @@ Nincs beállítva</translation>
       <translation>Csak a lefordítatlanok fordítása</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Csak a lefordítatlanok fordítása ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Fordítatlanok fordítása</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Fordítatlanok fordítása ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Nincs beállítva</translation>
       <translation>Nincs kiválasztva</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Lektorálás</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>A lektorálás nem talált problémát.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Ellenőrzési hiba</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>A lektoráló modell nem érhető el.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>A lektoráló modell nincs beállítva.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Állítsa be a lektoráló modellt és az API-kulcsot.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>A lektoráló modell API-kulcsa nincs beállítva.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Ellenőrző modell:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Nincs lektorálandó fordítás.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Nincs beállítva</translation>
       <translation>Vízszintes elrendezés</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Következő</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Következő oldal</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Tovább →</translation>
+      <source>次へ</source>
+      <translation>Következő</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Reguláris kifejezésben visszahivatkozás (\1, \g&lt;name&gt;) használható</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Kész: létrehozhatja a projektet</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Állapot</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>A jelenlegi munkaterület összes fordítatlan elemének ({count}) kötegelt fordítása.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>A jelenlegi keresési és szűrési feltételeknek megfelelő fordítatlan elemek ({count}) kötegelt fordítása.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Az aktuális szűrt eredmények összes fordításának cseréje</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Kifejezések szűrése…</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Válasszon ki egy kifejezést a részletek megtekintéséhez</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Szójegyzék</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Szójegyzékek…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Hozzáadás a szójegyzékhez…</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Nincs beállítva</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>A szójegyzékek nem tölthetők be</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nem sikerült betölteni a szójegyzéket: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Szójegyzék: Nincs</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Nincs beállítva</translation>
       <translation>Megerősített</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Kezelés…</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Kilépés</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Nincs szűrés</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>Szűrt eredmények AI-lektorálása</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>Szűrt eredmények AI-lektorálása ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Összes szűrt eredmény fordítása ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Összes szűrt eredmény fordítása…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Szűrt elemek fordítása ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Nincs beállítva</translation>
       <translation>Fordítások öröklése</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Fordítások öröklése (beállítás szükséges)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Fordítási hiba</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Fordítási hiba: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Nincs beállítva</translation>
       <translation>Fordítások kimeneti mappájának kiválasztása</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Azonnal alkalmazásra került a fordítási memóriából, vagy nem volt elküldhető elem.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>A fordítási memória mentése sikertelen: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Forrásfrissítések keresése…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Forrás betöltése</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Nincs beállítva</translation>
       <translation>Cél:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Nem fordítható AI-val, mert nincs fordítandó szöveg.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Adjon hozzá forrásfájlokat vagy mappákat.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Forrásfájlok vagy mappák hozzáadása (kötelező)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Fordítási célok megerősítése</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Nincs beállítva</translation>
       <translation>Fordítás állása</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Automatikus</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Automatizálási szkriptek…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Nincs beállítva</translation>
       <translation>Nincsenek kijelölt sorok.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>A táblázatban kijelölt elemek ({count}) fordítása.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Nézet</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Ellenőrzendő</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Elemzési javaslatok</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Nincs beállítva</translation>
       <translation>Fordítások exportálása…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Fordítás</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Fordítás másolása</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Fordítás beszúrása</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Nincs találat</translation>
     </message>
@@ -1079,8 +1501,16 @@ Nincs beállítva</translation>
       <translation>Ugrás a helyre</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>A betöltés megszakítva. A megerősített fájlmódosítások megmaradnak.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Olvasási hiba</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Kérjük, várja meg a betöltés befejezését</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Nincs beállítva</translation>
       <translation>Kiválasztás…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Az összes kijelölt elem ({count}) már le van fordítva.
-Felülírja és újrafordítja őket?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>A kijelölt sorok nem tartalmaznak érvényes forrásszöveget.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Kijelölve: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>A kiválasztott formátummal nem kompatibilis elemek vagy konfigurációs hibák vannak</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Felülírja és újrafordítja őket?</translation>
       <translation>Kijelölt sorok fordítása</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Kijelölt elemek ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>Kijelölt elemek AI-lektorálása ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Fókusz</translation>
     </message>
@@ -1169,12 +1609,24 @@ Felülírja és újrafordítja őket?</translation>
       <translation>Mentés rejtettként</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Nem fordítható AI-val, mert ez az elem rejtett.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Hangbevitel megnyitása</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>Hasonló elemek MI-fordítása</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Magas</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Magas modell</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Takarékos modell: {low}</translation>
 Takarékos modell: Nincs beállítva</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (gondolkodás: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(nincs kijelölt elem)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Nyelv hozzáadása</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Hozzáadás</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Takarékos modell: Nincs beállítva</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[Feltételes]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Előzmények törlése</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Előzményelem eltávolítása</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Legutóbbi keresések</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Keresési szintaxis</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Szűrés erre a kifejezésre</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Egyező javaslatok</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Szintaxis</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Előzmények</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Kontextus</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Szűrés fájlnév alapján</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Szűrés kulcs alapján</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Szűrés forrásszöveg alapján</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Szűrés fordítás alapján</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Szűrés kontextus alapján</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Szűrés állapot alapján</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Szűrés reguláris kifejezéssel</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Mindkettőre illeszkedik</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Bármelyikre illeszkedik</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Feltétel kizárása</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Fájlnév</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Kulcs</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Hozzáadás a szójegyzékhez…</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Fordítás beszúrása</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Fordítás másolása</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Kifejezés szerkesztése…</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Szójegyzék: Nincs</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Válasszon ki egy kifejezést a részletek megtekintéséhez</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Forrással egyező ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Összes ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Változatok: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Megjegyzés: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Meghatározva itt: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (nyelvi eltérés)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Nem sikerült betölteni a szójegyzéket: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Gondolkodás:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Szójegyzék</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Hozzáadás</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Kezelés…</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Forrással egyező (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Összes (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Kifejezések szűrése…</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Fordítás</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Szófaj</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Szójegyzék panel</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Cellaszöveg tördelése</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Projekt létrehozása és a fordítás indítása</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Kész: létrehozhatja a projektet</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Automatikus</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Ki</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Alacsony</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Közepes</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Magas</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Kérjük, várja meg a betöltés befejezését</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Adjon hozzá forrásfájlokat vagy mappákat a „Forrás” lapon</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Válassza ki a forrásnyelvet</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Fordítások öröklése (beállítás szükséges)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>A kiválasztott formátummal nem kompatibilis elemek vagy konfigurációs hibák vannak</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Válassza ki a célnyelvet a „Fordítások öröklése” lapon (fordításokat tartalmazó fájlok lettek hozzáadva)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Válassza ki a célnyelvet a „Fordítások öröklése” lapon</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>A projekt nem hozható létre:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Nem fordítható AI-val, mert a forrásszöveg üres.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Nem fordítható AI-val, mert ez az elem zárolva van.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Nem fordítható AI-val, mert ez az elem rejtett.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Már folyamatban van a fordítás.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Nem fordítható AI-val, mert nincs fordítandó szöveg.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>A futó fordítás leállítása.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>A táblázatban kijelölt elemek ({count}) fordítása.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Szűrt elemek fordítása ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>A jelenlegi keresési és szűrési feltételeknek megfelelő fordítatlan elemek ({count}) kötegelt fordítása.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Összes fordítása ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>A jelenlegi munkaterület összes fordítatlan elemének ({count}) kötegelt fordítása.</translation>
     </message>
   </context>
 </TS>

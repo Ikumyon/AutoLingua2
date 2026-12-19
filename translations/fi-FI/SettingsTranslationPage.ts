@@ -19,28 +19,24 @@
       <translation>Samanaikaiset pyynnöt</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Kapea                Normaali                Laaja</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Tehokas malli</translation>
+      <source>広い</source>
+      <translation>Leveä</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Päättely</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Kapea</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Normaali</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Leveä</translation>
+      <source>狭い</source>
+      <translation>Kapea</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Tehokas malli</translation>
     </message>
   </context>
 </TS>

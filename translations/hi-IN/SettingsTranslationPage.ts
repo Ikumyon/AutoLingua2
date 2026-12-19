@@ -19,28 +19,24 @@
       <translation>समवर्ती अनुरोध</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>संकीर्ण                मानक                विस्तृत</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>उच्च मॉडल</translation>
+      <source>広い</source>
+      <translation>विस्तृत</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>विचार</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>संकीर्ण</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>मानक</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>विस्तृत</translation>
+      <source>狭い</source>
+      <translation>संकीर्ण</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>उच्च मॉडल</translation>
     </message>
   </context>
 </TS>

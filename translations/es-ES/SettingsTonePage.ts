@@ -11,14 +11,6 @@
       <translation>Envolver con NOT / quitar</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Añadir condición «si»</translation>
     </message>

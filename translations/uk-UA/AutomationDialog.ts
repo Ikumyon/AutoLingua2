@@ -11,6 +11,10 @@
       <translation>Заменено вхождений: {count}</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Час очікування доступності «{label}» вичерпано.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Руководство по вкладке</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Вставити путь…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Час очікування активації головного вікна вичерпано.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Зупинено через закриття головного вікна.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Зберегти</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Остановить</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Зупинено.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Обработка</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Не вдалося виконати операцію.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Зберегти зміни?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Завершено.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Зупинено через закриття вікна виконання.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Позиция выполнения: рядок {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Очікування: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Зупинено через виявлення ручної дії.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Цільовий елемент</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Цільовий екран програми</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Екран програми після дії</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Следующее совпадение</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Відповідь на діалог підтвердження</translation>
     </message>
     <message>
       <source>置換</source>

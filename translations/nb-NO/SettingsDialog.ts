@@ -37,6 +37,52 @@
       <translation>{name} (nicht registriert / nicht verfügbar)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (ikke tilgjengelig)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Hold musepekeren over hver modellrad for å se detaljerte feilårsaker.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ugyldig API-nøkkel]
+
+Den angitte API-nøkkelen ble avvist av leverandøren.
+Skriv inn en gyldig API-nøkkel.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Andre feil]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Kontogodkjenning mislyktes]
+
+Logg inn på kontoen din på nytt.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Følgende modeller ble ikke funnet]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Slett denne modellen</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Anleitung zu dieser Einstellung</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Feil: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Av</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modellene {models} var utilgjengelige.
+
+Deaktiver dem og lagre?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modellnavn (f.eks. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Modelle prüfen</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokaler Prozess</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>noen modeller</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Middels</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Lav</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nicht verfügbar: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Tilgjengelig: {success} / Feil eller ugyldig: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Slett</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Bla gjennom</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Verbindung testen</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Tilkoblingstesten er fullført.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Tilkoblingstesten lyktes.
+
+Påloggingsinformasjon og alle målmodeller ({count}) er tilgjengelige.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Verbindungstoken</translation>
     </message>
@@ -241,8 +335,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Updates prüfen</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Eksporter</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Aktiviert</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Aktivert/Deaktivert</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
     <message>
       <source>無効</source>
       <translation>Deaktiviert</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Deaktivert</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@ Beispiele: §Y, §!, \n</translation>
       <translation>Formatierungs-Tags</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Visningsnavn</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Innstillinger</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Lagre innstillinger</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Kunne ikke lagre innstillinger.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Ort: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Einstellungskategorien</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detaljer: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Ort: {path}</translation>
       <translation>Der gewählte Anbieter „{provider}“ ist nicht verfügbar.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Valgt leverandør er ikke tilgjengelig: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Ausschlussregeln</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Av</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Lav</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Middels</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Høy</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Tilkoblingstesten lyktes.
-
-Påloggingsinformasjon og alle målmodeller ({count}) er tilgjengelige.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Kontogodkjenning mislyktes]
-
-Logg inn på kontoen din på nytt.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Ugyldig API-nøkkel]
-
-Den angitte API-nøkkelen ble avvist av leverandøren.
-Skriv inn en gyldig API-nøkkel.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Detaljer: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Tilkoblingstesten er fullført.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Følgende modeller ble ikke funnet]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Andre feil]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Tilgjengelig: {success} / Feil eller ugyldig: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Hold musepekeren over hver modellrad for å se detaljerte feilårsaker.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>noen modeller</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modellene {models} var utilgjengelige.
-
-Deaktiver dem og lagre?</translation>
     </message>
   </context>
 </TS>

@@ -19,28 +19,24 @@
       <translation>Vienalaikės užklausos</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Siaura                Įprasta                Plati</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Aukštesnis modelis</translation>
+      <source>広い</source>
+      <translation>Plati</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Mąstymas</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Siaura</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Įprasta</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Plati</translation>
+      <source>狭い</source>
+      <translation>Siaura</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Aukštesnis modelis</translation>
     </message>
   </context>
 </TS>

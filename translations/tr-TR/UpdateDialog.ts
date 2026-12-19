@@ -7,6 +7,14 @@
       <translation>Später</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Güncelleyici başlatılamadı: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Uygulama güncellemelerini denetle</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Aç: the online guide in your browser.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Versionshinweise</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Güncelleme denetiminden gelen yanıt bir JSON nesnesi değil.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Güncelleme denetiminden yanıt alınamadı.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Güncelleme denetimi yanıtında gerekli sürüm bilgileri eksik.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Güncelleme denetimi başarısız oldu (çıkış kodu: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Güncelleme denetimi işlemi çalıştırılamadı: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

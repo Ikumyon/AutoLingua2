@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from autolingua2 import __version__
 from autolingua2.infrastructure.filesystem import PROJECT_ROOT
 from autolingua2.ui.dialogs import load_ui, require_child
+from autolingua2.ui.resources.i18n import tr
 
 
 def format_bytes_human(num_bytes: int) -> str:
@@ -41,24 +42,24 @@ class UpdateCheckWorker(QThread):
             returncode, stdout, stderr = native_platform.check_update(str(PROJECT_ROOT), __version__)
             stdout = stdout.strip()
             if not stdout:
-                self.failed_check.emit(stderr.strip() or "更新確認からの応答がありません。")
+                self.failed_check.emit(stderr.strip() or tr("UpdateDialog", "更新確認からの応答がありません。"))
                 return
 
             data = json.loads(stdout)
             if not isinstance(data, dict):
-                self.failed_check.emit("更新確認からの応答がJSONオブジェクトではありません。")
+                self.failed_check.emit(tr("UpdateDialog", "更新確認からの応答がJSONオブジェクトではありません。"))
                 return
             error = data.get("error")
             if returncode != 0 or error:
                 detail = error if isinstance(error, str) and error else stderr.strip()
-                self.failed_check.emit(detail or f"更新確認に失敗しました（終了コード: {returncode}）。")
+                self.failed_check.emit(detail or tr("UpdateDialog", "更新確認に失敗しました（終了コード: {code}）。").format(code=returncode))
                 return
             if not isinstance(data.get("has_update"), bool) or not isinstance(data.get("current_version"), str):
-                self.failed_check.emit("更新確認からの応答に必要なバージョン情報がありません。")
+                self.failed_check.emit(tr("UpdateDialog", "更新確認からの応答に必要なバージョン情報がありません。"))
                 return
             self.finished_check.emit(data)
         except Exception as e:
-            self.failed_check.emit(f"更新確認処理の実行に失敗しました: {e}")
+            self.failed_check.emit(tr("UpdateDialog", "更新確認処理の実行に失敗しました: {error}").format(error=e))
 
 
 class UpdateDialogController(QObject):
@@ -107,7 +108,7 @@ class UpdateDialogController(QObject):
         self.button_retry.clicked.connect(self.start_check)
         self.button_download.clicked.connect(self._on_download_clicked)
 
-    @observe_async("アプリの更新確認", lambda self: self._checking, owner=lambda self: self.dialog)
+    @observe_async(tr("UpdateDialog", "アプリの更新確認"), lambda self: self._checking, owner=lambda self: self.dialog)
     def start_check(self) -> None:
         self._checking = True
         self.stack_update.setCurrentWidget(self.page_checking)
@@ -162,7 +163,7 @@ class UpdateDialogController(QObject):
         try:
             native_platform.start_update(str(PROJECT_ROOT), cmd)
         except Exception as error:
-            self._on_check_failed(f"アップデーターの起動に失敗しました: {error}")
+            self._on_check_failed(tr("UpdateDialog", "アップデーターの起動に失敗しました: {error}").format(error=error))
             return
 
         # 本体側ダイアログを閉じてアプリを終了

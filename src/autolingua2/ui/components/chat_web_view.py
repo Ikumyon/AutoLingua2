@@ -104,7 +104,7 @@ class ChatWebView(QWebEngineView):
         if index.is_file():
             self.load(QUrl.fromLocalFile(str(index.resolve())))
         else:
-            self.setHtml("<html lang='ja'><body><p>チャット表示を先にビルドしてください。</p>"
+            self.setHtml("<html lang='ja'><body><p>チャット表示を先にビルドしてください。</p>"  # noqa: i18n
                          "<code>cd web<br>npm install --include=peer --no-package-lock --ignore-scripts<br>npm run build</code></body></html>")
 
     @Slot()

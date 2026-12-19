@@ -51,6 +51,10 @@
       <translation>Resetovat всё</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Chyba</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Otevřít онлайн-руководство в браузере.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Změnit размер холста</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Změna velikosti plátna
+Oranžový rámeček: nová oblast. Modrá přerušovaná čára: původní plátno.
+Tažením uvnitř rámečku přesunete původní plátno i všechny vrstvy, úchyty změníte velikost.
+Potvrďte kliknutím na „Použít změnu velikosti“</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Уменьшить непрозрачность на 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Svislým posunutím původního plátna a všech vrstev upravíte horní a dolní okraje</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Vodorovným posunutím původního plátna a všech vrstev upravíte levý a pravý okraj</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Původní obrázek</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Obnovit původní obrázek (zrušit všechny úpravy)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Вписать в окно</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Обрезать</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Oříznutí: ořízne plátno podle zadané oblasti</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Поворот</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Otočení: změní úhel vybrané vrstvy</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>По центру вертикали</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Положение по вертикали</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Nová šířka plátna</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Nová výška plátna</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Масштаб</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Změna měřítka: nastaví šířku, výšku a metodu interpolace vybrané vrstvy</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Выравнивание</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Zarovnání: umístí vybranou vrstvu vzhledem k plátnu</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Текст</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Text „{text}“</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Цвет текста</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Text: kliknutím na plátno přidáte nebo upravíte</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Положение по горизонтали</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Obrázky ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Изображение…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Přidat obrázek</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Переместить</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Přesun: změní pozici vybrané vrstvy</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Метод интерполяции</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Metoda interpolace
+Nejbližší soused: pro pixel art. Bilineární: rychlá. Bikubická: hladká.
+Lanczos: zachovává detaily. BOX: průměrování. HAMMING: zmenšení se zachováním obrysů.
+MKS2021: upravuje ostrost. Plošný průměr: potlačuje moaré při zmenšení</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Угол</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Použít</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Neprůhlednost vybrané vrstvy</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Šířka vybrané vrstvy</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Výška vybrané vrstvy</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Posunout nahoru</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Posunout dolů</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Vybrat překryvný obrázek</translation>
     </message>
     <message>
       <source>面積平均</source>

@@ -11,6 +11,10 @@
       <translation>{count} Stellen ersetzt</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Zeitüberschreitung beim Warten, bis {label} bedient werden kann.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Anleitung für diesen Tab</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Pfad einfügen…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Zeitüberschreitung beim Warten auf Aktivierung des Hauptfensters.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Gestoppt, da das Hauptfenster geschlossen wurde.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Speichern</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Stoppen</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Gestoppt.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Verarbeitung</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Verarbeitung fehlgeschlagen.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Änderungen speichern?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Abgeschlossen.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Gestoppt, da das Ausführungsfenster geschlossen wurde.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Ausführung: Zeile {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Warten: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Gestoppt, da eine manuelle Bedienung erkannt wurde.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Bedienziel</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Bildschirm der Ziel-App</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>App-Bildschirm nach der Aktion</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Nächster Treffer</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Antwort auf Bestätigungsbildschirm</translation>
     </message>
     <message>
       <source>置換</source>

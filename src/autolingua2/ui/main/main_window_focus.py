@@ -64,9 +64,12 @@ class FocusEditorController(QObject):
         icon = self.host.table_controller._unit_status_icon(unit)
         item.setIcon(icon if icon is not None else self.host.icon_manager.get_icon(""))
         source_name = self.host.source_name_for_unit(unit)
-        tooltip = f"キー: {unit.label}\nファイル: {source_name}\n状態: {self.host.status_text(unit)}\n\n原文:\n{unit.source_text}"
+        tooltip = tr(
+            "MainWindow",
+            "キー: {label}\nファイル: {source}\n状態: {status}\n\n原文:\n{source_text}",
+        ).format(label=unit.label, source=source_name, status=self.host.status_text(unit), source_text=unit.source_text)
         if unit.target_text:
-            tooltip += f"\n\n訳文:\n{unit.target_text}"
+            tooltip += tr("MainWindow", "\n\n訳文:\n{target_text}").format(target_text=unit.target_text)
         item.setToolTip(tooltip)
 
     def refresh_unit_status(self, unit: TranslationUnit) -> None:

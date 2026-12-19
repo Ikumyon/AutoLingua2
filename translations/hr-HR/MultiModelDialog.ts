@@ -11,6 +11,14 @@
       <translation>Использовать этот prijevod</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Pogreška: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Prevedi svim modelima</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>По умолчанию</translation>
     </message>

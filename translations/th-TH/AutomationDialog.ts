@@ -11,6 +11,10 @@
       <translation>{count} Stellen ersetzt</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>หมดเวลารอให้ {label} พร้อมใช้งาน</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Anleitung für diesen Tab</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Pfad einfügen…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>หมดเวลารอให้หน้าต่างหลักทำงาน</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>หยุดทำงานเนื่องจากหน้าต่างหลักถูกปิด</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>บันทึก</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>หยุด</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>หยุดแล้ว</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Verarbeitung</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>การประมวลผลล้มเหลว</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>บันทึกการเปลี่ยนแปลงหรือไม่?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>เสร็จสมบูรณ์</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>หยุดทำงานเนื่องจากหน้าต่างการทำงานถูกปิด</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Ausführung: Zeile {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Warten: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>หยุดทำงานเนื่องจากตรวจพบการดำเนินการด้วยตนเอง</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>เป้าหมาย</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>หน้าจอแอปเป้าหมาย</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>หน้าจอแอปหลังดำเนินการ</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Nächster Treffer</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>การตอบกลับกล่องโต้ตอบยืนยัน</translation>
     </message>
     <message>
       <source>置換</source>

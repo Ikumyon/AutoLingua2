@@ -11,6 +11,10 @@
       <translation>{count} Stellen ersetzt</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>{label} öğesiyle etkileşim kurulabilmesi için bekleme süresi doldu.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Anleitung für diesen Tab</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Pfad einfügen…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Ana pencerenin etkinleşmesi için bekleme süresi doldu.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Ana pencere kapatıldığı için durduruldu.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Kaydet</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Durdur</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Durduruldu.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Verarbeitung</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>İşlem başarısız oldu.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Değişiklikler kaydedilsin mi?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Tamamlandı.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Çalıştırma penceresi kapatıldığı için durduruldu.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Ausführung: Zeile {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Warten: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Manuel işlem algılandığı için durduruldu.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Hedef öğe</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Hedef uygulama ekranı</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>İşlem sonrası uygulama ekranı</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Nächster Treffer</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Onay iletişim kutusuna yanıt</translation>
     </message>
     <message>
       <source>置換</source>

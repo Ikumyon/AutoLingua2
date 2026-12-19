@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+תרגום:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>פריטים בעמוד</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>הערות מה-AI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>צ'אט עם בינה מלאכותית</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>הגהת AI</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>הפעל הגהת AI</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>נבדק בבינה מלאכותית</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>הגדרות בינה מלאכותית</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>מדריך להגדרות בינה מלאכותית</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>הגדרות ה-AI אינן שלמות.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>חלונית הגדרות בינה מלאכותית</translation>
+      <source>AI設定のガイド</source>
+      <translation>מדריך להגדרות בינה מלאכותית</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>משימת Batch API ({count} פריטים) נשלחה.</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>הגהת AI עבור [{label}] החלה.</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>מתרגם את [{label}]... ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] התרגום נכשל: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
 החיפוש מוגבל במסנן המצב. החלפה זמינה לתנאי יחיד ללא שדה מוגדר או עם target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>הגהת AI החלה עבור {count} פריטים.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>הוחלו {count}</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>הוחלפו {count} מופעים ב־{units} רשומות</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>המודל {label} אינו זמין. בדוק הגדרות ← תרגום.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>המודל {label} לא הוגדר. בחר אותו תחת הגדרות ← תרגום.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>מפתח ה-API של המודל {label} לא הוגדר. הגדר אותו תחת הגדרות ← AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) אינו תומך ב-Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (אי-התאמת שפה)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>נטענו {source_count} מקורות / {unit_count} רשומות</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+להחיל הגדרה זו?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← הקודם</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>■ עצירה</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ תרגום הכול</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ תרגום הפריטים שנבחרו ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>הוסף קובצי מקור או תיקיות בלשונית "מקור"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>בחר את שפת היעד בלשונית "ירש תרגומים"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>בחר את שפת היעד בלשונית "ירש תרגומים" (נוספו קבצים המכילים תרגומים)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>הגדרות התראות לפרויקט זה</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>הסר פריט היסטוריה זה</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>תרגם מחדש על סמך הערות אלה</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>התראות עדכון אינן זמינות בסביבה זו.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>ערוך מונח זה…</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
 הן יקבלו מצב "תרגום אנושי".</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>בצע הגהה מחדש לפריט זה</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>מחיקת פריט זה</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>כבר בתהליך תרגום.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>הכול</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>כל הקבצים (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>הכול (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>תרגום חוזר של הכול (דריסה)</translation>
+      <source>すべて ({count})</source>
+      <translation>הכול ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>כל הקבצים (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>שגיאה</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>כבוי</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>פתיחת המדריך המקוון בדפדפן.</translation>
     </message>
@@ -229,6 +341,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
     <message>
       <source>キー</source>
       <translation>מפתח</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>מפתח: {label}
+קובץ: {source}
+מצב: {status}
+
+מקור:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>הגדרות קיצורי מקשים</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>דולגו {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>מצב</translation>
     </message>
@@ -267,8 +397,64 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>תרשים טבעת לפילוח מצבים</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>גלישת טקסט בתא</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>הפעלה מחדש במצב ניפוי שגיאות</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>ניהול משימות אצווה…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>תוצאות האצווה הוחלו (הוחלו:{a} / נכשלו:{f} / דולגו בגלל עריכה ידנית:{s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>תרגום אצווה</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>תרגום האצווה נכשל.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>תרגום האצווה הושלם</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>תרגום האצווה הושלם ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>התקדמות והיסטוריית תרגום אצווה ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>התקדמות והיסטוריית תרגום אצווה…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>שגיאת תרגום אצווה</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>תרגום אצווה: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>תרגום אצווה: לא מתורגם / נבחרים</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>תרגום אצווה: כל התוצאות המסוננות ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>תרגום אצווה: כל התוצאות המסוננות…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>בפרויקט יש שינויים שלא נשמרו. לשמור אותם?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>צור את הפרויקט והתחל לתרגם</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>לא ניתן ליצור פרויקט:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>עזרה (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>הערה: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>בחירת מודל</translation>
     </message>
@@ -369,6 +567,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
     <message>
       <source>ロック</source>
       <translation>נעול</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה נעול.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>למטה</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>בינוני</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>נבדק בידי אדם</translation>
     </message>
@@ -443,12 +649,24 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>שמירה כמתורגם בידי אדם</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>צורות נוספות: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>רשומות</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>כמות</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>נמוך</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>מודל קל</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>תרגום הכול</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>תרגום חוזר (דריסה)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>תרגם הכול ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>מעבד…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>אין מודלים רשומים זמינים. יש לבדוק את הגדרות המודלים.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>הקודם</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>העמוד הקודם</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>הקודם</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>מקור:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שטקסט המקור ריק.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>תואם למקור (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>תואם למקור ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>גם שפה זו יורשת את התרגומים שבקובץ ParaTranz JSON המקורי.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>שפת המקור:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>בחר את שפת המקור</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>ללא שם</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>חלק דיבר</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>נמצאו בעיות</translation>
     </message>
@@ -651,8 +901,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>בעיות</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>נכשלו {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>החלה על התאמות מדויקות</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>הוגדר ב: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>עצור את התרגום הפעיל.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>לא ניתן לטעון היסטוריה</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>נקה היסטוריה</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>שמאל</translation>
     </message>
@@ -683,8 +949,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>הזזה שמאלה</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>חשיבה:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>תורגם ידנית</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>הערות: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>הערות: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>העמוד האחרון</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>חיפושים אחרונים</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>פרויקטים שנפתחו לאחרונה</translation>
     </message>
@@ -787,6 +1069,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>לא תורגם</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>לא מתורגם ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>סימון כלא מתורגם</translation>
     </message>
@@ -795,8 +1081,12 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>תרגום הלא מתורגמים בלבד</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>תרגום הלא מתורגמים בלבד ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>תרגם פריטים לא מתורגמים</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>תרגם פריטים לא מתורגמים ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>לא נבחר</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>הגהה</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>לא נמצאו הערות בהגהה.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>שגיאת בדיקה</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>מודל ההגהה אינו זמין.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>מודל ההגהה לא הוגדר.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>אנא הגדר את מודל ההגהה ומפתח ה-API.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>מפתח ה-API של מודל ההגהה לא הוגדר.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>מודל בדיקה:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>אין תרגומים להגהה.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>פריסה אופקית</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>הבא</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>העמוד הבא</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>הבא →</translation>
+      <source>次へ</source>
+      <translation>הבא</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>שימוש בהפניות לאחור (\1, \g&lt;name&gt;) בביטויים רגולריים</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>מוכן: ניתן ליצור את הפרויקט</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>מצב</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>תרגם באצווה את כל הפריטים שלא תורגמו ({count}) בסביבת העבודה הנוכחית.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>תרגם באצווה פריטים שלא תורגמו ({count}) התואמים לקריטריוני החיפוש והסינון הנוכחיים.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>החלפת כל התרגומים בתוצאות המסוננות הנוכחיות</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>סנן מונחים…</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>בחר מונח כדי להציג פרטים</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>מילון מונחים</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>מילוני מונחים…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>הוסף למילון מונחים…</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
     <message>
       <source>用語集を読み込めません</source>
       <translation>לא ניתן לטעון מילוני מונחים</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>לא ניתן לטעון את מילון המונחים: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>מילון מונחים: ללא</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>אושר</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>נהל…</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>יציאה</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>ללא מסנן</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>הגהת AI לתוצאות המסוננות</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>הגהת AI לתוצאות המסוננות ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>תרגם את כל התוצאות המסוננות ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>תרגם את כל התוצאות המסוננות…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>תרגם מסוננים ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>ירושת תרגומים</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>ירש תרגומים (נדרשת הגדרה)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>שגיאת תרגום</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>שגיאת תרגום: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>בחירת תיקיית פלט לתרגום</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>הוחל מיידית מזיכרון התרגום או שלא היו פריטים לשליחה.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>שמירת זיכרון התרגום נכשלה: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>בדיקת עדכוני מקור…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>טוען קבצי מקור</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>יעד:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שאין טקסט לתרגום.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>יש להוסיף קובצי מקור או תיקיות.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>הוספת קובצי מקור או תיקיות (חובה)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>אישור יעדי תרגום</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>התקדמות תרגום</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>אוטומטי</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>סקריפטים לאוטומציה…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>לא נבחרו שורות.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>תרגם את הפריטים שנבחרו ({count}) בטבלה.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>תצוגה</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>נדרשת בדיקה</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>הצעות ניתוח</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>ייצוא תרגומים…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>תרגום</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>העתק תרגום</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>הוסף תרגום</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>אין התאמות</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>מעבר למיקום</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>הטעינה בוטלה. שינויי קבצים שאושרו יישמרו.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>שגיאת קריאה</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>אנא המתן לסיום הטעינה</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>בחירה...</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>כל הפריטים שנבחרו ({count}) כבר תורגמו.
-לדרוס ולתרגם שוב?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>השורות שנבחרו אינן מכילות טקסט מקור תקין.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>נבחרו: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>קיימים פריטים שאינם תואמים לפורמט שנבחר או שגיאות הגדרה</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>תרגום השורות שנבחרו</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>פריטים נבחרים ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>הגהת AI לפריטים נבחרים ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>מיקוד</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
       <translation>שמירה כמוסתר</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה מוסתר.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>פתיחת קלט קולי</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>תרגום רשומות דומות בבינה מלאכותית</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>גבוה</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>מודל מתקדם</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
 מודל חסכוני: לא הוגדר</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation>(חשיבה: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(לא נבחר פריט)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ הוספת שפה</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ הוסף</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: מצב תצוגה / regex:/תבנית/דגלים: ביטוי רגולר�
     <message>
       <source>［条件付き］</source>
       <translation>[מותנה]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>נקה היסטוריה</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>הסר פריט היסטוריה זה</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>חיפושים אחרונים</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>תחביר חיפוש</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>סנן לפי מונח זה</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>הצעות תואמות</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>תחביר</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>היסטוריה</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>הקשר</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>סנן לפי שם קובץ</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>סנן לפי מפתח</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>סנן לפי טקסט מקור</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>סנן לפי תרגום</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>סנן לפי הקשר</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>סנן לפי סטטוס</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>סנן לפי ביטוי רגולרי</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>התאם לשניהם</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>התאם לאחד מהם</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>אל תכלול תנאי</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>שם קובץ</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>מפתח</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>הוסף למילון מונחים…</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>הוסף תרגום</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>העתק תרגום</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>ערוך מונח זה…</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>מילון מונחים: ללא</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>בחר מונח כדי להציג פרטים</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>תואם למקור ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>הכול ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>צורות נוספות: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>הערה: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>הוגדר ב: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (אי-התאמת שפה)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>לא ניתן לטעון את מילון המונחים: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>חשיבה:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>מילון מונחים</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ הוסף</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>נהל…</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>תואם למקור (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>הכול (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>סנן מונחים…</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>תרגום</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>חלק דיבר</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>חלונית מילון מונחים</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>גלישת טקסט בתא</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>צור את הפרויקט והתחל לתרגם</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>מוכן: ניתן ליצור את הפרויקט</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>אוטומטי</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>כבוי</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>נמוך</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>בינוני</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>גבוה</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>אנא המתן לסיום הטעינה</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>הוסף קובצי מקור או תיקיות בלשונית "מקור"</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>בחר את שפת המקור</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>ירש תרגומים (נדרשת הגדרה)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>קיימים פריטים שאינם תואמים לפורמט שנבחר או שגיאות הגדרה</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>בחר את שפת היעד בלשונית "ירש תרגומים" (נוספו קבצים המכילים תרגומים)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>בחר את שפת היעד בלשונית "ירש תרגומים"</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>לא ניתן ליצור פרויקט:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>לא ניתן לתרגם ב-AI מכיוון שטקסט המקור ריק.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה נעול.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>לא ניתן לתרגם ב-AI מכיוון שפריט זה מוסתר.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>כבר בתהליך תרגום.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>לא ניתן לתרגם ב-AI מכיוון שאין טקסט לתרגום.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>עצור את התרגום הפעיל.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>תרגם את הפריטים שנבחרו ({count}) בטבלה.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>תרגם מסוננים ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>תרגם באצווה פריטים שלא תורגמו ({count}) התואמים לקריטריוני החיפוש והסינון הנוכחיים.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>תרגם הכול ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>תרגם באצווה את כל הפריטים שלא תורגמו ({count}) בסביבת העבודה הנוכחית.</translation>
     </message>
   </context>
 </TS>

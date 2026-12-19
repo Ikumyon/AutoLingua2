@@ -11,6 +11,14 @@
       <translation>Use this translation</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Error: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Translate with All Models</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Default</translation>
     </message>

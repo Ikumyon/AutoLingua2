@@ -11,6 +11,14 @@
       <translation>Diese Oversættelse übernehmen</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Fejl: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Oversæt med alle modeller</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Standard</translation>
     </message>

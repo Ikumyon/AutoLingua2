@@ -95,7 +95,7 @@ class ModelResultCard(QFrame):
 
     def set_error(self, message: str) -> None:
         self._translated_text = ""
-        self.edit_text.setPlainText(f"エラー: {message}")
+        self.edit_text.setPlainText(tr("MultiModelDialog", "エラー: {message}").format(message=message))
         self.button_adopt.setEnabled(False)
 
     def _on_adopt_clicked(self) -> None:
@@ -139,7 +139,7 @@ class MultiModelTranslationDialog(QDialog):
         self.tone = tone
 
         self._cards: dict[str, ModelResultCard] = {}  # req_id -> card
-        self._automation_activity = begin_activity("全モデル翻訳", owner=self)
+        self._automation_activity = begin_activity(tr("MultiModelDialog", "全モデル翻訳"), owner=self)
         self._pending_models: set[str] = set()
         self.finished.connect(lambda _result: self._automation_activity.finish(
             "cancelled" if self._pending_models else "succeeded"))

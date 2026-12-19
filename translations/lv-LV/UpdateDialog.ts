@@ -7,6 +7,14 @@
       <translation>Vēlāk</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Neizdevās palaist atjauninātāju: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Lietotnes atjauninājumu pārbaude</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Atvērt tiešsaistes ceļvedi pārlūkā.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Laidiena piezīmes</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Atjauninājumu pārbaudes atbilde nav JSON objekts.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Nav atbildes no atjauninājumu pārbaudes.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Atjauninājumu pārbaudes atbildē trūkst nepieciešamās versijas informācijas.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Atjauninājumu pārbaude neizdevās (izejas kods: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Neizdevās izpildīt atjauninājumu pārbaudi: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

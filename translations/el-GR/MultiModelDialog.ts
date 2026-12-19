@@ -11,6 +11,14 @@
       <translation>Μετάφραση Use this translation</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Σφάλμα: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Μετάφραση όλων των μοντέλων</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Μετάφραση Default</translation>
     </message>

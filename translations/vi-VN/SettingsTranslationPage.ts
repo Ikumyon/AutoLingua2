@@ -19,28 +19,24 @@
       <translation>Yêu cầu đồng thời</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Hẹp                Chuẩn                Rộng</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Mô hình cao</translation>
+      <source>広い</source>
+      <translation>Rộng</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Suy luận</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Hẹp</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Tiêu chuẩn</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Rộng</translation>
+      <source>狭い</source>
+      <translation>Hẹp</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Mô hình cao</translation>
     </message>
   </context>
 </TS>

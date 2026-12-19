@@ -37,6 +37,52 @@
       <translation>{name}(미등록/사용 불가)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (사용 불가)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>※ 각 모델 행에 마우스를 올리면 자세한 이유를 확인할 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[API 키가 유효하지 않습니다]
+
+입력한 API 키가 제공업체에서 인증되지 않았습니다.
+올바른 API 키를 입력해 주세요.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[기타 오류]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[계정 인증에 실패했습니다]
+
+계정에 다시 로그인해 주세요.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[다음 모델을 찾을 수 없습니다]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>이 모델 삭제</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>이 설정 안내</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>오류: {count}개</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>끔</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>포트</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>모델 {models}을(를) 사용할 수 없습니다.
+
+해당 모델을 비활성화하고 저장하시겠습니까?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>모델 이름 (예: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>모델 확인</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>로컬 프로세스</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>일부 모델</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>중간</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>낮음</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>사용 불가: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>사용 가능: {success}개 / 오류·사용 불가: {error}개</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>삭제</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>찾아보기</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>연결 테스트</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>연결 테스트가 완료되었습니다.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>연결 테스트에 성공했습니다.
+
+인증 정보 및 대상 모델({count}개) 모두 정상적으로 사용할 수 있습니다.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>연결 토큰</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>업데이트 검토</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>내보내기</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>활성화됨</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>사용/사용 안 함</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@
     </message>
     <message>
       <source>無効</source>
+      <translation>비활성화됨</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>비활성화됨</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@
       <translation>서식 태그</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>표시 이름</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>설정</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>설정 저장</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>설정을 저장할 수 없습니다.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>설정 항목</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>세부 정보: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>선택한 제공업체 '{provider}'를 사용할 수 없습니다.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>선택한 공급자를 사용할 수 없습니다: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>제외 규칙</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>끔</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>낮음</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>중간</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>높음</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>연결 테스트에 성공했습니다.
-
-인증 정보 및 대상 모델({count}개) 모두 정상적으로 사용할 수 있습니다.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[계정 인증에 실패했습니다]
-
-계정에 다시 로그인해 주세요.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[API 키가 유효하지 않습니다]
-
-입력한 API 키가 제공업체에서 인증되지 않았습니다.
-올바른 API 키를 입력해 주세요.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>세부 정보: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>연결 테스트가 완료되었습니다.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[다음 모델을 찾을 수 없습니다]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[기타 오류]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>사용 가능: {success}개 / 오류·사용 불가: {error}개</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>※ 각 모델 행에 마우스를 올리면 자세한 이유를 확인할 수 있습니다.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>일부 모델</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>모델 {models}을(를) 사용할 수 없습니다.
-
-해당 모델을 비활성화하고 저장하시겠습니까?</translation>
     </message>
   </context>
 </TS>

@@ -11,6 +11,10 @@
       <translation>Đã thay {count} vị trí</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Đã hết thời gian chờ để thao tác với {label}.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Hướng dẫn thẻ này</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Chèn đường dẫn…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Đã hết thời gian chờ cửa sổ chính hoạt động.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Đã dừng do cửa sổ chính đã bị đóng.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Lưu</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Dừng</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Đã dừng.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Đang xử lý</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Thao tác thất bại.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Lưu thay đổi?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Đã hoàn tất.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Đã dừng do cửa sổ thực thi đã bị đóng.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Vị trí thực thi: dòng {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Đang chờ: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Đã dừng do phát hiện thao tác thủ công.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Đối tượng thao tác</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Màn hình ứng dụng mục tiêu</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Màn hình ứng dụng sau thao tác</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Kết quả sau</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Phản hồi hộp thoại xác nhận</translation>
     </message>
     <message>
       <source>置換</source>

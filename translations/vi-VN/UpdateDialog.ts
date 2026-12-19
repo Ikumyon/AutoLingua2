@@ -7,6 +7,14 @@
       <translation>Để sau</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Không thể khởi chạy trình cập nhật: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Kiểm tra cập nhật ứng dụng</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Mở hướng dẫn trực tuyến trong trình duyệt.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Ghi chú phát hành</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Phản hồi từ kiểm tra cập nhật không phải là đối tượng JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Không nhận được phản hồi từ kiểm tra cập nhật.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Phản hồi kiểm tra cập nhật thiếu thông tin phiên bản cần thiết.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Kiểm tra cập nhật thất bại (mã thoát: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Không thể thực thi quá trình kiểm tra cập nhật: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

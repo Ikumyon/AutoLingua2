@@ -11,6 +11,10 @@
       <translation>Pakeitimų: {count}</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Baigėsi laukimo laikas, kol {label} taps pasiekiamas.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Šios kortelės vadovas</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Įterpti kelią…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Baigėsi laukimo laikas, kol pagrindinis langas taps aktyvus.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Sustabdyta, nes pagrindinis langas buvo uždarytas.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Išsaugoti</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Stabdyti</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Sustabdyta.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Apdorojama</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Apdorojimas nepavyko.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Išsaugoti pakeitimus?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Baigta.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Sustabdyta, nes vykdymo langas buvo uždarytas.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Vykdymo vieta: eilutė {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Laukiama: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Sustabdyta aptikus rankinį veiksmą.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Veiksmo objektas</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Tikslinės programos ekranas</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Programos ekranas po veiksmo</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Kitas atitikmuo</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Atsakymas į patvirtinimo langą</translation>
     </message>
     <message>
       <source>置換</source>

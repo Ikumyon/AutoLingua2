@@ -37,6 +37,10 @@
       <translation>{name}（未登録・利用不可）</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (利用不可)</translation>
+    </message>
+    <message>
       <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
       <translation>※各モデル行にマウスを合わせると詳細な理由を確認できます。</translation>
     </message>
@@ -73,6 +77,10 @@
     <message>
       <source>【以下のモデルが見つかりませんでした】</source>
       <translation>【以下のモデルが見つかりませんでした】</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>このモデルを削除</translation>
     </message>
     <message>
       <source>この設定のガイド</source>
@@ -155,6 +163,10 @@
 該当モデルを無効化して保存しますか？</translation>
     </message>
     <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>モデル名 (例: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>モデル確認</translation>
     </message>
@@ -225,6 +237,10 @@
     <message>
       <source>削除</source>
       <translation>削除</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>参照</translation>
     </message>
     <message>
       <source>口調</source>
@@ -319,8 +335,16 @@
       <translation>更新内容を確認</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>書き出し</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>有効</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>有効/無効</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -357,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>無効</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>無効化されています</translation>
     </message>
     <message>
       <source>状態</source>
@@ -435,8 +463,20 @@
       <translation>表示制御タグ</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>表示名</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>設定</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>設定の保存</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>設定を保存できませんでした。</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -475,6 +515,10 @@
     <message>
       <source>選択中の Provider '{provider}' は利用できません。</source>
       <translation>選択中の Provider '{provider}' は利用できません。</translation>
+    </message>
+    <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>選択中の Provider は利用できません: {provider_id}</translation>
     </message>
     <message>
       <source>除外ルール</source>

@@ -37,6 +37,52 @@
       <translation>Terjemahan {name} (not registered / unavailable)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (tidak tersedia)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Arahkan kursor ke setiap baris model untuk melihat alasan kesalahan secara rinci.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Kunci API tidak valid]
+
+Kunci API yang dimasukkan ditolak oleh penyedia.
+Silakan masukkan kunci API yang valid.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Kesalahan lainnya]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Autentikasi akun gagal]
+
+Silakan masuk ke akun Anda lagi.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Model berikut tidak ditemukan]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Hapus model ini</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Terjemahan Guide for this setting</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Terjemahan Errors: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Mati</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Terjemahan Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Model {models} tidak tersedia.
+
+Nonaktifkan dan simpan?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Nama model (mis. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Terjemahan Check models</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Terjemahan Local process</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>beberapa model</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Sedang</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Rendah</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Terjemahan Unavailable: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Tersedia: {success} / Kesalahan atau tidak valid: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Hapus</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Jelajahi</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Terjemahan Test connection</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Uji koneksi selesai.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Uji koneksi berhasil.
+
+Kredensial dan semua model target ({count}) tersedia.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Terjemahan Connection token</translation>
     </message>
@@ -241,8 +335,16 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Terjemahan Review updates</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Ekspor</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Terjemahan Enabled</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Aktif/Nonaktif</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@ Examples: [Root.GetName], $NAME$, @gold!</translation>
     <message>
       <source>無効</source>
       <translation>Terjemahan Disabled</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Dinonaktifkan</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@ Examples: §Y, §!, \n</translation>
       <translation>Terjemahan Formatting tags</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Nama tampilan</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Pengaturan</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Simpan Pengaturan</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Tidak dapat menyimpan pengaturan.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Location: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Terjemahan Settings categories</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detail: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Location: {path}</translation>
       <translation>Terjemahan The selected provider '{provider}' is unavailable.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Penyedia yang dipilih tidak tersedia: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Terjemahan Exclusion rules</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Mati</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Rendah</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Sedang</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Tinggi</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Uji koneksi berhasil.
-
-Kredensial dan semua model target ({count}) tersedia.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Autentikasi akun gagal]
-
-Silakan masuk ke akun Anda lagi.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Kunci API tidak valid]
-
-Kunci API yang dimasukkan ditolak oleh penyedia.
-Silakan masukkan kunci API yang valid.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Detail: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Uji koneksi selesai.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Model berikut tidak ditemukan]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Kesalahan lainnya]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Tersedia: {success} / Kesalahan atau tidak valid: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Arahkan kursor ke setiap baris model untuk melihat alasan kesalahan secara rinci.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>beberapa model</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Model {models} tidak tersedia.
-
-Nonaktifkan dan simpan?</translation>
     </message>
   </context>
 </TS>

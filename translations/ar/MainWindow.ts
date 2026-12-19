@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+الترجمة:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>العناصر في الصفحة</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>ملاحظات الذكاء الاصطناعي</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>محادثة الذكاء الاصطناعي</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>مراجعة الذكاء الاصطناعي</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>تشغيل مراجعة الذكاء الاصطناعي</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>مراجَع بالذكاء الاصطناعي</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>إعدادات الذكاء الاصطناعي</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>دليل إعدادات الذكاء الاصطناعي</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>إعدادات الذكاء الاصطناعي غير مكتملة.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>لوحة إعدادات الذكاء الاصطناعي</translation>
+      <source>AI設定のガイド</source>
+      <translation>دليل إعدادات الذكاء الاصطناعي</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>تم إرسال مهمة Batch API ({count} عنصرًا).</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>بدأت مراجعة الذكاء الاصطناعي لـ [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>جارٍ ترجمة [{label}]… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] فشلت الترجمة: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
 البحث ضمن مرشّح الحالة. الاستبدال متاح لشرط واحد دون حقل أو مع target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>بدأت مراجعة الذكاء الاصطناعي لـ {count} عنصرًا.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>تطبيق {count} عنصرًا</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>تم استبدال {count} موضعًا في {units} سجلًا</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} عنصر</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>نموذج {label} غير متاح. يرجى التحقق من الإعدادات ← الترجمة.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>لم يتم تعيين نموذج {label}. يرجى تحديده من الإعدادات ← الترجمة.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>مفتاح API لنموذج {label} غير محدد. يرجى تعيينه من الإعدادات ← الذكاء الاصطناعي.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) لا يدعم Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (عدم تطابق اللغة)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>تم تحميل {source_count} مصدرًا / {unit_count} سجلًا</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+هل تريد تطبيق هذا الإعداد؟</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← السابق</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} عنصر</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>■ إيقاف</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ ترجمة الكل</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ ترجمة المحدد ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>أضف ملفات أو مجلدات المصدر في تبويب "النص الأصلي"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>يرجى اختيار لغة الترجمة في تبويب "توريث الترجمات"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>يرجى اختيار لغة الترجمة في تبويب "توريث الترجمات" (تمت إضافة ملفات تحتوي على ترجمات)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>إعدادات إشعارات هذا المشروع</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>إزالة عنصر السجل هذا</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>إعادة الترجمة بناءً على هذه الملاحظة</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>إشعارات التحديث غير متاحة في هذه البيئة.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>تعديل هذا المصطلح...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
 ستكون حالتها «ترجمة بشرية».</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>إعادة مراجعة هذا العنصر</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>حذف هذا العنصر</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>الترجمة جارية بالفعل.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>الكل</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>كل الملفات (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>الكل (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>إعادة ترجمة الكل (كتابة فوق)</translation>
+      <source>すべて ({count})</source>
+      <translation>الكل ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>كل الملفات (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>خطأ</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>إيقاف</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>فتح الدليل عبر الإنترنت في المتصفح.</translation>
     </message>
@@ -229,6 +341,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
     <message>
       <source>キー</source>
       <translation>المفتاح</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>المفتاح: {label}
+الملف: {source}
+الحالة: {status}
+
+النص الأصلي:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>إعدادات الاختصارات</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>تخطي {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>الحالة</translation>
     </message>
@@ -267,8 +397,64 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>مخطط حلقي لتوزيع الحالات</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>التفاف نص الخلية</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>إعادة التشغيل في وضع التصحيح</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>إدارة المهام الدفعية…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>تم تطبيق نتائج الدفعة (تم التطبيق: {a} / فشل: {f} / تخطي يدوي: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>الترجمة الدفعية</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>فشلت الترجمة الدفعية.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>اكتملت الترجمة الدفعية</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>اكتملت الترجمة الدفعية ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>تقدم وسجل الترجمة الدفعية ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>تقدم وسجل الترجمة الدفعية…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>خطأ في الترجمة الدفعية</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>الترجمة الدفعية: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>الترجمة الدفعية: غير المترجمة / المحددة</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>الترجمة الدفعية: كل النتائج المصفّاة ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>الترجمة الدفعية: كل النتائج المصفّاة…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>للمشروع تغييرات غير محفوظة. هل تريد حفظها؟</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>إنشاء المشروع وبدء الترجمة</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>لا يمكن إنشاء المشروع:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>مساعدة (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>ملاحظة: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>اختيار نموذج</translation>
     </message>
@@ -369,6 +567,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
     <message>
       <source>ロック</source>
       <translation>مقفل</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن هذا العنصر مقفل.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>أسفل</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>مراجَع بشريًا</translation>
     </message>
@@ -443,12 +649,24 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>حفظ كمترجَم بشريًا</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>صيغ أخرى: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>سجلات</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>العدد</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>منخفض</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>النموذج الاقتصادي</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>ترجمة الكل</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>إعادة الترجمة (كتابة فوق)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>ترجمة الكل ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>جارٍ المعالجة…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>لا توجد نماذج مسجّلة متاحة. تحقّق من إعدادات النماذج.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>السابق</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>الصفحة السابقة</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>السابق</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>النص الأصلي:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن النص الأصلي فارغ.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>مطابق للنص الأصلي (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>مطابق للنص الأصلي ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>تُورَّث لهذه اللغة أيضًا الترجمات المضمّنة في JSON ParaTranz الأصلي.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>اللغة الأصلية:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>يرجى اختيار لغة النص الأصلي</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>بلا اسم</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>قسم الكلام</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>وُجدت مشكلات</translation>
     </message>
@@ -651,8 +901,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>المشكلات</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>فشل {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>تطبيق على التطابقات التامة</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>معرّف في: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>إيقاف الترجمة الجارية.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>تعذّر تحميل السجل</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>مسح السجل</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>يسار</translation>
     </message>
@@ -683,8 +949,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>نقل إلى اليسار</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>التفكير:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>مترجَم يدويًا</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>بها ملاحظات: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>بها ملاحظات: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>الصفحة الأخيرة</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>عمليات البحث الأخيرة</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>المشروعات المفتوحة مؤخرًا</translation>
     </message>
@@ -787,6 +1069,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>غير مترجم</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>غير مترجمة ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>تعيين كغير مترجم</translation>
     </message>
@@ -795,8 +1081,12 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>ترجمة غير المترجم فقط</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>ترجمة غير المترجم فقط ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>ترجمة غير المترجمة</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>ترجمة غير المترجمة ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>غير محدد للاختيار</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>مراجعة</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>لا توجد ملاحظات من المراجعة.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>خطأ في المراجعة</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>نموذج المراجعة غير متاح.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>نموذج المراجعة غير محدد.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>يرجى تعيين نموذج المراجعة ومفتاح API.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>مفتاح API لنموذج المراجعة غير محدد.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>نموذج المراجعة:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>لا توجد ترجمة لمراجعتها.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>تخطيط أفقي</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>التالي</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>الصفحة التالية</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>التالي →</translation>
+      <source>次へ</source>
+      <translation>التالي</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>استخدم المراجع الخلفية (\1, \g&lt;name&gt;) في التعبيرات النمطية</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>جاهز: يمكنك إنشاء المشروع</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>الحالة</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>ترجمة جماعية لجميع العناصر غير المترجمة ({count}) في مساحة العمل الحالية.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>ترجمة جماعية للعناصر غير المترجمة ({count}) المطابقة لمعايير البحث والتصفية الحالية.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>استبدال كل الترجمات في نتائج التصفية الحالية</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>تصفية المصطلحات...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>اختر مصطلحًا لعرض التفاصيل</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>المسرد</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>المسارد…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>إضافة إلى المسرد...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
     <message>
       <source>用語集を読み込めません</source>
       <translation>تعذّر تحميل المسارد</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>تعذّر تحميل المسرد: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>المسرد: لا يوجد</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>مؤكّد</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>إدارة...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>خروج</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>دون تصفية</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>مراجعة النتائج المصفّاة بالذكاء الاصطناعي</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>مراجعة النتائج المصفّاة بالذكاء الاصطناعي ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>ترجمة كل النتائج المصفّاة ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>ترجمة كل النتائج المصفّاة…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>ترجمة النتائج المصفاة ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>وراثة الترجمات</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>توريث الترجمات (يتطلب إعدادًا)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>خطأ في الترجمة</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>خطأ في الترجمة: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>اختيار مجلد إخراج الترجمات</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>تم التطبيق فورًا من ذاكرة الترجمة، أو لم تكن هناك عناصر للإرسال.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>تعذّر حفظ ذاكرة الترجمة: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>البحث عن تحديثات الأصل…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>تحميل المصدر</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>الهدف:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لعدم وجود نص للترجمة.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>أضف ملفات أو مجلدات أصلية.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>إضافة ملفات أو مجلدات أصلية (مطلوب)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>تأكيد أهداف الترجمة</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>تقدّم الترجمة</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>تلقائي</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>برامج الأتمتة النصية…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>لم تُحدّد صفوف.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>ترجمة العناصر المحددة ({count}) في الجدول.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>عرض</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>بحاجة إلى مراجعة</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>مقترحات التحليل</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>تصدير الترجمات…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>الترجمة</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>نسخ الترجمة</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>إدراج الترجمة</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>لا توجد تطابقات</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>انتقال إلى الموقع</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>تم إلغاء التحميل. سيتم الاحتفاظ بالتعديلات المؤكدة على الملفات.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>خطأ في القراءة</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>يرجى الانتظار حتى يكتمل التحميل</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>اختيار…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>كل العناصر المحددة ({count}) مترجمة بالفعل.
-هل تريد الكتابة فوقها وإعادة ترجمتها؟</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>الصفوف المحددة لا تتضمن نصًا أصليًا صالحًا.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>المحدد: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>توجد عناصر غير متوافقة مع التنسيق المحدد أو أخطاء في الإعداد</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>ترجمة الصفوف المحددة</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>العناصر المحددة ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>مراجعة العناصر المحددة بالذكاء الاصطناعي ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>تركيز</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
       <translation>حفظ كمخفي</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن هذا العنصر مخفي.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>فتح الإدخال الصوتي</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>ترجمة السجلات المشابهة بالذكاء الاصطناعي</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>عالي</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>النموذج العالي</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
 النموذج الاقتصادي: غير محدد</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (التفكير: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(لم يتم تحديد عنصر)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ إضافة لغة</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ إضافة</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: الحالة المعروضة / regex:/نمط/أعلام: تعبير ن�
     <message>
       <source>［条件付き］</source>
       <translation>[شرطي]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>مسح السجل</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>إزالة عنصر السجل هذا</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>عمليات البحث الأخيرة</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>صياغة البحث</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>تصفية بهذا المصطلح</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>اقتراحات مطابقة</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>الصياغة</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>السجل</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>السياق</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>تصفية حسب اسم الملف</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>تصفية حسب اسم المفتاح</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>تصفية حسب النص الأصلي</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>تصفية حسب الترجمة</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>تصفية حسب السياق</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>تصفية حسب الحالة</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>تصفية بالتعبيرات النمطية</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>مطابقة كليهما</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>مطابقة أحدهما</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>استبعاد الشرط</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>اسم الملف</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>المفتاح</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>إضافة إلى المسرد...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>إدراج الترجمة</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>نسخ الترجمة</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>تعديل هذا المصطلح...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>المسرد: لا يوجد</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>اختر مصطلحًا لعرض التفاصيل</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>مطابق للنص الأصلي ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>الكل ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>صيغ أخرى: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>ملاحظة: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>معرّف في: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (عدم تطابق اللغة)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>تعذّر تحميل المسرد: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>التفكير:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>المسرد</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ إضافة</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>إدارة...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>مطابق للنص الأصلي (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>الكل (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>تصفية المصطلحات...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>الترجمة</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>قسم الكلام</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>لوحة المسرد</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>التفاف نص الخلية</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>إنشاء المشروع وبدء الترجمة</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>جاهز: يمكنك إنشاء المشروع</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>تلقائي</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>إيقاف</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>منخفض</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>متوسط</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>عالي</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>يرجى الانتظار حتى يكتمل التحميل</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>أضف ملفات أو مجلدات المصدر في تبويب "النص الأصلي"</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>يرجى اختيار لغة النص الأصلي</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>توريث الترجمات (يتطلب إعدادًا)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>توجد عناصر غير متوافقة مع التنسيق المحدد أو أخطاء في الإعداد</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>يرجى اختيار لغة الترجمة في تبويب "توريث الترجمات" (تمت إضافة ملفات تحتوي على ترجمات)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>يرجى اختيار لغة الترجمة في تبويب "توريث الترجمات"</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>لا يمكن إنشاء المشروع:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن النص الأصلي فارغ.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن هذا العنصر مقفل.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لأن هذا العنصر مخفي.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>الترجمة جارية بالفعل.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>لا يمكن الترجمة بالذكاء الاصطناعي لعدم وجود نص للترجمة.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>إيقاف الترجمة الجارية.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>ترجمة العناصر المحددة ({count}) في الجدول.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>ترجمة النتائج المصفاة ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>ترجمة جماعية للعناصر غير المترجمة ({count}) المطابقة لمعايير البحث والتصفية الحالية.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>ترجمة الكل ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>ترجمة جماعية لجميع العناصر غير المترجمة ({count}) في مساحة العمل الحالية.</translation>
     </message>
   </context>
 </TS>

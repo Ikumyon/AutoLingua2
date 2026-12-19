@@ -18,6 +18,7 @@ from autolingua2.ir.glossary import (
 from autolingua2.ir.glossary_match import GlossaryMatch, find_glossary_matches
 from autolingua2.ui.dialogs.base import require_child
 from autolingua2.ui.dialogs.glossary import GlossaryTermDialog, STORAGE_ERRORS
+from autolingua2.ui.main.workspace_dock import WorkspaceDock
 from autolingua2.ui.resources.i18n import tr
 
 if TYPE_CHECKING:
@@ -52,9 +53,7 @@ class GlossaryDockController(QObject):
         header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
 
-        self.workspace_visible = True
-        self._in_workspace = False
-        self._changing_visibility = False
+        self.visibility = WorkspaceDock(self.dock, self.action, self)
         self._terms: list[DirectedTerm] = []
         self._terms_by_id: dict[str, DirectedTerm] = {}
         self._glossary_names: dict[str, str] = {}
@@ -63,8 +62,6 @@ class GlossaryDockController(QObject):
         self._matches: tuple[GlossaryMatch, ...] = ()
         self._matched_term_ids: dict[str, None] = {}
 
-        self.action.triggered.connect(self._on_action_toggled)
-        self.dock.toggleViewAction().toggled.connect(self._on_dock_toggled)
         self.button_add.clicked.connect(lambda: self.open_add_term_dialog())
         self.button_manage.clicked.connect(lambda: self.host.open_settings("glossary"))
         self.button_matched.toggled.connect(lambda checked: self._rebuild_table() if checked else None)
@@ -79,33 +76,6 @@ class GlossaryDockController(QObject):
         self.host.edit_source.add_term_requested.connect(self.open_add_term_dialog)
 
         self.refresh_glossary_terms()
-
-    def set_workspace_page(self, in_workspace: bool) -> None:
-        self._in_workspace = in_workspace
-        self._changing_visibility = True
-        try:
-            if not in_workspace:
-                self.dock.setVisible(False)
-                self.action.setEnabled(False)
-            else:
-                self.action.setEnabled(True)
-                self.action.setChecked(self.workspace_visible)
-                self.dock.setVisible(self.workspace_visible)
-        finally:
-            self._changing_visibility = False
-
-    def _on_action_toggled(self, checked: bool) -> None:
-        if self._in_workspace:
-            self.workspace_visible = checked
-            self.dock.setVisible(checked)
-            if checked:
-                self.dock.raise_()
-
-    def _on_dock_toggled(self, visible: bool) -> None:
-        if self._changing_visibility or not self._in_workspace:
-            return
-        self.workspace_visible = visible
-        self.action.setChecked(visible)
 
     def refresh_glossary_terms(self) -> None:
         self._terms = []
@@ -249,11 +219,7 @@ class GlossaryDockController(QObject):
         self.button_edit.setEnabled(self._current_glossary is not None and self._root_languages is not None)
 
     def select_term_by_id(self, term_id: str) -> None:
-        if self._in_workspace and not self.dock.isVisible():
-            self.workspace_visible = True
-            self.action.setChecked(True)
-            self.dock.setVisible(True)
-        self.dock.raise_()
+        self.visibility.show_in_workspace()
 
         row = self._find_row_by_term_id(term_id)
         if row < 0:

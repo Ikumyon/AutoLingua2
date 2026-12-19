@@ -11,6 +11,10 @@
       <translation>Replaced {count} occurrences</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Timed out waiting for {label} to become operable.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Guide for this tab</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Insert path…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Timed out waiting for the main window to become active.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Stopped because the main window was closed.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Save</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Stop</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Stopped.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Processing</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Processing failed.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Save changes?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Completed.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Stopped because the execution window was closed.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Execution position: line {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Waiting: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Stopped because manual operation was detected.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Target control</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Target application screen</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Application screen after operation</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Next match</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Response to confirmation dialog</translation>
     </message>
     <message>
       <source>置換</source>

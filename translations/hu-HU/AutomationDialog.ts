@@ -11,6 +11,10 @@
       <translation>{count} előfordulás lecserélve</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Időtúllépés a(z) {label} elem elérhetővé válására várva.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>A lap útmutatója</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Elérési út beszúrása…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Időtúllépés a főablak aktiválódására várva.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Leállítva, mert a főablak bezárult.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Mentés</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Leállítás</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Leállítva.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Feldolgozás</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>A művelet sikertelen.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Menti a változásokat?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Kész.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Leállítva, mert a futtatási ablak bezárult.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Végrehajtás helye: {line}. sor</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Várakozás: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Leállítva manuális beavatkozás észlelése miatt.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Művelet célja</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Cél alkalmazás képernyője</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Alkalmazás képernyője a művelet után</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Következő találat</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Válasz a megerősítő párbeszédablakra</translation>
     </message>
     <message>
       <source>置換</source>

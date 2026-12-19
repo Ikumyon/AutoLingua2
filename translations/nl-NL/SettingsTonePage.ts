@@ -11,14 +11,6 @@
       <translation>Met NOT omgeven / verwijderen</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Een 'als'-voorwaarde toevoegen</translation>
     </message>

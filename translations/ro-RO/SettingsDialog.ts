@@ -37,6 +37,52 @@
       <translation>{name} (neînregistrat / indisponibil)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (indisponibil)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Plasați cursorul peste fiecare rând de model pentru a vedea motivele detaliate.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Cheie API nevalidă]
+
+Cheia API introdusă a fost respinsă de furnizor.
+Introduceți o cheie API validă.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Alte erori]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Autentificarea contului a eșuat]
+
+Vă rugăm să vă conectați din nou la cont.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Următoarele modele nu au fost găsite]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Șterge acest model</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Ghidul acestei setări</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Erori: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Dezactivat</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modelele {models} nu au fost disponibile.
+
+Le dezactivați și salvați?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Nume model (ex.: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Verifică modelele</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Proces local</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>unele modele</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Mediu</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Scăzut</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Indisponibil: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Disponibile: {success} / Erori sau nevalide: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Șterge</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Răsfoiește</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Testează conexiunea</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Testul de conexiune s-a încheiat.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Testul de conexiune a reușit.
+
+Datele de autentificare și toate modelele țintă ({count}) sunt disponibile.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Jeton de conexiune</translation>
     </message>
@@ -241,8 +335,16 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Verifică actualizările</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Export</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Activat</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Activ/Inactiv</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Exemple: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Dezactivat</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Dezactivat</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Exemple: §Y, §!, \n</translation>
       <translation>Etichete de formatare</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Nume afișat</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Setări</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Salvare setări</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Nu s-au putut salva setările.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Loc: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Categorii de setări</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detalii: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Loc: {path}</translation>
       <translation>Furnizorul selectat „{provider}” este indisponibil.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Furnizorul selectat nu este disponibil: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Reguli de excludere</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Dezactivat</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Scăzut</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Mediu</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Ridicat</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Testul de conexiune a reușit.
-
-Datele de autentificare și toate modelele țintă ({count}) sunt disponibile.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Autentificarea contului a eșuat]
-
-Vă rugăm să vă conectați din nou la cont.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Cheie API nevalidă]
-
-Cheia API introdusă a fost respinsă de furnizor.
-Introduceți o cheie API validă.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Detalii: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Testul de conexiune s-a încheiat.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Următoarele modele nu au fost găsite]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Alte erori]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Disponibile: {success} / Erori sau nevalide: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Plasați cursorul peste fiecare rând de model pentru a vedea motivele detaliate.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>unele modele</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modelele {models} nu au fost disponibile.
-
-Le dezactivați și salvați?</translation>
     </message>
   </context>
 </TS>

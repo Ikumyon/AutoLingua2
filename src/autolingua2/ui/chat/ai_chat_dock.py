@@ -30,6 +30,7 @@ from autolingua2.ui.components.combo_menu_button import ComboMenuButton
 from autolingua2.ui.dialogs.base import require_child
 from autolingua2.ui.resources.i18n import tr
 from autolingua2.ui.main.operation_panel import show_details
+from autolingua2.ui.main.workspace_dock import WorkspaceDock
 
 
 class AiChatDockController(QObject):
@@ -90,6 +91,8 @@ class AiChatDockController(QObject):
         self.execution_combo.addItem(tr("AiChat", "依頼どおり実行"), False)
         self.execution_combo.currentIndexChanged.connect(self._execution_changed)
         options = require_child(window, QPushButton, "buttonChatOptions")
+        self.options_button = options
+        self.options_button.setIcon(self._get_icon("ellipsis"))
         menu = QMenu(options)
         menu.addAction(require_child(window, QAction, "actionChatGuide"))
         menu.addSeparator()
@@ -105,8 +108,7 @@ class AiChatDockController(QObject):
         options.setMenu(menu)
         operations.operation_changed.connect(self._operation_changed)
         operations.job_changed.connect(self._job_changed)
-        self._visible = True
-        self._changing_visibility = False
+        self.visibility = WorkspaceDock(self.dock, self.action, self, on_hidden=self.voice_input.cancel)
         self._choice: tuple[str, str] | None = None
         self._choices: dict[tuple[str, str], tuple[str, str]] = {}
         self._model_actions: dict[tuple[str, str], QAction] = {}
@@ -116,8 +118,6 @@ class AiChatDockController(QObject):
         self.send_button.clicked.connect(lambda: self._send())
         self.voice_button.clicked.connect(self._toggle_voice_input)
         self.new_button.clicked.connect(self.reset)
-        self.action.triggered.connect(self._toggle)
-        self.dock.toggleViewAction().toggled.connect(self._dock_toggled)
         self.session.message.connect(self._append)
         self.session.busy_changed.connect(self._busy_changed)
         self.session.completed.connect(self._completed)
@@ -337,6 +337,7 @@ class AiChatDockController(QObject):
         self.history.markdown_icon = self._icon_data(self._get_icon("markdown"))
         self.history.publish()
         self.voice_button.setIcon(self._get_icon("microphone"))
+        self.options_button.setIcon(self._get_icon("ellipsis"))
         self._update_input_controls()
 
     def selected_attachment(self) -> ChatAttachment | None:
@@ -353,7 +354,7 @@ class AiChatDockController(QObject):
             return
         attachment = self.selected_attachment()
         if attachment is not None:
-            self._toggle(True)
+            self.visibility.show_in_workspace()
             self.input.insert_reference(attachment)
 
     @Slot(object)
@@ -488,36 +489,6 @@ class AiChatDockController(QObject):
         self.voice_input.cancel()
         self.session.stop()
 
-    def _toggle(self, visible: bool) -> None:
-        if not visible:
-            self.voice_input.cancel()
-        self._visible = visible
-        self.dock.setVisible(visible)
-        if visible:
-            self.dock.raise_()
-
-    def _dock_toggled(self, visible: bool) -> None:
-        if not visible:
-            self.voice_input.cancel()
-        if self._changing_visibility:
-            return
-        self._visible = visible
-        self.action.setChecked(visible)
-
-    def restore_visibility(self) -> None:
-        self._visible = not self.dock.isHidden()
-
-    def set_workspace_page(self, enabled: bool) -> None:
-        if not enabled:
-            self.voice_input.cancel()
-        self.action.setEnabled(enabled)
-        self.action.setChecked(self._visible)
-        self._changing_visibility = True
-        try:
-            self.dock.setVisible(enabled and self._visible)
-        finally:
-            self._changing_visibility = False
-
     def close(self) -> None:
         self.voice_input.close()
         self.session.stop()
@@ -526,7 +497,7 @@ class AiChatDockController(QObject):
         if watched is self.dock and event.type() == QEvent.Type.LanguageChange:
             for index, label in enumerate((translation_source('AiChat', "プロジェクト全体"), translation_source('AiChat', "現在のファイル"), translation_source('AiChat', "選択行"))):
                 self.scope_combo.setItemText(index, tr("AiChat", label))
-            for index, label in enumerate(("提案を確認", "依頼どおり実行")):
+            for index, label in enumerate((translation_source('AiChat', "提案を確認"), translation_source('AiChat', "依頼どおり実行"))):
                 self.execution_combo.setItemText(index, tr("AiChat", label))
             self.scope_combo.setToolTip(tr("AiChat", "操作の対象範囲"))
             self._scope_label.setText(tr("AiChat", "操作の対象範囲"))

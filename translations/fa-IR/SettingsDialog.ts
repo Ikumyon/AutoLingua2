@@ -37,6 +37,52 @@
       <translation>{name} (ثبت نشده / در دسترس نیست)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (غیرقابل دسترس)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* برای مشاهده دلایل دقیق خطا، نشانگر ماوس را روی هر ردیف مدل ببرید.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[کلید API نامعتبر است]
+
+کلید API واردشده توسط ارائه‌دهنده تأیید نشد.
+لطفاً یک کلید API معتبر وارد کنید.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[سایر خطاها]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[احراز هویت حساب ناموفق بود]
+
+لطفاً دوباره به حساب خود وارد شوید.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[مدل‌های زیر یافت نشدند]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>حذف این مدل</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>راهنمای این تنظیم</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>خطاها: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>خاموش</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>درگاه</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>مدل‌های {models} در دسترس نبودند.
+
+آیا غیرفعال و ذخیره شوند؟</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>نام مدل (مثلاً: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>بررسی مدل‌ها</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>فرایند محلی</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>برخی مدل‌ها</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>متوسط</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>کم</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>در دسترس نیست: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>در دسترس: {success} / خطا یا نامعتبر: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>حذف</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>مرور</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>آزمایش اتصال</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>آزمایش اتصال تکمیل شد.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>آزمایش اتصال موفقیت‌آمیز بود.
+
+اطلاعات احراز هویت و تمام مدل‌های هدف ({count}) در دسترس هستند.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>توکن اتصال</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>بازبینی به‌روزرسانی‌ها</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>خروجی گرفتن</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>فعال</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>فعال/غیرفعال</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>غیرفعال</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>غیرفعال است</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@
       <translation>برچسب‌های قالب‌بندی</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>نام نمایشی</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>تنظیمات</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>ذخیره تنظیمات</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>ذخیره تنظیمات ناموفق بود.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>دسته‌های تنظیمات</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>جزئیات: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>ارائه‌دهندهٔ انتخاب‌شده «{provider}» در دسترس نیست.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>ارائه‌دهنده انتخاب‌شده در دسترس نیست: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>قواعد استثنا</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>خاموش</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>کم</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>متوسط</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>زیاد</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>آزمایش اتصال موفقیت‌آمیز بود.
-
-اطلاعات احراز هویت و تمام مدل‌های هدف ({count}) در دسترس هستند.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[احراز هویت حساب ناموفق بود]
-
-لطفاً دوباره به حساب خود وارد شوید.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[کلید API نامعتبر است]
-
-کلید API واردشده توسط ارائه‌دهنده تأیید نشد.
-لطفاً یک کلید API معتبر وارد کنید.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>جزئیات: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>آزمایش اتصال تکمیل شد.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[مدل‌های زیر یافت نشدند]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[سایر خطاها]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>در دسترس: {success} / خطا یا نامعتبر: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* برای مشاهده دلایل دقیق خطا، نشانگر ماوس را روی هر ردیف مدل ببرید.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>برخی مدل‌ها</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>مدل‌های {models} در دسترس نبودند.
-
-آیا غیرفعال و ذخیره شوند؟</translation>
     </message>
   </context>
 </TS>

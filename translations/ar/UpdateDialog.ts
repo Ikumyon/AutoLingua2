@@ -7,6 +7,14 @@
       <translation>لاحقًا</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>فشل تشغيل برنامج التحديث: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>التحقق من تحديثات التطبيق</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>فتح الدليل عبر الإنترنت في المتصفح.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>ملاحظات الإصدار</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>استجابة التحقق من التحديثات ليست كائن JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>لا توجد استجابة من التحقق من التحديثات.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>تفتقر استجابة التحقق من التحديثات إلى معلومات الإصدار المطلوبة.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>فشل التحقق من التحديثات (رمز الإنهاء: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>فشل تنفيذ عملية التحقق من التحديثات: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

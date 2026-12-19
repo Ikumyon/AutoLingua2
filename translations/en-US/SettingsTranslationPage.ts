@@ -19,28 +19,24 @@
       <translation>Concurrent requests</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Narrow                Standard                Wide</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>High model</translation>
+      <source>広い</source>
+      <translation>Wide</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Thinking</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Narrow</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Standard</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Wide</translation>
+      <source>狭い</source>
+      <translation>Narrow</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>High model</translation>
     </message>
   </context>
 </TS>

@@ -11,6 +11,10 @@
       <translation>已取代 {count} 處</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>等待 {label} 可操作逾時。</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>此分頁的指南</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>插入路徑…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>等待主視窗啟用逾時。</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>由於主視窗已關閉，已停止。</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>儲存</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>停止</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>已停止。</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>處理中</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>處理失敗。</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>儲存變更？</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>已完成。</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>由於執行視窗已關閉，已停止。</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>執行位置：第 {line} 行</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>等待中：{label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>偵測到手動操作，已停止。</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>操作目標</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>目標應用程式畫面</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>操作後的應用程式畫面</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>下一個符合項</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>確認對話框回覆</translation>
     </message>
     <message>
       <source>置換</source>

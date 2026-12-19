@@ -11,14 +11,6 @@
       <translation>加入／移除 NOT</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>新增「如果」條件</translation>
     </message>

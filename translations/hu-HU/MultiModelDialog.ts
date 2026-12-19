@@ -11,6 +11,14 @@
       <translation>A fordítás használata</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Hiba: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Fordítás minden modellel</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Alapértelmezett</translation>
     </message>

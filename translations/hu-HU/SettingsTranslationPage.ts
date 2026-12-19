@@ -19,28 +19,24 @@
       <translation>Párhuzamos kérések</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Szűk                Normál                Széles</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Fejlett modell</translation>
+      <source>広い</source>
+      <translation>Széles</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Gondolkodás</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Szűk</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Normál</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Széles</translation>
+      <source>狭い</source>
+      <translation>Szűk</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Fejlett modell</translation>
     </message>
   </context>
 </TS>

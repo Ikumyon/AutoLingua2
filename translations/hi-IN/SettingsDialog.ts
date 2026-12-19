@@ -37,6 +37,52 @@
       <translation>{name} (अपंजीकृत / अनुपलब्ध)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (अनुपलब्ध)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* विस्तृत त्रुटि कारण देखने के लिए प्रत्येक मॉडल पंक्ति पर माउस ले जाएं।</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[अमान्य API कुंजी]
+
+दर्ज की गई API कुंजी प्रदाता द्वारा अस्वीकार कर दी गई।
+कृपया एक मान्य API कुंजी दर्ज करें।
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[अन्य त्रुटियां]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[खाता प्रमाणीकरण विफल रहा]
+
+कृपया अपने खाते में फिर से साइन इन करें।
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[निम्नलिखित मॉडल नहीं मिले]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>इस मॉडल को हटाएँ</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>इस सेटिंग की मार्गदर्शिका</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>त्रुटियाँ: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>बंद</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>पोर्ट</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>मॉडल {models} अनुपलब्ध थे।
+
+क्या उन्हें अक्षम करके सहेजें?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>मॉडल नाम (उदा.: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>मॉडल जाँचें</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>स्थानीय प्रक्रिया</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>कुछ मॉडल</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>मध्यम</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>कम</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>अनुपलब्ध: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>उपलब्ध: {success} / त्रुटियां या अमान्य: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>हटाएँ</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>ब्राउज़ करें</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>कनेक्शन जाँचें</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>कनेक्शन परीक्षण पूरा हुआ।</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>कनेक्शन परीक्षण सफल रहा।
+
+क्रेडेंशियल और सभी लक्ष्य मॉडल ({count}) उपलब्ध हैं।</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>कनेक्शन टोकन</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>अद्यतन की समीक्षा करें</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>निर्यात</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>सक्षम</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>सक्षम/अक्षम</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>अक्षम</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>अक्षम है</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@
       <translation>स्वरूपण टैग</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>प्रदर्शन नाम</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>सेटिंग</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>सेटिंग्स सहेजें</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>सेटिंग्स सहेजी नहीं जा सकीं।</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>सेटिंग श्रेणियाँ</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>विवरण: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>चयनित प्रदाता '{provider}' उपलब्ध नहीं है।</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>चयनित प्रदाता अनुपलब्ध है: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>बहिष्करण नियम</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>बंद</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>कम</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>मध्यम</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>उच्च</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>कनेक्शन परीक्षण सफल रहा।
-
-क्रेडेंशियल और सभी लक्ष्य मॉडल ({count}) उपलब्ध हैं।</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[खाता प्रमाणीकरण विफल रहा]
-
-कृपया अपने खाते में फिर से साइन इन करें।
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[अमान्य API कुंजी]
-
-दर्ज की गई API कुंजी प्रदाता द्वारा अस्वीकार कर दी गई।
-कृपया एक मान्य API कुंजी दर्ज करें।
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>विवरण: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>कनेक्शन परीक्षण पूरा हुआ।</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[निम्नलिखित मॉडल नहीं मिले]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[अन्य त्रुटियां]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>उपलब्ध: {success} / त्रुटियां या अमान्य: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* विस्तृत त्रुटि कारण देखने के लिए प्रत्येक मॉडल पंक्ति पर माउस ले जाएं।</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>कुछ मॉडल</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>मॉडल {models} अनुपलब्ध थे।
-
-क्या उन्हें अक्षम करके सहेजें?</translation>
     </message>
   </context>
 </TS>

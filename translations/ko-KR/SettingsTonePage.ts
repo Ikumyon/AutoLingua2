@@ -11,14 +11,6 @@
       <translation>NOT로 감싸기/해제</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>"만약" 조건 추가</translation>
     </message>

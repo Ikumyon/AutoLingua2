@@ -48,6 +48,7 @@ KEY_WINDOW_STATE = "window_state"
 KEY_SPLITTER_MAIN = "splitter_main"
 KEY_SPLITTER_FOCUS = "splitter_focus"
 KEY_AI_PANEL_VISIBLE = "ai_panel_visible"
+KEY_CHAT_PANEL_VISIBLE = "chat_panel_visible"
 KEY_GLOSSARY_PANEL_VISIBLE = "glossary_panel_visible"
 KEY_REVIEW_PANEL_VISIBLE = "review_panel_visible"
 KEY_DOCK_TAB_POSITION = "dock_tab_position"
@@ -359,6 +360,7 @@ class WindowLayout:
     splitter_main: str = ""
     splitter_focus: str = ""
     ai_panel_visible: bool = True
+    chat_panel_visible: bool = True
     glossary_panel_visible: bool = True
     review_panel_visible: bool = True
     dock_tab_position: DockTabPosition = "bottom"
@@ -384,6 +386,7 @@ def load_window_layout() -> WindowLayout:
         splitter_main=str(ui_settings.get(KEY_SPLITTER_MAIN) or ""),
         splitter_focus=str(ui_settings.get(KEY_SPLITTER_FOCUS) or ""),
         ai_panel_visible=bool(ui_settings.get(KEY_AI_PANEL_VISIBLE, True)),
+        chat_panel_visible=bool(ui_settings.get(KEY_CHAT_PANEL_VISIBLE, True)),
         glossary_panel_visible=bool(ui_settings.get(KEY_GLOSSARY_PANEL_VISIBLE, True)),
         review_panel_visible=bool(ui_settings.get(KEY_REVIEW_PANEL_VISIBLE, True)),
         dock_tab_position=tab_position,
@@ -401,6 +404,7 @@ def save_window_layout(layout: WindowLayout) -> None:
     ui_settings[KEY_SPLITTER_MAIN] = layout.splitter_main
     ui_settings[KEY_SPLITTER_FOCUS] = layout.splitter_focus
     ui_settings[KEY_AI_PANEL_VISIBLE] = layout.ai_panel_visible
+    ui_settings[KEY_CHAT_PANEL_VISIBLE] = layout.chat_panel_visible
     ui_settings[KEY_GLOSSARY_PANEL_VISIBLE] = layout.glossary_panel_visible
     ui_settings[KEY_REVIEW_PANEL_VISIBLE] = layout.review_panel_visible
     ui_settings[KEY_DOCK_TAB_POSITION] = layout.dock_tab_position

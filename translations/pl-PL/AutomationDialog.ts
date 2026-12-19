@@ -11,6 +11,10 @@
       <translation>Zastąpiono {count} wystąpień</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Upłynął limit czasu oczekiwania na dostępność elementu {label}.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Przewodnik po tej karcie</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Wstaw ścieżkę…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Upłynął limit czasu oczekiwania na aktywację okna głównego.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Zatrzymano, ponieważ okno główne zostało zamknięte.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Zapisz</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Zatrzymaj</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Zatrzymano.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Przetwarzanie</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Przetwarzanie nie powiodło się.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Czy zapisać zmiany?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Zakończono.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Zatrzymano, ponieważ okno wykonania zostało zamknięte.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Pozycja wykonania: wiersz {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Oczekiwanie: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Zatrzymano z powodu wykrycia ręcznej operacji.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Cel operacji</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Ekran docelowej aplikacji</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Ekran aplikacji po operacji</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Następne dopasowanie</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Odpowiedź na okno potwierdzenia</translation>
     </message>
     <message>
       <source>置換</source>

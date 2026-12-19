@@ -19,28 +19,24 @@
       <translation>الطلبات المتزامنة</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>ضيّق                قياسي                واسع</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>النموذج المتقدم</translation>
+      <source>広い</source>
+      <translation>واسع</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>التفكير</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>ضيّق</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>قياسي</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>واسع</translation>
+      <source>狭い</source>
+      <translation>ضيّق</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>النموذج المتقدم</translation>
     </message>
   </context>
 </TS>

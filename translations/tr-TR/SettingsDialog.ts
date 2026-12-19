@@ -37,6 +37,52 @@
       <translation>{name} (nicht registriert / nicht verfügbar)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (kullanılamıyor)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Ayrıntılı hata nedenlerini görmek için her model satırının üzerine gelin.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Geçersiz API anahtarı]
+
+Girilen API anahtarı sağlayıcı tarafından doğrulanamadı.
+Lütfen geçerli bir API anahtarı girin.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Diğer hatalar]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Hesap kimlik doğrulaması başarısız oldu]
+
+Lütfen hesabınıza yeniden oturum açın.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Aşağıdaki modeller bulunamadı]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Bu modeli sil</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Anleitung zu dieser Einstellung</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Fehler: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Kapalı</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>{models} modelleri kullanılamıyor.
+
+Devre dışı bırakılıp kaydedilsin mi?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Model adı (örn.: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Modelle prüfen</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokaler Prozess</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>bazı modeller</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Orta</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Düşük</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nicht verfügbar: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Kullanılabilir: {success} / Hata veya geçersiz: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Sil</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Göz at</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Bağlantıyı Test Et</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Bağlantı testi tamamlandı.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Bağlantı testi başarılı oldu.
+
+Kimlik bilgileri ve tüm hedef modeller ({count}) kullanılabilir durumda.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Verbindungstoken</translation>
     </message>
@@ -241,8 +335,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Updates prüfen</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Dışa aktar</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Aktiviert</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Etkin/Devre dışı</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
     <message>
       <source>無効</source>
       <translation>Deaktiviert</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Devre dışı bırakıldı</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@ Beispiele: §Y, §!, \n</translation>
       <translation>Formatierungs-Tags</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Görünen ad</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Ayarlar</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Ayarları kaydet</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Ayarlar kaydedilemedi.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Ort: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Einstellungskategorien</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Ayrıntılar: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Ort: {path}</translation>
       <translation>Der gewählte Anbieter „{provider}“ ist nicht verfügbar.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Seçili sağlayıcı kullanılamıyor: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Ausschlussregeln</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Kapalı</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Düşük</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Orta</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Yüksek</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Bağlantı testi başarılı oldu.
-
-Kimlik bilgileri ve tüm hedef modeller ({count}) kullanılabilir durumda.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Hesap kimlik doğrulaması başarısız oldu]
-
-Lütfen hesabınıza yeniden oturum açın.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Geçersiz API anahtarı]
-
-Girilen API anahtarı sağlayıcı tarafından doğrulanamadı.
-Lütfen geçerli bir API anahtarı girin.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Ayrıntılar: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Bağlantı testi tamamlandı.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Aşağıdaki modeller bulunamadı]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Diğer hatalar]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Kullanılabilir: {success} / Hata veya geçersiz: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Ayrıntılı hata nedenlerini görmek için her model satırının üzerine gelin.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>bazı modeller</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>{models} modelleri kullanılamıyor.
-
-Devre dışı bırakılıp kaydedilsin mi?</translation>
     </message>
   </context>
 </TS>

@@ -37,6 +37,52 @@
       <translation>{name} (niet geregistreerd / niet beschikbaar)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (niet beschikbaar)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Beweeg de muisaanwijzer over een modelrij om de gedetailleerde reden te bekijken.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ongeldige API-sleutel]
+
+De ingevoerde API-sleutel is geweigerd door de aanbieder.
+Voer een geldige API-sleutel in.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Overige fouten]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Accountverificatie mislukt]
+
+Meld u opnieuw aan bij uw account.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[De volgende modellen zijn niet gevonden]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Dit model verwijderen</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Handleiding voor deze instelling</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Fouten: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Uit</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Poort</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modellen {models} waren niet beschikbaar.
+
+Wilt u deze uitschakelen en opslaan?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modelnaam (bijv. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Modellen controleren</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokaal proces</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>sommige modellen</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Gemiddeld</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Laag</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Niet beschikbaar: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Beschikbaar: {success} / Fouten of ongeldig: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Verwijderen</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Bladeren</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Verbinding testen</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Verbindingstest voltooid.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Verbindingstest geslaagd.
+
+Inloggegevens en alle doelmodellen ({count}) zijn beschikbaar.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Verbindingstoken</translation>
     </message>
@@ -241,8 +335,16 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Updates beoordelen</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Exporteren</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Ingeschakeld</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Ingeschakeld/Uitgeschakeld</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Voorbeelden: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Uitgeschakeld</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Uitgeschakeld</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Voorbeelden: §Y, §!, \n</translation>
       <translation>Opmaaktags</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Weergavenaam</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Instellingen</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Instellingen opslaan</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Kan instellingen niet opslaan.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Locatie: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Instellingscategorieën</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Details: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Locatie: {path}</translation>
       <translation>Geselecteerde aanbieder '{provider}' is niet beschikbaar.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Geselecteerde provider is niet beschikbaar: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Uitsluitingsregels</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Uit</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Laag</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Gemiddeld</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Hoog</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Verbindingstest geslaagd.
-
-Inloggegevens en alle doelmodellen ({count}) zijn beschikbaar.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Accountverificatie mislukt]
-
-Meld u opnieuw aan bij uw account.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Ongeldige API-sleutel]
-
-De ingevoerde API-sleutel is geweigerd door de aanbieder.
-Voer een geldige API-sleutel in.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Details: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Verbindingstest voltooid.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[De volgende modellen zijn niet gevonden]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Overige fouten]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Beschikbaar: {success} / Fouten of ongeldig: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Beweeg de muisaanwijzer over een modelrij om de gedetailleerde reden te bekijken.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>sommige modellen</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modellen {models} waren niet beschikbaar.
-
-Wilt u deze uitschakelen en opslaan?</translation>
     </message>
   </context>
 </TS>

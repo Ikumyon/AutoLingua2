@@ -350,7 +350,7 @@ class WatchPageController(QObject):
             else:
                 on_saved()
 
-        worker.automation_activity.label = "設定の保存"
+        worker.automation_activity.label = tr("SettingsDialog", "設定の保存")
         worker.finished.connect(worker.automation_activity.callback(completed))
         worker.finished.connect(worker.deleteLater)
         worker.start()
@@ -370,7 +370,7 @@ class SourceUpdateDialog(SimpleDialogController):
         for name, kind in (("All", ""), ("Added", translation_source('SourceUpdateDialog', "追加")), ("Modified", translation_source('SourceUpdateDialog', "変更")), ("Deleted", translation_source('SourceUpdateDialog', "削除"))):
             count = len(update.changes) if not kind else sum(change.kind == kind for change in update.changes)
             button = require_child(self.dialog, QPushButton, "buttonFilter" + name)
-            title = tr("SourceUpdateDialog", kind or "すべて")
+            title = tr("SourceUpdateDialog", kind or translation_source('SourceUpdateDialog', "すべて"))
             button.setText(f"{title} {count}")
             button.clicked.connect(partial(self.filter_changes, kind))
         require_child(self.dialog, QPushButton, "buttonApply").clicked.connect(self.dialog.accept)

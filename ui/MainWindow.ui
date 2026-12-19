@@ -1354,7 +1354,7 @@ QTableCornerButton::section {
                    <item>
                     <widget class="QPushButton" name="buttonPrevious">
                      <property name="text">
-                      <string>← 前へ</string>
+                      <string>前へ</string>
                      </property>
                     </widget>
                    </item>
@@ -1397,7 +1397,7 @@ QTableCornerButton::section {
                    <item>
                     <widget class="QPushButton" name="buttonNext">
                      <property name="text">
-                      <string>次へ →</string>
+                      <string>次へ</string>
                      </property>
                     </widget>
                    </item>
@@ -1853,7 +1853,7 @@ QTableCornerButton::section {
        <item>
         <widget class="QPushButton" name="buttonChatOptions">
          <property name="text">
-          <string notr="true">⋯</string>
+          <string notr="true"></string>
          </property>
          <property name="toolTip">
           <string>操作対象・実行方法</string>
@@ -2337,14 +2337,14 @@ QPushButton#buttonChatModel::menu-indicator {
        <item>
         <widget class="QPushButton" name="buttonReviewPrev">
          <property name="text">
-          <string>◀ 前</string>
+          <string>前</string>
          </property>
         </widget>
        </item>
        <item>
         <widget class="QPushButton" name="buttonReviewNext">
          <property name="text">
-          <string>次 ▶</string>
+          <string>次</string>
          </property>
         </widget>
        </item>
@@ -2557,7 +2557,7 @@ QPushButton#buttonChatModel::menu-indicator {
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>AI設定パネル</string>
+    <string>AI設定</string>
    </property>
   </action>
   <action name="actionToggleGlossaryDock">
@@ -2568,7 +2568,7 @@ QPushButton#buttonChatModel::menu-indicator {
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>用語集パネル</string>
+    <string>用語集</string>
    </property>
   </action>
   <action name="actionToggleReviewDock">
@@ -2579,7 +2579,7 @@ QPushButton#buttonChatModel::menu-indicator {
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>AI校閲パネル</string>
+    <string>AI校閲</string>
    </property>
   </action>
   <action name="actionUserGuide">

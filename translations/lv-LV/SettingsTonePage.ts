@@ -11,14 +11,6 @@
       <translation>Ietvert ar NOT / noņemt NOT</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Pievienot nosacījumu “ja”</translation>
     </message>

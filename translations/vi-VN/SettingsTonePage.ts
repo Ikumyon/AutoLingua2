@@ -11,14 +11,6 @@
       <translation>Bọc / gỡ NOT</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Thêm điều kiện “nếu”</translation>
     </message>

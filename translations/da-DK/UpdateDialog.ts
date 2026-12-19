@@ -7,6 +7,14 @@
       <translation>Später</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Kunne ikke starte opdateringsprogrammet: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Søg efter appopdateringer</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Online-Anleitung im Browser öffnen.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Versionshinweise</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Svaret fra opdateringskontrollen er ikke et JSON-objekt.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Intet svar fra opdateringskontrollen.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Svaret fra opdateringskontrollen mangler de nødvendige versionsoplysninger.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Opdateringskontrol mislykkedes (afslutningskode: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Kunne ikke udføre opdateringskontrollen: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

@@ -7,6 +7,14 @@
       <translation>Mamaya</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Nabigong simulan ang updater: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Suriin ang mga update ng app</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buksan ang online na gabay sa browser.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Mga tala ng bersyon</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Ang tugon mula sa pagsusuri ng update ay hindi isang JSON object.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Walang tugon mula sa pagsusuri ng update.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Kulang ang kinakailangang impormasyon ng bersyon sa tugon ng pagsusuri ng update.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Nabigo ang pagsusuri ng update (exit code: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Nabigong patakbuhin ang proseso ng pagsusuri ng update: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

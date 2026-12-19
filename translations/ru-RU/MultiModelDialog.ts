@@ -11,6 +11,14 @@
       <translation>Использовать этот перевод</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Ошибка: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Перевести всеми моделями</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>По умолчанию</translation>
     </message>

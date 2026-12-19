@@ -37,6 +37,52 @@
       <translation>{name} (nincs regisztrálva / nem elérhető)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (nem érhető el)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Vigye az egeret az egyes modellsorok fölé a részletes hibaokok megtekintéséhez.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Érvénytelen API-kulcs]
+
+A megadott API-kulcsot a szolgáltató elutasította.
+Kérjük, adjon meg egy érvényes API-kulcsot.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Egyéb hibák]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[A fiók hitelesítése sikertelen]
+
+Kérjük, jelentkezzen be újra a fiókjába.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[A következő modellek nem találhatók]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>A modell törlése</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>A beállítás útmutatója</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Hibák: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Ki</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>A(z) {models} modell(ek) nem voltak elérhetők.
+
+Letiltja őket és menti?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modell neve (pl. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Modellek ellenőrzése</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Helyi folyamat</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>néhány modell</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Közepes</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Alacsony</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nem érhető el: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Elérhető: {success} / Hibás vagy érvénytelen: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Törlés</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Tallózás</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Kapcsolat tesztelése</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>A kapcsolódási teszt befejeződött.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>A kapcsolódási teszt sikeres volt.
+
+A hitelesítő adatok és az összes célmodell ({count}) elérhető.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Kapcsolati token</translation>
     </message>
@@ -241,8 +335,16 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Frissítések ellenőrzése</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Exportálás</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Engedélyezve</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Engedélyezve/Letiltva</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Példák: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Letiltva</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Letiltva</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Példák: §Y, §!, \n</translation>
       <translation>Formázási címkék</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Megjelenítendő név</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Beállítások</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Beállítások mentése</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Nem sikerült menteni a beállításokat.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Hely: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Beállításkategóriák</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Részletek: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Hely: {path}</translation>
       <translation>A kiválasztott „{provider}” szolgáltató nem érhető el.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>A kiválasztott szolgáltató nem érhető el: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Kizárási szabályok</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Ki</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Alacsony</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Közepes</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Magas</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>A kapcsolódási teszt sikeres volt.
-
-A hitelesítő adatok és az összes célmodell ({count}) elérhető.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[A fiók hitelesítése sikertelen]
-
-Kérjük, jelentkezzen be újra a fiókjába.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Érvénytelen API-kulcs]
-
-A megadott API-kulcsot a szolgáltató elutasította.
-Kérjük, adjon meg egy érvényes API-kulcsot.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Részletek: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>A kapcsolódási teszt befejeződött.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[A következő modellek nem találhatók]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Egyéb hibák]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Elérhető: {success} / Hibás vagy érvénytelen: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Vigye az egeret az egyes modellsorok fölé a részletes hibaokok megtekintéséhez.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>néhány modell</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>A(z) {models} modell(ek) nem voltak elérhetők.
-
-Letiltja őket és menti?</translation>
     </message>
   </context>
 </TS>

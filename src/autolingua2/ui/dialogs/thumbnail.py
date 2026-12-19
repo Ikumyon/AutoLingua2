@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QSpinBox, QToolButton, QToolTip, QVBoxLayout, QWidget,
 )
 
+from autolingua2.ui.resources.i18n import tr
 from autolingua2.ui.ui_loader import load_ui, require_child
 from autolingua2.ui.main.page_scrubber import RangeScrubberWidget
 from autolingua2.core.thumbnail import (
@@ -571,13 +572,13 @@ class ThumbnailDialog(QDialog):
         self.image_ratio = require_child(self, QCheckBox, "checkImageRatio")
         self.interpolation = require_child(self, QComboBox, "comboInterpolation")
         for control, description in (
-            (self.image_width, "変更後のキャンバスの幅"),
-            (self.image_height, "変更後のキャンバスの高さ"),
-            (self.image_x, "元キャンバスと全レイヤーを水平に移動して左右の余白を調整"),
-            (self.image_y, "元キャンバスと全レイヤーを垂直に移動して上下の余白を調整"),
-            (self.width_input, "選択レイヤーの幅"),
-            (self.height_input, "選択レイヤーの高さ"),
-            (self.interpolation, "補間方式\n最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。\nLanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。\nMKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制"),
+            (self.image_width, tr("ThumbnailDialog", "変更後のキャンバスの幅")),
+            (self.image_height, tr("ThumbnailDialog", "変更後のキャンバスの高さ")),
+            (self.image_x, tr("ThumbnailDialog", "元キャンバスと全レイヤーを水平に移動して左右の余白を調整")),
+            (self.image_y, tr("ThumbnailDialog", "元キャンバスと全レイヤーを垂直に移動して上下の余白を調整")),
+            (self.width_input, tr("ThumbnailDialog", "選択レイヤーの幅")),
+            (self.height_input, tr("ThumbnailDialog", "選択レイヤーの高さ")),
+            (self.interpolation, tr("ThumbnailDialog", "補間方式\n最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。\nLanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。\nMKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制")),
         ):
             control.setToolTip(description)
         self.view_zoom = require_child(self, QDoubleSpinBox, "spinViewZoom")
@@ -589,7 +590,7 @@ class ThumbnailDialog(QDialog):
             format_text=lambda value, maximum: f"{value}%",
         )
         self.opacity.setObjectName("opacityScrubber")
-        self.opacity.setAccessibleName("選択レイヤーの不透明度")
+        self.opacity.setAccessibleName(tr("ThumbnailDialog", "選択レイヤーの不透明度"))
         require_child(self, QLayout, "opacityScrubberLayout").addWidget(self.opacity)
         for name, delta in (("buttonOpacityMinus", -1), ("buttonOpacityPlus", 1)):
             button = require_child(self, QToolButton, name)
@@ -642,20 +643,20 @@ class ThumbnailDialog(QDialog):
         for name, callback in callbacks.items():
             require_child(self, QPushButton, name).clicked.connect(callback)
         for name, icon_name, description in (
-            ("buttonMove", "move", "移動：選択レイヤーの位置を変更"),
-            ("buttonScale", "scale", "拡大縮小：選択レイヤーの幅・高さと補間方式を設定"),
-            ("buttonImageSize", "canvas-size", "キャンバスのサイズ変更\nオレンジの枠：変更後の範囲。青の破線：元キャンバス。\n枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。\n「サイズ変更を適用」で確定"),
-            ("buttonRotate", "rotate", "回転：選択レイヤーの角度を変更"),
-            ("buttonAlign", "align-center-horizontal", "整列：選択レイヤーをキャンバスに合わせて配置"),
-            ("buttonText", "text-add", "文字：キャンバスをクリックして追加・編集"),
-            ("buttonAddImage", "image-add", "画像を追加"),
-            ("buttonCrop", "crop", "切り抜き：指定範囲でキャンバスを切り抜く"),
-            ("buttonRotateLeft", "rotate-left-90", "左に90度回転"),
-            ("buttonRotateRight", "rotate-right-90", "右に90度回転"),
-            ("buttonReset", "undo-2", "元画像に戻す（加工をすべて解除）"),
-            ("buttonLayerUp", "arrow-up", "重なり順を上へ"),
-            ("buttonLayerDown", "arrow-down", "重なり順を下へ"),
-            ("buttonRemoveLayer", "trash", "削除"),
+            ("buttonMove", "move", tr("ThumbnailDialog", "移動：選択レイヤーの位置を変更")),
+            ("buttonScale", "scale", tr("ThumbnailDialog", "拡大縮小：選択レイヤーの幅・高さと補間方式を設定")),
+            ("buttonImageSize", "canvas-size", tr("ThumbnailDialog", "キャンバスのサイズ変更\nオレンジの枠：変更後の範囲。青の破線：元キャンバス。\n枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。\n「サイズ変更を適用」で確定")),
+            ("buttonRotate", "rotate", tr("ThumbnailDialog", "回転：選択レイヤーの角度を変更")),
+            ("buttonAlign", "align-center-horizontal", tr("ThumbnailDialog", "整列：選択レイヤーをキャンバスに合わせて配置")),
+            ("buttonText", "text-add", tr("ThumbnailDialog", "文字：キャンバスをクリックして追加・編集")),
+            ("buttonAddImage", "image-add", tr("ThumbnailDialog", "画像を追加")),
+            ("buttonCrop", "crop", tr("ThumbnailDialog", "切り抜き：指定範囲でキャンバスを切り抜く")),
+            ("buttonRotateLeft", "rotate-left-90", tr("ThumbnailDialog", "左に90度回転")),
+            ("buttonRotateRight", "rotate-right-90", tr("ThumbnailDialog", "右に90度回転")),
+            ("buttonReset", "undo-2", tr("ThumbnailDialog", "元画像に戻す（加工をすべて解除）")),
+            ("buttonLayerUp", "arrow-up", tr("ThumbnailDialog", "重なり順を上へ")),
+            ("buttonLayerDown", "arrow-down", tr("ThumbnailDialog", "重なり順を下へ")),
+            ("buttonRemoveLayer", "trash", tr("ThumbnailDialog", "削除")),
         ):
             button = require_child(self, QPushButton, name)
             button.setToolTip(description)
@@ -740,7 +741,7 @@ class ThumbnailDialog(QDialog):
         image_size_button.clicked.connect(lambda: self.set_tool("image_size"))
         self.layer_list.currentRowChanged.connect(self.select_row)
         self.scene.selectionChanged.connect(self.sync_controls)
-        self.base = self.add_layer(pixmap, "元画像")
+        self.base = self.add_layer(pixmap, tr("ThumbnailDialog", "元画像"))
         self.set_tool("move")
         self.sync_controls()
         self.sync_image_size()
@@ -760,9 +761,9 @@ class ThumbnailDialog(QDialog):
         require_child(self, QPushButton, name).setChecked(True)
         self.tool_stack.setCurrentWidget(self.tool_pages[tool])
         self.tool_settings.setTitle({
-            "move": "移動", "scale": "拡大縮小", "rotate": "回転", "align": "整列",
-            "crop": "切り抜き", "text": "文字",
-            "image_size": "キャンバスのサイズ変更",
+            "move": tr("ThumbnailDialog", "移動"), "scale": tr("ThumbnailDialog", "拡大縮小"), "rotate": tr("ThumbnailDialog", "回転"), "align": tr("ThumbnailDialog", "整列"),
+            "crop": tr("ThumbnailDialog", "切り抜き"), "text": tr("ThumbnailDialog", "文字"),
+            "image_size": tr("ThumbnailDialog", "キャンバスのサイズ変更"),
         }[tool])
         for layer in self.layers:
             self.configure_layer(layer)
@@ -817,7 +818,7 @@ class ThumbnailDialog(QDialog):
         self.view_zoom.blockSignals(blocked)
 
     def add_text_at(self, point):
-        self.add_text("文字")
+        self.add_text(tr("ThumbnailDialog", "文字"))
         layer = self.current()
         if layer is None:
             raise RuntimeError("追加した文字レイヤーが選択されていません")
@@ -949,7 +950,7 @@ class ThumbnailDialog(QDialog):
 
     def add_text(self, text):
         if text.strip():
-            layer = self.add_layer(QPixmap(), f"文字「{text}」", text)
+            layer = self.add_layer(QPixmap(), tr("ThumbnailDialog", "文字「{text}」").format(text=text), text)
             layer.setPos(self.scene.sceneRect().topLeft())
             self.update_text_style()
 
@@ -957,7 +958,7 @@ class ThumbnailDialog(QDialog):
         layer = self.current()
         if layer and layer.model.text is not None:
             layer.model.text = text
-            layer.name = f"文字「{text}」"
+            layer.name = tr("ThumbnailDialog", "文字「{text}」").format(text=text)
             layer.refresh_text()
             self.refresh_layers()
 
@@ -980,12 +981,17 @@ class ThumbnailDialog(QDialog):
 
     def add_image(self):
         patterns = " ".join(f"*{extension}" for extension in readable_image_extensions())
-        path, _ = QFileDialog.getOpenFileName(self, "重ねる画像を選択", "", f"画像 ({patterns})")
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            tr("ThumbnailDialog", "重ねる画像を選択"),
+            "",
+            tr("ThumbnailDialog", "画像 ({patterns})").format(patterns=patterns),
+        )
         if path:
             try:
                 image = load_layer_image(path)
             except ValueError as exc:
-                QMessageBox.warning(self, "エラー", str(exc))
+                QMessageBox.warning(self, tr("ThumbnailDialog", "エラー"), str(exc))
                 return
             pixmap = QPixmap.fromImage(image)
             layer = self.add_layer(pixmap, path.replace("\\", "/").rsplit("/", 1)[-1])
@@ -1032,7 +1038,7 @@ class ThumbnailDialog(QDialog):
         self.layers.clear()
         self.scene.clear()
         self.scene.setSceneRect(QRectF(self.original.rect()))
-        self.base = self.add_layer(QPixmap(self.original), "元画像")
+        self.base = self.add_layer(QPixmap(self.original), tr("ThumbnailDialog", "元画像"))
         self.sync_controls()
         self.set_tool("move")
         self.sync_image_size()

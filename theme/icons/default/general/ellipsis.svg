@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+  <title>ellipsis</title>
+  <defs>
+    <linearGradient id="ellipsisGrad" x1="3" y1="9" x2="21" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#0094f0"/>
+      <stop offset="1" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ellipsisGrad)">
+    <circle cx="5.5" cy="12" r="2.2"/>
+    <circle cx="12" cy="12" r="2.2"/>
+    <circle cx="18.5" cy="12" r="2.2"/>
+  </g>
+</svg>

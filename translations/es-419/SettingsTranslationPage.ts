@@ -19,28 +19,24 @@
       <translation>Solicitudes simultáneas</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Estrecho                Estándar                Amplio</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Modelo avanzado</translation>
+      <source>広い</source>
+      <translation>Amplio</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Razonamiento</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Estrecho</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Estándar</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Amplio</translation>
+      <source>狭い</source>
+      <translation>Estrecho</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Modelo avanzado</translation>
     </message>
   </context>
 </TS>

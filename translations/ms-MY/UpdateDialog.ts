@@ -7,6 +7,14 @@
       <translation>Kemudian</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Gagal melancarkan pengemas kini: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Semak kemas kini aplikasi</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buka panduan dalam talian dalam pelayar.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Nota keluaran</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Respons semakan kemas kini bukan objek JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Tiada respons daripada semakan kemas kini.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Respons semakan kemas kini kekurangan maklumat versi yang diperlukan.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Semakan kemas kini gagal (kod keluar: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Gagal menjalankan proses semakan kemas kini: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

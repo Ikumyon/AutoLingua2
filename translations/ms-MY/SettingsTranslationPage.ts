@@ -19,28 +19,24 @@
       <translation>Permintaan serentak</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Sempit                Standard                Luas</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Model lanjutan</translation>
+      <source>広い</source>
+      <translation>Luas</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Pemikiran</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Sempit</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Standard</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Luas</translation>
+      <source>狭い</source>
+      <translation>Sempit</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Model lanjutan</translation>
     </message>
   </context>
 </TS>

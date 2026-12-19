@@ -55,7 +55,7 @@ class McpSettingsPage(QWidget):
         form.addRow(copy)
         permissions = QHBoxLayout()
         self.permissions: dict[Permission, QCheckBox] = {}
-        for permission, title in zip(PERMISSIONS, ("参照", translation_source('SettingsDialog', "編集"), "翻訳", "書き出し")):
+        for permission, title in zip(PERMISSIONS, (translation_source('SettingsDialog', "参照"), translation_source('SettingsDialog', "編集"), translation_source('SettingsDialog', "翻訳"), translation_source('SettingsDialog', "書き出し"))):
             checkbox = QCheckBox(tr("SettingsDialog", title), self)
             checkbox.setChecked(permission in self.settings.permissions)
             self.permissions[permission] = checkbox

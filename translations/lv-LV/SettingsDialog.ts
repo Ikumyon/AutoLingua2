@@ -37,6 +37,52 @@
       <translation>{name} (nav reģistrēts / nav pieejams)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (nav pieejams)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Novietojiet kursoru uz katras modeļa rindas, lai redzētu detalizētus kļūdas iemeslus.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Nederīga API atslēga]
+
+Pakalpojumu sniedzējs noraidīja ievadīto API atslēgu.
+Lūdzu, ievadiet derīgu API atslēgu.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Citas kļūdas]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Konta autentifikācija neizdevās]
+
+Lūdzu, pierakstieties savā kontā vēlreiz.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Šie modeļi netika atrasti]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Dzēst šo modeli</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Šī iestatījuma ceļvedis</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Kļūdas: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Izslēgts</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Ports</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modeļi {models} nebija pieejami.
+
+Atspējot tos un saglabāt?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modeļa nosaukums (piem., gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Pārbaudīt modeļus</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokāls process</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>daži modeļi</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Vidējs</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Zems</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nav pieejams: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Pieejami: {success} / Kļūdas vai nederīgi: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Dzēst</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Pārlūkot</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Pārbaudīt savienojumu</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Savienojuma tests pabeigts.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Savienojuma tests izdevās.
+
+Akreditācijas dati un visi mērķa modeļi ({count}) ir pieejami.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Savienojuma pilnvara</translation>
     </message>
@@ -241,8 +335,16 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Pārskatīt atjauninājumus</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Eksportēt</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Iespējots</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Iespējots/Atspējots</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Piemēri: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Atspējots</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Atspējots</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Piemēri: §Y, §!, \n</translation>
       <translation>Formatējuma tagi</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Parādāmais nosaukums</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Iestatījumi</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Saglabāt iestatījumus</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Neizdevās saglabāt iestatījumus.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Vieta: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Iestatījumu kategorijas</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Detalizēta informācija: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Vieta: {path}</translation>
       <translation>Atlasītais pakalpojumu sniedzējs “{provider}” nav pieejams.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Izvēlētais pakalpojumu sniedzējs nav pieejams: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Izslēgšanas noteikumi</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Izslēgts</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Zems</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Vidējs</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Augsts</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Savienojuma tests izdevās.
-
-Akreditācijas dati un visi mērķa modeļi ({count}) ir pieejami.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Konta autentifikācija neizdevās]
-
-Lūdzu, pierakstieties savā kontā vēlreiz.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Nederīga API atslēga]
-
-Pakalpojumu sniedzējs noraidīja ievadīto API atslēgu.
-Lūdzu, ievadiet derīgu API atslēgu.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Detalizēta informācija: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Savienojuma tests pabeigts.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Šie modeļi netika atrasti]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Citas kļūdas]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Pieejami: {success} / Kļūdas vai nederīgi: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Novietojiet kursoru uz katras modeļa rindas, lai redzētu detalizētus kļūdas iemeslus.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>daži modeļi</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modeļi {models} nebija pieejami.
-
-Atspējot tos un saglabāt?</translation>
     </message>
   </context>
 </TS>

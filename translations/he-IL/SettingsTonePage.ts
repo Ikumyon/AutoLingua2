@@ -11,14 +11,6 @@
       <translation>עטיפה / הסרת עטיפה ב־NOT</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>הוספת תנאי "אם"</translation>
     </message>

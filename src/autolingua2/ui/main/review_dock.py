@@ -3,13 +3,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QItemSelectionModel, QObject
+from PySide6.QtCore import QItemSelectionModel, QObject, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QDockWidget, QLabel, QPlainTextEdit, QPushButton
 
 from autolingua2.ir import UnitState
 from autolingua2.ir.workspace import UnitView as TranslationUnit, is_pending_translation, is_translating
 from autolingua2.ui.dialogs.base import require_child
+from autolingua2.ui.main.workspace_dock import WorkspaceDock
 from autolingua2.ui.resources.i18n import tr
 from autolingua2.ui.status_catalog import unit_state_label
 
@@ -34,42 +35,21 @@ class ReviewDockController(QObject):
         self.button_retranslate = require_child(host.window, QPushButton, "buttonReviewRetranslate")
         self.button_recheck = require_child(host.window, QPushButton, "buttonReviewRecheck")
 
-        self.workspace_visible = True
-        self._in_workspace = False
-        self._changing_visibility = False
+        self.visibility = WorkspaceDock(self.dock, self.action, self)
 
-        self.action.triggered.connect(self._on_action_toggled)
-        self.dock.toggleViewAction().toggled.connect(self._on_dock_toggled)
         self.button_prev.clicked.connect(lambda: self._navigate_issue(-1))
         self.button_next.clicked.connect(lambda: self._navigate_issue(1))
         self.button_retranslate.clicked.connect(self._retranslate_current)
         self.button_recheck.clicked.connect(self._recheck_current)
+        self.button_next.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+        self.refresh_icons()
 
         self.refresh()
 
-    def set_workspace_page(self, in_workspace: bool) -> None:
-        self._in_workspace = in_workspace
-        self._changing_visibility = True
-        try:
-            if not in_workspace:
-                self.dock.setVisible(False)
-                self.action.setEnabled(False)
-            else:
-                self.action.setEnabled(True)
-                self.action.setChecked(self.workspace_visible)
-                self.dock.setVisible(self.workspace_visible)
-        finally:
-            self._changing_visibility = False
-
-    def _on_action_toggled(self, checked: bool) -> None:
-        if self._in_workspace:
-            self.workspace_visible = checked
-            self.dock.setVisible(checked)
-
-    def _on_dock_toggled(self, checked: bool) -> None:
-        if self._in_workspace and not self._changing_visibility:
-            self.workspace_visible = checked
-            self.action.setChecked(checked)
+    def refresh_icons(self) -> None:
+        icons = self.host.icon_manager
+        self.button_prev.setIcon(icons.get_icon("chevron-left"))
+        self.button_next.setIcon(icons.get_icon("chevron-right"))
 
     def _current_unit(self) -> TranslationUnit | None:
         host = self.host

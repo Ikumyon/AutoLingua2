@@ -231,7 +231,7 @@ class SettingsDialogController(SimpleDialogController):
     def _save_aborted(self, succeeded: bool = False) -> None:
         activity = getattr(self, "_automation_activity", None)
         if activity is not None and not succeeded:
-            activity.finish("failed", "設定を保存できませんでした。")
+            activity.finish("failed", tr("SettingsDialog", "設定を保存できませんでした。"))
         self._set_saving(False)
 
     def _cancel_save(self) -> None:
@@ -251,7 +251,7 @@ class SettingsDialogController(SimpleDialogController):
         self.select_category(self._saving_category)
         QMessageBox.warning(self.dialog, tr("SettingsDialog", "保存エラー"), str(error))
 
-    @observe_async("設定の保存", lambda self: self._saving, owner=lambda self: self.dialog)
+    @observe_async(tr("SettingsDialog", "設定の保存"), lambda self: self._saving, owner=lambda self: self.dialog)
     def _validate_for_save(self, close_after_save: bool = True) -> None:
         if self._saving or self.general_page.self_translation.busy:
             return

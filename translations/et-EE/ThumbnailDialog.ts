@@ -51,6 +51,10 @@
       <translation>Lähtesta kõik</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Viga</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Ava veebijuhend brauseris.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Muuda lõuendi suurust</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Lõuendi suuruse muutmine
+Oranž raam: uus ala. Sinine katkendjoon: algne lõuend.
+Lohista raami sees algse lõuendi ja kõigi kihtide liigutamiseks ning kasuta pidemeid suuruse muutmiseks.
+Kinnita nupuga „Rakenda suuruse muutmine”</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Vähenda läbipaistmatust 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Liiguta algset lõuendit ja kõiki kihte vertikaalselt ülemise ja alumise veerise kohandamiseks</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Liiguta algset lõuendit ja kõiki kihte horisontaalselt vasaku ja parema veerise kohandamiseks</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Algpilt</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Taasta algpilt (tühista kõik muudatused)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Mahuta vaatesse</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Kärbi</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Kärbi: kärbi lõuend määratud alale</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Pööre</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Pööra: muuda valitud kihi nurka</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Tsentreeri püstsuunas</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Püstasukoht</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Lõuendi uus laius</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Lõuendi uus kõrgus</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Mõõtkava</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Skaleeri: määra valitud kihi laius, kõrgus ja interpoleerimismeetod</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Joonda</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Joonda: paiguta valitud kiht lõuendi suhtes</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Tekst</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Tekst „{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Teksti värv</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Tekst: klõpsa lõuendil lisamiseks või muutmiseks</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Rõhtasukoht</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Pildid ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Pilt…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Lisa pilt</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Liiguta</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Liiguta: muuda valitud kihi asukohta</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Ümberdiskreetimise viis</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Interpoleerimismeetod
+Lähim naaber: pikslikunsti jaoks. Bilineaarne: kerge. Bikuubiline: sujuv.
+Lanczos: säilitab detailid. BOX: keskmistamine. HAMMING: vähendamine teravate servadega.
+MKS2021: reguleerib teravust. Pindala keskmine: vähendab muareed vähendamisel</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Nurk</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Rakenda</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Valitud kihi läbipaistmatus</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Valitud kihi laius</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Valitud kihi kõrgus</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Too kiht ülespoole</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Saada kiht allapoole</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Vali ülekattepilt</translation>
     </message>
     <message>
       <source>面積平均</source>

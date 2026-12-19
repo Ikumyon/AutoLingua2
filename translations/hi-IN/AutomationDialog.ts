@@ -11,6 +11,10 @@
       <translation>{count} स्थानों पर बदला गया</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>{label} के उपयोग योग्य होने की प्रतीक्षा का समय समाप्त हो गया।</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>इस टैब की मार्गदर्शिका</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>पथ जोड़ें…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>मुख्य विंडो के सक्रिय होने की प्रतीक्षा का समय समाप्त हो गया।</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>मुख्य विंडो बंद होने के कारण रोक दिया गया।</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>सहेजें</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>रोकें</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>रोक दिया गया।</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>प्रसंस्करण</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>प्रक्रिया विफल रही।</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>परिवर्तन सहेजें?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>पूर्ण हुआ।</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>निष्पादन विंडो बंद होने के कारण रोक दिया गया।</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>निष्पादन स्थान: पंक्ति {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>प्रतीक्षा: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>मैन्युअल गतिविधि का पता चलने के कारण रोक दिया गया।</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>ऑपरेशन लक्ष्य</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>लक्ष्य ऐप की स्क्रीन</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>ऑपरेशन के बाद ऐप स्क्रीन</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>अगला मिलान</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>पुष्टिकरण स्क्रीन का उत्तर</translation>
     </message>
     <message>
       <source>置換</source>

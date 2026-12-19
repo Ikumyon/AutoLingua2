@@ -51,6 +51,10 @@
       <translation>Alles zurücksetzen</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>ข้อผิดพลาด</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>เปิด the online guide in your browser.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Leinwandgröße ändern</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>ปรับขนาดผืนผ้าใบ
+กรอบสีส้ม: พื้นที่ใหม่ เส้นประสีน้ำเงิน: ผืนผ้าใบเดิม
+ลากภายในกรอบเพื่อย้ายผืนผ้าใบเดิมและเลเยอร์ทั้งหมด ใช้จุดจับเพื่อปรับขนาด
+คลิก "ใช้การปรับขนาด" เพื่อยืนยัน</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Deckkraft um 1% verringern</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>ย้ายผืนผ้าใบเดิมและเลเยอร์ทั้งหมดในแนวตั้งเพื่อปรับระยะขอบบนและล่าง</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>ย้ายผืนผ้าใบเดิมและเลเยอร์ทั้งหมดในแนวนอนเพื่อปรับระยะขอบซ้ายและขวา</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>รูปภาพต้นฉบับ</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>คืนค่ารูปภาพต้นฉบับ (ยกเลิกการแก้ไขทั้งหมด)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>An Ansicht anpassen</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Zuschneiden</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>ครอบตัด: ครอบตัดผืนผ้าใบตามพื้นที่ที่กำหนด</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Drehung</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>หมุน: เปลี่ยนมุมของเลเยอร์ที่เลือก</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Vertikal zentrieren</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vertikale Position</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>ความกว้างผืนผ้าใบใหม่</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>ความสูงผืนผ้าใบใหม่</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Skalieren</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>ปรับมาตราส่วน: กำหนดความกว้าง ความสูง และวิธีอินเทอร์โพเลชันสำหรับเลเยอร์ที่เลือก</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Ausrichten</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>จัดแนว: จัดวางเลเยอร์ที่เลือกให้ตรงกับผืนผ้าใบ</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Text</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>ข้อความ "{text}"</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Textfarbe</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>ข้อความ: คลิกบนผืนผ้าใบเพื่อเพิ่มหรือแก้ไข</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Horizontale Position</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>รูปภาพ ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Bild…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>เพิ่มรูปภาพ</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Verschieben</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>ย้าย: เปลี่ยนตำแหน่งของเลเยอร์ที่เลือก</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Resampling-Methode</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>วิธีอินเทอร์โพเลชัน
+Nearest Neighbor: สำหรับพิกเซลอาร์ต Bilinear: เร็ว Bicubic: เรียบเนียน
+Lanczos: รักษารายละเอียด BOX: ค่าเฉลี่ย HAMMING: ย่อขนาดโดยคงขอบเส้น
+MKS2021: ปรับความคมชัด Area Average: ลดมัวร์เมื่อย่อขนาด</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Winkel</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>นำไปใช้</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>ความทึบของเลเยอร์ที่เลือก</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>ความกว้างของเลเยอร์ที่เลือก</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>ความสูงของเลเยอร์ที่เลือก</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>ย้ายขึ้นด้านบน</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>ย้ายลงด้านล่าง</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>เลือกรูปภาพที่จะวางซ้อน</translation>
     </message>
     <message>
       <source>面積平均</source>

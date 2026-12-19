@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Превод:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Элементов на странице</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Забележки от AI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>Чат с ИИ</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI преглед</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>Изпълни AI преглед</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Проверено ИИ</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>Настройки ИИ</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Руководство по настройке ИИ</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Настройките за AI не са завършени.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Панель настроек ИИ</translation>
+      <source>AI設定のガイド</source>
+      <translation>Руководство по настройке ИИ</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Изпратена е Batch API задача ({count} елемента).</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>Започна AI преглед за [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>Превод [{label}]… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Неуспешен превод: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: отображаемый статус / regex:/шаблон/флаги: 
 Търсене ограничен фильтром статуса. Замена доступна для одного условия без поля или с target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>Започна AI преглед на {count} елемента.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>Приложи {count}</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>Заменено вхождений: {count}, записей: {units}</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Моделът {label} не е достъпен. Проверете Настройки → Превод.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Моделът {label} не е зададен. Изберете го в Настройки → Превод.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>API ключът за модела {label} не е зададен. Задайте го в Настройки → AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) не поддържа Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (несъответствие на езика)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>Загружено источников: {source_count} / записей: {unit_count}</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Искате ли да приложите тази настройка?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Назад</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>■ Остановить</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Перевести всё</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Перевести выбранное ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Добавете изходни файлове или папки в раздела „Изходен текст“</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Изберете целевия език в раздела „Наследяване на преводи“</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Изберете целевия език в раздела „Наследяване на преводи“ (добавени са файлове с преводи)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Уведомления проекта</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Премахване на този запис</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Преведи отново въз основа на тази забележка</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>В этой среде уведомления об обновлениях недоступны.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Редактиране на този термин...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: отображаемый статус / regex:/шаблон/флаги: 
 Их статус станет «Превод человеком».</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Прегледай отново този елемент</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Изтрий элемент</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Вече се превежда.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Всичко</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Всичко файлове (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Всички (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Перевести всё заново (перезаписать)</translation>
+      <source>すべて ({count})</source>
+      <translation>Всички ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Всичко файлове (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Грешка</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Изкл.</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Открыть онлайн-руководство в браузере.</translation>
     </message>
@@ -229,6 +341,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
     <message>
       <source>キー</source>
       <translation>Ключ</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Ключ: {label}
+Файл: {source}
+Състояние: {status}
+
+Изходен текст:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Настройки сочетаний клавиш</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Пропуснати {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Статус</translation>
     </message>
@@ -267,8 +397,64 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Кольцевая диаграмма статусов</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Пренасяне на текста в клетката</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Перезапустить в режиме отладки</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Управление на пакетни задачи…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Пакетните резултати са приложени (приложени: {a} / неуспешни: {f} / пропуснати ръчно: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Пакетно превеждане</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Пакетното превеждане не бе успешно.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Пакетното превеждане завърши</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Пакетното превеждане завърши ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Напредък и история на пакетното превеждане ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Напредък и история на пакетното превеждане…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Грешка при пакетно превеждане</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Пакетно превеждане: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Пакетно превеждане: непреведени / избрани</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Пакетно превеждане: всички филтрирани ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Пакетно превеждане: всички филтрирани…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: отображаемый статус / regex:/шаблон/флаги: 
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>В проекте есть несохранённые изменения. Запази?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Създайте проекта и започнете превода</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Проектът не може да бъде създаден:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Помощ (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Бележка: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Выбрать модель</translation>
     </message>
@@ -369,6 +567,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
     <message>
       <source>ロック</source>
       <translation>Заблокировано</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като елементът е заключен.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Низ</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Средно</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Проверено человеком</translation>
     </message>
@@ -443,12 +649,24 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Запази как переведённое человеком</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Варианти: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>записей</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Количество</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Икономичен модел</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Перевести всё</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Перевести заново (перезаписать)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Превод на всички ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Обработва се…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Не доступных зарегистрированных моделей. Проверьте настройки моделей.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Предишен</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Предыдущая страница</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Предишен</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Оригинал:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като изходният текст е празен.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Съвпада с изходния текст (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Съвпада с изходния текст ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Переводы из исходного ParaTranz JSON также наследуются этим языком.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Исходный език:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Изберете изходния език</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Без названия</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Част на речта</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Найдены проблемы</translation>
     </message>
@@ -651,8 +901,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Проблемы</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Неуспешни {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Применить к точным совпадениям</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Дефинирано в: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Спиране на текущия превод.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Не удалось загрузить историю</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Изчистване на историята</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Слева</translation>
     </message>
@@ -683,8 +949,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Переместить влево</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Разсъждение:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Переведено вручную</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Със забележки: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Със забележки: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Последняя страница</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Скорошни търсения</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Недавние проекты</translation>
     </message>
@@ -787,6 +1069,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Не переведено</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Непреведени ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Пометить как непереведённое</translation>
     </message>
@@ -795,8 +1081,12 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Перевести только непереведённое</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Перевести непереведённое ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Преведи непреведените</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Преведи непреведените ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Не выбрано</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Преглед</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Няма забележки от прегледа.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Грешка проверки</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Моделът за преглед не е достъпен.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Моделът за преглед не е зададен.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Задайте модел за преглед и API ключ.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>API ключът за модела за преглед не е зададен.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Модель проверки:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Няма превод за преглед.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Горизонтальное расположение</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Следващ</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Следующая страница</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Напред →</translation>
+      <source>次へ</source>
+      <translation>Следващ</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Используйте обратные ссылки (\1, \g&lt;name&gt;) в регулярных выражениях</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Готово: можете да създадете проекта</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Состояние</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетно превежда всички непреведени елементи ({count}) в текущото работно пространство.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Пакетно превежда непреведените елементи ({count}), отговарящи на текущите критерии за търсене и филтриране.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Заменить всичко переводы в отфильтрованных результатах</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Филтриране на термини...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Изберете термин, за да видите подробности</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Речник</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Глоссарии…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Добавяне в речника...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: отображаемый статус / regex:/шаблон/флаги: 
     <message>
       <source>用語集を読み込めません</source>
       <translation>Не удалось загрузить глоссарии</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Не може да се зареди речникът: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Речник: Няма</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Подтверждено</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Управление...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Выход</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Без фильтра</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>AI преглед на филтрираните</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>AI преглед на филтрираните ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Преведи всички филтрирани ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Преведи всички филтрирани…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Превод на филтрираните ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Наследовать переводы</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Наследяване на преводи (изисква настройка)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Грешка перевода</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Грешка при превод: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Выбрать папку вывода переводов</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Приложено незабавно от паметта за преводи или нямаше елементи за изпращане.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Не удалось запази память переводов: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Проверить обновления оригинала…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Зареждане на източника</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Цель:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като няма текст за превод.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Добавьте исходные файлове или папки.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Добавьте исходные файлове или папки (обязательно)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Подтвердить цели перевода</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Прогресс перевода</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Автоматично</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Скрипты автоматизации…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Строки не выбраны.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Превежда избраните елементи ({count}) в таблицата.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Вид</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Требует проверки</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Предложения от анализа</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Экспорт переводов…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Превод</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Копиране на превод</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Вмъкване на превод</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Не совпадений</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Перейти к месту</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Зареждането е отменено. Потвърдените промени във файловете се запазват.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Грешка чтения</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Моля, изчакайте зареждането да приключи</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Выбрать…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Всичко выбранные записи ({count}) уже переведены.
-Перезаписать и перевести заново?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>В выбранных строках не допустимого оригинала.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Избрани: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Има елементи, несъвместими с избрания формат, или грешки в настройките</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Перевести выбранные строки</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Избрани елементи ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>AI преглед на избраните ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Фокус</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: отображаемый статус / regex:/шаблон/флаги: 
       <translation>Запази как скрытое</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Не може да се преведе с ИИ, тъй като елементът е скрит.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Открыть голосовой ввод</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>Превод похожих записей с ИИ</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Високо</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Висок модел</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: отображаемый статус / regex:/шаблон/флаги: 
 Младшая модель: Не задана</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (Мислене: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(няма избран елемент)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Добави език</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Добавяне</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: отображаемый статус / regex:/шаблон/флаги: 
     <message>
       <source>［条件付き］</source>
       <translation>[Условный]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Изчистване на историята</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Премахване на този запис</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Скорошни търсения</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Синтаксис на търсене</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Филтриране с този термин</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Съвпадащи предложения</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Синтаксис</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>История</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Контекст</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Филтриране по име на файл</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Филтриране по ключ</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Филтриране по изходен текст</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Филтриране по превод</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Филтриране по контекст</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Филтриране по статус</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Филтриране по регулярен израз</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Съвпадение с двете</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Съвпадение с едно от двете</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Изключване на условие</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Име на файл</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Ключ</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Добавяне в речника...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Вмъкване на превод</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Копиране на превод</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Редактиране на този термин...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Речник: Няма</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Изберете термин, за да видите подробности</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Съвпада с изходния текст ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Всички ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Варианти: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Бележка: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Дефинирано в: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (несъответствие на езика)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Не може да се зареди речникът: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Разсъждение:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Речник</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Добавяне</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Управление...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Съвпада с изходния текст (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Всички (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Филтриране на термини...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Превод</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Част на речта</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Панел с речник</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Пренасяне на текста в клетката</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Създайте проекта и започнете превода</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Готово: можете да създадете проекта</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Автоматично</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Изкл.</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Ниско</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Средно</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Високо</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Моля, изчакайте зареждането да приключи</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Добавете изходни файлове или папки в раздела „Изходен текст“</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Изберете изходния език</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Наследяване на преводи (изисква настройка)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Има елементи, несъвместими с избрания формат, или грешки в настройките</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Изберете целевия език в раздела „Наследяване на преводи“ (добавени са файлове с преводи)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Изберете целевия език в раздела „Наследяване на преводи“</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Проектът не може да бъде създаден:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Не може да се преведе с ИИ, тъй като изходният текст е празен.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Не може да се преведе с ИИ, тъй като елементът е заключен.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Не може да се преведе с ИИ, тъй като елементът е скрит.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Вече се превежда.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Не може да се преведе с ИИ, тъй като няма текст за превод.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Спиране на текущия превод.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Превежда избраните елементи ({count}) в таблицата.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Превод на филтрираните ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Пакетно превежда непреведените елементи ({count}), отговарящи на текущите критерии за търсене и филтриране.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Превод на всички ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Пакетно превежда всички непреведени елементи ({count}) в текущото работно пространство.</translation>
     </message>
   </context>
 </TS>

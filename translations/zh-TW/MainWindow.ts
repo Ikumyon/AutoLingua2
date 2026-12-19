@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+譯文:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>每頁顯示數量</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>AI 校對意見</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>AI 聊天</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI 校對</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>執行 AI 校對</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>AI 已校閱</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>AI 設定</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>AI 設定指南</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>AI 設定尚未完成。</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>AI 設定面板</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI 設定指南</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>已提交 Batch API 工作（{count} 筆）。</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>已開始對 [{label}] 進行 AI 校對。</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>正在翻譯 [{label}]…（{position}/{total}）</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] 翻譯失敗: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
 搜尋受狀態篩選限制。取代僅適用於未指定欄位或指定 target: 的單一條件。</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>已開始對 {count} 筆進行 AI 校對。</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>已套用 {count} 筆</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>已在 {units} 項中取代 {count} 處</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} 筆</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>{label} 模型不可用。請檢查 設定 → 翻譯。</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>未設定 {label} 模型。請在 設定 → 翻譯 中選擇。</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>未設定 {label} 模型的 API 金鑰。請在 設定 → AI 中設定。</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label}（{count} 項）</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label}（{provider}）不支援 Batch API。</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name}（語言不符）</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>已載入 {source_count} 個原文檔案 / {unit_count} 項</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+是否套用此設定？</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← 上一步</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} 筆</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>■ 停止</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ 全部翻譯</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ 翻譯選取項（{count} 項）</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>請在「原文」分頁中新增要翻譯的檔案或資料夾</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>請在「繼承翻譯」分頁中選擇目標語言</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>請在「繼承翻譯」分頁中選擇目標語言（已新增包含譯文的檔案）</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>此專案的通知設定</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>刪除此歷史記錄</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>根據此意見重新翻譯</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>此環境無法使用更新通知。</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>編輯此詞彙...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
 套用後狀態為「人工翻譯」。</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>重新校對此項目</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>刪除此項</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>正在翻譯中。</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>全部</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>所有檔案 (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>全部 (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>全部重新翻譯（覆寫）</translation>
+      <source>すべて ({count})</source>
+      <translation>全部 ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>所有檔案 (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>錯誤</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>關閉</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>在瀏覽器中開啟線上指南。</translation>
     </message>
@@ -229,6 +341,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
     <message>
       <source>キー</source>
       <translation>鍵</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>鍵: {label}
+檔案: {source}
+狀態: {status}
+
+原文:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>快速鍵設定</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>略過 {count} 筆</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>狀態</translation>
     </message>
@@ -267,8 +397,64 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>狀態分布環圈圖</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>儲存格文字自動換行</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>以偵錯模式重新啟動</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>管理批次工作…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>已套用批次結果（套用: {a} / 失敗: {f} / 略過手動編輯: {s}）。</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>批次翻譯</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>批次翻譯失敗。</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>批次翻譯已完成</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>批次翻譯已完成（{detail}）</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>批次翻譯進度與歷史 ({count} 筆)…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>批次翻譯進度與歷史…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>批次翻譯錯誤</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>批次翻譯：{target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>批次翻譯：未翻譯 / 所選項目</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>批次翻譯：全部篩選結果 ({count} 筆)…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>批次翻譯：全部篩選結果…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>專案有未儲存的變更。是否儲存？</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>建立專案並開始翻譯</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>無法建立專案:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>說明 (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>備註: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>選擇模型</translation>
     </message>
@@ -369,6 +567,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
     <message>
       <source>ロック</source>
       <translation>已鎖定</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>由於此項目已鎖定，無法進行 AI 翻譯。</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>下</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>中</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>人工已校閱</translation>
     </message>
@@ -443,12 +649,24 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>儲存為人工已翻譯</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>其他形態: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>項</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>數量</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>低</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>經濟模型</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>全部翻譯</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>重新翻譯（覆寫）</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>全部翻譯 ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>正在處理…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>沒有可用的註冊模型。請檢查模型設定。</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>上一個</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>上一頁</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>上一個</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>原文：</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>由於原文為空，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>符合原文 (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>符合原文 ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>原文 ParaTranz JSON 中包含的譯文也會繼承至此語言。</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>原文語言：</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>請選擇原文語言</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>未命名</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>詞性</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>發現問題</translation>
     </message>
@@ -651,8 +901,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>問題清單</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>失敗 {count} 筆</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>套用至完全相符項</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>定義來源: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>停止正在進行的翻譯。</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>無法載入歷史記錄</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>清除歷史記錄</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>左</translation>
     </message>
@@ -683,8 +949,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>向左移動</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>思考：</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>人工已翻譯</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>有意見: 0 筆</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>有意見: {count} 筆</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>最後一頁</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>最近搜尋</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>最近開啟的專案</translation>
     </message>
@@ -787,6 +1069,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>未翻譯</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>未翻譯 ({count} 筆)</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>標記為未翻譯</translation>
     </message>
@@ -795,8 +1081,12 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>僅翻譯未翻譯項</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>僅翻譯未翻譯項（{count} 項）</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>翻譯未翻譯項</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>翻譯未翻譯項 ({count} 筆)</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>未選取</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>校對</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>沒有校對意見。</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>校閱錯誤</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>校對模型不可用。</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>未設定校對模型。</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>請設定校對模型和 API 金鑰。</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>未設定校對模型的 API 金鑰。</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>校閱模型：</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>沒有可供校對的譯文。</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>橫向配置</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>下一個</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>下一頁</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>下一步 →</translation>
+      <source>次へ</source>
+      <translation>下一個</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>正規表示式可使用反向參照（\1、\g&lt;name&gt;）</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>準備就緒：可以建立專案</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>狀態</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>批次翻譯目前工作區中的所有未翻譯項目（{count} 項）。</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>批次翻譯符合目前搜尋與篩選條件的未翻譯項目（{count} 項）。</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>取代目前篩選結果中的所有譯文</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>篩選詞彙...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>選擇詞彙以檢視詳細資訊</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>詞彙表</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>詞彙表…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>新增至詞彙表...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
     <message>
       <source>用語集を読み込めません</source>
       <translation>無法載入詞彙表</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>無法載入詞彙表：{error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>詞彙表：無</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>已確認</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>管理...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>結束</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>不篩選</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>AI 校對篩選結果</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>AI 校對篩選結果 ({count} 筆)</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>翻譯全部篩選結果 ({count} 筆)…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>翻譯全部篩選結果…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>翻譯篩選結果 ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>繼承譯文</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>繼承翻譯（需要設定）</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>翻譯錯誤</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>翻譯錯誤: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>選擇譯文輸出資料夾</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>已從翻譯記憶庫即時套用，或沒有需要傳送的項目。</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>儲存翻譯記憶失敗：{error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>檢查原文更新…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>載入來源檔案</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>目標：</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>由於沒有可翻譯的文字，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>請新增原文檔案或資料夾。</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>新增原文檔案或資料夾（必填）</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>確認翻譯目標</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>翻譯進度</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>自動</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>自動化指令碼…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>未選取任何列。</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>翻譯表格中所選的項目（{count} 項）。</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>顯示</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>需確認</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>分析建議</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>匯出譯文…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>譯文</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>複製譯文</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>插入譯文</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>無相符項目</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>移至位置</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>已中止載入。已確認的檔案修改將予以保留。</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>讀取錯誤</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>請等待載入完成</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>選擇…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>選取的 {count} 個項目皆已翻譯。
-是否覆寫並重新翻譯？</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>選取列中沒有有效原文。</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>已選取: {selected:,} 筆 | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>存在與所選格式不相容的項目，或有設定錯誤</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>翻譯選取列</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>所選項目 ({count} 筆)</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>AI 校對所選項目 ({count} 筆)</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>專注</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
       <translation>儲存為已隱藏</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>由於此項目已隱藏，無法進行 AI 翻譯。</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>開啟語音輸入</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>AI 翻譯相似項</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>高</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>高品質模型</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
 低階模型：未設定</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation>（思考：{level}）</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>（未選取項目）</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ 新增語言</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ 新增</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: 顯示狀態 / regex:/模式/旗標: 正規表示式
     <message>
       <source>［条件付き］</source>
       <translation>［條件式］</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>清除歷史記錄</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>刪除此歷史記錄</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>最近搜尋</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>搜尋語法</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>依此詞彙篩選</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>相符建議</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>語法</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>歷史記錄</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>上下文</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>依檔案名稱篩選</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>依索引鍵篩選</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>依原文篩選</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>依譯文篩選</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>依上下文篩選</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>依狀態篩選</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>依正規表達式篩選</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>同時符合</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>符合任一</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>排除條件</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>檔案名稱</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>索引鍵</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>新增至詞彙表...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>插入譯文</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>複製譯文</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>編輯此詞彙...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>詞彙表：無</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>選擇詞彙以檢視詳細資訊</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>符合原文 ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>全部 ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>其他形態: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>備註: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>定義來源: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name}（語言不符）</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>無法載入詞彙表：{error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>思考：</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>詞彙表</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ 新增</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>管理...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>符合原文 (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>全部 (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>篩選詞彙...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>譯文</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>詞性</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>詞彙表面板</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>儲存格文字自動換行</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>建立專案並開始翻譯</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>準備就緒：可以建立專案</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>自動</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>關閉</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>低</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>中</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>高</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>請等待載入完成</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>請在「原文」分頁中新增要翻譯的檔案或資料夾</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>請選擇原文語言</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>繼承翻譯（需要設定）</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>存在與所選格式不相容的項目，或有設定錯誤</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>請在「繼承翻譯」分頁中選擇目標語言（已新增包含譯文的檔案）</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>請在「繼承翻譯」分頁中選擇目標語言</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>無法建立專案:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>由於原文為空，無法進行 AI 翻譯。</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>由於此項目已鎖定，無法進行 AI 翻譯。</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>由於此項目已隱藏，無法進行 AI 翻譯。</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>正在翻譯中。</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>由於沒有可翻譯的文字，無法進行 AI 翻譯。</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>停止正在進行的翻譯。</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>翻譯表格中所選的項目（{count} 項）。</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>翻譯篩選結果 ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>批次翻譯符合目前搜尋與篩選條件的未翻譯項目（{count} 項）。</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>全部翻譯 ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>批次翻譯目前工作區中的所有未翻譯項目（{count} 項）。</translation>
     </message>
   </context>
 </TS>

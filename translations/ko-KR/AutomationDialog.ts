@@ -11,6 +11,10 @@
       <translation>{count}곳 바꿈</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>{label} 항목을 조작할 수 있을 때까지의 대기가 시간 초과되었습니다.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>이 탭 안내</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>경로 삽입…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>기본 창이 활성화될 때까지의 대기가 시간 초과되었습니다.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>기본 창이 닫혀서 중지되었습니다.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>저장</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>중지</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>중지되었습니다.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>처리 중</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>처리에 실패했습니다.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>변경 내용을 저장할까요?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>완료되었습니다.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>실행 창이 닫혀서 중지되었습니다.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>실행 위치: {line}행</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>대기 중: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>수동 조작이 감지되어 중지되었습니다.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>조작 대상</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>조작 대상 앱 화면</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>조작 후 앱 화면</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>다음 일치 항목</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>확인 대화 상자에 대한 응답</translation>
     </message>
     <message>
       <source>置換</source>

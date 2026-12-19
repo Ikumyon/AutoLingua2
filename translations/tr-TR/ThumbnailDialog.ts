@@ -51,6 +51,10 @@
       <translation>Alles zurücksetzen</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Hata</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Aç: the online guide in your browser.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Leinwandgröße ändern</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Tuval yeniden boyutlandırma
+Turuncu çerçeve: yeni alan. Mavi kesikli çizgi: orijinal tuval.
+Orijinal tuvali ve tüm katmanları taşımak için çerçevenin içini sürükleyin, yeniden boyutlandırmak için tutamaçları kullanın.
+Onaylamak için “Yeniden boyutlandırmayı uygula”ya tıklayın</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Deckkraft um 1% verringern</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Üst ve alt kenar boşluklarını ayarlamak için orijinal tuvali ve tüm katmanları dikey olarak taşı</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Sol ve sağ kenar boşluklarını ayarlamak için orijinal tuvali ve tüm katmanları yatay olarak taşı</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Orijinal görsel</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Orijinal görsele dön (tüm düzenlemeleri kaldır)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>An Ansicht anpassen</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Zuschneiden</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Kırp: tuvali belirtilen alana göre kırp</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Drehung</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Döndür: seçili katmanın açısını değiştir</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Vertikal zentrieren</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vertikale Position</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Yeni tuval genişliği</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Yeni tuval yüksekliği</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Skalieren</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Ölçekle: seçili katmanın genişliğini, yüksekliğini ve yeniden örnekleme yöntemini ayarla</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Ausrichten</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Hizala: seçili katmanı tuvale göre konumlandır</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Text</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Metin “{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Textfarbe</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Metin: eklemek veya düzenlemek için tuvale tıklayın</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Horizontale Position</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Görseller ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Bild…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Görsel ekle</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Verschieben</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Taşı: seçili katmanın konumunu değiştir</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Resampling-Methode</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Yeniden örnekleme yöntemi
+En yakın komşu: piksel sanatı için. Bilineer: hafif. Bikübik: pürüzsüz.
+Lanczos: ayrıntıları korur. BOX: ortalama. HAMMING: kenarları koruyarak küçültme.
+MKS2021: keskinliği ayarlar. Alan ortalaması: küçültürken harelenmeyi azaltır</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Winkel</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Uygula</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Seçili katmanın opaklığı</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Seçili katmanın genişliği</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Seçili katmanın yüksekliği</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Katmanı öne getir</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Katmanı arkaya gönder</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Eklenecek görseli seç</translation>
     </message>
     <message>
       <source>面積平均</source>

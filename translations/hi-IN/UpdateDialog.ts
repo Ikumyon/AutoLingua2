@@ -7,6 +7,14 @@
       <translation>बाद में</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>अपडेटर शुरू करने में विफल: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>ऐप अपडेट जाँचें</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>ऑनलाइन मार्गदर्शिका ब्राउज़र में खोलें।</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>रिलीज़ विवरण</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>अपडेट जाँच का उत्तर JSON ऑब्जेक्ट नहीं है।</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>अपडेट जाँच से कोई उत्तर नहीं मिला।</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>अपडेट जाँच के उत्तर में आवश्यक संस्करण जानकारी नहीं है।</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>अपडेट जाँच विफल रही (एक्ज़िट कोड: {code})।</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>अपडेट जाँच प्रक्रिया चलाने में विफल: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

@@ -11,6 +11,10 @@
       <translation>Korvattu {count} esiintymää</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Aikakatkaisu odotettaessa kohteen {label} olevan käytettävissä.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Tämän välilehden ohje</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Lisää polku…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Aikakatkaisu odotettaessa pääikkunan aktivoitumista.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Pysäytetty, koska pääikkuna suljettiin.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Tallenna</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Pysäytä</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Pysäytetty.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Käsittely</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Käsittely epäonnistui.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Tallennetaanko muutokset?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Valmis.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Pysäytetty, koska suoritusikkuna suljettiin.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Suorituskohta: rivi {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Odotetaan: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Pysäytetty, koska havaittiin manuaalinen toiminto.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Toiminnon kohde</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Kohdesovelluksen ikkuna</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Sovellusikkuna toiminnon jälkeen</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Seuraava osuma</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Vastaus vahvistusikkunaan</translation>
     </message>
     <message>
       <source>置換</source>

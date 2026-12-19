@@ -11,6 +11,14 @@
       <translation>Использовать этот preklad</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Chyba: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Preložiť všetkými modelmi</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>По умолчанию</translation>
     </message>

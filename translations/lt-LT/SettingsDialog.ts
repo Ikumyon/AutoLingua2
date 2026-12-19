@@ -37,6 +37,52 @@
       <translation>{name} (neregistruota / nepasiekiama)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (nepasiekiamas)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Užveskite pelės žymeklį ant kiekvieno modelio eilutės, kad pamatytumėte išsamią klaidos priežastį.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Neteisingas API raktas]
+
+Teikėjas atmetė įvestą API raktą.
+Įveskite galiojantį API raktą.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Kitos klaidos]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Paskyros autentifikavimas nepavyko]
+
+Prisijunkite prie savo paskyros dar kartą.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Šie modeliai nerasti]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Ištrinti šį modelį</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Šios nuostatos vadovas</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Klaidų: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Išjungta</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Prievadas</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modeliai {models} buvo nepasiekiami.
+
+Išjungti juos ir išsaugoti?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modelio pavadinimas (pvz., gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Tikrinti modelius</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Vietinis procesas</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>kai kurie modeliai</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Vidutinis</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Žemas</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nepasiekiama: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Pasiekiama: {success} / Klaidos arba nepasiekiama: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Ištrinti</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Naršyti</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Tikrinti ryšį</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Ryšio testas baigtas.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Ryšio testas sėkmingas.
+
+Prisijungimo duomenys ir visi tiksliniai modeliai ({count}) yra pasiekiami.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Ryšio prieigos raktas</translation>
     </message>
@@ -241,8 +335,16 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Peržiūrėti atnaujinimus</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Eksportuoti</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Įjungta</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Įjungta / Išjungta</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Pavyzdžiai: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Išjungta</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Išjungta</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Pavyzdžiai: §Y, §!, \n</translation>
       <translation>Formatavimo žymos</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Rodomas pavadinimas</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Nuostatos</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Išsaugoti nustatymus</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Nepavyko išsaugoti nustatymų.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Vieta: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Nuostatų kategorijos</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Išsami informacija: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Vieta: {path}</translation>
       <translation>Pasirinktas teikėjas „{provider}“ nepasiekiamas.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Pasirinktas tiekėjas nepasiekiamas: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Išimčių taisyklės</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Išjungta</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Žemas</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Vidutinis</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Aukštas</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Ryšio testas sėkmingas.
-
-Prisijungimo duomenys ir visi tiksliniai modeliai ({count}) yra pasiekiami.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Paskyros autentifikavimas nepavyko]
-
-Prisijunkite prie savo paskyros dar kartą.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Neteisingas API raktas]
-
-Teikėjas atmetė įvestą API raktą.
-Įveskite galiojantį API raktą.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Išsami informacija: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Ryšio testas baigtas.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Šie modeliai nerasti]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Kitos klaidos]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Pasiekiama: {success} / Klaidos arba nepasiekiama: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Užveskite pelės žymeklį ant kiekvieno modelio eilutės, kad pamatytumėte išsamią klaidos priežastį.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>kai kurie modeliai</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modeliai {models} buvo nepasiekiami.
-
-Išjungti juos ir išsaugoti?</translation>
     </message>
   </context>
 </TS>

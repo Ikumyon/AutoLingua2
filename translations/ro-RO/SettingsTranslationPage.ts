@@ -19,28 +19,24 @@
       <translation>Cereri simultane</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Restrâns                Standard                Larg</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Model avansat</translation>
+      <source>広い</source>
+      <translation>Lat</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Raționament</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Îngust</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Standard</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Lat</translation>
+      <source>狭い</source>
+      <translation>Îngust</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Model avansat</translation>
     </message>
   </context>
 </TS>

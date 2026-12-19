@@ -7,6 +7,14 @@
       <translation>পরে</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>আপডেটার চালু করতে ব্যর্থ: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>অ্যাপ আপডেট পরীক্ষা</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>সংস্করণের বিবরণ</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>আপডেট পরীক্ষার প্রতিক্রিয়াটি JSON অবজেক্ট নয়।</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>আপডেট পরীক্ষা থেকে কোনো প্রতিক্রিয়া পাওয়া যায়নি।</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>আপডেট পরীক্ষার প্রতিক্রিয়ায় প্রয়োজনীয় সংস্করণ তথ্য নেই।</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>আপডেট পরীক্ষা ব্যর্থ হয়েছে (এক্সিট কোড: {code})।</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>আপডেট পরীক্ষা প্রক্রিয়া চালাতে ব্যর্থ: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

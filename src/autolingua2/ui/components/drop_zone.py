@@ -7,6 +7,7 @@ from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent, QDropEvent, QIcon, QMouseEvent, QShowEvent
 from PySide6.QtWidgets import QFileDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from autolingua2.ui.resources.i18n import tr
 from autolingua2.ui.ui_loader import load_ui
 
 
@@ -19,7 +20,7 @@ class DropZone(QWidget):
 
     def __init__(
         self, parent: QWidget | None = None,
-        hint_text: str = "ここをクリックまたはファイルをドロップ",
+        hint_text: str = "",
         allowed_extensions: set[str] | list[str] | None = None,
         auto_file_dialog: bool = True,
         dialog_filter: str = "All Files (*.*)",
@@ -32,7 +33,7 @@ class DropZone(QWidget):
         self.allow_multiple = allow_multiple
         self._content_widget: QWidget | None = None
         self._ui_widget: QWidget | None = None
-        self._hint_text = hint_text
+        self._hint_text = hint_text or tr("DropZone", "ここをクリックまたはファイルをドロップ")
 
     def _ensure_ui(self) -> None:
         # 親画面のカスタム部品生成が終わってから内部のUIを構築する。

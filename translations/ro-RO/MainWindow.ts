@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Traducere:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Elemente pe pagină</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Observații de la AI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>Conversație IA</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>Revizuire AI</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>Rulează revizuirea AI</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Revizuit de IA</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>Setări IA</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Ghidul setărilor IA</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Configurarea AI este incompletă.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Panou de setări IA</translation>
+      <source>AI設定のガイド</source>
+      <translation>Ghidul setărilor IA</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>S-a trimis jobul Batch API ({count} elemente).</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>A început revizuirea AI pentru [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>Se traduce [{label}]… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Traducere eșuată: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Cu butonul regex activ, întreaga intrare este expresie regulată.
 Căutarea respectă filtrul de stare. Înlocuirea cere o condiție unică fără câmp sau cu target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>A început revizuirea AI pentru {count} elemente.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>Aplică {count} elemente</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>Înlocuite {count} apariții în {units} intrări</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} elemente</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Modelul {label} nu este disponibil. Verificați Setări → Traducere.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Modelul {label} nu este setat. Selectați-l în Setări → Traducere.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>Cheia API pentru modelul {label} nu este setată. Configurați-o în Setări → AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) nu acceptă Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (nepotrivire de limbă)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>Încărcate {source_count} surse / {unit_count} intrări</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Doriți să aplicați această setare?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Anterior</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} elemente</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ Căutarea respectă filtrul de stare. Înlocuirea cere o condiție unică fără
       <translation>■ Oprește</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Tradu tot</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Tradu selecția ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Adăugați fișiere sau foldere sursă în fila „Sursă”</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Selectați limba țintă în fila „Moștenire traduceri”</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Selectați limba țintă în fila „Moștenire traduceri” (au fost adăugate fișiere cu traduceri)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Notificările acestui proiect</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Eliminare acest element din istoric</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Retradu ținând cont de această observație</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Notificările de actualizare nu sunt disponibile aici.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Editare acest termen...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ Starea va fi „Traducere IA”.</translation>
 Starea va fi „Traducere umană”.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Revizuiește din nou acest element</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Șterge acest element</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Se traduce deja.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Toate</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Toate fișierele (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Toate (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Retradu tot (suprascrie)</translation>
+      <source>すべて ({count})</source>
+      <translation>Toate ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Toate fișierele (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Nesetată</translation>
       <translation>Eroare</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Dezactivat</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Deschide ghidul online în browser.</translation>
     </message>
@@ -229,6 +341,20 @@ Nesetată</translation>
     <message>
       <source>キー</source>
       <translation>Cheie</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Cheie: {label}
+Fișier: {source}
+Stare: {status}
+
+Sursă:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Nesetată</translation>
       <translation>Setări de scurtături</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Omise {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Stare</translation>
     </message>
@@ -267,8 +397,64 @@ Nesetată</translation>
       <translation>Diagramă inelară a stărilor</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Încadrare text în celule</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Repornește în modul de depanare</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Gestionare joburi în lot…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Rezultatele în lot au fost aplicate (aplicate: {a} / eșuate: {f} / omise manual: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Traducere în lot</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Traducerea în lot a eșuat.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Traducerea în lot a fost finalizată</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Traducerea în lot a fost finalizată ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Progres și istoric traduceri în lot ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Progres și istoric traduceri în lot…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Eroare la traducerea în lot</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Traducere în lot: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Traducere în lot: netraduse / selecție</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Traducere în lot: toate rezultatele filtrate ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Traducere în lot: toate rezultatele filtrate…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Nesetată</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>Proiectul are modificări nesalvate. Le salvați?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Creați proiectul și începeți traducerea</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Nu se poate crea proiectul:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Nesetată</translation>
       <translation>Ajutor (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Notă: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Selectează modelul</translation>
     </message>
@@ -369,6 +567,10 @@ Nesetată</translation>
     <message>
       <source>ロック</source>
       <translation>Blocat</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Nu se poate traduce cu AI deoarece acest element este blocat.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Nesetată</translation>
       <translation>Jos</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Mediu</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Revizuit de o persoană</translation>
     </message>
@@ -443,12 +649,24 @@ Nesetată</translation>
       <translation>Salvează ca tradus de o persoană</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Variante: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>intrări</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Număr</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Scăzut</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Model economic</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Nesetată</translation>
       <translation>Tradu tot</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Retradu (suprascrie)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Traducere totală ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Se procesează…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Nesetată</translation>
       <translation>Nu există modele înregistrate disponibile. Verificați setările modelelor.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Înapoi</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Pagina anterioară</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Anterior</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Nesetată</translation>
       <translation>Sursă:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Nu se poate traduce cu AI deoarece textul sursă este gol.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Potriviri cu sursa (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Potriviri cu sursa ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Traducerile din JSON-ul ParaTranz sursă sunt moștenite și de această limbă.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Limbă sursă:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Selectați limba sursă</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Nesetată</translation>
       <translation>Fără nume</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Parte de vorbire</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Probleme găsite</translation>
     </message>
@@ -651,8 +901,20 @@ Nesetată</translation>
       <translation>Probleme</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Eșuate {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Aplică la potriviri exacte</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definit în: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Oprește traducerea în curs.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Nesetată</translation>
       <translation>Istoricul nu a putut fi încărcat</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Ștergere istoric</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Stânga</translation>
     </message>
@@ -683,8 +949,20 @@ Nesetată</translation>
       <translation>Mută la stânga</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Raționament:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Tradus manual</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Cu observații: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Cu observații: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Nesetată</translation>
       <translation>Ultima pagină</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Căutări recente</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Proiecte deschise recent</translation>
     </message>
@@ -787,6 +1069,10 @@ Nesetată</translation>
       <translation>Netradus</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Netraduse ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Marchează ca netradus</translation>
     </message>
@@ -795,8 +1081,12 @@ Nesetată</translation>
       <translation>Tradu doar intrările netraduse</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Tradu doar netradusele ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Tradu elementele netraduse</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Tradu elementele netraduse ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Nesetată</translation>
       <translation>Neselectat</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Revizuire</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Nu există observații din revizuire.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Eroare de revizuire</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Modelul de revizuire nu este disponibil.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Modelul de revizuire nu este setat.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Vă rugăm să setați modelul de revizuire și cheia API.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>Cheia API pentru modelul de revizuire nu este setată.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Model de revizuire:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Nu există nicio traducere de revizuit.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Nesetată</translation>
       <translation>Aranjare orizontală</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Înainte</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Pagina următoare</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Următorul →</translation>
+      <source>次へ</source>
+      <translation>Următorul</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Folosiți referințe inverse (\1, \g&lt;name&gt;) în expresii regulate</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Pregătit: puteți crea proiectul</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Stare</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Traduce în lot toate elementele netraduse ({count}) din spațiul de lucru curent.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Traduce în lot elementele netraduse ({count}) care corespund criteriilor curente de căutare și filtrare.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Înlocuiește toate traducerile din rezultatele filtrate</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Filtrare termeni...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Selectați un termen pentru a vedea detaliile</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glosar</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Glosare…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Adăugare în glosar...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Nesetată</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>Glosarele nu au putut fi încărcate</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Nu se poate încărca glosarul: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glosar: Niciunul</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Nesetată</translation>
       <translation>Confirmat</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Gestionare...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Ieșire</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Fără filtru</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>Revizuiește AI rezultatele filtrate</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>Revizuiește AI rezultatele filtrate ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Tradu toate rezultatele filtrate ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Tradu toate rezultatele filtrate…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Traducere filtrate ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Nesetată</translation>
       <translation>Moștenește traducerile</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Moștenire traduceri (necesită configurare)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Eroare de traducere</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Eroare de traducere: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Nesetată</translation>
       <translation>Selectează dosarul de ieșire al traducerilor</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Traducerile au fost aplicate imediat din memoria de traducere sau nu a existat niciun element de trimis.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Memoria de traducere nu a putut fi salvată: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Caută actualizări ale surselor…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Importă fișierul sursă</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Nesetată</translation>
       <translation>Țintă:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Nu se poate traduce cu AI deoarece nu există text de tradus.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Adăugați fișiere sau dosare sursă.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Adăugați surse (obligatoriu)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Confirmă țintele traducerii</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Nesetată</translation>
       <translation>Progresul traducerii</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Automat</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Scripturi de automatizare…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Nesetată</translation>
       <translation>Nu există rânduri selectate.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Traduce elementele selectate ({count}) din tabel.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Vizualizare</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>De verificat</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Sugestii din analiză</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Nesetată</translation>
       <translation>Exportă traducerile…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Traducere</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Copiere traducere</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Inserare traducere</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Fără potriviri</translation>
     </message>
@@ -1079,8 +1501,16 @@ Nesetată</translation>
       <translation>Mergi la loc</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Importul a fost oprit. Modificările deja confirmate ale fișierelor sunt păstrate.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Eroare de citire</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Vă rugăm să așteptați finalizarea încărcării</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Nesetată</translation>
       <translation>Selectează…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Toate intrările selectate ({count}) sunt deja traduse.
-Suprascrieți și retraduceți?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Rândurile selectate nu conțin sursă validă.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Selectate: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Există elemente incompatibile cu formatul selectat sau erori de configurare</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Suprascrieți și retraduceți?</translation>
       <translation>Tradu rândurile selectate</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Elemente selectate ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>Revizuiește AI elementele selectate ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Concentrare</translation>
     </message>
@@ -1169,12 +1609,24 @@ Suprascrieți și retraduceți?</translation>
       <translation>Salvează ca ascuns</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Nu se poate traduce cu AI deoarece acest element este ascuns.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Deschide introducerea vocală</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>Traducere IA a intrărilor similare</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Ridicat</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Model avansat</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Model economic: {low}</translation>
 Model economic: Nesetat</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (Gândire: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(Niciun element selectat)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Adaugă limbă</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Adăugare</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Model economic: Nesetat</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[Condițional]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Ștergere istoric</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Eliminare acest element din istoric</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Căutări recente</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Sintaxă de căutare</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Filtrare după acest termen</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Sugestii potrivite</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Sintaxă</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Istoric</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Context</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Filtrare după numele fișierului</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Filtrare după cheie</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Filtrare după textul sursă</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Filtrare după traducere</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Filtrare după context</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Filtrare după stare</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Filtrare după expresie regulată</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Potrivire ambele</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Potrivire oricare</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Excludere condiție</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Nume fișier</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Cheie</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Adăugare în glosar...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Inserare traducere</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Copiere traducere</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Editare acest termen...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Glosar: Niciunul</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Selectați un termen pentru a vedea detaliile</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Potriviri cu sursa ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Toate ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Variante: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Notă: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Definit în: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (nepotrivire de limbă)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Nu se poate încărca glosarul: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Raționament:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Glosar</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Adăugare</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Gestionare...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Potriviri cu sursa (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Toate (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Filtrare termeni...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Traducere</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Parte de vorbire</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Panou glosar</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Încadrare text în celule</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Creați proiectul și începeți traducerea</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Pregătit: puteți crea proiectul</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Automat</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Dezactivat</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Scăzut</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Mediu</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Ridicat</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Vă rugăm să așteptați finalizarea încărcării</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Adăugați fișiere sau foldere sursă în fila „Sursă”</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Selectați limba sursă</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Moștenire traduceri (necesită configurare)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Există elemente incompatibile cu formatul selectat sau erori de configurare</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Selectați limba țintă în fila „Moștenire traduceri” (au fost adăugate fișiere cu traduceri)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Selectați limba țintă în fila „Moștenire traduceri”</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Nu se poate crea proiectul:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Nu se poate traduce cu AI deoarece textul sursă este gol.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Nu se poate traduce cu AI deoarece acest element este blocat.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Nu se poate traduce cu AI deoarece acest element este ascuns.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Se traduce deja.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Nu se poate traduce cu AI deoarece nu există text de tradus.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Oprește traducerea în curs.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Traduce elementele selectate ({count}) din tabel.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Traducere filtrate ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Traduce în lot elementele netraduse ({count}) care corespund criteriilor curente de căutare și filtrare.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Traducere totală ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Traduce în lot toate elementele netraduse ({count}) din spațiul de lucru curent.</translation>
     </message>
   </context>
 </TS>

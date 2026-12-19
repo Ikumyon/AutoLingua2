@@ -7,6 +7,14 @@
       <translation>Terjemahan Later</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Gagal menjalankan pembaru: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Periksa Pembaruan Aplikasi</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Buka the online guide in your browser.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Terjemahan Release notes</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Respons dari pemeriksaan pembaruan bukan objek JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Tidak ada respons dari pemeriksaan pembaruan.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Respons dari pemeriksaan pembaruan tidak memuat informasi versi yang diperlukan.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Pemeriksaan pembaruan gagal (kode keluar: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Gagal menjalankan proses pemeriksaan pembaruan: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

@@ -11,6 +11,10 @@
       <translation>הוחלפו {count} מופעים</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>תם הזמן המוקצב להמתנה עד שניתן יהיה להפעיל את {label}.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>מדריך ללשונית זו</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>הוספת נתיב…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>תם הזמן המוקצב להמתנה שהחלון הראשי יהפוך לפעיל.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>נעצר משום שהחלון הראשי נסגר.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>שמירה</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>עצירה</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>נעצר.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>מעבד</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>העיבוד נכשל.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>לשמור שינויים?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>הושלם.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>נעצר משום שחלון ההרצה נסגר.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>מיקום הביצוע: שורה {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>ממתין: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>נעצר משום שזוהתה פעולה ידנית.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>יעד הפעולה</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>מסך אפליקציית היעד</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>מסך האפליקציה לאחר הפעולה</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>ההתאמה הבאה</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>תשובה למסך האישור</translation>
     </message>
     <message>
       <source>置換</source>

@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Vertaling:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Items per pagina</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>AI-feedback</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>AI-chat</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI-proeflezen</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>AI-proeflezen uitvoeren</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>Door AI gereviseerd</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>AI-instellingen</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Handleiding AI-instellingen</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>AI-instellingen zijn onvolledig.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>Paneel voor AI-instellingen</translation>
+      <source>AI設定のガイド</source>
+      <translation>Handleiding AI-instellingen</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch API-taak ({count} items) verzonden.</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>AI-proeflezen gestart voor [{label}].</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>[{label}] wordt vertaald… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Vertaling mislukt: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Met de regexknop aan geldt de hele invoer als reguliere expressie.
 Zoeken volgt het statusfilter. Vervangen kan bij één voorwaarde zonder veld of met target:.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>AI-proeflezen gestart voor {count} items.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>{count} toepassen</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>{count} voorkomens in {units} items vervangen</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,} items</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>{label}-model is niet beschikbaar. Controleer Instellingen → Vertaling.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>{label}-model is niet ingesteld. Selecteer het in Instellingen → Vertaling.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>API-sleutel voor {label}-model is niet ingesteld. Stel deze in via Instellingen → AI.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) ondersteunt geen Batch API.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (taal komt niet overeen)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>{source_count} bronnen / {unit_count} items geladen</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Deze instelling toepassen?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Vorige</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,} items</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ Zoeken volgt het statusfilter. Vervangen kan bij één voorwaarde zonder veld of
       <translation>■ Stoppen</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Alles vertalen</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Selectie vertalen ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Voeg bronbestanden of mappen toe op het tabblad "Bron"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Selecteer de doeltaal op het tabblad "Vertalingen overnemen"</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Selecteer de doeltaal op het tabblad "Vertalingen overnemen" (er zijn bestanden met vertalingen toegevoegd)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Meldingsinstellingen voor dit project</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Dit geschiedenisitem verwijderen</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Opnieuw vertalen op basis van deze feedback</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Updatemeldingen zijn hier niet beschikbaar.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Deze term bewerken...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ De status wordt 'AI-vertaling'.</translation>
 De status wordt 'Menselijke vertaling'.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Dit item opnieuw proeflezen</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Dit item verwijderen</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Wordt al vertaald.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Alle</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Alle bestanden (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Alles (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Alles opnieuw vertalen (overschrijven)</translation>
+      <source>すべて ({count})</source>
+      <translation>Alles ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Alle bestanden (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Niet ingesteld</translation>
       <translation>Fout</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Uit</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Open de onlinehandleiding in de browser.</translation>
     </message>
@@ -229,6 +341,20 @@ Niet ingesteld</translation>
     <message>
       <source>キー</source>
       <translation>Sleutel</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Sleutel: {label}
+Bestand: {source}
+Status: {status}
+
+Bron:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Niet ingesteld</translation>
       <translation>Sneltoetsinstellingen</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Overgeslagen {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Status</translation>
     </message>
@@ -267,8 +397,64 @@ Niet ingesteld</translation>
       <translation>Ringdiagram van statusverdeling</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Celtekst teruglopen</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Opnieuw starten in foutopsporingsmodus</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Batchtaken beheren…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Batchresultaten toegepast (Toegepast:{a} / Mislukt:{f} / Handmatige bewerking overgeslagen:{s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Batchvertaling</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Batchvertaling mislukt.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Batchvertaling voltooid</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Batchvertaling voltooid ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Voortgang en geschiedenis batchvertaling ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Voortgang en geschiedenis batchvertaling…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Fout bij batchvertaling</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Batchvertaling: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Batchvertaling: Niet vertaald / Geselecteerd</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Batchvertaling: Alle gefilterde ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Batchvertaling: Alle gefilterde…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Niet ingesteld</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>Het project heeft niet-opgeslagen wijzigingen. Opslaan?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Maak het project aan en begin met vertalen</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Kan project niet aanmaken:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Niet ingesteld</translation>
       <translation>Help (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Notitie: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Model selecteren</translation>
     </message>
@@ -369,6 +567,10 @@ Niet ingesteld</translation>
     <message>
       <source>ロック</source>
       <translation>Vergrendeld</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>Kan niet met AI vertalen omdat dit item is vergrendeld.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Niet ingesteld</translation>
       <translation>Onder</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Gemiddeld</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Door mens gereviseerd</translation>
     </message>
@@ -443,12 +649,24 @@ Niet ingesteld</translation>
       <translation>Opslaan als door mens vertaald</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianten: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>items</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Aantal</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Laag</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Laag model</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Niet ingesteld</translation>
       <translation>Alles vertalen</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Opnieuw vertalen (overschrijven)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Alles vertalen ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Bezig met verwerken…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Niet ingesteld</translation>
       <translation>Geen geregistreerde modellen beschikbaar. Controleer de modelinstellingen.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Vorige</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Vorige pagina</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Vorige</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Niet ingesteld</translation>
       <translation>Brontekst:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>Kan niet met AI vertalen omdat de brontekst leeg is.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Komt overeen met bron (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Komt overeen met bron ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Vertalingen in de ParaTranz-JSON-bron worden ook in deze taal overgenomen.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Brontaal:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Selecteer de brontaal</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Niet ingesteld</translation>
       <translation>Naamloos</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Woordsoort</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Problemen gevonden</translation>
     </message>
@@ -651,8 +901,20 @@ Niet ingesteld</translation>
       <translation>Problemen</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Mislukt {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Op exacte overeenkomsten toepassen</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Gedefinieerd in: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Stop de actieve vertaling.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Niet ingesteld</translation>
       <translation>Geschiedenis kon niet worden geladen</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Geschiedenis wissen</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Links</translation>
     </message>
@@ -683,8 +949,20 @@ Niet ingesteld</translation>
       <translation>Naar links verplaatsen</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Redenering:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Handmatig vertaald</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Opmerkingen: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Opmerkingen: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Niet ingesteld</translation>
       <translation>Laatste pagina</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Recente zoekopdrachten</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Recent geopende projecten</translation>
     </message>
@@ -787,6 +1069,10 @@ Niet ingesteld</translation>
       <translation>Niet vertaald</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Niet vertaald ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Als niet vertaald markeren</translation>
     </message>
@@ -795,8 +1081,12 @@ Niet ingesteld</translation>
       <translation>Alleen niet-vertaalde vertalen</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Alleen niet-vertaalde vertalen ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Niet-vertaalde vertalen</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Niet-vertaalde vertalen ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Niet ingesteld</translation>
       <translation>Niet geselecteerd</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Proeflezen</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Geen opmerkingen uit het proeflezen.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Revisiefout</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Proefleesmodel is niet beschikbaar.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Proefleesmodel is niet ingesteld.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Stel een proefleesmodel en API-sleutel in.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>API-sleutel voor het proefleesmodel is niet ingesteld.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Revisiemodel:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Geen vertaling om te proeflezen.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Niet ingesteld</translation>
       <translation>Horizontale indeling</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Volgende</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Volgende pagina</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Volgende →</translation>
+      <source>次へ</source>
+      <translation>Volgende</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Gebruik terugverwijzingen (\1, \g&lt;name&gt;) in reguliere expressies</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Gereed: u kunt het project aanmaken</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Toestand</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Vertaal alle onvertaalde items ({count}) in de huidige werkruimte.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Vertaal alle onvertaalde items ({count}) die overeenkomen met de huidige zoek- en filtercriteria.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Alle vertalingen in huidige gefilterde resultaten vervangen</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Termen filteren...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Selecteer een term om details te bekijken</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Woordenlijst</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Woordenlijsten…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Toevoegen aan woordenlijst...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Niet ingesteld</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>Woordenlijsten konden niet worden geladen</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Kan woordenlijst niet laden: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Woordenlijst: Geen</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Niet ingesteld</translation>
       <translation>Bevestigd</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Beheren...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Afsluiten</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Geen filter</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>Gefilterde resultaten AI-proeflezen</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>Gefilterde resultaten AI-proeflezen ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Alle gefilterde vertalen ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Alle gefilterde vertalen…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Gefilterde resultaten vertalen ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Niet ingesteld</translation>
       <translation>Vertalingen overnemen</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Vertalingen overnemen (instelling vereist)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Vertaalfout</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Vertaalfout: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Niet ingesteld</translation>
       <translation>Uitvoermap voor vertalingen selecteren</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Direct toegepast vanuit het vertaalgeheugen, of er waren geen items om te verzenden.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Vertaalgeheugen kon niet worden opgeslagen: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Naar bronupdates zoeken…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Bron laden</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Niet ingesteld</translation>
       <translation>Doel:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>Kan niet met AI vertalen omdat er geen tekst is om te vertalen.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Voeg bronbestanden of -mappen toe.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Bronbestanden of -mappen toevoegen (vereist)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Vertaaldoelen bevestigen</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Niet ingesteld</translation>
       <translation>Vertaalvoortgang</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Automatisch</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Automatiseringsscripts…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Niet ingesteld</translation>
       <translation>Geen rijen geselecteerd.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Vertaal de geselecteerde items ({count}) in de tabel.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Beeld</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Revisie nodig</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Analysesuggestie</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Niet ingesteld</translation>
       <translation>Vertalingen exporteren…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Vertaling</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Vertaling kopiëren</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Vertaling invoegen</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Geen overeenkomsten</translation>
     </message>
@@ -1079,8 +1501,16 @@ Niet ingesteld</translation>
       <translation>Naar locatie</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Laden geannuleerd. Bevestigde bestandswijzigingen blijven behouden.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Leesfout</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Wacht tot het laden is voltooid</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Niet ingesteld</translation>
       <translation>Selecteren…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Alle geselecteerde items ({count}) zijn al vertaald.
-Overschrijven en opnieuw vertalen?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Geselecteerde rijen bevatten geen geldige brontekst.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Geselecteerd: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Er zijn items die niet compatibel zijn met de geselecteerde indeling of configuratiefouten</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Overschrijven en opnieuw vertalen?</translation>
       <translation>Geselecteerde rijen vertalen</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Geselecteerde items ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>Geselecteerde items AI-proeflezen ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Focus</translation>
     </message>
@@ -1169,12 +1609,24 @@ Overschrijven en opnieuw vertalen?</translation>
       <translation>Opslaan als verborgen</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>Kan niet met AI vertalen omdat dit item verborgen is.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Spraakinvoer openen</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>AI-vertaling van vergelijkbare items</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Hoog</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Hoog model</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Voordelig model: {low}</translation>
 Voordelig model: Niet ingesteld</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (Redenering: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(Geen item geselecteerd)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Taal toevoegen</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Toevoegen</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Voordelig model: Niet ingesteld</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[Voorwaardelijk]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Geschiedenis wissen</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Dit geschiedenisitem verwijderen</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Recente zoekopdrachten</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Zoeksyntaxis</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Filteren op deze term</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Overeenkomende suggesties</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Syntaxis</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Geschiedenis</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Context</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Filteren op bestandsnaam</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Filteren op sleutel</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Filteren op brontekst</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Filteren op vertaling</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Filteren op context</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Filteren op status</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Filteren op reguliere expressie</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Beide komen overeen</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Een van beide komt overeen</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Voorwaarde uitsluiten</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Bestandsnaam</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Sleutel</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Toevoegen aan woordenlijst...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Vertaling invoegen</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Vertaling kopiëren</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Deze term bewerken...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Woordenlijst: Geen</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Selecteer een term om details te bekijken</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Komt overeen met bron ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Alles ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Varianten: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Notitie: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Gedefinieerd in: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (taal komt niet overeen)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Kan woordenlijst niet laden: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Redenering:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Woordenlijst</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Toevoegen</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Beheren...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Komt overeen met bron (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Alles (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Termen filteren...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Vertaling</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Woordsoort</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Woordenlijstpaneel</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Celtekst teruglopen</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Maak het project aan en begin met vertalen</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Gereed: u kunt het project aanmaken</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Automatisch</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Uit</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Laag</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Gemiddeld</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Hoog</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Wacht tot het laden is voltooid</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Voeg bronbestanden of mappen toe op het tabblad "Bron"</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Selecteer de brontaal</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Vertalingen overnemen (instelling vereist)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Er zijn items die niet compatibel zijn met de geselecteerde indeling of configuratiefouten</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Selecteer de doeltaal op het tabblad "Vertalingen overnemen" (er zijn bestanden met vertalingen toegevoegd)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Selecteer de doeltaal op het tabblad "Vertalingen overnemen"</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Kan project niet aanmaken:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>Kan niet met AI vertalen omdat de brontekst leeg is.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>Kan niet met AI vertalen omdat dit item is vergrendeld.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>Kan niet met AI vertalen omdat dit item verborgen is.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Wordt al vertaald.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>Kan niet met AI vertalen omdat er geen tekst is om te vertalen.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Stop de actieve vertaling.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Vertaal de geselecteerde items ({count}) in de tabel.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Gefilterde resultaten vertalen ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Vertaal alle onvertaalde items ({count}) die overeenkomen met de huidige zoek- en filtercriteria.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Alles vertalen ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Vertaal alle onvertaalde items ({count}) in de huidige werkruimte.</translation>
     </message>
   </context>
 </TS>

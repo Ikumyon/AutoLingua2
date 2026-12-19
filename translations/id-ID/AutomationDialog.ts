@@ -11,6 +11,10 @@
       <translation>Terjemahan Replaced {count} occurrences</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Waktu habis saat menunggu {label} dapat dioperasikan.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Terjemahan Guide for this tab</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Terjemahan Insert path…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Waktu habis saat menunggu jendela utama menjadi aktif.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Dihentikan karena jendela utama ditutup.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Simpan</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Berhenti</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Dihentikan.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Terjemahan Processing</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Proses gagal.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Simpan changes?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Selesai.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Dihentikan karena jendela eksekusi ditutup.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Terjemahan Execution position: line {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Terjemahan Waiting: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Dihentikan karena operasi manual terdeteksi.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Target operasi</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Layar aplikasi target</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Layar aplikasi setelah operasi</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Terjemahan Next match</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Respons ke dialog konfirmasi</translation>
     </message>
     <message>
       <source>置換</source>

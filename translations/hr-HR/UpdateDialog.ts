@@ -7,6 +7,14 @@
       <translation>Позже</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Pokretanje programa za ažuriranje nije uspjelo: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Provjera ažuriranja aplikacije</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Открыть онлайн-руководство в браузере.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Описание версии</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Odgovor provjere ažuriranja nije JSON objekt.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Nema odgovora od provjere ažuriranja.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>U odgovoru provjere ažuriranja nedostaju potrebne informacije o verziji.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Provjera ažuriranja nije uspjela (izlazni kod: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Izvršavanje provjere ažuriranja nije uspjelo: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

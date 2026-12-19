@@ -19,28 +19,24 @@
       <translation>Μετάφραση Concurrent requests</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Μετάφραση Narrow                Standard                Wide</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Μετάφραση High model</translation>
+      <source>広い</source>
+      <translation>Ευρύ</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Σκέψη</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Στενό</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Τυπικό</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Ευρύ</translation>
+      <source>狭い</source>
+      <translation>Στενό</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Μετάφραση High model</translation>
     </message>
   </context>
 </TS>

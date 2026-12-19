@@ -7,6 +7,14 @@
       <translation>Később</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Nem sikerült elindítani a frissítőt: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Alkalmazásfrissítések keresése</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Kiadási megjegyzések</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>A frissítés-ellenőrzés válasza nem JSON-objektum.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Nem érkezett válasz a frissítés-ellenőrzéstől.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>A frissítés-ellenőrzés válaszából hiányoznak a szükséges verzióadatok.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>A frissítés-ellenőrzés sikertelen (kilépési kód: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Nem sikerült végrehajtani a frissítés-ellenőrzést: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

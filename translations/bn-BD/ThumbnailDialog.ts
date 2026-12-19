@@ -51,6 +51,10 @@
       <translation>সব রিসেট</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>ত্রুটি</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>ক্যানভাসের আকার বদলান</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>ক্যানভাসের আকার পরিবর্তন
+কমলা ফ্রেম: নতুন এলাকা। নীল ড্যাশড লাইন: মূল ক্যানভাস।
+মূল ক্যানভাস এবং সব লেয়ার সরাতে ফ্রেমের ভেতরে টানুন এবং আকার পরিবর্তন করতে হ্যান্ডেল ব্যবহার করুন।
+নিশ্চিত করতে «আকার পরিবর্তন প্রয়োগ করুন» ক্লিক করুন</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>অস্বচ্ছতা 1% কমান</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>উপরের এবং নিচের মার্জিন সমন্বয় করতে মূল ক্যানভাস ও সব লেয়ার উল্লম্বভাবে সরান</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>বাম এবং ডান মার্জিন সমন্বয় করতে মূল ক্যানভাস ও সব লেয়ার অনুভূমিকভাবে সরান</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>মূল ছবি</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>মূল ছবিতে ফিরে যান (সব সম্পাদনা বাতিল করুন)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>দৃশ্যে মানানসই করুন</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>কাটুন</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>ক্রপ: নির্দিষ্ট এলাকা অনুযায়ী ক্যানভাস ক্রপ করুন</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>ঘূর্ণন</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>ঘোরান: নির্বাচিত লেয়ারের কোণ পরিবর্তন করুন</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>উল্লম্বভাবে কেন্দ্রে</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>উল্লম্ব অবস্থান</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>নতুন ক্যানভাসের প্রস্থ</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>নতুন ক্যানভাসের উচ্চতা</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>স্কেল</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>স্কেল: নির্বাচিত লেয়ারের প্রস্থ, উচ্চতা এবং ইন্টারপোলেশন পদ্ধতি নির্ধারণ করুন</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>সারিবদ্ধ করুন</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>সারিবদ্ধ করুন: ক্যানভাসের সাথে মিলিয়ে নির্বাচিত লেয়ার বসান</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>পাঠ</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>লেখা «{text}»</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>পাঠের রঙ</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>লেখা: যোগ বা সম্পাদনা করতে ক্যানভাসে ক্লিক করুন</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>অনুভূমিক অবস্থান</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>ছবি ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>ছবি…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>ছবি যোগ করুন</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>সরান</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>সরান: নির্বাচিত লেয়ারের অবস্থান পরিবর্তন করুন</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>রিস্যাম্পলিং পদ্ধতি</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>ইন্টারপোলেশন পদ্ধতি
+নিকটতম প্রতিবেশী: পিক্সেল আর্টের জন্য। বাইলিনিয়ার: হালকা। বাইকিউবিক: মসৃণ।
+Lanczos: বিস্তারিত বজায় রাখে। BOX: গড়। HAMMING: প্রান্ত ধরে রেখে ছোট করে।
+MKS2021: তীক্ষ্ণতা সমন্বয় করে। এরিয়া অ্যাভারেজ: ছোট করার সময় মোয়ার কমায়</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>কোণ</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>প্রয়োগ</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>নির্বাচিত লেয়ারের অস্বচ্ছতা</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>নির্বাচিত লেয়ারের প্রস্থ</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>নির্বাচিত লেয়ারের উচ্চতা</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>স্তর উপরে তুলুন</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>স্তর নিচে নামান</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>ওভারলে ছবি নির্বাচন করুন</translation>
     </message>
     <message>
       <source>面積平均</source>

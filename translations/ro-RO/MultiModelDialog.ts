@@ -11,6 +11,14 @@
       <translation>Folosește această traducere</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Eroare: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Tradu cu toate modelele</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Implicit</translation>
     </message>

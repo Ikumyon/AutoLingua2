@@ -19,28 +19,24 @@
       <translation>בקשות במקביל</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>צר                רגיל                רחב</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>מודל מתקדם</translation>
+      <source>広い</source>
+      <translation>רחב</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>חשיבה</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>צר</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>רגיל</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>רחב</translation>
+      <source>狭い</source>
+      <translation>צר</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>מודל מתקדם</translation>
     </message>
   </context>
 </TS>

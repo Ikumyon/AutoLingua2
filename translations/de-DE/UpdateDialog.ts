@@ -7,6 +7,14 @@
       <translation>Später</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Updater konnte nicht gestartet werden: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>App-Update-Prüfung</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Online-Anleitung im Browser öffnen.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Versionshinweise</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Die Antwort der Update-Prüfung ist kein JSON-Objekt.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Keine Antwort von der Update-Prüfung.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>In der Antwort der Update-Prüfung fehlen die erforderlichen Versionsinformationen.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Update-Prüfung fehlgeschlagen (Exit-Code: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Ausführung der Update-Prüfung fehlgeschlagen: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

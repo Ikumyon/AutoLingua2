@@ -22,7 +22,7 @@ from autolingua2.ui.dialogs.base import SimpleDialogController, require_child
 from autolingua2.ui.resources.i18n import tr
 
 
-EXAMPLE = '''string[] languages = ["ja", "th", "ko", "de"]
+EXAMPLE = '''string[] languages = ["ja", "th", "ko", "de"]  # noqa: i18n
 
 for string code in languages {
     click("buttonAddLanguage")
@@ -135,7 +135,7 @@ class AutomationDialogController(QObject):
         self.editor.modificationChanged.connect(self._file_changed)
         self.editor.setPlainText(EXAMPLE)
         self.editor.document().setModified(False)
-        self.dialog.finished.connect(lambda: self._stop("実行ウィンドウを閉じたため停止しました。"))
+        self.dialog.finished.connect(lambda: self._stop(tr("AutomationDialog", "実行ウィンドウを閉じたため停止しました。")))
         self.dialog.installEventFilter(self)
         self.editor.installEventFilter(self)
         self._file_changed()
@@ -257,7 +257,7 @@ class AutomationDialogController(QObject):
         self.dialog.activateWindow()
 
     def shutdown(self) -> None:
-        self._stop("メインウィンドウを閉じたため停止しました。")
+        self._stop(tr("AutomationDialog", "メインウィンドウを閉じたため停止しました。"))
         self.dialog.hide()
 
     def _file_changed(self) -> None:
@@ -365,7 +365,9 @@ class AutomationDialogController(QObject):
         self.elapsed.start()
         self.wait_timer.start(0)
 
-    def _stop(self, message: str = "停止しました。") -> None:
+    def _stop(self, message: str = "") -> None:
+        if not message:
+            message = tr("AutomationDialog", "停止しました。")
         if self.start_script is not None:
             self._finished(message, False)
         else:
@@ -386,10 +388,10 @@ class AutomationDialogController(QObject):
         cursor = QTextCursor(self.editor.document().findBlockByNumber(line - 1))
         cursor.select(QTextCursor.SelectionType.LineUnderCursor)
         selection = QTextEdit.ExtraSelection()
-        selection.cursor = cursor
+        setattr(selection, "cursor", cursor)
         style = QTextCharFormat()
         style.setBackground(QColor(100, 150, 220, 65))
-        selection.format = style
+        setattr(selection, "format", style)
         self.editor.setExtraSelections([selection])
         self.editor.setTextCursor(cursor)
         self.editor.ensureCursorVisible()
@@ -529,12 +531,12 @@ class AutomationDialogController(QObject):
         if not self.runner.running:
             return
         if active is None or not self._owns(active) or active is self.dialog:
-            self._await_ready(step, "操作対象のアプリ画面")
+            self._await_ready(step, tr("AutomationDialog", "操作対象のアプリ画面"))
             return
         widgets = [widget for widget in active.findChildren(QWidget, step.target or "")
                    if widget.window() is active and widget.isVisible()]
         if not widgets or (step.token.text not in READ_FUNCTIONS and not any(w.isEnabled() for w in widgets)):
-            self._await_ready(step, step.target or "操作対象")
+            self._await_ready(step, step.target or tr("AutomationDialog", "操作対象"))
             return
         if self.action is None:
             self.action = self.session.action(step, active)
@@ -543,7 +545,7 @@ class AutomationDialogController(QObject):
 
     def _await_ready(self, step: Step | None, label: str) -> None:
         if self.ready_elapsed.elapsed() >= 5000:
-            self.runner.fail(f"{label}を操作できるまでの待機がタイムアウトしました。")
+            self.runner.fail(tr("AutomationDialog", "{label}を操作できるまでの待機がタイムアウトしました。").format(label=label))
             return
         self.state.setText(tr("AutomationDialog", "待機中: {label}").format(label=label))
         self.wait_step = step
@@ -555,14 +557,14 @@ class AutomationDialogController(QObject):
             return False
         failure = session.failure()
         if failure is not None:
-            self.runner.fail(f"{failure.label}: {failure.error or '処理に失敗しました。'}",
+            self.runner.fail(f"{failure.label}: {failure.error or tr('AutomationDialog', '処理に失敗しました。')}",
                              step=failure.action.step if failure.action is not None else None)
             return False
         blocking = session.blocking(active, final=final)
         if not blocking:
             return False
         if final and not session.blocking(active):
-            self._await_ready(None, "確認画面への回答")
+            self._await_ready(None, tr("AutomationDialog", "確認画面への回答"))
             return True
         self.state.setText(tr("AutomationDialog", "待機中: {label}").format(label=blocking[0].label))
         self.ready_elapsed.restart()
@@ -708,7 +710,7 @@ class AutomationDialogController(QObject):
                 self.start_script = None
                 self.runner.start(script)
             elif self.elapsed.elapsed() >= 5000:
-                self._finished("メインウィンドウがアクティブになるまでの待機がタイムアウトしました。", True)
+                self._finished(tr("AutomationDialog", "メインウィンドウがアクティブになるまでの待機がタイムアウトしました。"), True)
             else:
                 self.wait_timer.start(25)
             return
@@ -716,7 +718,7 @@ class AutomationDialogController(QObject):
             active = self._active()
             if self._tasks_pending(active, final=True) or not self.runner.running:
                 return
-            self.runner.stop("完了しました。")
+            self.runner.stop(tr("AutomationDialog", "完了しました。"))
             return
         step = self.wait_step
         if not self.runner.running or step is None or self.runner.pending is not step:
@@ -728,7 +730,7 @@ class AutomationDialogController(QObject):
             self._dispatch(step)
             return
         if active is None or not self._owns(active) or active is self.dialog:
-            self._await_ready(step, "操作後のアプリ画面")
+            self._await_ready(step, tr("AutomationDialog", "操作後のアプリ画面"))
             return
         if self.stable_window is not active:
             self.stable_window = active
@@ -809,7 +811,7 @@ class AutomationDialogController(QObject):
             self.dialog.close()
             return True
         if watched is self.dialog and event.type() == QEvent.Type.Close:
-            self._stop("実行ウィンドウを閉じたため停止しました。")
+            self._stop(tr("AutomationDialog", "実行ウィンドウを閉じたため停止しました。"))
             if not self._confirm_discard():
                 event.ignore()
                 return True
@@ -824,11 +826,11 @@ class AutomationDialogController(QObject):
                                                         | QMessageBox.StandardButton.Retry | QMessageBox.StandardButton.Ignore)):
                 self.runner.fail(watched.text())
             if watched is self.window and event.type() == QEvent.Type.Close:
-                self._stop("メインウィンドウを閉じたため停止しました。")
+                self._stop(tr("AutomationDialog", "メインウィンドウを閉じたため停止しました。"))
             elif event.spontaneous() and event.type() in {
                 QEvent.Type.MouseButtonPress, QEvent.Type.KeyPress, QEvent.Type.Wheel,
             } and isinstance(watched, QWidget):
                 root = watched.window()
                 if root is self.window or (root.objectName() == "WorkspaceLanguageDialog" and root.parentWidget() is self.window):
-                    self._stop("手動操作を検知したため停止しました。")
+                    self._stop(tr("AutomationDialog", "手動操作を検知したため停止しました。"))
         return super().eventFilter(watched, event)

@@ -11,6 +11,14 @@
       <translation>Diese Übersetzung übernehmen</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>ข้อผิดพลาด: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>แปลด้วยทุกโมเดล</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Standard</translation>
     </message>

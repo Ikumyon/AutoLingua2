@@ -11,6 +11,14 @@
       <translation>यह अनुवाद उपयोग करें</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>त्रुटि: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>सभी मॉडल से अनुवाद करें</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>डिफ़ॉल्ट</translation>
     </message>

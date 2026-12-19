@@ -19,28 +19,24 @@
       <translation>Pedidos simultâneos</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Restrito                Normal                Alargado</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Modelo avançado</translation>
+      <source>広い</source>
+      <translation>Largo</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Raciocínio</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Estreito</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Padrão</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Largo</translation>
+      <source>狭い</source>
+      <translation>Estreito</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Modelo avançado</translation>
     </message>
   </context>
 </TS>

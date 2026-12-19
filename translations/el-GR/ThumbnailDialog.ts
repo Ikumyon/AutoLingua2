@@ -51,6 +51,10 @@
       <translation>Επαναφορά all</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Σφάλμα</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Άνοιγμα the online guide in your browser.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Μετάφραση Resize canvas</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Αλλαγή μεγέθους καμβά
+Πορτοκαλί πλαίσιο: νέα περιοχή. Μπλε διακεκομμένη γραμμή: αρχικός καμβάς.
+Σύρετε μέσα στο πλαίσιο για να μετακινήσετε τον αρχικό καμβά και όλα τα επίπεδα, ή χρησιμοποιήστε τις λαβές για αλλαγή μεγέθους.
+Επιβεβαιώστε με «Εφαρμογή αλλαγής μεγέθους»</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Μετάφραση Decrease opacity by 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Μετακίνηση αρχικού καμβά και όλων των επιπέδων κατακόρυφα για προσαρμογή των περιθωρίων πάνω/κάτω</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Μετακίνηση αρχικού καμβά και όλων των επιπέδων οριζόντια για προσαρμογή των περιθωρίων αριστερά/δεξιά</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Αρχική εικόνα</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Επαναφορά στην αρχική εικόνα (αφαίρεση όλων των επεξεργασιών)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Μετάφραση Fit to view</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Μετάφραση Crop</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Περικοπή: περικοπή του καμβά στην καθορισμένη περιοχή</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Μετάφραση Rotation</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Περιστροφή: αλλαγή γωνίας του επιλεγμένου επιπέδου</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Μετάφραση Center vertically</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Μετάφραση Vertical position</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Νέο πλάτος καμβά</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Νέο ύψος καμβά</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Μετάφραση Scale</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Κλιμάκωση: ορισμός πλάτους, ύψους και μεθόδου παρεμβολής για το επιλεγμένο επίπεδο</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Μετάφραση Align</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Στοίχιση: τοποθέτηση του επιλεγμένου επιπέδου στον καμβά</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Μετάφραση Text</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Κείμενο «{text}»</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Μετάφραση Text color</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Κείμενο: κάντε κλικ στον καμβά για προσθήκη/επεξεργασία</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Μετάφραση Horizontal position</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Εικόνες ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Μετάφραση Image…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Προσθήκη εικόνας</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Μετάφραση Move</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Μετακίνηση: αλλαγή θέσης του επιλεγμένου επιπέδου</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Μετάφραση Resampling method</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Μέθοδος παρεμβολής
+Πλησιέστερος γείτονας: για pixel art. Διγραμμική: ελαφριά. Δικυβική: ομαλή.
+Lanczos: διατηρεί λεπτομέρειες. BOX: μέσος όρος. HAMMING: σμίκρυνση με διατήρηση περιγραμμάτων.
+MKS2021: ρυθμίζει την ευκρίνεια. Μέσος όρος περιοχής: μειώνει το moiré κατά τη σμίκρυνση</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Μετάφραση Angle</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Αδιαφάνεια επιλεγμένου επιπέδου</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Πλάτος επιλεγμένου επιπέδου</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Ύψος επιλεγμένου επιπέδου</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Μετακίνηση επιπέδου επάνω</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Μετακίνηση επιπέδου κάτω</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Επιλογή εικόνας επικάλυψης</translation>
     </message>
     <message>
       <source>面積平均</source>

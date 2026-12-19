@@ -19,12 +19,14 @@ from autolingua2.ui.export.bmfont_export_panel import BmFontExportSettingsPanel
 from autolingua2.ui.export.destination_dialog import ExportDestinationDialog
 from autolingua2.ui.dialogs.base import require_child
 from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.resources.icons import IconManager
 
 class ExportDialog(ExportDestinationDialog):
     def __init__(self, workspaces: list[ImportedTranslation], exporters: Mapping[str, TranslationExporter],
                  panels: Mapping[str, ExportSettingsPanel], directory: Path,
-                 preferred_plugin: str, parent: QWidget) -> None:
-        super().__init__(directory, parent)
+                 preferred_plugin: str, parent: QWidget, *,
+                 icon_manager: IconManager | None = None) -> None:
+        super().__init__(directory, parent, icon_manager=icon_manager)
         require_child(self.dialog, QWidget, "sectionTranslationStates").show()
         merged_exporters: dict[str, TranslationExporter] = dict(exporters)
         merged_panels: dict[str, ExportSettingsPanel] = dict(panels)
@@ -42,7 +44,6 @@ class ExportDialog(ExportDestinationDialog):
         self._widget: QWidget | None = None
         self.exporter: TranslationExporter | None = None
         self.settings: dict[str, object] = {}
-        self.destination: Path | None = None
         self._formats = require_child(self.dialog, QComboBox, "comboFormat")
         self._settings_group = require_child(self.dialog, QGroupBox, "groupSettings")
         self._settings_layout = require_child(self.dialog, QVBoxLayout, "layoutSettings")

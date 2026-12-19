@@ -11,6 +11,14 @@
       <translation>استفاده از این ترجمه</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>خطا: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>ترجمه با همه مدل‌ها</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>پیش‌فرض</translation>
     </message>

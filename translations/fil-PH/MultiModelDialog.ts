@@ -11,6 +11,14 @@
       <translation>Gamitin ang saling ito</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Error: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Isalin sa lahat ng modelo</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Default</translation>
     </message>

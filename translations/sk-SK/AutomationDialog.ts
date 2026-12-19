@@ -11,6 +11,10 @@
       <translation>Заменено вхождений: {count}</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Časový limit čakania, kým bude {label} pripravený na ovládanie, vypršal.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Руководство по вкладке</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Vložiť путь…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Časový limit čakania na aktiváciu hlavného okna vypršal.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Zastavené, pretože hlavné okno bolo zatvorené.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Uložiť</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Остановить</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Zastavené.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Обработка</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Spracovanie zlyhalo.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Uložiť изменения?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Dokončené.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Zastavené, pretože okno vykonávania bolo zatvorené.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Позиция выполнения: строка {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Ожидание: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Zastavené, pretože bola zistená manuálna operácia.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Cieľ</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Obrazovka cieľovej aplikácie</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Obrazovka aplikácie po akcii</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Следующее совпадение</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Odpoveď na potvrdzovacie okno</translation>
     </message>
     <message>
       <source>置換</source>

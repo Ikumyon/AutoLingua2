@@ -11,6 +11,14 @@
       <translation>Terjemahan Use this translation</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Kesalahan: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Terjemahkan dengan semua model</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Terjemahan Default</translation>
     </message>

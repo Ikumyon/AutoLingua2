@@ -19,28 +19,24 @@
       <translation>Истовремени захтеви</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Уско                Стандардно                Широко</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Виши модел</translation>
+      <source>広い</source>
+      <translation>Широко</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Размишљање</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Уско</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Стандардно</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Широко</translation>
+      <source>狭い</source>
+      <translation>Уско</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Виши модел</translation>
     </message>
   </context>
 </TS>

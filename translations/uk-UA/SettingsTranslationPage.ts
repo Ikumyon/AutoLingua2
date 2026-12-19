@@ -19,28 +19,24 @@
       <translation>Одновременных запросов</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Узко                Обычно                Широко</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Старшая модель</translation>
+      <source>広い</source>
+      <translation>Широкий</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Міркування</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Вузький</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Стандартний</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Широкий</translation>
+      <source>狭い</source>
+      <translation>Вузький</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Старшая модель</translation>
     </message>
   </context>
 </TS>

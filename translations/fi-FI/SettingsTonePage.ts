@@ -11,14 +11,6 @@
       <translation>Ympäröi NOT-operaattorilla / poista</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Lisää ”jos”-ehto</translation>
     </message>

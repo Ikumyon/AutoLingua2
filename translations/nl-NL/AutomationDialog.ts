@@ -11,6 +11,10 @@
       <translation>{count} voorkomens vervangen</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Time-out bij het wachten tot {label} bediend kan worden.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Handleiding voor dit tabblad</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Pad invoegen…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Time-out bij het wachten tot het hoofdvenster actief wordt.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Gestopt omdat het hoofdvenster is gesloten.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Opslaan</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Stoppen</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Gestopt.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Verwerking</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Verwerking mislukt.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Wijzigingen opslaan?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Voltooid.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Gestopt omdat het uitvoeringsvenster is gesloten.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Uitvoerpositie: regel {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Wachten: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Gestopt omdat handmatige bediening is gedetecteerd.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Doel van bewerking</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Doeltoepassingsvenster</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Toepassingsvenster na bewerking</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Volgende overeenkomst</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Antwoord op bevestigingsdialoog</translation>
     </message>
     <message>
       <source>置換</source>

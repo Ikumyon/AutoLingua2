@@ -19,28 +19,24 @@
       <translation>Gleichzeitige Anfragen</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Eng                Standard                Weit</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Hochleistungsmodell</translation>
+      <source>広い</source>
+      <translation>Geniş</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Düşünme</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Dar</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Standart</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Geniş</translation>
+      <source>狭い</source>
+      <translation>Dar</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Hochleistungsmodell</translation>
     </message>
   </context>
 </TS>

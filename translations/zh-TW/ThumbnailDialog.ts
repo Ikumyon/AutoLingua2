@@ -51,6 +51,10 @@
       <translation>全部重設</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>錯誤</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>在瀏覽器中開啟線上指南。</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>調整畫布大小</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>調整畫布大小
+橘色框：調整後的範圍。藍色虛線：原畫布。
+在框內拖曳可移動原畫布和所有圖層，拖曳控制點可調整大小。
+點擊「套用大小調整」確認</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>不透明度降低 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>垂直移動原畫布和所有圖層以調整上下邊距</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>水平移動原畫布和所有圖層以調整左右邊距</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>原圖</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>還原原圖（取消所有編輯）</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>符合檢視範圍</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>裁切</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>裁切：按指定範圍裁切畫布</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>旋轉</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>旋轉：變更所選圖層的角度</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>垂直置中</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>垂直位置</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>調整後的畫布寬度</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>調整後的畫布高度</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>縮放</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>縮放：設定所選圖層的寬度、高度和插值方式</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>對齊</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>對齊：依畫布排列所選圖層</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>文字</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>文字「{text}」</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>文字色彩</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>文字：點擊畫布以新增或編輯</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>水平位置</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>圖片 ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>圖片…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>新增圖片</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>移動</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>移動：變更所選圖層的位置</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>重新取樣方式</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>插值方式
+最近鄰：適合像素畫。雙線性：輕量。雙三次：平滑。
+Lanczos：保留細節。BOX：平均化。HAMMING：保留輪廓縮小。
+MKS2021：調整銳利度。區域平均：抑制縮小時的摩爾紋</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>角度</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>套用</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>所選圖層的不透明度</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>所選圖層的寬度</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>所選圖層的高度</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>上移圖層順序</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>下移圖層順序</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>選擇要疊加的圖片</translation>
     </message>
     <message>
       <source>面積平均</source>

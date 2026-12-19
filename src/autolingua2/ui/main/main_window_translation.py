@@ -81,27 +81,27 @@ class MainWindowTranslationController(QObject):
 
         def invalid(message: str) -> None:
             if warn:
-                QMessageBox.warning(host.window, tr("MainWindow", "AI設定"), tr("MainWindow", message))
+                QMessageBox.warning(host.window, tr("MainWindow", "AI設定"), message)
 
         def selected_model(selection: ModelSelection | None, label: str) -> TranslationModel | None:
             if selection is None:
-                invalid(f"{label}モデルが未設定です。設定 → 翻訳で選択してください。")
+                invalid(tr("MainWindow", "{label}モデルが未設定です。設定 → 翻訳で選択してください。").format(label=label))
                 return None
             provider = host.plugins.providers.get(selection.provider_id)
             if provider is None or not any(item.enabled and item.model == selection.model_id
                                           for item in host.ai_settings.models.get(selection.provider_id, [])):
-                invalid(f"{label}モデルが利用できません。設定 → 翻訳を確認してください。")
+                invalid(tr("MainWindow", "{label}モデルが利用できません。設定 → 翻訳を確認してください。").format(label=label))
                 return None
             api_key = host.ai_settings.api_keys.get(selection.provider_id, "")
             if not api_key:
-                invalid(f"{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。")
+                invalid(tr("MainWindow", "{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。").format(label=label))
                 return None
             return TranslationModel(provider, api_key, selection.model_id, selection.thinking)
 
-        high, low = selected_model(host.ai_settings.high_model, "高"), selected_model(host.ai_settings.low_model, "低")
+        high, low = selected_model(host.ai_settings.high_model, tr("MainWindow", "高")), selected_model(host.ai_settings.low_model, tr("MainWindow", "低"))
         if high is None or low is None:
             return None
-        review_model = selected_model(host.ai_settings.review_model, "校閲") if host.ai_settings.review_enabled else None
+        review_model = selected_model(host.ai_settings.review_model, tr("MainWindow", "校閲")) if host.ai_settings.review_enabled else None
         if host.ai_settings.review_enabled and review_model is None:
             return None
         source = host.project.source_language
@@ -582,8 +582,12 @@ class MainWindowTranslationController(QObject):
         self.service.translate_similar(workspace, unit, targets, options)
 
     def _translation_failed(self, unit: TranslationUnit, error: str, batch: bool) -> None:
-        text = f"[{unit.label}] 翻訳失敗: {error}" if batch else f"翻訳エラー: {error}"
-        self.host.window.statusBar().showMessage(tr("MainWindow", text), 3000 if batch else 6000)
+        text = (
+            tr("MainWindow", "[{label}] 翻訳失敗: {error}").format(label=unit.label, error=error)
+            if batch else
+            tr("MainWindow", "翻訳エラー: {error}").format(error=error)
+        )
+        self.host.window.statusBar().showMessage(text, 3000 if batch else 6000)
 
     def _progress_changed(self, completed: int, total: int) -> None:
         self.host.progress.setMaximum(total)
@@ -737,7 +741,7 @@ class MainWindowTranslationController(QObject):
     def _supports_batch(self, options: TranslationOptions | None) -> tuple[bool, str]:
         if options is None:
             return False, tr("MainWindow", "AI設定が未完了です。")
-        for label, model in (("高モデル", options.high), ("低モデル", options.low)):
+        for label, model in ((tr("MainWindow", "高モデル"), options.high), (tr("MainWindow", "低モデル"), options.low)):
             try:
                 t = model.provider.create(model.api_key, model.model)
             except Exception as exc:

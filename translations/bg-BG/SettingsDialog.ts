@@ -37,6 +37,52 @@
       <translation>{name} (не зарегистрировано / недоступно)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (недостъпен)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Посочете с мишката всеки ред с модел, за да видите подробните причини за грешката.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Невалиден API ключ]
+
+Въведеният API ключ беше отхвърлен от доставчика.
+Моля, въведете валиден API ключ.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Други грешки]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Неуспешно удостоверяване на акаунта]
+
+Моля, влезте отново в акаунта си.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Следните модели не бяха намерени]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Изтриване на този модел</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Руководство по настройке</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Ошибок: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Изкл.</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>Порт</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Моделите {models} не са налични.
+
+Да се деактивират и да се запазят ли?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Име на модел (напр. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Проверить модели</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Локальный процесс</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>някои модели</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Средно</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Ниско</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>Недоступно: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Налични: {success} / Грешки или невалидни: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Изтрий</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Преглед</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>Проверить соединение</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Тестът на връзката приключи.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Тестът на връзката е успешен.
+
+Данните за достъп и всички целеви модели ({count}) са налични.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Токен подключения</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>Просмотреть обновления</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Експортиране</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Включено</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Вкл./Изкл.</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>Отключён</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Деактивирано</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@
       <translation>Теги форматирования</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Показвано име</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Настройки</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Запазване на настройките</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Настройките не можаха да бъдат запазени.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>Категории настроек</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Подробности: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>Выбранный провайдер «{provider}» недоступен.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Избраният доставчик не е достъпен: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Изкл.</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Ниско</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Средно</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Високо</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Тестът на връзката е успешен.
-
-Данните за достъп и всички целеви модели ({count}) са налични.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Неуспешно удостоверяване на акаунта]
-
-Моля, влезте отново в акаунта си.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Невалиден API ключ]
-
-Въведеният API ключ беше отхвърлен от доставчика.
-Моля, въведете валиден API ключ.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Подробности: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Тестът на връзката приключи.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Следните модели не бяха намерени]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Други грешки]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Налични: {success} / Грешки или невалидни: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Посочете с мишката всеки ред с модел, за да видите подробните причини за грешката.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>някои модели</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Моделите {models} не са налични.
-
-Да се деактивират и да се запазят ли?</translation>
     </message>
   </context>
 </TS>

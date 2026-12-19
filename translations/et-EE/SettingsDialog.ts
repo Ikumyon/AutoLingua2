@@ -37,6 +37,52 @@
       <translation>{name} (registreerimata / pole saadaval)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (Pole saadaval)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Üksikasjalike veapõhjuste nägemiseks liiguta kursor iga mudeli rea kohale.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Vigane API-võti]
+
+Teenusepakkuja lükkas sisestatud API-võtme tagasi.
+Sisesta kehtiv API-võti.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Muud vead]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Konto autentimine ebaõnnestus]
+
+Logi oma kontole uuesti sisse.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Järgmisi mudeleid ei leitud]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Kustuta see mudel</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Selle sätte juhend</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Vigu: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Väljas</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Mudelid {models} polnud saadaval.
+
+Kas soovid need keelata ja salvestada?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Mudeli nimi (nt gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Kontrolli mudeleid</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Kohalik protsess</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>mõned mudelid</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Keskmine</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Madal</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Pole saadaval: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Saadaval: {success} / Vead või vigased: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Kustuta</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Sirvi</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Kontrolli ühendust</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Ühenduse test on lõppenud.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Ühenduse test õnnestus.
+
+Kinnitustunnused ja kõik sihtmudelid ({count}) on saadaval.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Ühendustõend</translation>
     </message>
@@ -241,8 +335,16 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Vaata uuendusi</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Ekspordi</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Lubatud</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Luba/Keela</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Näited: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Keelatud</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Keelatud</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Näited: §Y, §!, \n</translation>
       <translation>Vormindussildid</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Kuvatav nimi</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Sätted</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Salvesta seaded</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Seadete salvestamine ebaõnnestus.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Asukoht: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Sätete kategooriad</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Üksikasjad: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Asukoht: {path}</translation>
       <translation>Valitud teenusepakkuja „{provider}” pole saadaval.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Valitud pakkuja ei ole saadaval: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Välistusreeglid</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Väljas</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Madal</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Keskmine</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Kõrge</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Ühenduse test õnnestus.
-
-Kinnitustunnused ja kõik sihtmudelid ({count}) on saadaval.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Konto autentimine ebaõnnestus]
-
-Logi oma kontole uuesti sisse.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Vigane API-võti]
-
-Teenusepakkuja lükkas sisestatud API-võtme tagasi.
-Sisesta kehtiv API-võti.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Üksikasjad: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Ühenduse test on lõppenud.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Järgmisi mudeleid ei leitud]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Muud vead]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Saadaval: {success} / Vead või vigased: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Üksikasjalike veapõhjuste nägemiseks liiguta kursor iga mudeli rea kohale.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>mõned mudelid</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Mudelid {models} polnud saadaval.
-
-Kas soovid need keelata ja salvestada?</translation>
     </message>
   </context>
 </TS>

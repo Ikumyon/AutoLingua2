@@ -7,6 +7,14 @@
       <translation>Vėliau</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Nepavyko paleisti atnaujinimo programos: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Programos atnaujinimų tikrinimas</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Atverti internetinį vadovą naršyklėje.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Laidos pastabos</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Atnaujinimų tikrinimo atsakas nėra JSON objektas.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Negautas atsakas iš atnaujinimų tikrinimo.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Atnaujinimų tikrinimo atsake trūksta būtinos versijos informacijos.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Nepavyko patikrinti atnaujinimų (išėjimo kodas: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Nepavyko įvykdyti atnaujinimų tikrinimo: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

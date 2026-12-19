@@ -51,6 +51,10 @@
       <translation>Zresetuj wszystko</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Błąd</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Otwórz przewodnik online w przeglądarce.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Zmień размер холста</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Zmiana rozmiaru płótna
+Pomarańczowa ramka: nowy obszar. Niebieska przerywana linia: oryginalne płótno.
+Przeciągnij wewnątrz ramki, aby przesunąć oryginalne płótno i wszystkie warstwy, przeciągnij uchwyty, aby zmienić rozmiar.
+Kliknij „Zastosuj zmianę rozmiaru”, aby potwierdzić</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Уменьшить непрозрачность на 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Przesuń oryginalne płótno i wszystkie warstwy w pionie, aby dostosować górny/dolny margines</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Przesuń oryginalne płótno i wszystkie warstwy w poziomie, aby dostosować lewy/prawy margines</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Oryginalny obraz</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Przywróć oryginalny obraz (usuń wszystkie edycje)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Вписать в окно</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Обрезать</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Kadrowanie: przytnij płótno do określonego obszaru</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Поворот</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Obrót: zmień kąt wybranej warstwy</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>По центру вертикали</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Положение по вертикали</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Nowa szerokość płótna</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Nowa wysokość płótna</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Skala</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Skalowanie: ustaw szerokość, wysokość i metodę interpolacji dla wybranej warstwy</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Wyrównaj</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Wyrównanie: wyrównaj wybraną warstwę względem płótna</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Tekst</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Tekst „{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Цвет текста</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Tekst: kliknij płótno, aby dodać lub edytować</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Положение по горизонтали</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Obrazy ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Изображение…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Dodaj obraz</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Przenieś</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Przesunięcie: zmień położenie wybranej warstwy</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Метод интерполяции</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Metoda interpolacji
+Nearest: do pixel artu. Bilinear: lekka. Bicubic: gładka.
+Lanczos: zachowuje szczegóły. BOX: uśrednianie. HAMMING: zmniejszanie z zachowaniem krawędzi.
+MKS2021: dostosowuje ostrość. Area: redukuje morę przy zmniejszaniu</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Угол</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Zastosuj</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Krycie wybranej warstwy</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Szerokość wybranej warstwy</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Wysokość wybranej warstwy</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Przesuń wyżej</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Przesuń niżej</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Wybierz obraz nakładki</translation>
     </message>
     <message>
       <source>面積平均</source>

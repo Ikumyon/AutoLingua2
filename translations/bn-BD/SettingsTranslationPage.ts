@@ -19,28 +19,24 @@
       <translation>একসঙ্গে অনুরোধ</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>সংকীর্ণ                সাধারণ                বিস্তৃত</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>উন্নত মডেল</translation>
+      <source>広い</source>
+      <translation>বিস্তৃত</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>চিন্তা</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>সংকীর্ণ</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>সাধারণ</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>বিস্তৃত</translation>
+      <source>狭い</source>
+      <translation>সংকীর্ণ</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>উন্নত মডেল</translation>
     </message>
   </context>
 </TS>

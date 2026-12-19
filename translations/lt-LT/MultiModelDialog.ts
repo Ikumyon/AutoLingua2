@@ -11,6 +11,14 @@
       <translation>Naudoti šį vertimą</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Klaida: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Versti visais modeliais</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Numatytasis</translation>
     </message>

@@ -19,28 +19,24 @@
       <translation>동시 요청 수</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>좁음                표준                넓음</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>고성능 모델</translation>
+      <source>広い</source>
+      <translation>넓음</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>추론</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>좁음</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>표준</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>넓음</translation>
+      <source>狭い</source>
+      <translation>좁음</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>고성능 모델</translation>
     </message>
   </context>
 </TS>

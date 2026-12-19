@@ -7,6 +7,14 @@
       <translation>Hiljem</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Uuendaja käivitamine ebaõnnestus: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Rakenduse uuenduste kontroll</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Ava veebijuhend brauseris.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Väljalaskemärkmed</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Uuenduste kontrolli vastus ei ole JSON-objekt.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Uuenduste kontrollilt ei saadud vastust.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>Uuenduste kontrolli vastuses puudub vajalik versiooniteave.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Uuenduste kontroll ebaõnnestus (väljumiskood: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Uuenduste kontrolli käivitamine ebaõnnestus: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

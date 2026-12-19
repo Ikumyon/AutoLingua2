@@ -11,6 +11,14 @@
       <translation>Diese Übersetzung übernehmen</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Hata: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Tüm modellerle çevir</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Standard</translation>
     </message>

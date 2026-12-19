@@ -7,6 +7,14 @@
       <translation>稍后</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>无法启动更新程序: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>检查应用更新</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>在浏览器中打开在线指南。</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>更新说明</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>更新检查的响应不是 JSON 对象。</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>未收到更新检查的响应。</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>更新检查响应中缺少必要的版本信息。</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>检查更新失败（退出代码: {code}）。</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>执行更新检查失败: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 import logging
-from PySide6.QtCore import QObject, QTimer
+from PySide6.QtCore import QObject, QSize, QTimer
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QMessageBox, QPushButton, QSizePolicy, QSpacerItem, QWidget,
 )
@@ -22,10 +24,12 @@ class ChatGptSetupPanel(QObject):
         initial: AiSetupValues,
         callbacks: AiSetupCallbacks,
         auth: ChatGptAuthManager,
+        get_icon: Callable[[str], QIcon],
     ) -> None:
         super().__init__(parent)
         self._callbacks = callbacks
         self._auth = auth
+        self._get_icon = get_icon
         self._fetcher = ChatGptModelFetcher(self)
         self._models: list[AiModel] = list(initial.models)
 
@@ -38,6 +42,13 @@ class ChatGptSetupPanel(QObject):
         self.btn_signin = QPushButton("ChatGPT でサインイン", self._widget)
         self.btn_signin.clicked.connect(self._start_signin)
         layout.addWidget(self.btn_signin)
+
+        self.lbl_status_icon = QLabel(self._widget)
+        check_icon = self._get_icon("check")
+        if not check_icon.isNull():
+            self.lbl_status_icon.setPixmap(check_icon.pixmap(QSize(16, 16)))
+        self.lbl_status_icon.setVisible(False)
+        layout.addWidget(self.lbl_status_icon)
 
         self.lbl_status = QLabel("未ログイン", self._widget)
         layout.addWidget(self.lbl_status)
@@ -88,9 +99,10 @@ class ChatGptSetupPanel(QObject):
 
     def _update_display(self) -> None:
         is_logged_in = self._auth.is_authenticated
+        self.lbl_status_icon.setVisible(is_logged_in)
         if is_logged_in:
             email = self._auth.user_email
-            self.lbl_status.setText(f"✅ ログイン中 ({email})" if email else "✅ ログイン中")
+            self.lbl_status.setText(f"ログイン中 ({email})" if email else "ログイン中")
         else:
             self.lbl_status.setText("未ログイン")
 
@@ -114,6 +126,7 @@ class ChatGptSetupPanel(QObject):
     def _fetch_models(self) -> None:
         if not self._auth.access_token:
             return
+        self.lbl_status_icon.setVisible(False)
         self.lbl_status.setText("モデル一覧を取得中...")
         self.btn_refresh.setEnabled(False)
         self._fetcher.fetch_models(self._auth.access_token)
@@ -121,7 +134,8 @@ class ChatGptSetupPanel(QObject):
     def _on_auth_succeeded(self, token: str, email: str) -> None:
         self._update_display()
         self._callbacks.changed()
-        self.lbl_status.setText(f"✅ ログイン中 ({email}) - モデル取得中..." if email else "✅ ログイン中 - モデル取得中...")
+        self.lbl_status_icon.setVisible(True)
+        self.lbl_status.setText(f"ログイン中 ({email}) - モデル取得中..." if email else "ログイン中 - モデル取得中...")
         self._fetch_models()
 
     def _on_auth_failed(self, error_msg: str) -> None:
@@ -131,6 +145,7 @@ class ChatGptSetupPanel(QObject):
         QMessageBox.warning(self._widget, "ChatGPT サインイン", error_msg)
 
     def _on_auth_status(self, status_text: str) -> None:
+        self.lbl_status_icon.setVisible(False)
         self.lbl_status.setText(status_text)
 
     def _on_models_fetched(self, models: list[tuple[str, str]]) -> None:

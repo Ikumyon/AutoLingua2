@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+Übersetzung:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>Einträge pro Seite</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>Hinweise der KI</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>KI-Chat</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>KI-Prüfung</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>KI-Prüfung starten</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>KI-geprüft</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>KI-Einstellungen</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>Anleitung zu KI-Einstellungen</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>Die KI-Einstellungen sind unvollständig.</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>KI-Einstellungsbereich</translation>
+      <source>AI設定のガイド</source>
+      <translation>Anleitung zu KI-Einstellungen</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch-API-Auftrag ({count} Einträge) gesendet.</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>KI-Prüfung für [{label}] gestartet.</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>[{label}] wird übersetzt… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] Übersetzung fehlgeschlagen: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ Bei aktiver Regex-Schaltfläche gilt die gesamte Eingabe als regulärer Ausdruck
 Die Suche erfolgt im Statusfilter. Ersetzen ist bei einer einzelnen Bedingung ohne Feldangabe oder mit target: möglich.</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>KI-Prüfung für {count} Einträge gestartet.</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>{count} anwenden</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>{count} Stellen in {units} Einträgen ersetzt</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>Das Modell {label} ist nicht verfügbar. Prüfen Sie Einstellungen → Übersetzung.</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>Das Modell {label} ist nicht festgelegt. Wählen Sie es unter Einstellungen → Übersetzung.</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>Der API-Schlüssel für das Modell {label} ist nicht festgelegt. Legen Sie ihn unter Einstellungen → KI fest.</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) unterstützt die Batch-API nicht.</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (Sprachkonflikt)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>{source_count} Quellen / {unit_count} Einträge geladen</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+Möchten Sie diese Einstellung anwenden?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← Zurück</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ Die Suche erfolgt im Statusfilter. Ersetzen ist bei einer einzelnen Bedingung oh
       <translation>■ Stoppen</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ Alle übersetzen</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ Auswahl übersetzen ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>Fügen Sie im Tab „Quelle“ zu übersetzende Dateien oder Ordner hinzu</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>Wählen Sie im Tab „Übersetzungen übernehmen“ die Zielsprache aus</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>Wählen Sie im Tab „Übersetzungen übernehmen“ die Zielsprache aus (Dateien mit Übersetzungen wurden hinzugefügt)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>Benachrichtigungen für dieses Projekt</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>Diesen Verlaufseintrag entfernen</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>Anhand dieses Hinweises neu übersetzen</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>Update-Benachrichtigungen sind hier nicht verfügbar.</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>Diesen Begriff bearbeiten...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ Sie erhalten den Status „KI-Übersetzung“.</translation>
 Sie erhalten den Status „Manuelle Übersetzung“.</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>Diesen Eintrag erneut prüfen</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>Diesen Eintrag löschen</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>Wird bereits übersetzt.</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>Alle</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>Alle Dateien (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>Alle (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>Alle neu übersetzen (überschreiben)</translation>
+      <source>すべて ({count})</source>
+      <translation>Alle ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>Alle Dateien (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ Nicht festgelegt</translation>
       <translation>Fehler</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>Aus</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Online-Anleitung im Browser öffnen.</translation>
     </message>
@@ -229,6 +341,20 @@ Nicht festgelegt</translation>
     <message>
       <source>キー</source>
       <translation>Schlüssel</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>Schlüssel: {label}
+Datei: {source}
+Status: {status}
+
+Quelltext:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ Nicht festgelegt</translation>
       <translation>Tastenkürzel-Einstellungen</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>Übersprungen: {count}</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>Status</translation>
     </message>
@@ -267,8 +397,64 @@ Nicht festgelegt</translation>
       <translation>Ringdiagramm der Statusverteilung</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>Zellentext umbrechen</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>Im Debugmodus neu starten</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>Stapelaufträge verwalten…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>Stapelergebnisse angewendet (angewendet: {a} / fehlgeschlagen: {f} / manuell übersprungen: {s}).</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>Stapelübersetzung</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>Stapelübersetzung fehlgeschlagen.</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>Stapelübersetzung abgeschlossen</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>Stapelübersetzung abgeschlossen ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>Fortschritt &amp; Verlauf der Stapelübersetzung ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>Fortschritt &amp; Verlauf der Stapelübersetzung…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>Fehler bei Stapelübersetzung</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>Stapelübersetzung: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>Stapelübersetzung: unübersetzt / ausgewählt</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>Stapelübersetzung: alle gefilterten ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>Stapelübersetzung: alle gefilterten…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ Nicht festgelegt</translation>
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>Das Projekt hat ungespeicherte Änderungen. Speichern?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>Projekt erstellen und mit der Übersetzung beginnen</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>Projekt kann nicht erstellt werden:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ Nicht festgelegt</translation>
       <translation>Hilfe (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>Hinweis: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>Modell auswählen</translation>
     </message>
@@ -369,6 +567,10 @@ Nicht festgelegt</translation>
     <message>
       <source>ロック</source>
       <translation>Gesperrt</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>KI-Übersetzung nicht möglich, da dieser Eintrag gesperrt ist.</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ Nicht festgelegt</translation>
       <translation>Unten</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>Mittel</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>Manuell geprüft</translation>
     </message>
@@ -443,12 +649,24 @@ Nicht festgelegt</translation>
       <translation>Als manuell übersetzt speichern</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>Varianten: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>Einträge</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>Anzahl</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Niedrig</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>Basismodell</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ Nicht festgelegt</translation>
       <translation>Alle übersetzen</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>Neu übersetzen (überschreiben)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>Alle übersetzen ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>Wird verarbeitet…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ Nicht festgelegt</translation>
       <translation>Keine registrierten Modelle verfügbar. Prüfen Sie die Modelleinstellungen.</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>Zurück</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>Vorherige Seite</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>Zurück</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ Nicht festgelegt</translation>
       <translation>Ausgangstext:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>KI-Übersetzung nicht möglich, da der Quelltext leer ist.</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>Entspricht Quelltext (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>Entspricht Quelltext ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>Übersetzungen aus der Quell-ParaTranz-JSON werden ebenfalls in diese Sprache übernommen.</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>Ausgangssprache:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>Wählen Sie die Quellsprache aus</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ Nicht festgelegt</translation>
       <translation>Unbenannt</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>Wortart</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>Probleme gefunden</translation>
     </message>
@@ -651,8 +901,20 @@ Nicht festgelegt</translation>
       <translation>Probleme</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>Fehlgeschlagen: {count}</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>Auf exakte Treffer anwenden</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>Definiert in: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>Laufende Übersetzung stoppen.</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ Nicht festgelegt</translation>
       <translation>Verlauf konnte nicht geladen werden</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>Verlauf löschen</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>Links</translation>
     </message>
@@ -683,8 +949,20 @@ Nicht festgelegt</translation>
       <translation>Nach links verschieben</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>Denken:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>Manuell übersetzt</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>Mit Hinweisen: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>Mit Hinweisen: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ Nicht festgelegt</translation>
       <translation>Letzte Seite</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>Letzte Suchen</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>Zuletzt geöffnete Projekte</translation>
     </message>
@@ -787,6 +1069,10 @@ Nicht festgelegt</translation>
       <translation>Nicht übersetzt</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>Unübersetzt ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>Als nicht übersetzt markieren</translation>
     </message>
@@ -795,8 +1081,12 @@ Nicht festgelegt</translation>
       <translation>Nur nicht übersetzte Einträge übersetzen</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>Nur nicht übersetzte Einträge ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>Unübersetzte übersetzen</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>Unübersetzte übersetzen ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ Nicht festgelegt</translation>
       <translation>Nicht ausgewählt</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>Prüfung</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>Keine Hinweise aus der Prüfung.</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>Prüffehler</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>Das Prüfmodell ist nicht verfügbar.</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>Das Prüfmodell ist nicht festgelegt.</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>Bitte legen Sie das Prüfmodell und den API-Schlüssel fest.</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>Der API-Schlüssel für das Prüfmodell ist nicht festgelegt.</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>Prüfmodell:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>Keine Übersetzung zum Prüfen vorhanden.</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ Nicht festgelegt</translation>
       <translation>Horizontales Layout</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>Weiter</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>Nächste Seite</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>Weiter →</translation>
+      <source>次へ</source>
+      <translation>Weiter</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>Rückverweise (\1, \g&lt;name&gt;) sind in regulären Ausdrücken möglich</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>Bereit: Sie können das Projekt erstellen</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>Zustand</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Alle unübersetzten Einträge ({count}) im aktuellen Arbeitsbereich gesammelt übersetzen.</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>Unübersetzte Einträge ({count}), die den aktuellen Such- und Filterkriterien entsprechen, gesammelt übersetzen.</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>Alle Übersetzungen der aktuellen Filterergebnisse ersetzen</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>Begriffe filtern...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>Begriff auswählen, um Details anzuzeigen</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>Glossar</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>Glossare…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>Zum Glossar hinzufügen...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ Nicht festgelegt</translation>
     <message>
       <source>用語集を読み込めません</source>
       <translation>Glossare konnten nicht geladen werden</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>Glossar konnte nicht geladen werden: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>Glossar: Keins</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ Nicht festgelegt</translation>
       <translation>Bestätigt</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>Verwalten...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>Beenden</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>Kein Filter</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>Gefilterte mit KI prüfen</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>Gefilterte mit KI prüfen ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>Alle gefilterten übersetzen ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>Alle gefilterten übersetzen…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>Gefilterte übersetzen ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ Nicht festgelegt</translation>
       <translation>Übersetzungen übernehmen</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>Übersetzungen übernehmen (Einrichtung erforderlich)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>Übersetzungsfehler</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>Übersetzungsfehler: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ Nicht festgelegt</translation>
       <translation>Übersetzungs-Ausgabeordner auswählen</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>Sofort aus dem Translation Memory übernommen, oder es gab keine zu sendenden Einträge.</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>Übersetzungsspeicher konnte nicht gespeichert werden: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>Nach Quelländerungen suchen…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>Quelle wird geladen</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ Nicht festgelegt</translation>
       <translation>Ziel:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>KI-Übersetzung nicht möglich, da kein zu übersetzender Text vorhanden ist.</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>Fügen Sie Quelldateien oder -ordner hinzu.</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>Quelldateien oder -ordner hinzufügen (erforderlich)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>Übersetzungsziele bestätigen</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ Nicht festgelegt</translation>
       <translation>Übersetzungsfortschritt</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>Automatisch</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>Automatisierungsskripte…</translation>
     </message>
@@ -1027,12 +1429,20 @@ Nicht festgelegt</translation>
       <translation>Keine Zeilen ausgewählt.</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>Die in der Tabelle ausgewählten Einträge ({count}) übersetzen.</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>Ansicht</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>Prüfung erforderlich</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>Analysevorschläge</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ Nicht festgelegt</translation>
       <translation>Übersetzungen exportieren…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>Übersetzung</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>Übersetzung kopieren</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>Übersetzung einfügen</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>Keine Treffer</translation>
     </message>
@@ -1079,8 +1501,16 @@ Nicht festgelegt</translation>
       <translation>Zur Stelle springen</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>Laden abgebrochen. Bestätigte Dateiänderungen bleiben erhalten.</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>Lesefehler</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>Bitte warten Sie, bis der Ladevorgang abgeschlossen ist</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ Nicht festgelegt</translation>
       <translation>Auswählen…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>Alle ausgewählten {count} Einträge sind bereits übersetzt.
-Überschreiben und neu übersetzen?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>Die ausgewählten Zeilen enthalten keinen gültigen Ausgangstext.</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>Ausgewählt: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>Es gibt Elemente, die mit dem ausgewählten Format nicht kompatibel sind, oder Konfigurationsfehler</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ Nicht festgelegt</translation>
       <translation>Ausgewählte Zeilen übersetzen</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>Ausgewählte Einträge ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>Ausgewählte mit KI prüfen ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>Fokus</translation>
     </message>
@@ -1169,12 +1609,24 @@ Nicht festgelegt</translation>
       <translation>Als ausgeblendet speichern</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>KI-Übersetzung nicht möglich, da dieser Eintrag ausgeblendet ist.</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>Spracheingabe öffnen</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>KI-Übersetzung ähnlicher Einträge</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>Hoch</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Qualitätsmodell</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ Sparmodell: {low}</translation>
 Sparmodell: Nicht festgelegt</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (Denken: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(kein Eintrag ausgewählt)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ Sprache hinzufügen</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ Hinzufügen</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ Sparmodell: Nicht festgelegt</translation>
     <message>
       <source>［条件付き］</source>
       <translation>[Bedingt]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>Verlauf löschen</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>Diesen Verlaufseintrag entfernen</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>Letzte Suchen</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>Suchsyntax</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>Mit diesem Begriff filtern</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>Passende Vorschläge</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>Syntax</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>Verlauf</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>Kontext</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>Nach Dateiname filtern</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>Nach Schlüssel filtern</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>Nach Quelltext filtern</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>Nach Übersetzung filtern</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>Nach Kontext filtern</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>Nach Status filtern</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>Nach regulärem Ausdruck filtern</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>Beides muss zutreffen</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>Eines muss zutreffen</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>Bedingung ausschließen</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>Dateiname</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>Schlüssel</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>Zum Glossar hinzufügen...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>Übersetzung einfügen</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>Übersetzung kopieren</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>Diesen Begriff bearbeiten...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>Glossar: Keins</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>Begriff auswählen, um Details anzuzeigen</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>Entspricht Quelltext ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>Alle ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>Varianten: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>Hinweis: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>Definiert in: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (Sprachkonflikt)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>Glossar konnte nicht geladen werden: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>Denken:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>Glossar</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ Hinzufügen</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>Verwalten...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>Entspricht Quelltext (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>Alle (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>Begriffe filtern...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>Übersetzung</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>Wortart</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>Glossar-Panel</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>Zellentext umbrechen</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>Projekt erstellen und mit der Übersetzung beginnen</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>Bereit: Sie können das Projekt erstellen</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>Automatisch</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>Aus</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Niedrig</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Mittel</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>Hoch</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>Bitte warten Sie, bis der Ladevorgang abgeschlossen ist</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>Fügen Sie im Tab „Quelle“ zu übersetzende Dateien oder Ordner hinzu</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>Wählen Sie die Quellsprache aus</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>Übersetzungen übernehmen (Einrichtung erforderlich)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>Es gibt Elemente, die mit dem ausgewählten Format nicht kompatibel sind, oder Konfigurationsfehler</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>Wählen Sie im Tab „Übersetzungen übernehmen“ die Zielsprache aus (Dateien mit Übersetzungen wurden hinzugefügt)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>Wählen Sie im Tab „Übersetzungen übernehmen“ die Zielsprache aus</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>Projekt kann nicht erstellt werden:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>KI-Übersetzung nicht möglich, da der Quelltext leer ist.</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>KI-Übersetzung nicht möglich, da dieser Eintrag gesperrt ist.</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>KI-Übersetzung nicht möglich, da dieser Eintrag ausgeblendet ist.</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>Wird bereits übersetzt.</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>KI-Übersetzung nicht möglich, da kein zu übersetzender Text vorhanden ist.</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>Laufende Übersetzung stoppen.</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>Die in der Tabelle ausgewählten Einträge ({count}) übersetzen.</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>Gefilterte übersetzen ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Unübersetzte Einträge ({count}), die den aktuellen Such- und Filterkriterien entsprechen, gesammelt übersetzen.</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>Alle übersetzen ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>Alle unübersetzten Einträge ({count}) im aktuellen Arbeitsbereich gesammelt übersetzen.</translation>
     </message>
   </context>
 </TS>

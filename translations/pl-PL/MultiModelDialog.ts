@@ -11,6 +11,14 @@
       <translation>Использовать этот tłumaczenie</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Błąd: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Tłumacz wszystkimi modelami</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Domyślny</translation>
     </message>

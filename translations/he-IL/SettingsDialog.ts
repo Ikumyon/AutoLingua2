@@ -37,6 +37,52 @@
       <translation>{name} (לא רשום / לא זמין)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (לא זמין)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* רחף מעל כל שורת מודל כדי לראות סיבות שגיאה מפורטות.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[מפתח API לא חוקי]
+
+מפתח ה-API שהוזן נדחה על ידי הספק.
+אנא הזן מפתח API חוקי.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[שגיאות אחרות]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[אימות החשבון נכשל]
+
+אנא היכנס שוב לחשבונך.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[המודלים הבאים לא נמצאו]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>מחק מודל זה</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>מדריך להגדרה זו</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>שגיאות: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>כבוי</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>יציאה</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>המודלים {models} לא היו זמינים.
+
+להשבית אותם ולשמור?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>שם מודל (לדוגמה: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>בדיקת מודלים</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>תהליך מקומי</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>חלק מהמודלים</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>בינוני</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>נמוך</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>לא זמין: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>זמינים: {success} / שגיאות או לא חוקיים: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>מחיקה</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>עיון</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>בדיקת חיבור</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>בדיקת החיבור הושלמה.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>בדיקת החיבור הצליחה.
+
+פרטי ההזדהות וכל מודלי היעד ({count}) זמינים.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>אסימון חיבור</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>סקירת עדכונים</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>ייצוא</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>מופעל</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>מופעל/מושבת</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@
     </message>
     <message>
       <source>無効</source>
+      <translation>מושבת</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>מושבת</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@
       <translation>תגיות עיצוב</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>שם תצוגה</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>הגדרות</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>שמור הגדרות</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>לא ניתן לשמור את ההגדרות.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>קטגוריות הגדרות</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>פרטים: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>הספק שנבחר '{provider}' אינו זמין.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>הספק הנבחר אינו זמין: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>כללי החרגה</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>כבוי</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>נמוך</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>בינוני</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>גבוה</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>בדיקת החיבור הצליחה.
-
-פרטי ההזדהות וכל מודלי היעד ({count}) זמינים.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[אימות החשבון נכשל]
-
-אנא היכנס שוב לחשבונך.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[מפתח API לא חוקי]
-
-מפתח ה-API שהוזן נדחה על ידי הספק.
-אנא הזן מפתח API חוקי.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>פרטים: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>בדיקת החיבור הושלמה.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[המודלים הבאים לא נמצאו]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[שגיאות אחרות]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>זמינים: {success} / שגיאות או לא חוקיים: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* רחף מעל כל שורת מודל כדי לראות סיבות שגיאה מפורטות.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>חלק מהמודלים</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>המודלים {models} לא היו זמינים.
-
-להשבית אותם ולשמור?</translation>
     </message>
   </context>
 </TS>

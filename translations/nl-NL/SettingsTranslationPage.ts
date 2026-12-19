@@ -19,28 +19,24 @@
       <translation>Gelijktijdige verzoeken</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>Smal                Standaard                Breed</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>Geavanceerd model</translation>
+      <source>広い</source>
+      <translation>Breed</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>Redenering</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>Smal</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>Standaard</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>Breed</translation>
+      <source>狭い</source>
+      <translation>Smal</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>Geavanceerd model</translation>
     </message>
   </context>
 </TS>

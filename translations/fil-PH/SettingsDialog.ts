@@ -37,6 +37,52 @@
       <translation>{name} (hindi rehistrado / hindi magagamit)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (hindi magagamit)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Itapat ang mouse sa bawat row ng modelo upang makita ang detalyadong dahilan ng error.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Di-wastong API key]
+
+Tinanggihan ng provider ang inilagay na API key.
+Mangyaring maglagay ng wastong API key.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Iba pang mga error]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Nabigo ang pagpapatotoo ng account]
+
+Mangyaring mag-sign in muli sa iyong account.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Hindi nahanap ang mga sumusunod na modelo]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Tanggalin ang modelong ito</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Gabay sa setting na ito</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Mga error: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Naka-off</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Hindi magamit ang mga modelong {models}.
+
+I-disable ang mga ito at i-save?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Pangalan ng modelo (hal: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Suriin ang mga modelo</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokal na proseso</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>ilang modelo</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Katamtaman</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Mababa</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Hindi magagamit: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Magagamit: {success} / Mga error o di-wasto: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Tanggalin</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Mag-browse</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Subukan ang koneksyon</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Tapos na ang pagsubok sa koneksyon.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Nagtagumpay ang pagsubok sa koneksyon.
+
+Magagamit ang mga kredensyal at lahat ng target na modelo ({count}).</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Token ng koneksyon</translation>
     </message>
@@ -241,8 +335,16 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Suriin ang mga update</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>I-export</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Naka-enable</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Paganahin/Huwag paganahin</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@ Halimbawa: [Root.GetName], $NAME$, @gold!</translation>
     <message>
       <source>無効</source>
       <translation>Naka-disable</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Hindi pinagana</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@ Halimbawa: §Y, §!, \n</translation>
       <translation>Mga tag ng format</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Pangalan ng display</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Mga setting</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>I-save ang mga setting</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Hindi ma-save ang mga setting.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Lokasyon: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Mga kategorya ng setting</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Mga detalye: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Lokasyon: {path}</translation>
       <translation>Hindi magagamit ang napiling provider na '{provider}'.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Hindi magagamit ang napiling Provider: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Mga panuntunan ng pagbubukod</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Naka-off</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Mababa</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Katamtaman</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Mataas</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Nagtagumpay ang pagsubok sa koneksyon.
-
-Magagamit ang mga kredensyal at lahat ng target na modelo ({count}).</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Nabigo ang pagpapatotoo ng account]
-
-Mangyaring mag-sign in muli sa iyong account.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Di-wastong API key]
-
-Tinanggihan ng provider ang inilagay na API key.
-Mangyaring maglagay ng wastong API key.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Mga detalye: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Tapos na ang pagsubok sa koneksyon.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Hindi nahanap ang mga sumusunod na modelo]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Iba pang mga error]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Magagamit: {success} / Mga error o di-wasto: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Itapat ang mouse sa bawat row ng modelo upang makita ang detalyadong dahilan ng error.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>ilang modelo</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Hindi magamit ang mga modelong {models}.
-
-I-disable ang mga ito at i-save?</translation>
     </message>
   </context>
 </TS>

@@ -51,6 +51,10 @@
       <translation>Ресетуј све</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Грешка</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Отвори онлајн водич у прегледачу.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Промени величину платна</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Промена величине платна
+Наранџасти оквир: нова област. Плава испрекидана линија: оригинално платно.
+Превлачите унутар оквира да бисте померили оригинално платно и све слојеве; користите ручице за промену величине.
+Кликните на „Примени промену величине“ за потврду</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Смањи непрозирност за 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Помера оригинално платно и све слојеве вертикално ради подешавања горње и доње маргине</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Помера оригинално платно и све слојеве хоризонтално ради подешавања леве и десне маргине</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Оригинална слика</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Врати оригиналну слику (поништи све измене)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Уклопи у приказ</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Исеци</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Исецање: исеца платно на наведену област</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Ротација</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Ротација: мења угао изабраног слоја</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Центрирај усправно</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Усправни положај</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Нова ширина платна</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Нова висина платна</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Размера</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Скалирање: подешава ширину, висину и метод интерполације изабраног слоја</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Поравнај</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Поравнање: поравнава изабрани слој према платну</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Текст</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Текст „{text}“</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Боја текста</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Текст: кликните на платно да додате или уредите</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Водоравни положај</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Слике ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Слика…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Додај слику</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Помери</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Померање: мења положај изабраног слоја</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Начин поновног узорковања</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Метод интерполације
+Најближи сусед: за пиксел арт. Билинеарни: лаган. Бикубични: гладак.
+Lanczos: чува детаље. BOX: усредњавање. HAMMING: смањење уз очување контура.
+MKS2021: подешава оштрину. Просек области: смањује моаре при умањењу</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Угао</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Примени</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Непрозирност изабраног слоја</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Ширина изабраног слоја</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Висина изабраног слоја</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Помери нагоре</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Помери надоле</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Изаберите слику за преклапање</translation>
     </message>
     <message>
       <source>面積平均</source>

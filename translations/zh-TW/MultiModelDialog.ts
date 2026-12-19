@@ -11,6 +11,14 @@
       <translation>採用此譯文</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>錯誤: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>全部模型翻譯</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>預設</translation>
     </message>

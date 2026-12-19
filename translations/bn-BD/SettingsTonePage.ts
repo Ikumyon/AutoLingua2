@@ -11,14 +11,6 @@
       <translation>NOT দিয়ে ঘেরুন / সরান</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>“যদি” শর্ত যোগ</translation>
     </message>

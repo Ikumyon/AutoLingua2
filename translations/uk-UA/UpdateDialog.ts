@@ -7,6 +7,14 @@
       <translation>Позже</translation>
     </message>
     <message>
+      <source>アップデーターの起動に失敗しました: {error}</source>
+      <translation>Не вдалося запустити засіб оновлення: {error}</translation>
+    </message>
+    <message>
+      <source>アプリの更新確認</source>
+      <translation>Перевірка оновлень програми</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Відкрити онлайн-руководство в браузере.</translation>
     </message>
@@ -49,6 +57,26 @@
     <message>
       <source>更新内容</source>
       <translation>Описание версии</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がJSONオブジェクトではありません。</source>
+      <translation>Відповідь від перевірки оновлень не є об’єктом JSON.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答がありません。</source>
+      <translation>Немає відповіді від перевірки оновлень.</translation>
+    </message>
+    <message>
+      <source>更新確認からの応答に必要なバージョン情報がありません。</source>
+      <translation>У відповіді від перевірки оновлень відсутня необхідна інформація про версію.</translation>
+    </message>
+    <message>
+      <source>更新確認に失敗しました（終了コード: {code}）。</source>
+      <translation>Не вдалося перевірити оновлення (код виходу: {code}).</translation>
+    </message>
+    <message>
+      <source>更新確認処理の実行に失敗しました: {error}</source>
+      <translation>Не вдалося виконати процес перевірки оновлень: {error}</translation>
     </message>
     <message>
       <source>最新のバージョン</source>

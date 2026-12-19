@@ -19,28 +19,24 @@
       <translation>并发请求数</translation>
     </message>
     <message>
-      <source>狭い　　　　　　　　標準　　　　　　　　広い</source>
-      <translation>窄　　　　　　　　标准　　　　　　　　宽</translation>
-    </message>
-    <message>
-      <source>高モデル</source>
-      <translation>高阶模型</translation>
+      <source>広い</source>
+      <translation>宽</translation>
     </message>
     <message>
       <source>思考</source>
       <translation>思考</translation>
     </message>
     <message>
-      <source>狭い</source>
-      <translation>窄</translation>
-    </message>
-    <message>
       <source>標準</source>
       <translation>标准</translation>
     </message>
     <message>
-      <source>広い</source>
-      <translation>宽</translation>
+      <source>狭い</source>
+      <translation>窄</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>高阶模型</translation>
     </message>
   </context>
 </TS>

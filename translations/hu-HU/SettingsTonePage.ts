@@ -11,14 +11,6 @@
       <translation>NOT-ba foglalás / feloldás</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>„Ha” feltétel hozzáadása</translation>
     </message>

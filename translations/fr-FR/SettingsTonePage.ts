@@ -11,14 +11,6 @@
       <translation>Entourer de NOT / retirer</translation>
     </message>
     <message>
-      <source>↑</source>
-      <translation>↑</translation>
-    </message>
-    <message>
-      <source>↓</source>
-      <translation>↓</translation>
-    </message>
-    <message>
       <source>「もし～なら」を追加</source>
       <translation>Ajouter une condition « si »</translation>
     </message>

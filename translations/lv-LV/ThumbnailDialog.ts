@@ -51,6 +51,10 @@
       <translation>Atiestatīt visu</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Kļūda</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Atvērt tiešsaistes ceļvedi pārlūkā.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Mainīt audekla izmēru</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Audekla izmēra maiņa
+Oranžais rāmis: jaunais apgabals. Zilā pārtrauktā līnija: sākotnējais audekls.
+Velciet rāmī, lai pārvietotu sākotnējo audeklu un visus slāņus; izmantojiet rokturus izmēra maiņai.
+Apstipriniet, noklikšķinot uz “Lietot izmēra maiņu”</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Samazināt necaurspīdīgumu par 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Pārvietojiet sākotnējo audeklu un visus slāņus vertikāli, lai pielāgotu augšējo/apakšējo piemali</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Pārvietojiet sākotnējo audeklu un visus slāņus horizontāli, lai pielāgotu kreiso/labo piemali</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Sākotnējais attēls</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Atjaunot sākotnējo attēlu (noņemt visus labojumus)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Ietilpināt skatā</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Apgriezt</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Apgriezt: apgriezt audeklu noteiktajā apgabalā</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Pagriešana</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Pagriezt: mainīt atlasītā slāņa leņķi</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Centrēt vertikāli</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vertikālā pozīcija</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Jaunais audekla platums</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Jaunais audekla augstums</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Mērogs</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Mērogot: iestatīt atlasītā slāņa platumu, augstumu un interpolāciju</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Līdzināt</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Izlīdzināt: izlīdzināt atlasīto slāni pret audeklu</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Teksts</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Teksts “{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Teksta krāsa</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Teksts: noklikšķiniet uz audekla, lai pievienotu/rediģētu</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Horizontālā pozīcija</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Attēli ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Attēls…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Pievienot attēlu</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Pārvietot</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Pārvietot: mainīt atlasītā slāņa pozīciju</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Pāriztveršanas metode</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Interpolācijas metode
+Tuvākais: pikseļu mākslai. Bilineārā: viegla. Bikubiskā: gluda.
+Lanczos: saglabā detaļas. BOX: vidējošana. HAMMING: samazināšana ar asām malām.
+MKS2021: pielāgo asumu. Laukuma vidējā: samazina muarē samazināšanas laikā</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Leņķis</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Lietot</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Atlasītā slāņa necaurspīdīgums</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Atlasītā slāņa platums</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Atlasītā slāņa augstums</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Pārvietot uz priekšu</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Pārvietot atpakaļ</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Atlasīt pārklājuma attēlu</translation>
     </message>
     <message>
       <source>面積平均</source>

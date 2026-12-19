@@ -11,6 +11,10 @@
       <translation>Sostituite {count} occorrenze</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Tempo scaduto in attesa che {label} diventi disponibile.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Guida di questa scheda</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Inserisci percorso…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Tempo scaduto in attesa che la finestra principale diventi attiva.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Interrotto perché la finestra principale è stata chiusa.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Salva</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Interrompi</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Interrotto.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Elaborazione</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Elaborazione non riuscita.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Salvare le modifiche?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Completato.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Interrotto perché la finestra di esecuzione è stata chiusa.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Posizione di esecuzione: riga {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>In attesa: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Interrotto perché è stata rilevata un'operazione manuale.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Destinazione operazione</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Schermata dell'app di destinazione</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Schermata dell'app dopo l'operazione</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Corrispondenza successiva</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Risposta alla finestra di conferma</translation>
     </message>
     <message>
       <source>置換</source>

@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
 )
 
 from autolingua2.services.settings.settings_store import AiModel
+from autolingua2.ui.resources.i18n import tr
 from autolingua2.ui.resources.icons import IconManager
 
 
@@ -159,10 +160,10 @@ class ModelRowWidget(QFrame):
 
         self.check_enabled = QCheckBox(self)
         self.check_enabled.setChecked(entry.enabled)
-        self.check_enabled.setToolTip("有効/無効")
+        self.check_enabled.setToolTip(tr("SettingsDialog", "有効/無効"))
 
-        self.field_name = InlineEditableField(entry.name, placeholder="表示名", icon_manager=self.icon_manager, parent=self)
-        self.field_model = InlineEditableField(entry.model, placeholder="モデル名 (例: gpt-6.1-sol)", icon_manager=self.icon_manager, parent=self)
+        self.field_name = InlineEditableField(entry.name, placeholder=tr("SettingsDialog", "表示名"), icon_manager=self.icon_manager, parent=self)
+        self.field_model = InlineEditableField(entry.model, placeholder=tr("SettingsDialog", "モデル名 (例: gpt-6.1-sol)"), icon_manager=self.icon_manager, parent=self)
 
         self.button_delete = QToolButton(self)
         trash_icon = self.icon_manager.get_icon("trash")
@@ -171,7 +172,7 @@ class ModelRowWidget(QFrame):
             self.button_delete.setIconSize(QSize(15, 15))
         else:
             self.button_delete.setText("✕")
-        self.button_delete.setToolTip("このモデルを削除")
+        self.button_delete.setToolTip(tr("SettingsDialog", "このモデルを削除"))
         self.button_delete.setFixedSize(26, 26)
         self.button_delete.setStyleSheet(
             "QToolButton { border: none; border-radius: 4px; padding: 2px; }"
@@ -190,11 +191,11 @@ class ModelRowWidget(QFrame):
         self._status_tooltip: str = ""
         self.check_enabled.toggled.connect(self._on_enabled_toggled)
         if not entry.enabled:
-            self.set_status("disabled", "無効化されています")
+            self.set_status("disabled", tr("SettingsDialog", "無効化されています"))
 
     def _on_enabled_toggled(self, checked: bool) -> None:
         if not checked:
-            self.set_status("disabled", "無効化されています")
+            self.set_status("disabled", tr("SettingsDialog", "無効化されています"))
         else:
             self.set_status(
                 self._status if self._status != "disabled" else None,

@@ -37,6 +37,52 @@
       <translation>{name} (не зарегистрировано / недоступно)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (nedostupné)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Umiestnením kurzora na riadok modelu zobrazíte podrobný dôvod.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Neplatný API kľúč]
+
+Zadaný API kľúč nebol poskytovateľom overený.
+Zadajte prosím platný API kľúč.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Ďalšie chyby]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Overenie účtu zlyhalo]
+
+Prihláste sa do svojho účtu znova.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Nasledujúce modely sa nenašli]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Odstrániť tento model</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Руководство по настройке</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Ошибок: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Vypnuté</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@
       <translation>Порт</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Modely {models} neboli dostupné.
+
+Chcete ich zakázať a uložiť?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Názov modelu (napr.: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Проверить модели</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Локальный процесс</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>niektoré modely</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Stredná</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Nízka</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@
       <translation>Недоступно: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Dostupné: {success} / Chyby alebo neplatné: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Odstrániť</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Prehľadávať</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@
       <translation>Проверить соединение</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Test pripojenia bol dokončený.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Test pripojenia bol úspešný.
+
+Prihlasovacie údaje a všetky cieľové modely ({count}) sú dostupné.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Токен подключения</translation>
     </message>
@@ -241,8 +335,16 @@
       <translation>Просмотреть обновления</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Export</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Включено</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Zapnuté/Vypnuté</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@
     <message>
       <source>無効</source>
       <translation>Отключён</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Vypnuté</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@
       <translation>Теги форматирования</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Zobrazovaný názov</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Nastavenia</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Uložiť nastavenia</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Nastavenia sa nepodarilo uložiť.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@
     <message>
       <source>設定項目</source>
       <translation>Категории настроек</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Podrobnosti: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@
       <translation>Выбранный провайдер «{provider}» недоступен.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Vybraný poskytovateľ nie je dostupný: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Правила исключения</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Vypnuté</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Nízka</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Stredná</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Vysoká</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Test pripojenia bol úspešný.
-
-Prihlasovacie údaje a všetky cieľové modely ({count}) sú dostupné.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Overenie účtu zlyhalo]
-
-Prihláste sa do svojho účtu znova.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Neplatný API kľúč]
-
-Zadaný API kľúč nebol poskytovateľom overený.
-Zadajte prosím platný API kľúč.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Podrobnosti: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Test pripojenia bol dokončený.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Nasledujúce modely sa nenašli]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Ďalšie chyby]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Dostupné: {success} / Chyby alebo neplatné: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Umiestnením kurzora na riadok modelu zobrazíte podrobný dôvod.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>niektoré modely</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Modely {models} neboli dostupné.
-
-Chcete ich zakázať a uložiť?</translation>
     </message>
   </context>
 </TS>

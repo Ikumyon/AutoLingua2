@@ -11,6 +11,10 @@
       <translation>Înlocuite {count} apariții</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>A expirat timpul de așteptare până când {label} a devenit interactiv.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Ghidul acestei file</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Inserează calea…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>A expirat timpul de așteptare până când fereastra principală a devenit activă.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Oprit deoarece fereastra principală a fost închisă.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Salvează</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Oprește</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Oprit.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Procesare</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Procesarea a eșuat.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Salvați modificările?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Finalizat.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Oprit deoarece fereastra de execuție a fost închisă.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Poziție de execuție: linia {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>În așteptare: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Oprit deoarece a fost detectată o operațiune manuală.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Țintă</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Ecranul aplicației țintă</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Ecranul aplicației după operațiune</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Potrivirea următoare</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Răspuns la dialogul de confirmare</translation>
     </message>
     <message>
       <source>置換</source>

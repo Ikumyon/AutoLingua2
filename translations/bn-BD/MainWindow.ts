@@ -3,12 +3,30 @@
   <context>
     <name>MainWindow</name>
     <message>
+      <source>
+
+訳文:
+{target_text}</source>
+      <translation>
+
+অনুবাদ:
+{target_text}</translation>
+    </message>
+    <message>
+      <source>-</source>
+      <translation>-</translation>
+    </message>
+    <message>
       <source>0 / 0</source>
       <translation>0 / 0</translation>
     </message>
     <message>
       <source>1ページの表示件数</source>
       <translation>প্রতি পৃষ্ঠায় আইটেম</translation>
+    </message>
+    <message>
+      <source>AI からの指摘内容</source>
+      <translation>AI-এর মন্তব্য</translation>
     </message>
     <message>
       <source>AIによる校閲</source>
@@ -35,6 +53,14 @@
       <translation>AI চ্যাট</translation>
     </message>
     <message>
+      <source>AI校閲</source>
+      <translation>AI পর্যালোচনা</translation>
+    </message>
+    <message>
+      <source>AI校閲を実行</source>
+      <translation>AI পর্যালোচনা চালান</translation>
+    </message>
+    <message>
       <source>AI確認済み</source>
       <translation>AI পর্যালোচিত</translation>
     </message>
@@ -55,20 +81,28 @@
       <translation>AI সেটিংস</translation>
     </message>
     <message>
-      <source>AI設定のガイド</source>
-      <translation>AI সেটিংস নির্দেশিকা</translation>
+      <source>AI設定が未完了です。</source>
+      <translation>AI সেটিংস অসম্পূর্ণ।</translation>
     </message>
     <message>
-      <source>AI設定パネル</source>
-      <translation>AI সেটিংস প্যানেল</translation>
+      <source>AI設定のガイド</source>
+      <translation>AI সেটিংস নির্দেশিকা</translation>
     </message>
     <message>
       <source>Autolingua Desktop</source>
       <translation>Autolingua Desktop</translation>
     </message>
     <message>
+      <source>Batch API ジョブ（{count}件）を送信しました。</source>
+      <translation>Batch API কাজ ({count}টি আইটেম) পাঠানো হয়েছে।</translation>
+    </message>
+    <message>
       <source>Ctrl+N</source>
       <translation>Ctrl+N</translation>
+    </message>
+    <message>
+      <source>[{label}] のAI校閲を開始しました。</source>
+      <translation>[{label}]-এর AI পর্যালোচনা শুরু হয়েছে।</translation>
     </message>
     <message>
       <source>[{label}] の翻訳が完了しました。</source>
@@ -81,6 +115,10 @@
     <message>
       <source>[{label}] を翻訳中... ({position}/{total})</source>
       <translation>[{label}] অনুবাদ হচ্ছে… ({position}/{total})</translation>
+    </message>
+    <message>
+      <source>[{label}] 翻訳失敗: {error}</source>
+      <translation>[{label}] অনুবাদ ব্যর্থ: {error}</translation>
     </message>
     <message>
       <source>key: キー / source: 原文 / target: 訳文 / context: コンテキスト / file: ファイル名
@@ -99,24 +137,62 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
 অনুসন্ধান অবস্থা ফিল্টারের মধ্যে সীমিত। ক্ষেত্রহীন বা target: যুক্ত একক শর্তে প্রতিস্থাপন করা যাবে।</translation>
     </message>
     <message>
+      <source>{count}件のAI校閲を開始しました。</source>
+      <translation>{count}টি আইটেমের AI পর্যালোচনা শুরু হয়েছে।</translation>
+    </message>
+    <message>
+      <source>{count}件を反映</source>
+      <translation>{count}টি প্রয়োগ করুন</translation>
+    </message>
+    <message>
       <source>{count}箇所を置換（{units}件）</source>
       <translation>{units}টি এন্ট্রিতে {count}টি মিল প্রতিস্থাপিত</translation>
+    </message>
+    <message>
+      <source>{filtered:,} / {total:,} 件</source>
+      <translation>{filtered:,} / {total:,}</translation>
+    </message>
+    <message>
+      <source>{label}モデルが利用できません。設定 → 翻訳を確認してください。</source>
+      <translation>{label} মডেলটি অনুপলব্ধ। সেটিংস → অনুবাদ পরীক্ষা করুন।</translation>
+    </message>
+    <message>
+      <source>{label}モデルが未設定です。設定 → 翻訳で選択してください。</source>
+      <translation>{label} মডেলটি নির্ধারিত নয়। সেটিংস → অনুবাদে নির্বাচন করুন।</translation>
+    </message>
+    <message>
+      <source>{label}モデルのAPIキーが未設定です。設定 → AIで設定してください。</source>
+      <translation>{label} মডেলের API কী নির্ধারিত নয়। সেটিংস → AI-তে সেট করুন।</translation>
     </message>
     <message>
       <source>{label}（{count}件）</source>
       <translation>{label} ({count})</translation>
     </message>
     <message>
+      <source>{label}（{provider}）は Batch API に非対応です。</source>
+      <translation>{label} ({provider}) Batch API সমর্থন করে না।</translation>
+    </message>
+    <message>
+      <source>{name}（言語不一致）</source>
+      <translation>{name} (ভাষার অমিল)</translation>
+    </message>
+    <message>
       <source>{source_count}ソース / {unit_count}項目を読み込みました</source>
       <translation>লোড হয়েছে {source_count}টি উৎস / {unit_count}টি এন্ট্রি</translation>
     </message>
     <message>
-      <source>—</source>
-      <translation>—</translation>
+      <source>{text}
+この設定を適用しますか？</source>
+      <translation>{text}
+এই সেটিংসটি প্রয়োগ করবেন?</translation>
     </message>
     <message>
-      <source>← 前へ</source>
-      <translation>← পূর্ববর্তী</translation>
+      <source>{total:,} 件</source>
+      <translation>{total:,}</translation>
+    </message>
+    <message>
+      <source>—</source>
+      <translation>—</translation>
     </message>
     <message>
       <source>→</source>
@@ -127,20 +203,40 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>■ থামান</translation>
     </message>
     <message>
-      <source>▶ 全翻訳</source>
-      <translation>▶ সব অনুবাদ</translation>
-    </message>
-    <message>
       <source>▶ 選択項目を翻訳 ({count}件)</source>
       <translation>▶ নির্বাচিত অনুবাদ ({count})</translation>
+    </message>
+    <message>
+      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
+      <translation>"উৎস" ট্যাবে উৎস ফাইল বা ফোল্ডার যোগ করুন</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
+      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন</translation>
+    </message>
+    <message>
+      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
+      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন (অনুবাদযুক্ত ফাইল যোগ করা হয়েছে)</translation>
     </message>
     <message>
       <source>このプロジェクトの通知設定</source>
       <translation>এই প্রকল্পের বিজ্ঞপ্তি সেটিংস</translation>
     </message>
     <message>
+      <source>この履歴を削除</source>
+      <translation>এই ইতিহাস আইটেমটি সরান</translation>
+    </message>
+    <message>
+      <source>この指摘を踏まえて再翻訳</source>
+      <translation>এই মন্তব্য অনুযায়ী পুনরায় অনুবাদ করুন</translation>
+    </message>
+    <message>
       <source>この環境では更新通知を利用できません。</source>
       <translation>এই পরিবেশে হালনাগাদের বিজ্ঞপ্তি উপলভ্য নয়।</translation>
+    </message>
+    <message>
+      <source>この用語を編集…</source>
+      <translation>এই শব্দটি সম্পাদনা করুন...</translation>
     </message>
     <message>
       <source>この画面のガイド</source>
@@ -165,20 +261,32 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
 অবস্থা হবে “মানুষের অনুবাদ”।</translation>
     </message>
     <message>
+      <source>この項目を再校閲</source>
+      <translation>এই আইটেমটি পুনরায় পর্যালোচনা করুন</translation>
+    </message>
+    <message>
       <source>この項目を削除</source>
       <translation>এই আইটেম মুছুন</translation>
+    </message>
+    <message>
+      <source>すでに翻訳中です。</source>
+      <translation>ইতিমধ্যেই অনুবাদ চলছে।</translation>
     </message>
     <message>
       <source>すべて</source>
       <translation>সব</translation>
     </message>
     <message>
-      <source>すべてのファイル (*.*)</source>
-      <translation>সব ফাইল (*.*)</translation>
+      <source>すべて (0)</source>
+      <translation>সব (0)</translation>
     </message>
     <message>
-      <source>すべて再翻訳 (上書き)</source>
-      <translation>সব আবার অনুবাদ (প্রতিস্থাপন)</translation>
+      <source>すべて ({count})</source>
+      <translation>সব ({count})</translation>
+    </message>
+    <message>
+      <source>すべてのファイル (*.*)</source>
+      <translation>সব ফাইল (*.*)</translation>
     </message>
     <message>
       <source>すべて置換</source>
@@ -215,6 +323,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>ত্রুটি</translation>
     </message>
     <message>
+      <source>オフ</source>
+      <translation>বন্ধ</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>ব্রাউজারে অনলাইন নির্দেশিকা খুলুন।</translation>
     </message>
@@ -229,6 +341,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
     <message>
       <source>キー</source>
       <translation>কী</translation>
+    </message>
+    <message>
+      <source>キー: {label}
+ファイル: {source}
+状態: {status}
+
+原文:
+{source_text}</source>
+      <translation>কী: {label}
+ফাইল: {source}
+অবস্থা: {status}
+
+মূল লেখা:
+{source_text}</translation>
     </message>
     <message>
       <source>ゲーム:</source>
@@ -251,6 +377,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>শর্টকাট সেটিংস</translation>
     </message>
     <message>
+      <source>スキップ {count}件</source>
+      <translation>এড়িয়ে যাওয়া {count}টি</translation>
+    </message>
+    <message>
       <source>ステータス</source>
       <translation>অবস্থা</translation>
     </message>
@@ -267,8 +397,64 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অবস্থার ডোনাট চার্ট</translation>
     </message>
     <message>
+      <source>セルの文章を折り返す</source>
+      <translation>সেলের পাঠ্য মোড়ান</translation>
+    </message>
+    <message>
       <source>デバッグモードで再起動</source>
       <translation>ডিবাগ মোডে পুনরায় চালু</translation>
+    </message>
+    <message>
+      <source>バッチジョブの管理…</source>
+      <translation>ব্যাচ কাজ পরিচালনা…</translation>
+    </message>
+    <message>
+      <source>バッチ結果を反映しました（反映:{a} / 失敗:{f} / 手動編集スキップ:{s}）。</source>
+      <translation>ব্যাচ ফলাফল প্রয়োগ করা হয়েছে (প্রয়োগকৃত:{a} / ব্যর্থ:{f} / ম্যানুয়াল এড়িয়ে যাওয়া:{s})।</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳</source>
+      <translation>ব্যাচ অনুবাদ</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が失敗しました。</source>
+      <translation>ব্যাচ অনুবাদ ব্যর্থ হয়েছে।</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました</source>
+      <translation>ব্যাচ অনুবাদ সম্পন্ন হয়েছে</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳が完了しました（{detail}）</source>
+      <translation>ব্যাচ অনুবাদ সম্পন্ন হয়েছে ({detail})</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴 ({count}件)…</source>
+      <translation>ব্যাচ অনুবাদের অগ্রগতি ও ইতিহাস ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳の進捗・履歴…</source>
+      <translation>ব্যাচ অনুবাদের অগ্রগতি ও ইতিহাস…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳エラー</source>
+      <translation>ব্যাচ অনুবাদ ত্রুটি</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：{target}</source>
+      <translation>ব্যাচ অনুবাদ: {target}</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：未翻訳 / 選択項目</source>
+      <translation>ব্যাচ অনুবাদ: অনূদিত নয় / নির্বাচিত</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて ({count}件)…</source>
+      <translation>ব্যাচ অনুবাদ: সব ফিল্টারকৃত ফলাফল ({count})…</translation>
+    </message>
+    <message>
+      <source>バッチ翻訳：絞り込み結果をすべて…</source>
+      <translation>ব্যাচ অনুবাদ: সব ফিল্টারকৃত ফলাফল…</translation>
     </message>
     <message>
       <source>バージョン情報</source>
@@ -305,6 +491,14 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
     <message>
       <source>プロジェクトに未保存の変更があります。保存しますか？</source>
       <translation>প্রকল্পে অসংরক্ষিত পরিবর্তন আছে। সংরক্ষণ করবেন?</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成して翻訳を開始します</source>
+      <translation>প্রকল্প তৈরি করুন এবং অনুবাদ শুরু করুন</translation>
+    </message>
+    <message>
+      <source>プロジェクトを作成できません:</source>
+      <translation>প্রকল্প তৈরি করা যাচ্ছে না:</translation>
     </message>
     <message>
       <source>プロジェクトを保存</source>
@@ -355,6 +549,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>সহায়তা (&amp;H)</translation>
     </message>
     <message>
+      <source>メモ: {memo}</source>
+      <translation>নোট: {memo}</translation>
+    </message>
+    <message>
       <source>モデルを選択</source>
       <translation>মডেল নির্বাচন করুন</translation>
     </message>
@@ -369,6 +567,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
     <message>
       <source>ロック</source>
       <translation>লক করা</translation>
+    </message>
+    <message>
+      <source>ロックされているためAI翻訳できません。</source>
+      <translation>এই আইটেমটি লক করা থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
     </message>
     <message>
       <source>ロックとして保存</source>
@@ -423,6 +625,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নিচ</translation>
     </message>
     <message>
+      <source>中</source>
+      <translation>মাঝারি</translation>
+    </message>
+    <message>
       <source>人の確認済み</source>
       <translation>মানুষের পর্যালোচিত</translation>
     </message>
@@ -443,12 +649,24 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>মানুষের অনূদিত হিসেবে সংরক্ষণ</translation>
     </message>
     <message>
+      <source>他形態: {variants}</source>
+      <translation>অন্যান্য রূপ: {variants}</translation>
+    </message>
+    <message>
       <source>件</source>
       <translation>এন্ট্রি</translation>
     </message>
     <message>
       <source>件数</source>
       <translation>সংখ্যা</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>নিম্ন</translation>
+    </message>
+    <message>
+      <source>低モデル</source>
+      <translation>কম খরচের মডেল</translation>
     </message>
     <message>
       <source>作成手順</source>
@@ -503,8 +721,12 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>সব অনুবাদ</translation>
     </message>
     <message>
-      <source>再翻訳 (上書き)</source>
-      <translation>আবার অনুবাদ (প্রতিস্থাপন)</translation>
+      <source>全翻訳 ({count}件)</source>
+      <translation>সব অনুবাদ করুন ({count})</translation>
+    </message>
+    <message>
+      <source>処理しています…</source>
+      <translation>প্রক্রিয়াধীন…</translation>
     </message>
     <message>
       <source>出力するサムネイルがありません。</source>
@@ -543,8 +765,16 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>কোনো নিবন্ধিত মডেল উপলভ্য নয়। মডেলের সেটিংস পরীক্ষা করুন।</translation>
     </message>
     <message>
+      <source>前</source>
+      <translation>পূর্ববর্তী</translation>
+    </message>
+    <message>
       <source>前のページ</source>
       <translation>আগের পৃষ্ঠা</translation>
+    </message>
+    <message>
+      <source>前へ</source>
+      <translation>পূর্ববর্তী</translation>
     </message>
     <message>
       <source>割合</source>
@@ -563,12 +793,28 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>মূল পাঠ:</translation>
     </message>
     <message>
+      <source>原文が空のためAI翻訳できません。</source>
+      <translation>উৎস পাঠ্য খালি থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
+      <source>原文に一致 (0)</source>
+      <translation>উৎস পাঠ্যের সাথে মিলে (0)</translation>
+    </message>
+    <message>
+      <source>原文に一致 ({count})</source>
+      <translation>উৎস পাঠ্যের সাথে মিলে ({count})</translation>
+    </message>
+    <message>
       <source>原文のParaTranz JSONに含まれる訳文も、この言語へ継承します。</source>
       <translation>মূল ParaTranz JSON-এর অনুবাদও এই ভাষায় উত্তরাধিকারসূত্রে আসবে।</translation>
     </message>
     <message>
       <source>原文の言語:</source>
       <translation>মূল ভাষা:</translation>
+    </message>
+    <message>
+      <source>原文の言語を選択してください</source>
+      <translation>উৎস ভাষা নির্বাচন করুন</translation>
     </message>
     <message>
       <source>原文をコピー</source>
@@ -643,6 +889,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নামহীন</translation>
     </message>
     <message>
+      <source>品詞</source>
+      <translation>পদ</translation>
+    </message>
+    <message>
       <source>問題あり</source>
       <translation>সমস্যা পাওয়া গেছে</translation>
     </message>
@@ -651,8 +901,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>সমস্যা</translation>
     </message>
     <message>
+      <source>失敗 {count}件</source>
+      <translation>ব্যর্থ {count}টি</translation>
+    </message>
+    <message>
       <source>完全一致する項目への適用</source>
       <translation>হুবহু মিলে যাওয়া এন্ট্রিতে প্রয়োগ</translation>
+    </message>
+    <message>
+      <source>定義元: {name}</source>
+      <translation>সংজ্ঞায়িত: {name}</translation>
+    </message>
+    <message>
+      <source>実行中の翻訳を停止します。</source>
+      <translation>চলমান অনুবাদ বন্ধ করুন।</translation>
     </message>
     <message>
       <source>対応ファイル ({pattern});;すべてのファイル (*.*)</source>
@@ -675,6 +937,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>ইতিহাস লোড করা যায়নি</translation>
     </message>
     <message>
+      <source>履歴をクリア</source>
+      <translation>ইতিহাস পরিষ্কার করুন</translation>
+    </message>
+    <message>
       <source>左</source>
       <translation>বাম</translation>
     </message>
@@ -683,8 +949,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>বামে সরান</translation>
     </message>
     <message>
+      <source>思考：</source>
+      <translation>চিন্তা:</translation>
+    </message>
+    <message>
       <source>手動翻訳済み</source>
       <translation>হাতে অনূদিত</translation>
+    </message>
+    <message>
+      <source>指摘あり: 0件</source>
+      <translation>মন্তব্যসহ: 0</translation>
+    </message>
+    <message>
+      <source>指摘あり: {count}件</source>
+      <translation>মন্তব্যসহ: {count}</translation>
     </message>
     <message>
       <source>操作対象・実行方法</source>
@@ -755,6 +1033,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>শেষ পৃষ্ঠা</translation>
     </message>
     <message>
+      <source>最近の検索</source>
+      <translation>সাম্প্রতিক অনুসন্ধান</translation>
+    </message>
+    <message>
       <source>最近開いたプロジェクト履歴</source>
       <translation>সম্প্রতি খোলা প্রকল্প</translation>
     </message>
@@ -787,6 +1069,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনূদিত নয়</translation>
     </message>
     <message>
+      <source>未翻訳 ({count}件)</source>
+      <translation>অনূদিত নয় ({count})</translation>
+    </message>
+    <message>
       <source>未翻訳に戻す</source>
       <translation>অনূদিত নয় হিসেবে চিহ্নিত করুন</translation>
     </message>
@@ -795,8 +1081,12 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>শুধু অনূদিত নয় এমন অনুবাদ</translation>
     </message>
     <message>
-      <source>未翻訳のみ翻訳 ({count}件)</source>
-      <translation>শুধু অনূদিত নয় এমন অনুবাদ ({count})</translation>
+      <source>未翻訳を翻訳</source>
+      <translation>অনূদিত নয় এমনগুলো অনুবাদ করুন</translation>
+    </message>
+    <message>
+      <source>未翻訳を翻訳 ({count}件)</source>
+      <translation>অনূদিত নয় এমনগুলো অনুবাদ করুন ({count})</translation>
     </message>
     <message>
       <source>未設定</source>
@@ -807,12 +1097,40 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নির্বাচিত নয়</translation>
     </message>
     <message>
+      <source>校閲</source>
+      <translation>পর্যালোচনা</translation>
+    </message>
+    <message>
+      <source>校閲による指摘はありません。</source>
+      <translation>পর্যালোচনায় কোনো মন্তব্য নেই।</translation>
+    </message>
+    <message>
       <source>校閲エラー</source>
       <translation>পর্যালোচনায় ত্রুটি</translation>
     </message>
     <message>
+      <source>校閲モデルが利用できません。</source>
+      <translation>পর্যালোচনা মডেলটি অনুপলব্ধ।</translation>
+    </message>
+    <message>
+      <source>校閲モデルが未設定です。</source>
+      <translation>পর্যালোচনা মডেলটি নির্ধারিত নয়।</translation>
+    </message>
+    <message>
+      <source>校閲モデルとAPIキーを設定してください。</source>
+      <translation>পর্যালোচনা মডেল এবং API কী সেট করুন।</translation>
+    </message>
+    <message>
+      <source>校閲モデルのAPIキーが未設定です。</source>
+      <translation>পর্যালোচনা মডেলের API কী নির্ধারিত নয়।</translation>
+    </message>
+    <message>
       <source>校閲モデル：</source>
       <translation>পর্যালোচনার মডেল:</translation>
+    </message>
+    <message>
+      <source>校閲対象の訳文がありません。</source>
+      <translation>পর্যালোচনার জন্য কোনো অনুবাদ নেই।</translation>
     </message>
     <message>
       <source>校閲指摘あり</source>
@@ -843,28 +1161,60 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনুভূমিক বিন্যাস</translation>
     </message>
     <message>
+      <source>次</source>
+      <translation>পরবর্তী</translation>
+    </message>
+    <message>
       <source>次のページ</source>
       <translation>পরের পৃষ্ঠা</translation>
     </message>
     <message>
-      <source>次へ →</source>
-      <translation>পরবর্তী →</translation>
+      <source>次へ</source>
+      <translation>পরবর্তী</translation>
     </message>
     <message>
       <source>正規表現では参照（\1、\g&lt;name&gt;）を使用できます</source>
       <translation>রেগুলার এক্সপ্রেশনে ব্যাকরেফারেন্স (\1, \g&lt;name&gt;) ব্যবহার করুন</translation>
     </message>
     <message>
+      <source>準備完了：プロジェクトを作成できます</source>
+      <translation>প্রস্তুত: আপনি প্রকল্প তৈরি করতে পারেন</translation>
+    </message>
+    <message>
       <source>状態</source>
       <translation>অবস্থা</translation>
+    </message>
+    <message>
+      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>বর্তমান ওয়ার্কস্পেসের সমস্ত অননূদিত আইটেম ({count}) একসাথে অনুবাদ করুন।</translation>
+    </message>
+    <message>
+      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
+      <translation>বর্তমান অনুসন্ধান ও ফিল্টারের শর্তের সাথে মেলা অননূদিত আইটেমগুলো ({count}) একসাথে অনুবাদ করুন।</translation>
     </message>
     <message>
       <source>現在の絞り込み結果の訳文をすべて置換</source>
       <translation>বর্তমান ফিল্টারের ফলাফলের সব অনুবাদ প্রতিস্থাপন</translation>
     </message>
     <message>
+      <source>用語を絞り込み…</source>
+      <translation>শব্দ ফিল্টার করুন...</translation>
+    </message>
+    <message>
+      <source>用語を選択すると詳細を表示します</source>
+      <translation>বিস্তারিত দেখতে একটি শব্দ নির্বাচন করুন</translation>
+    </message>
+    <message>
+      <source>用語集</source>
+      <translation>শব্দকোষ</translation>
+    </message>
+    <message>
       <source>用語集…</source>
       <translation>শব্দকোষ…</translation>
+    </message>
+    <message>
+      <source>用語集に追加…</source>
+      <translation>শব্দকোষে যোগ করুন...</translation>
     </message>
     <message>
       <source>用語集を管理…</source>
@@ -873,6 +1223,14 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
     <message>
       <source>用語集を読み込めません</source>
       <translation>শব্দকোষ লোড করা যায়নি</translation>
+    </message>
+    <message>
+      <source>用語集を読み込めません：{error}</source>
+      <translation>শব্দকোষ লোড করা যাচ্ছে না: {error}</translation>
+    </message>
+    <message>
+      <source>用語集：なし</source>
+      <translation>শব্দকোষ: নেই</translation>
     </message>
     <message>
       <source>画像ファイル (*.png *.jpg *.jpeg *.webp *.ico *.bmp);;すべてのファイル (*.*)</source>
@@ -899,12 +1257,36 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নিশ্চিত</translation>
     </message>
     <message>
+      <source>管理…</source>
+      <translation>পরিচালনা...</translation>
+    </message>
+    <message>
       <source>終了</source>
       <translation>প্রস্থান</translation>
     </message>
     <message>
       <source>絞り込まない</source>
       <translation>ফিল্টার নেই</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲</source>
+      <translation>ফিল্টারকৃত ফলাফলের AI পর্যালোচনা</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をAI校閲 ({count}件)</source>
+      <translation>ফিল্টারকৃত ফলাফলের AI পর্যালোচনা ({count})</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳 ({count}件)…</source>
+      <translation>সব ফিল্টারকৃত ফলাফল অনুবাদ করুন ({count})…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果をすべて翻訳…</source>
+      <translation>সব ফিল্টারকৃত ফলাফল অনুবাদ করুন…</translation>
+    </message>
+    <message>
+      <source>絞り込み結果を翻訳 ({count}件)</source>
+      <translation>ফিল্টার করা ফলাফল অনুবাদ করুন ({count})</translation>
     </message>
     <message>
       <source>継承する訳文の言語を選択してください。</source>
@@ -955,8 +1337,16 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনুবাদ উত্তরাধিকারসূত্রে নিন</translation>
     </message>
     <message>
+      <source>翻訳を継承（要設定）</source>
+      <translation>অনুবাদ উত্তরাধিকারসূত্রে নিন (সেটআপ প্রয়োজন)</translation>
+    </message>
+    <message>
       <source>翻訳エラー</source>
       <translation>অনুবাদে ত্রুটি</translation>
+    </message>
+    <message>
+      <source>翻訳エラー: {error}</source>
+      <translation>অনুবাদ ত্রুটি: {error}</translation>
     </message>
     <message>
       <source>翻訳タグを色分けする</source>
@@ -967,12 +1357,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনুবাদের আউটপুট ফোল্ডার নির্বাচন</translation>
     </message>
     <message>
+      <source>翻訳メモリから即時反映されたか、送信対象がありませんでした。</source>
+      <translation>অনুবাদ মেমোরি থেকে তাৎক্ষণিকভাবে প্রয়োগ করা হয়েছে বা পাঠানোর মতো কোনো আইটেম ছিল না।</translation>
+    </message>
+    <message>
       <source>翻訳メモリの保存に失敗しました: {error}</source>
       <translation>অনুবাদ মেমরি সংরক্ষণ ব্যর্থ: {error}</translation>
     </message>
     <message>
       <source>翻訳元の更新を確認…</source>
       <translation>মূল পাঠের হালনাগাদ খুঁজুন…</translation>
+    </message>
+    <message>
+      <source>翻訳元の読み込み</source>
+      <translation>উৎস লোড হচ্ছে</translation>
     </message>
     <message>
       <source>翻訳元データの更新</source>
@@ -983,16 +1381,16 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>লক্ষ্য:</translation>
     </message>
     <message>
+      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
+      <translation>অনুবাদ করার মতো কোনো পাঠ্য না থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
       <source>翻訳対象のファイルまたはフォルダを追加してください。</source>
       <translation>মূল পাঠের ফাইল বা ফোল্ডার যোগ করুন।</translation>
     </message>
     <message>
       <source>翻訳対象のファイルまたはフォルダを追加します（必須）</source>
       <translation>মূল পাঠের ফাইল বা ফোল্ডার যোগ করুন (আবশ্যক)</translation>
-    </message>
-    <message>
-      <source>翻訳対象の確認</source>
-      <translation>অনুবাদের লক্ষ্য নিশ্চিত করুন</translation>
     </message>
     <message>
       <source>翻訳対象の項目がありません。</source>
@@ -1011,6 +1409,10 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনুবাদের অগ্রগতি</translation>
     </message>
     <message>
+      <source>自動</source>
+      <translation>স্বয়ংক্রিয়</translation>
+    </message>
+    <message>
       <source>自動化スクリプト…</source>
       <translation>স্বয়ংক্রিয়করণ স্ক্রিপ্ট…</translation>
     </message>
@@ -1027,12 +1429,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>কোনো সারি নির্বাচিত নয়।</translation>
     </message>
     <message>
+      <source>表で選択した項目（{count}件）を翻訳します。</source>
+      <translation>টেবিলে নির্বাচিত আইটেমগুলো ({count}) অনুবাদ করুন।</translation>
+    </message>
+    <message>
       <source>表示</source>
       <translation>দেখুন</translation>
     </message>
     <message>
       <source>要確認</source>
       <translation>পর্যালোচনা প্রয়োজন</translation>
+    </message>
+    <message>
+      <source>解析結果の提案</source>
+      <translation>বিশ্লেষণের প্রস্তাবনা</translation>
     </message>
     <message>
       <source>言語</source>
@@ -1071,6 +1481,18 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অনুবাদ রপ্তানি…</translation>
     </message>
     <message>
+      <source>訳語</source>
+      <translation>অনুবাদ</translation>
+    </message>
+    <message>
+      <source>訳語をコピー</source>
+      <translation>অনুবাদ কপি করুন</translation>
+    </message>
+    <message>
+      <source>訳語を挿入</source>
+      <translation>অনুবাদ সন্নিবেশ করুন</translation>
+    </message>
+    <message>
       <source>該当なし</source>
       <translation>কোনো মিল নেই</translation>
     </message>
@@ -1079,8 +1501,16 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>অবস্থানে যান</translation>
     </message>
     <message>
+      <source>読み込みを中止しました。確定済みのファイル修正は保持されます。</source>
+      <translation>লোড করা বাতিল হয়েছে। নিশ্চিত করা ফাইল পরিবর্তনগুলো রাখা হবে।</translation>
+    </message>
+    <message>
       <source>読み込みエラー</source>
       <translation>পড়তে ত্রুটি</translation>
+    </message>
+    <message>
+      <source>読み込み処理の完了をお待ちください</source>
+      <translation>লোডিং সম্পন্ন হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন</translation>
     </message>
     <message>
       <source>読み込み方式がありません。</source>
@@ -1127,14 +1557,16 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নির্বাচন…</translation>
     </message>
     <message>
-      <source>選択されたすべての項目（{count} 件）はすでに翻訳済みです。
-上書きして再翻訳を実行しますか？</source>
-      <translation>নির্বাচিত সব আইটেম ({count}) ইতিমধ্যে অনূদিত।
-প্রতিস্থাপন করে আবার অনুবাদ করবেন?</translation>
-    </message>
-    <message>
       <source>選択された行に有効な原文がありません。</source>
       <translation>নির্বাচিত সারিতে বৈধ মূল পাঠ নেই।</translation>
+    </message>
+    <message>
+      <source>選択中: {selected:,} 件 | {count_str}</source>
+      <translation>নির্বাচিত: {selected:,} | {count_str}</translation>
+    </message>
+    <message>
+      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
+      <translation>নির্বাচিত ফরম্যাটের সাথে অসামঞ্জস্যপূর্ণ আইটেম বা কনফিগারেশন ত্রুটি রয়েছে</translation>
     </message>
     <message>
       <source>選択中の項目の訳文で、最初の一致箇所を置換</source>
@@ -1153,6 +1585,14 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>নির্বাচিত সারি অনুবাদ</translation>
     </message>
     <message>
+      <source>選択項目 ({count}件)</source>
+      <translation>নির্বাচিত আইটেম ({count})</translation>
+    </message>
+    <message>
+      <source>選択項目をAI校閲 ({count}件)</source>
+      <translation>নির্বাচিত আইটেমগুলোর AI পর্যালোচনা ({count})</translation>
+    </message>
+    <message>
       <source>集中</source>
       <translation>মনোযোগ</translation>
     </message>
@@ -1169,12 +1609,24 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
       <translation>লুকানো হিসেবে সংরক্ষণ</translation>
     </message>
     <message>
+      <source>非表示のためAI翻訳できません。</source>
+      <translation>এই আইটেমটি লুকানো থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
+    </message>
+    <message>
       <source>音声入力を開く</source>
       <translation>ভয়েস ইনপুট খুলুন</translation>
     </message>
     <message>
       <source>類似する項目のAI翻訳</source>
       <translation>একই রকম এন্ট্রির AI অনুবাদ</translation>
+    </message>
+    <message>
+      <source>高</source>
+      <translation>উচ্চ</translation>
+    </message>
+    <message>
+      <source>高モデル</source>
+      <translation>উচ্চ মানের মডেল</translation>
     </message>
     <message>
       <source>高モデル：{high}
@@ -1189,8 +1641,20 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
 সাশ্রয়ী মডেল: নির্ধারিত নয়</translation>
     </message>
     <message>
+      <source>（思考：{level}）</source>
+      <translation> (চিন্তা: {level})</translation>
+    </message>
+    <message>
+      <source>（項目未選択）</source>
+      <translation>(কোনো আইটেম নির্বাচিত নয়)</translation>
+    </message>
+    <message>
       <source>＋ 言語を追加</source>
       <translation>＋ ভাষা যোগ করুন</translation>
+    </message>
+    <message>
+      <source>＋ 追加</source>
+      <translation>+ যোগ করুন</translation>
     </message>
     <message>
       <source>［未確定］</source>
@@ -1199,290 +1663,6 @@ status: প্রদর্শিত অবস্থা / regex:/pattern/flags: �
     <message>
       <source>［条件付き］</source>
       <translation>[শর্তসাপেক্ষ]</translation>
-    </message>
-    <message>
-      <source>履歴をクリア</source>
-      <translation>ইতিহাস পরিষ্কার করুন</translation>
-    </message>
-    <message>
-      <source>この履歴を削除</source>
-      <translation>এই ইতিহাস আইটেমটি সরান</translation>
-    </message>
-    <message>
-      <source>最近の検索</source>
-      <translation>সাম্প্রতিক অনুসন্ধান</translation>
-    </message>
-    <message>
-      <source>検索構文</source>
-      <translation>অনুসন্ধান সিনট্যাক্স</translation>
-    </message>
-    <message>
-      <source>この語で絞り込む</source>
-      <translation>এই শব্দ দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>一致する候補</source>
-      <translation>মিলে যাওয়া পরামর্শ</translation>
-    </message>
-    <message>
-      <source>構文</source>
-      <translation>সিনট্যাক্স</translation>
-    </message>
-    <message>
-      <source>履歴</source>
-      <translation>ইতিহাস</translation>
-    </message>
-    <message>
-      <source>コンテキスト</source>
-      <translation>প্রসঙ্গ</translation>
-    </message>
-    <message>
-      <source>ファイル名で絞り込み</source>
-      <translation>ফাইলের নাম দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>キー名で絞り込み</source>
-      <translation>কী দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>原文で絞り込み</source>
-      <translation>উৎস পাঠ্য দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>訳文で絞り込み</source>
-      <translation>অনুবাদ দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>コンテキストで絞り込み</source>
-      <translation>প্রসঙ্গ দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>ステータスで絞り込み</source>
-      <translation>অবস্থা দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>正規表現で絞り込み</source>
-      <translation>রেগুলার এক্সপ্রেশন দিয়ে ফিল্টার করুন</translation>
-    </message>
-    <message>
-      <source>両方に一致</source>
-      <translation>উভয়ের সাথে মিল</translation>
-    </message>
-    <message>
-      <source>いずれかに一致</source>
-      <translation>যেকোনো একটির সাথে মিল</translation>
-    </message>
-    <message>
-      <source>条件を除外</source>
-      <translation>শর্ত বাদ দিন</translation>
-    </message>
-    <message>
-      <source>ファイル名</source>
-      <translation>ফাইলের নাম</translation>
-    </message>
-    <message>
-      <source>キー名</source>
-      <translation>কী</translation>
-    </message>
-    <message>
-      <source>用語集に追加…</source>
-      <translation>শব্দকোষে যোগ করুন...</translation>
-    </message>
-    <message>
-      <source>訳語を挿入</source>
-      <translation>অনুবাদ সন্নিবেশ করুন</translation>
-    </message>
-    <message>
-      <source>訳語をコピー</source>
-      <translation>অনুবাদ কপি করুন</translation>
-    </message>
-    <message>
-      <source>この用語を編集…</source>
-      <translation>এই শব্দটি সম্পাদনা করুন...</translation>
-    </message>
-    <message>
-      <source>用語集：なし</source>
-      <translation>শব্দকোষ: নেই</translation>
-    </message>
-    <message>
-      <source>用語を選択すると詳細を表示します</source>
-      <translation>বিস্তারিত দেখতে একটি শব্দ নির্বাচন করুন</translation>
-    </message>
-    <message>
-      <source>原文に一致 ({count})</source>
-      <translation>উৎস পাঠ্যের সাথে মিলে ({count})</translation>
-    </message>
-    <message>
-      <source>すべて ({count})</source>
-      <translation>সব ({count})</translation>
-    </message>
-    <message>
-      <source>他形態: {variants}</source>
-      <translation>অন্যান্য রূপ: {variants}</translation>
-    </message>
-    <message>
-      <source>メモ: {memo}</source>
-      <translation>নোট: {memo}</translation>
-    </message>
-    <message>
-      <source>定義元: {name}</source>
-      <translation>সংজ্ঞায়িত: {name}</translation>
-    </message>
-    <message>
-      <source>{name}（言語不一致）</source>
-      <translation>{name} (ভাষার অমিল)</translation>
-    </message>
-    <message>
-      <source>用語集を読み込めません：{error}</source>
-      <translation>শব্দকোষ লোড করা যাচ্ছে না: {error}</translation>
-    </message>
-    <message>
-      <source>思考：</source>
-      <translation>চিন্তা:</translation>
-    </message>
-    <message>
-      <source>用語集</source>
-      <translation>শব্দকোষ</translation>
-    </message>
-    <message>
-      <source>＋ 追加</source>
-      <translation>+ যোগ করুন</translation>
-    </message>
-    <message>
-      <source>管理…</source>
-      <translation>পরিচালনা...</translation>
-    </message>
-    <message>
-      <source>原文に一致 (0)</source>
-      <translation>উৎস পাঠ্যের সাথে মিলে (0)</translation>
-    </message>
-    <message>
-      <source>すべて (0)</source>
-      <translation>সব (0)</translation>
-    </message>
-    <message>
-      <source>用語を絞り込み…</source>
-      <translation>শব্দ ফিল্টার করুন...</translation>
-    </message>
-    <message>
-      <source>訳語</source>
-      <translation>অনুবাদ</translation>
-    </message>
-    <message>
-      <source>品詞</source>
-      <translation>পদ</translation>
-    </message>
-    <message>
-      <source>用語集パネル</source>
-      <translation>শব্দকোষ প্যানেল</translation>
-    </message>
-    <message>
-      <source>セルの文章を折り返す</source>
-      <translation>সেলের পাঠ্য মোড়ান</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成して翻訳を開始します</source>
-      <translation>প্রকল্প তৈরি করুন এবং অনুবাদ শুরু করুন</translation>
-    </message>
-    <message>
-      <source>準備完了：プロジェクトを作成できます</source>
-      <translation>প্রস্তুত: আপনি প্রকল্প তৈরি করতে পারেন</translation>
-    </message>
-    <message>
-      <source>自動</source>
-      <translation>স্বয়ংক্রিয়</translation>
-    </message>
-    <message>
-      <source>オフ</source>
-      <translation>বন্ধ</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>নিম্ন</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>মাঝারি</translation>
-    </message>
-    <message>
-      <source>高</source>
-      <translation>উচ্চ</translation>
-    </message>
-    <message>
-      <source>読み込み処理の完了をお待ちください</source>
-      <translation>লোডিং সম্পন্ন হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন</translation>
-    </message>
-    <message>
-      <source>「原文」タブで翻訳対象のファイルまたはフォルダを追加してください</source>
-      <translation>"উৎস" ট্যাবে উৎস ফাইল বা ফোল্ডার যোগ করুন</translation>
-    </message>
-    <message>
-      <source>原文の言語を選択してください</source>
-      <translation>উৎস ভাষা নির্বাচন করুন</translation>
-    </message>
-    <message>
-      <source>翻訳を継承（要設定）</source>
-      <translation>অনুবাদ উত্তরাধিকারসূত্রে নিন (সেটআপ প্রয়োজন)</translation>
-    </message>
-    <message>
-      <source>選択中の形式では読み込めない対象、または設定エラーがあります</source>
-      <translation>নির্বাচিত ফরম্যাটের সাথে অসামঞ্জস্যপূর্ণ আইটেম বা কনফিগারেশন ত্রুটি রয়েছে</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください（訳文を含むファイルが追加されています）</source>
-      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন (অনুবাদযুক্ত ফাইল যোগ করা হয়েছে)</translation>
-    </message>
-    <message>
-      <source>「翻訳を継承」タブで訳文の言語を選択してください</source>
-      <translation>"অনুবাদ উত্তরাধিকার" ট্যাবে লক্ষ্য ভাষা নির্বাচন করুন</translation>
-    </message>
-    <message>
-      <source>プロジェクトを作成できません:</source>
-      <translation>প্রকল্প তৈরি করা যাচ্ছে না:</translation>
-    </message>
-    <message>
-      <source>原文が空のためAI翻訳できません。</source>
-      <translation>উৎস পাঠ্য খালি থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
-    </message>
-    <message>
-      <source>ロックされているためAI翻訳できません。</source>
-      <translation>এই আইটেমটি লক করা থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
-    </message>
-    <message>
-      <source>非表示のためAI翻訳できません。</source>
-      <translation>এই আইটেমটি লুকানো থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
-    </message>
-    <message>
-      <source>すでに翻訳中です。</source>
-      <translation>ইতিমধ্যেই অনুবাদ চলছে।</translation>
-    </message>
-    <message>
-      <source>翻訳対象のテキストがないためAI翻訳できません。</source>
-      <translation>অনুবাদ করার মতো কোনো পাঠ্য না থাকায় AI অনুবাদ করা যাচ্ছে না।</translation>
-    </message>
-    <message>
-      <source>実行中の翻訳を停止します。</source>
-      <translation>চলমান অনুবাদ বন্ধ করুন।</translation>
-    </message>
-    <message>
-      <source>表で選択した項目（{count}件）を翻訳します。</source>
-      <translation>টেবিলে নির্বাচিত আইটেমগুলো ({count}) অনুবাদ করুন।</translation>
-    </message>
-    <message>
-      <source>絞り込み結果を翻訳 ({count}件)</source>
-      <translation>ফিল্টার করা ফলাফল অনুবাদ করুন ({count})</translation>
-    </message>
-    <message>
-      <source>現在の検索・フィルター条件に一致する未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>বর্তমান অনুসন্ধান ও ফিল্টারের শর্তের সাথে মেলা অননূদিত আইটেমগুলো ({count}) একসাথে অনুবাদ করুন।</translation>
-    </message>
-    <message>
-      <source>全翻訳 ({count}件)</source>
-      <translation>সব অনুবাদ করুন ({count})</translation>
-    </message>
-    <message>
-      <source>現在のワークスペースの未翻訳項目（{count}件）を一括翻訳します。</source>
-      <translation>বর্তমান ওয়ার্কস্পেসের সমস্ত অননূদিত আইটেম ({count}) একসাথে অনুবাদ করুন।</translation>
     </message>
   </context>
 </TS>

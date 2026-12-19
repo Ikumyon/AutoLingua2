@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="en-US" sourcelanguage="ja">
-  <!--Language names: Unicode CLDR 48.0.0, main/ja. Unicode License v3; see CLDR-LICENSE.txt. English display names: Qt QLocale.-->
   <context>
     <name>LanguageNames</name>
     <message>

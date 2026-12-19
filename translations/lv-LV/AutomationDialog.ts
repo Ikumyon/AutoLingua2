@@ -11,6 +11,10 @@
       <translation>Aizstātas {count} atbilstības</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Noildze, gaidot, kad {label} kļūs pieejams.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Šīs cilnes ceļvedis</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Ievietot ceļu…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Noildze, gaidot, kad galvenais logs kļūs aktīvs.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Apturēts, jo galvenais logs tika aizvērts.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Saglabāt</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Apturēt</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Apturēts.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Apstrādā</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Apstrāde neizdevās.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Vai saglabāt izmaiņas?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Pabeigts.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Apturēts, jo izpildes logs tika aizvērts.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Izpildes vieta: rinda {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Gaida: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Apturēts, jo tika konstatēta manuāla darbība.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Darbības mērķis</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Mērķa lietotnes ekrāns</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Lietotnes ekrāns pēc darbības</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Nākamā atbilstība</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Atbilde apstiprinājuma logam</translation>
     </message>
     <message>
       <source>置換</source>

@@ -97,6 +97,7 @@ from autolingua2.ui.chat.ai_chat_dock import AiChatDockController
 from autolingua2.ui.components.glossary_text_edit import GlossaryTextEdit
 from autolingua2.ui.main.glossary_dock import GlossaryDockController
 from autolingua2.ui.main.review_dock import ReviewDockController
+from autolingua2.ui.main.workspace_dock import WorkspaceDock
 from autolingua2.ui.components.chat_composer import ChatReferenceTable
 from autolingua2.ui.components.drop_zone import DropZone
 from autolingua2.services.settings.filter_rules import get_filter_config
@@ -303,8 +304,6 @@ class MainWindowController(QObject):
         self._creation_valid = False
         self._panel_valid = False
         self._close_after_import = False
-        self._ai_dock_workspace_visible: bool = True
-        self._changing_ai_dock_visibility: bool = False
         render_newlines, highlight_tags, apply_colors = load_ui_display_flags()
         self.render_literal_newlines: bool = render_newlines
         self.highlight_translation_tags: bool = highlight_tags
@@ -366,6 +365,13 @@ class MainWindowController(QObject):
         self.window.tabifyDockWidget(self.chat_dock.dock, self.glossary_dock.dock)
         self.review_dock = ReviewDockController(self)
         self.window.tabifyDockWidget(self.glossary_dock.dock, self.review_dock.dock)
+        self.ai_settings_dock = WorkspaceDock(self.dock_ai_settings, self.action_toggle_ai_panel, self)
+        self._workspace_docks = (
+            self.ai_settings_dock,
+            self.chat_dock.visibility,
+            self.glossary_dock.visibility,
+            self.review_dock.visibility,
+        )
         self.plugins.on_display_changed(self._on_plugin_display_changed)
         self._configure_text_presentation()
         self._connect_actions()
@@ -527,12 +533,20 @@ class MainWindowController(QObject):
         except Exception as exc:
             QMessageBox.warning(self.window, "プラグインエラー", str(exc))
 
+    def _refresh_navigation_icons(self) -> None:
+        self.button_previous.setIcon(self.icon_manager.get_icon("chevron-left"))
+        self.button_next.setIcon(self.icon_manager.get_icon("chevron-right"))
+        self.button_focus_first.setIcon(self.icon_manager.get_icon("chevrons-left"))
+        self.button_focus_prev.setIcon(self.icon_manager.get_icon("chevron-left"))
+        self.button_focus_next.setIcon(self.icon_manager.get_icon("chevron-right"))
+        self.button_focus_last.setIcon(self.icon_manager.get_icon("chevrons-right"))
+
     def _refresh_drop_actions(self) -> None:
         self.button_browse_icon.setText(tr("MainWindow", "選択..."))
         self.button_browse_icon.setToolTip(tr("MainWindow", "アイコン画像ファイルを選択"))
         self.button_edit_icon.setIcon(self.icon_manager.get_icon("pencil"))
         self.button_edit_icon.setToolTip(tr("MainWindow", "アイコン画像ファイルを選択"))
-        self.button_clear_icon.setText("✕")
+        self.button_clear_icon.setIcon(self.icon_manager.get_icon("x"))
         self.button_clear_icon.setToolTip(tr("MainWindow", "アイコンを解除"))
         self.button_inherit_folder.setText(tr("MainWindow", "フォルダ追加"))
         self.button_inherit_folder.setIcon(self.icon_manager.get_icon("folder"))
@@ -648,6 +662,7 @@ class MainWindowController(QObject):
         self.splitter_focus = require_child(self.window, QSplitter, "splitterFocusTexts")
         self.button_previous = require_child(self.window, QPushButton, "buttonPrevious")
         self.button_next = require_child(self.window, QPushButton, "buttonNext")
+        self.button_next.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
         self.button_revert = require_child(self.window, QPushButton, "buttonRevert")
         self.button_revert.setIcon(self.icon_manager.get_icon("rotate-ccw"))
         self.button_copy_source = require_child(self.window, QPushButton, "buttonCopySource")
@@ -667,13 +682,10 @@ class MainWindowController(QObject):
         self.button_save_split.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
 
         self.button_focus_first = require_child(self.window, QToolButton, "buttonFocusFirstPage")
-        self.button_focus_first.setIcon(self.icon_manager.get_icon("chevrons-left"))
         self.button_focus_prev = require_child(self.window, QToolButton, "buttonFocusPrevPage")
-        self.button_focus_prev.setIcon(self.icon_manager.get_icon("chevron-left"))
         self.button_focus_next = require_child(self.window, QToolButton, "buttonFocusNextPage")
-        self.button_focus_next.setIcon(self.icon_manager.get_icon("chevron-right"))
         self.button_focus_last = require_child(self.window, QToolButton, "buttonFocusLastPage")
-        self.button_focus_last.setIcon(self.icon_manager.get_icon("chevrons-right"))
+        self._refresh_navigation_icons()
         self.spin_focus_page_size = require_child(self.window, QSpinBox, "spinFocusPageSize")
         self.spin_focus_page_size.setValue(self.focus_controller.focus_page_size)
 
@@ -912,7 +924,7 @@ class MainWindowController(QObject):
         file_menu = require_child(self.window, QMenu, "menuFile")
         for command_id, title, callback in (
             ("actionOpenProject", translation_source('MainWindow', "プロジェクトを開く…"), self.open_project),
-            ("actionSaveProject", "プロジェクトを保存", self.save_project),
+            ("actionSaveProject", translation_source('MainWindow', "プロジェクトを保存"), self.save_project),
             ("actionSaveProjectAs", translation_source('MainWindow', "プロジェクトを別名で保存…"), self.save_project_as),
             ("actionCheckSourceUpdates", translation_source('MainWindow', "翻訳元の更新を確認…"), self.check_source_updates),
         ):
@@ -972,8 +984,6 @@ class MainWindowController(QObject):
         self.action_dashboard_mode.triggered.connect(self.show_dashboard_mode)
         self.action_focus_mode.triggered.connect(self.show_focus_mode)
         self.list_focus_units.currentRowChanged.connect(self.focus_controller._on_focus_unit_selected)
-        self.action_toggle_ai_panel.triggered.connect(self._on_action_toggle_ai_panel_triggered)
-        self.dock_ai_settings.toggleViewAction().toggled.connect(self._on_dock_ai_toggled)
         self.stack_main.currentChanged.connect(self._on_main_page_changed)
 
         self.button_translate_all.clicked.connect(self.translation_controller._on_translate_button_clicked)
@@ -1025,7 +1035,7 @@ class MainWindowController(QObject):
         help_menu: QMenu | None = None
         for action in menu_bar.actions():
             menu = action.menu()
-            if isinstance(menu, QMenu) and ("ヘルプ" in action.text() or "Help" in action.text()):
+            if isinstance(menu, QMenu) and ("ヘルプ" in action.text() or "Help" in action.text()):  # noqa: i18n
                 help_menu = menu
                 break
         if help_menu is None:
@@ -1324,7 +1334,10 @@ class MainWindowController(QObject):
             return
         contribution = self.plugins.ui_contributions.get(self.project.adapter_id)
         extension = contribution.thumbnail_export if contribution is not None else None
-        dialog = ThumbnailExportDialog(self.output_path or PROJECT_ROOT, self.window, extension)
+        dialog = ThumbnailExportDialog(
+            self.output_path or PROJECT_ROOT, self.window, extension,
+            icon_manager=self.icon_manager,
+        )
         try:
             if dialog.exec() != QDialog.DialogCode.Accepted:
                 return
@@ -1353,6 +1366,7 @@ class MainWindowController(QObject):
         dialog = ExportDialog(
             snapshot, self.plugins.exporters, self.plugins.export_settings,
             self.output_path or PROJECT_ROOT, self.project.adapter_id, self.window,
+            icon_manager=self.icon_manager,
         )
         if dialog.exec() != QDialog.DialogCode.Accepted:
             self._restart_target = None
@@ -1375,7 +1389,7 @@ class MainWindowController(QObject):
             return
         worker = OperationWorker(operation, self)
         self.io_worker = worker
-        dialog = QProgressDialog("処理しています…", "キャンセル", 0, 0, self.window)
+        dialog = QProgressDialog(tr("MainWindow", "処理しています…"), tr("MainWindow", "キャンセル"), 0, 0, self.window)
         dialog.setWindowModality(Qt.WindowModality.WindowModal)
         dialog.setMinimumDuration(0)
         dialog.canceled.connect(worker.requestInterruption)
@@ -1534,6 +1548,8 @@ class MainWindowController(QObject):
             self.button_replace_all.setIcon(self.icon_manager.get_icon("replace-all"))
             self.automation_dialog.refresh_icons()
             self._refresh_drop_actions()
+            self._refresh_navigation_icons()
+            self.review_dock.refresh_icons()
             self._refresh_save_button_icon()
             self.translation_controller._update_translation_button_state()
         if controller.general_page.voice_changed:
@@ -1639,7 +1655,7 @@ class MainWindowController(QObject):
                 ThinkingLevel.HIGH: tr("MainWindow", "高"),
             }
             suffix = (
-                f"（思考：{thinking_labels[selection.thinking]}）"
+                tr("MainWindow", "（思考：{level}）").format(level=thinking_labels[selection.thinking])
                 if selection.thinking in thinking_labels
                 else ""
             )
@@ -2150,7 +2166,7 @@ class MainWindowController(QObject):
             Qt.CursorShape.PointingHandCursor if can_create else Qt.CursorShape.ArrowCursor
         )
         if reasons:
-            tooltip = "\n".join([tr("MainWindow", "プロジェクトを作成できません:"), *(f"・{r}" for r in reasons)])
+            tooltip = "\n".join([tr("MainWindow", "プロジェクトを作成できません:"), *(f"・{r}" for r in reasons)])  # noqa: i18n
             hint_text = " / ".join(reasons)
             hint_state = "missing"
         else:
@@ -2469,7 +2485,7 @@ class MainWindowController(QObject):
         suggestions = getattr(adapter, "suggestions", {})
         if suggestions and adapter is not None:
             text = "\n".join(f"{key}: {value}" for key, value in suggestions.items())
-            if QMessageBox.question(self.window, "解析結果の提案", text + "\nこの設定を適用しますか？") == QMessageBox.StandardButton.Yes:
+            if QMessageBox.question(self.window, tr("MainWindow", "解析結果の提案"), tr("MainWindow", "{text}\nこの設定を適用しますか？").format(text=text)) == QMessageBox.StandardButton.Yes:
                 imported.project.name = suggestions.get("project_name", imported.project.name)
                 if suggestions.get("game_id"):
                     game = next(g for g in adapter.supported_games if g.id == suggestions["game_id"])
@@ -2519,7 +2535,6 @@ class MainWindowController(QObject):
             self.window.restoreGeometry(QByteArray.fromHex(layout.geometry.encode("ascii")))
         if layout.state:
             self.window.restoreState(QByteArray.fromHex(layout.state.encode("ascii")))
-            self.chat_dock.restore_visibility()
         self._dock_tab_vertical_text = layout.dock_tab_vertical_text
         self._set_dock_tab_position(layout.dock_tab_position)
         if layout.splitter_main:
@@ -2527,9 +2542,10 @@ class MainWindowController(QObject):
         if layout.splitter_focus:
             self.splitter_focus.restoreState(QByteArray.fromHex(layout.splitter_focus.encode("ascii")))
         self.frame_files.setVisible(self.stack.currentWidget() is self.page_focus)
-        self._ai_dock_workspace_visible = layout.ai_panel_visible
-        self.glossary_dock.workspace_visible = layout.glossary_panel_visible
-        self.review_dock.workspace_visible = layout.review_panel_visible
+        self.ai_settings_dock.workspace_visible = layout.ai_panel_visible
+        self.chat_dock.visibility.workspace_visible = layout.chat_panel_visible
+        self.glossary_dock.visibility.workspace_visible = layout.glossary_panel_visible
+        self.review_dock.visibility.workspace_visible = layout.review_panel_visible
         self._on_main_page_changed(self.stack_main.currentIndex())
 
     def _save_window_layout(self) -> None:
@@ -2542,9 +2558,10 @@ class MainWindowController(QObject):
             state=state,
             splitter_main=sp_main,
             splitter_focus=sp_focus,
-            ai_panel_visible=self._ai_dock_workspace_visible,
-            glossary_panel_visible=self.glossary_dock.workspace_visible,
-            review_panel_visible=self.review_dock.workspace_visible,
+            ai_panel_visible=self.ai_settings_dock.workspace_visible,
+            chat_panel_visible=self.chat_dock.visibility.workspace_visible,
+            glossary_panel_visible=self.glossary_dock.visibility.workspace_visible,
+            review_panel_visible=self.review_dock.visibility.workspace_visible,
             dock_tab_position=self._dock_tab_position,
             dock_tab_vertical_text=self._dock_tab_vertical_text,
         ))
@@ -2621,38 +2638,14 @@ class MainWindowController(QObject):
             self._set_dock_tab_position(position, vertical)
         menu.deleteLater()
 
-    def _on_action_toggle_ai_panel_triggered(self, checked: bool) -> None:
-        if self.stack_main.currentIndex() != 0:
-            self._ai_dock_workspace_visible = checked
-            self.dock_ai_settings.setVisible(checked)
-            if checked:
-                self.dock_ai_settings.raise_()
-
-    def _on_dock_ai_toggled(self, visible: bool) -> None:
-        if self._changing_ai_dock_visibility or self.stack_main.currentIndex() == 0:
-            return
-        self._ai_dock_workspace_visible = visible
-        self.action_toggle_ai_panel.setChecked(visible)
-
     def _on_main_page_changed(self, index: int) -> None:
         if self.stack_main.currentWidget() is self.page_workspace and self.stack.currentWidget() is self.page_dashboard:
             self.overview_controller.enter()
         else:
             self.overview_controller.leave()
-        self.chat_dock.set_workspace_page(index != 0)
-        self.glossary_dock.set_workspace_page(index != 0)
-        self.review_dock.set_workspace_page(index != 0)
-        self._changing_ai_dock_visibility = True
-        try:
-            if index == 0:
-                self.dock_ai_settings.setVisible(False)
-                self.action_toggle_ai_panel.setEnabled(False)
-            else:
-                self.action_toggle_ai_panel.setEnabled(True)
-                self.action_toggle_ai_panel.setChecked(self._ai_dock_workspace_visible)
-                self.dock_ai_settings.setVisible(self._ai_dock_workspace_visible)
-        finally:
-            self._changing_ai_dock_visibility = False
+        in_workspace = index != 0
+        for dock in self._workspace_docks:
+            dock.set_workspace_page(in_workspace)
 
     def load_import(self, imported: ImportedTranslation, service: WorkspaceService | None = None) -> None:
         self.chat_dock.reset()
@@ -3101,12 +3094,12 @@ class MainWindowController(QObject):
         selected_count = len(self.table_controller._get_selected_rows())
 
         if filtered_count != total_count:
-            count_str = f"{filtered_count:,} / {total_count:,} 件"
+            count_str = tr("MainWindow", "{filtered:,} / {total:,} 件").format(filtered=filtered_count, total=total_count)
         else:
-            count_str = f"{total_count:,} 件"
+            count_str = tr("MainWindow", "{total:,} 件").format(total=total_count)
 
         if selected_count > 0:
-            text = f"選択中: {selected_count:,} 件 | {count_str}"
+            text = tr("MainWindow", "選択中: {selected:,} 件 | {count_str}").format(selected=selected_count, count_str=count_str)
         else:
             text = count_str
 

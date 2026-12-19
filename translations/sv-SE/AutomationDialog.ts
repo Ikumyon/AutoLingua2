@@ -11,6 +11,10 @@
       <translation>Ersatte {count} förekomster</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Tidsgränsen för att vänta tills {label} kan användas överskreds.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Guide för denna flik</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Infoga sökväg…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Tidsgränsen för att vänta på att huvudfönstret blir aktivt överskreds.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Stoppades eftersom huvudfönstret stängdes.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Spara</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Stoppa</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Stoppad.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Bearbetning</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Bearbetningen misslyckades.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Spara ändringar?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Slutförd.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Stoppades eftersom körningsfönstret stängdes.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Körningsposition: rad {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Väntar: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Stoppades eftersom en manuell åtgärd upptäcktes.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Mål</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Målappens skärm</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Appens skärm efter åtgärd</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Nästa träff</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Svar på bekräftelsedialog</translation>
     </message>
     <message>
       <source>置換</source>

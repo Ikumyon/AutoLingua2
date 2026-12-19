@@ -37,6 +37,52 @@
       <translation>{name} (nicht registriert / nicht verfügbar)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (nicht verfügbar)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Fahren Sie mit der Maus über eine Modellzeile, um detaillierte Fehlergründe anzuzeigen.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Ungültiger API-Schlüssel]
+
+Der eingegebene API-Schlüssel wurde vom Anbieter abgelehnt.
+Bitte geben Sie einen gültigen API-Schlüssel ein.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Sonstige Fehler]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Kontoauthentifizierung fehlgeschlagen]
+
+Bitte melden Sie sich erneut bei Ihrem Konto an.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Die folgenden Modelle wurden nicht gefunden]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Dieses Modell löschen</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Anleitung zu dieser Einstellung</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Fehler: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Aus</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Port</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Die Modelle {models} waren nicht verfügbar.
+
+Möchten Sie sie deaktivieren und speichern?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Modellname (z. B. gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Modelle prüfen</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Lokaler Prozess</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>einige Modelle</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Mittel</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Niedrig</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Nicht verfügbar: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Verfügbar: {success} / Fehler oder ungültig: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Löschen</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Durchsuchen</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Verbindung testen</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Verbindungstest abgeschlossen.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Verbindungstest erfolgreich.
+
+Anmeldedaten und alle Zielmodelle ({count}) sind verfügbar.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Verbindungstoken</translation>
     </message>
@@ -241,8 +335,16 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Updates prüfen</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Exportieren</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Aktiviert</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Aktiv/Inaktiv</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -278,6 +380,10 @@ Beispiele: [Root.GetName], $NAME$, @gold!</translation>
     </message>
     <message>
       <source>無効</source>
+      <translation>Deaktiviert</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
       <translation>Deaktiviert</translation>
     </message>
     <message>
@@ -357,8 +463,20 @@ Beispiele: §Y, §!, \n</translation>
       <translation>Formatierungs-Tags</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Anzeigename</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Einstellungen</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Einstellungen speichern</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Die Einstellungen konnten nicht gespeichert werden.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Ort: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Einstellungskategorien</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Details: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Ort: {path}</translation>
       <translation>Der gewählte Anbieter „{provider}“ ist nicht verfügbar.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Der ausgewählte Anbieter ist nicht verfügbar: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Ausschlussregeln</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Aus</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Niedrig</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Mittel</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Hoch</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Verbindungstest erfolgreich.
-
-Anmeldedaten und alle Zielmodelle ({count}) sind verfügbar.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Kontoauthentifizierung fehlgeschlagen]
-
-Bitte melden Sie sich erneut bei Ihrem Konto an.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Ungültiger API-Schlüssel]
-
-Der eingegebene API-Schlüssel wurde vom Anbieter abgelehnt.
-Bitte geben Sie einen gültigen API-Schlüssel ein.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Details: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Verbindungstest abgeschlossen.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Die folgenden Modelle wurden nicht gefunden]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Sonstige Fehler]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Verfügbar: {success} / Fehler oder ungültig: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Fahren Sie mit der Maus über eine Modellzeile, um detaillierte Fehlergründe anzuzeigen.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>einige Modelle</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Die Modelle {models} waren nicht verfügbar.
-
-Möchten Sie sie deaktivieren und speichern?</translation>
     </message>
   </context>
 </TS>

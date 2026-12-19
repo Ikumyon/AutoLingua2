@@ -11,6 +11,10 @@
       <translation>{count} kejadian diganti</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Tamat masa menunggu {label} boleh dikendalikan.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Panduan tab ini</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Sisipkan laluan…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Tamat masa menunggu tetingkap utama menjadi aktif.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Dihentikan kerana tetingkap utama telah ditutup.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Simpan</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Henti</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Dihentikan.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Pemprosesan</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Pemprosesan gagal.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Simpan perubahan?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Selesai.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Dihentikan kerana tetingkap pelaksanaan telah ditutup.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Kedudukan pelaksanaan: baris {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Menunggu: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Dihentikan kerana operasi manual dikesan.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Sasaran operasi</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Skrin aplikasi sasaran</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Skrin aplikasi selepas operasi</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Padanan seterusnya</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Respons kepada dialog pengesahan</translation>
     </message>
     <message>
       <source>置換</source>

@@ -11,6 +11,10 @@
       <translation>{count} مورد جایگزین شد</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>زمان انتظار برای قابل‌استفاده شدن {label} به پایان رسید.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>راهنمای این زبانه</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>درج مسیر…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>زمان انتظار برای فعال شدن پنجره اصلی به پایان رسید.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>به دلیل بسته شدن پنجره اصلی متوقف شد.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>ذخیره</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>توقف</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>متوقف شد.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>در حال پردازش</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>پردازش ناموفق بود.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>تغییرات ذخیره شوند؟</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>تکمیل شد.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>به دلیل بسته شدن پنجره اجرا متوقف شد.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>موقعیت اجرا: خط {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>در انتظار: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>به دلیل تشخیص عملیات دستی متوقف شد.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>هدف عملیات</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>صفحه برنامه هدف</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>صفحه برنامه پس از عملیات</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>تطبیق بعدی</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>پاسخ به کادر تأیید</translation>
     </message>
     <message>
       <source>置換</source>

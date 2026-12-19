@@ -7,19 +7,19 @@ from PySide6.QtWidgets import (
 )
 
 from autolingua2.services.translation.batch_service import BatchRunSummary, BatchTranslationService
-from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.resources.i18n import tr, translation_source
 from .base import SimpleDialogController, require_child
 
 _STATUS_BADGES: dict[str, tuple[str, str]] = {
-    "submitting": ("送信中", "#3b82f6"),
-    "queued": ("待機中", "#3b82f6"),
-    "running": ("処理中", "#2563eb"),
-    "applying": ("反映中", "#0ea5e9"),
-    "waiting_workspace": ("切替待ち", "#d97706"),
-    "completed": ("完了", "#16a34a"),
-    "failed": ("失敗", "#dc2626"),
-    "cancelled": ("キャンセル", "#6b7280"),
-    "expired": ("期限切れ", "#6b7280"),
+    "submitting": (translation_source("BatchJobsDialog", "送信中"), "#3b82f6"),
+    "queued": (translation_source("BatchJobsDialog", "待機中"), "#3b82f6"),
+    "running": (translation_source("BatchJobsDialog", "処理中"), "#2563eb"),
+    "applying": (translation_source("BatchJobsDialog", "反映中"), "#0ea5e9"),
+    "waiting_workspace": (translation_source("BatchJobsDialog", "切替待ち"), "#d97706"),
+    "completed": (translation_source("BatchJobsDialog", "完了"), "#16a34a"),
+    "failed": (translation_source("BatchJobsDialog", "失敗"), "#dc2626"),
+    "cancelled": (translation_source("BatchJobsDialog", "キャンセル"), "#6b7280"),
+    "expired": (translation_source("BatchJobsDialog", "期限切れ"), "#6b7280"),
 }
 
 

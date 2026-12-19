@@ -11,6 +11,14 @@
       <translation>Kasuta seda tõlget</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Viga: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Tõlgi kõigi mudelitega</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Vaikimisi</translation>
     </message>

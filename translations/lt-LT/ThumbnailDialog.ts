@@ -51,6 +51,10 @@
       <translation>Atkurti viską</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Klaida</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Atverti internetinį vadovą naršyklėje.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Keisti drobės dydį</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Drobės dydžio keitimas
+Oranžinis rėmelis: nauja sritis. Mėlyna punktyrinė linija: pradinė drobė.
+Vilkite rėmelio viduje, kad perkeltumėte pradinę drobę ir visus sluoksnius; dydį keiskite rankenėlėmis.
+Patvirtinkite spustelėdami „Taikyti dydžio keitimą“</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Sumažinti nepermatomumą 1%</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Perkelkite pradinę drobę ir visus sluoksnius vertikaliai, kad sureguliuotumėte viršutinę / apatinę paraštę</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Perkelkite pradinę drobę ir visus sluoksnius horizontaliai, kad sureguliuotumėte kairiąją / dešiniąją paraštę</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Pradinis vaizdas</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Atkurti pradinį vaizdą (pašalinti visus pakeitimus)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Talpinti rodinyje</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Apkirpti</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Apkarpyti: apkarpyti drobę pagal nurodytą sritį</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Pasukimas</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Pasukti: keisti pasirinkto sluoksnio kampą</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Centruoti vertikaliai</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Vertikali padėtis</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Naujas drobės plotis</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Naujas drobės aukštis</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Mastelis</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Keisti mastelį: nustatyti pasirinkto sluoksnio plotį, aukštį ir interpoliaciją</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Lygiuoti</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Lygiuoti: lygiuoti pasirinktą sluoksnį pagal drobę</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Tekstas</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Tekstas „{text}“</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Teksto spalva</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Tekstas: spustelėkite drobę, kad pridėtumėte / redaguotumėte</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Horizontali padėtis</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Vaizdai ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Vaizdas…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Pridėti vaizdą</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Perkelti</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Perkelti: keisti pasirinkto sluoksnio padėtį</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Perskaičiavimo metodas</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Interpoliacijos metodas
+Artimiausias: pikselių menui. Bilinijinis: lengvas. Bikubinis: sklandus.
+Lanczos: išsaugo detales. BOX: vidurkinimas. HAMMING: mažinimas išlaikant kraštus.
+MKS2021: reguliuoja ryškumą. Plotinis vidurkis: mažina muarą mažinant</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Kampas</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Taikyti</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>Pasirinkto sluoksnio nepermatomumas</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>Pasirinkto sluoksnio plotis</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>Pasirinkto sluoksnio aukštis</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Perkelti į priekį</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Perkelti atgal</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Pasirinkti perdangos vaizdą</translation>
     </message>
     <message>
       <source>面積平均</source>

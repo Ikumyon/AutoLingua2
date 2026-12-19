@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="ko-KR" sourcelanguage="ja">
-  <!--Language and territory names: Unicode CLDR via Babel; see CLDR-LICENSE.txt.-->
   <context>
     <name>LanguageNames</name>
     <message>

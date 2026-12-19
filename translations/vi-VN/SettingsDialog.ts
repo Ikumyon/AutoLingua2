@@ -37,6 +37,52 @@
       <translation>{name} (chưa đăng ký / không khả dụng)</translation>
     </message>
     <message>
+      <source>{provider_id} (利用不可)</source>
+      <translation>{provider_id} (không khả dụng)</translation>
+    </message>
+    <message>
+      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
+      <translation>* Di chuột qua từng hàng mô hình để xem lý do lỗi chi tiết.</translation>
+    </message>
+    <message>
+      <source>【APIキーが無効です】
+
+入力されたAPIキーがプロバイダに認証されませんでした。
+正しいAPIキーを入力してください。
+
+</source>
+      <translation>[Khóa API không hợp lệ]
+
+Khóa API đã nhập không được nhà cung cấp xác thực.
+Vui lòng nhập khóa API hợp lệ.
+
+</translation>
+    </message>
+    <message>
+      <source>【その他のエラー】</source>
+      <translation>[Lỗi khác]</translation>
+    </message>
+    <message>
+      <source>【アカウント認証に失敗しました】
+
+アカウントに再度サインインしてください。
+
+</source>
+      <translation>[Xác thực tài khoản thất bại]
+
+Vui lòng đăng nhập lại vào tài khoản của bạn.
+
+</translation>
+    </message>
+    <message>
+      <source>【以下のモデルが見つかりませんでした】</source>
+      <translation>[Không tìm thấy các mô hình sau]</translation>
+    </message>
+    <message>
+      <source>このモデルを削除</source>
+      <translation>Xóa mô hình này</translation>
+    </message>
+    <message>
       <source>この設定のガイド</source>
       <translation>Hướng dẫn cài đặt này</translation>
     </message>
@@ -59,6 +105,10 @@
     <message>
       <source>エラー：{count}件</source>
       <translation>Lỗi: {count}</translation>
+    </message>
+    <message>
+      <source>オフ</source>
+      <translation>Tắt</translation>
     </message>
     <message>
       <source>オンラインガイドをブラウザで開きます。</source>
@@ -105,12 +155,36 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Cổng</translation>
     </message>
     <message>
+      <source>モデル {models} は利用できませんでした。
+
+該当モデルを無効化して保存しますか？</source>
+      <translation>Các mô hình {models} không khả dụng.
+
+Bạn có muốn tắt chúng và lưu không?</translation>
+    </message>
+    <message>
+      <source>モデル名 (例: gpt-6.1-sol)</source>
+      <translation>Tên mô hình (vd: gpt-6.1-sol)</translation>
+    </message>
+    <message>
       <source>モデル確認</source>
       <translation>Kiểm tra mô hình</translation>
     </message>
     <message>
       <source>ローカルプロセス</source>
       <translation>Tiến trình cục bộ</translation>
+    </message>
+    <message>
+      <source>一部のモデル</source>
+      <translation>một số mô hình</translation>
+    </message>
+    <message>
+      <source>中</source>
+      <translation>Trung bình</translation>
+    </message>
+    <message>
+      <source>低</source>
+      <translation>Thấp</translation>
     </message>
     <message>
       <source>使用しない</source>
@@ -157,8 +231,16 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Không khả dụng: {provider} / {model}</translation>
     </message>
     <message>
+      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
+      <translation>Khả dụng: {success} / Lỗi hoặc không hợp lệ: {error}</translation>
+    </message>
+    <message>
       <source>削除</source>
       <translation>Xóa</translation>
+    </message>
+    <message>
+      <source>参照</source>
+      <translation>Duyệt</translation>
     </message>
     <message>
       <source>口調</source>
@@ -205,6 +287,18 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Thử kết nối</translation>
     </message>
     <message>
+      <source>接続テストが完了しました。</source>
+      <translation>Đã hoàn tất kiểm tra kết nối.</translation>
+    </message>
+    <message>
+      <source>接続テストに成功しました。
+
+認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
+      <translation>Kiểm tra kết nối thành công.
+
+Thông tin xác thực và tất cả mô hình đích ({count}) đều khả dụng.</translation>
+    </message>
+    <message>
       <source>接続トークン</source>
       <translation>Mã kết nối</translation>
     </message>
@@ -241,8 +335,16 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
       <translation>Xem cập nhật</translation>
     </message>
     <message>
+      <source>書き出し</source>
+      <translation>Xuất</translation>
+    </message>
+    <message>
       <source>有効</source>
       <translation>Đã bật</translation>
+    </message>
+    <message>
+      <source>有効/無効</source>
+      <translation>Bật/Tắt</translation>
     </message>
     <message>
       <source>有効なテスト対象モデルが登録されていません。</source>
@@ -279,6 +381,10 @@ Ví dụ: [Root.GetName], $NAME$, @gold!</translation>
     <message>
       <source>無効</source>
       <translation>Đã tắt</translation>
+    </message>
+    <message>
+      <source>無効化されています</source>
+      <translation>Đã bị vô hiệu hóa</translation>
     </message>
     <message>
       <source>状態</source>
@@ -357,8 +463,20 @@ Ví dụ: §Y, §!, \n</translation>
       <translation>Thẻ định dạng</translation>
     </message>
     <message>
+      <source>表示名</source>
+      <translation>Tên hiển thị</translation>
+    </message>
+    <message>
       <source>設定</source>
       <translation>Cài đặt</translation>
+    </message>
+    <message>
+      <source>設定の保存</source>
+      <translation>Lưu cài đặt</translation>
+    </message>
+    <message>
+      <source>設定を保存できませんでした。</source>
+      <translation>Không thể lưu cài đặt.</translation>
     </message>
     <message>
       <source>設定ファイルを保存できませんでした。
@@ -369,6 +487,10 @@ Vị trí: {path}</translation>
     <message>
       <source>設定項目</source>
       <translation>Mục cài đặt</translation>
+    </message>
+    <message>
+      <source>詳細: {detail}</source>
+      <translation>Chi tiết: {detail}</translation>
     </message>
     <message>
       <source>詳細を見る</source>
@@ -395,94 +517,16 @@ Vị trí: {path}</translation>
       <translation>Nhà cung cấp “{provider}” không khả dụng.</translation>
     </message>
     <message>
+      <source>選択中の Provider は利用できません: {provider_id}</source>
+      <translation>Nhà cung cấp đã chọn không khả dụng: {provider_id}</translation>
+    </message>
+    <message>
       <source>除外ルール</source>
       <translation>Quy tắc loại trừ</translation>
     </message>
     <message>
-      <source>オフ</source>
-      <translation>Tắt</translation>
-    </message>
-    <message>
-      <source>低</source>
-      <translation>Thấp</translation>
-    </message>
-    <message>
-      <source>中</source>
-      <translation>Trung bình</translation>
-    </message>
-    <message>
       <source>高</source>
       <translation>Cao</translation>
-    </message>
-    <message>
-      <source>接続テストに成功しました。
-
-認証情報および対象モデル（{count} 件）のすべてが正常に利用可能です。</source>
-      <translation>Kiểm tra kết nối thành công.
-
-Thông tin xác thực và tất cả mô hình đích ({count}) đều khả dụng.</translation>
-    </message>
-    <message>
-      <source>【アカウント認証に失敗しました】
-
-アカウントに再度サインインしてください。
-
-</source>
-      <translation>[Xác thực tài khoản thất bại]
-
-Vui lòng đăng nhập lại vào tài khoản của bạn.
-
-</translation>
-    </message>
-    <message>
-      <source>【APIキーが無効です】
-
-入力されたAPIキーがプロバイダに認証されませんでした。
-正しいAPIキーを入力してください。
-
-</source>
-      <translation>[Khóa API không hợp lệ]
-
-Khóa API đã nhập không được nhà cung cấp xác thực.
-Vui lòng nhập khóa API hợp lệ.
-
-</translation>
-    </message>
-    <message>
-      <source>詳細: {detail}</source>
-      <translation>Chi tiết: {detail}</translation>
-    </message>
-    <message>
-      <source>接続テストが完了しました。</source>
-      <translation>Đã hoàn tất kiểm tra kết nối.</translation>
-    </message>
-    <message>
-      <source>【以下のモデルが見つかりませんでした】</source>
-      <translation>[Không tìm thấy các mô hình sau]</translation>
-    </message>
-    <message>
-      <source>【その他のエラー】</source>
-      <translation>[Lỗi khác]</translation>
-    </message>
-    <message>
-      <source>利用可能: {success} 件 / エラー・無効: {error} 件</source>
-      <translation>Khả dụng: {success} / Lỗi hoặc không hợp lệ: {error}</translation>
-    </message>
-    <message>
-      <source>※各モデル行にマウスを合わせると詳細な理由を確認できます。</source>
-      <translation>* Di chuột qua từng hàng mô hình để xem lý do lỗi chi tiết.</translation>
-    </message>
-    <message>
-      <source>一部のモデル</source>
-      <translation>một số mô hình</translation>
-    </message>
-    <message>
-      <source>モデル {models} は利用できませんでした。
-
-該当モデルを無効化して保存しますか？</source>
-      <translation>Các mô hình {models} không khả dụng.
-
-Bạn có muốn tắt chúng và lưu không?</translation>
     </message>
   </context>
 </TS>

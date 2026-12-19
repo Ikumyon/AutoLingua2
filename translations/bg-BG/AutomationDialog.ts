@@ -11,6 +11,10 @@
       <translation>Заменено вхождений: {count}</translation>
     </message>
     <message>
+      <source>{label}を操作できるまでの待機がタイムアウトしました。</source>
+      <translation>Времето за изчакване {label} да стане достъпен за работа изтече.</translation>
+    </message>
+    <message>
       <source>このタブのガイド</source>
       <translation>Руководство по вкладке</translation>
     </message>
@@ -55,6 +59,14 @@
       <translation>Постави путь…</translation>
     </message>
     <message>
+      <source>メインウィンドウがアクティブになるまでの待機がタイムアウトしました。</source>
+      <translation>Времето за изчакване главният прозорец да стане активен изтече.</translation>
+    </message>
+    <message>
+      <source>メインウィンドウを閉じたため停止しました。</source>
+      <translation>Спряно, защото главният прозорец беше затворен.</translation>
+    </message>
+    <message>
       <source>保存</source>
       <translation>Запази</translation>
     </message>
@@ -71,8 +83,16 @@
       <translation>Остановить</translation>
     </message>
     <message>
+      <source>停止しました。</source>
+      <translation>Спряно.</translation>
+    </message>
+    <message>
       <source>処理</source>
       <translation>Обработка</translation>
+    </message>
+    <message>
+      <source>処理に失敗しました。</source>
+      <translation>Обработката не бе успешна.</translation>
     </message>
     <message>
       <source>削除</source>
@@ -95,6 +115,14 @@
       <translation>Запази изменения?</translation>
     </message>
     <message>
+      <source>完了しました。</source>
+      <translation>Завършено.</translation>
+    </message>
+    <message>
+      <source>実行ウィンドウを閉じたため停止しました。</source>
+      <translation>Спряно, защото прозорецът за изпълнение беше затворен.</translation>
+    </message>
+    <message>
       <source>実行位置: {line}行</source>
       <translation>Позиция выполнения: строка {line}</translation>
     </message>
@@ -105,6 +133,22 @@
     <message>
       <source>待機中: {label}</source>
       <translation>Ожидание: {label}</translation>
+    </message>
+    <message>
+      <source>手動操作を検知したため停止しました。</source>
+      <translation>Спряно поради засечена ръчна операция.</translation>
+    </message>
+    <message>
+      <source>操作対象</source>
+      <translation>Обект за действие</translation>
+    </message>
+    <message>
+      <source>操作対象のアプリ画面</source>
+      <translation>Екран на приложението за управление</translation>
+    </message>
+    <message>
+      <source>操作後のアプリ画面</source>
+      <translation>Екран на приложението след действието</translation>
     </message>
     <message>
       <source>新規</source>
@@ -137,6 +181,10 @@
     <message>
       <source>次の一致箇所</source>
       <translation>Следующее совпадение</translation>
+    </message>
+    <message>
+      <source>確認画面への回答</source>
+      <translation>Отговор на екрана за потвърждение</translation>
     </message>
     <message>
       <source>置換</source>

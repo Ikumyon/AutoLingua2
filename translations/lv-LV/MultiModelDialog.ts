@@ -11,6 +11,14 @@
       <translation>Izmantot šo tulkojumu</translation>
     </message>
     <message>
+      <source>エラー: {message}</source>
+      <translation>Kļūda: {message}</translation>
+    </message>
+    <message>
+      <source>全モデル翻訳</source>
+      <translation>Tulkot ar visiem modeļiem</translation>
+    </message>
+    <message>
       <source>既定</source>
       <translation>Noklusējums</translation>
     </message>

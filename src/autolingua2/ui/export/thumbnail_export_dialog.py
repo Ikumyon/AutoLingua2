@@ -9,19 +9,20 @@ from PySide6.QtWidgets import (
 from autolingua2.plugins.api import ThumbnailExportPanel
 from autolingua2.services.exporting.thumbnail_export import ThumbnailExportSettings
 from autolingua2.ui.export.destination_dialog import ExportDestinationDialog, OutputMode
+from autolingua2.ui.resources.icons import IconManager
 from autolingua2.ui.ui_loader import load_ui, require_child
 from autolingua2.ui.resources.i18n import tr
 
 
 class ThumbnailExportDialog(ExportDestinationDialog):
     def __init__(self, directory: Path, parent: QWidget,
-                 extension: ThumbnailExportPanel | None = None) -> None:
-        super().__init__(directory, parent, mode=OutputMode.FILE, filename="thumbnail")
+                 extension: ThumbnailExportPanel | None = None, *,
+                 icon_manager: IconManager | None = None) -> None:
+        super().__init__(directory, parent, mode=OutputMode.FILE, filename="thumbnail", icon_manager=icon_manager)
         self.dialog.setProperty("guidePage", "thumbnail")
         self.dialog.setProperty("guideAnchor", "export-image")
         self.dialog.setWindowTitle(tr("ThumbnailExportDialog", "サムネイルを出力"))
         self.extension = extension
-        self.destination: Path | None = None
         self.settings = ThumbnailExportSettings()
         self.plugin_settings: dict[str, object] = {}
         group = require_child(self.dialog, QGroupBox, "groupSettings")

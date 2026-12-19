@@ -51,6 +51,10 @@
       <translation>Összes visszaállítása</translation>
     </message>
     <message>
+      <source>エラー</source>
+      <translation>Hiba</translation>
+    </message>
+    <message>
       <source>オンラインガイドをブラウザで開きます。</source>
       <translation>Az online útmutató megnyitása a böngészőben.</translation>
     </message>
@@ -65,6 +69,16 @@
     <message>
       <source>キャンバスのサイズ変更</source>
       <translation>Vászon átméretezése</translation>
+    </message>
+    <message>
+      <source>キャンバスのサイズ変更
+オレンジの枠：変更後の範囲。青の破線：元キャンバス。
+枠内のドラッグで元キャンバスと全レイヤーを移動し、ハンドルでサイズ変更。
+「サイズ変更を適用」で確定</source>
+      <translation>Vászon átméretezése
+Narancssárga keret: új terület. Kék szaggatott vonal: eredeti vászon.
+A kereten belül húzva az eredeti vászon és minden réteg mozgatható, a fogantyúkkal átméretezhető.
+A véglegesítéshez kattintson az „Átméretezés alkalmazása” gombra</translation>
     </message>
     <message>
       <source>キャンバスのサイズ変更：キャンバスの幅・高さと範囲の位置を変更</source>
@@ -131,6 +145,22 @@
       <translation>Átlátszatlanság csökkentése 1%-kal</translation>
     </message>
     <message>
+      <source>元キャンバスと全レイヤーを垂直に移動して上下の余白を調整</source>
+      <translation>Az eredeti vászon és az összes réteg függőleges mozgatása a felső/alsó margók beállításához</translation>
+    </message>
+    <message>
+      <source>元キャンバスと全レイヤーを水平に移動して左右の余白を調整</source>
+      <translation>Az eredeti vászon és az összes réteg vízszintes mozgatása a bal/jobb margók beállításához</translation>
+    </message>
+    <message>
+      <source>元画像</source>
+      <translation>Eredeti kép</translation>
+    </message>
+    <message>
+      <source>元画像に戻す（加工をすべて解除）</source>
+      <translation>Visszaállítás az eredeti képre (minden szerkesztés törlése)</translation>
+    </message>
+    <message>
       <source>全体表示</source>
       <translation>Nézethez igazítás</translation>
     </message>
@@ -141,6 +171,10 @@
     <message>
       <source>切り抜き</source>
       <translation>Kivágás</translation>
+    </message>
+    <message>
+      <source>切り抜き：指定範囲でキャンバスを切り抜く</source>
+      <translation>Körülvágás: a vászon körülvágása a kijelölt területre</translation>
     </message>
     <message>
       <source>削除</source>
@@ -163,12 +197,24 @@
       <translation>Forgatás</translation>
     </message>
     <message>
+      <source>回転：選択レイヤーの角度を変更</source>
+      <translation>Forgatás: a kijelölt réteg szögének módosítása</translation>
+    </message>
+    <message>
       <source>垂直中央</source>
       <translation>Függőleges középre igazítás</translation>
     </message>
     <message>
       <source>垂直位置</source>
       <translation>Függőleges helyzet</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの幅</source>
+      <translation>Új vászonszélesség</translation>
+    </message>
+    <message>
+      <source>変更後のキャンバスの高さ</source>
+      <translation>Új vászonmagasság</translation>
     </message>
     <message>
       <source>左に90度回転</source>
@@ -187,16 +233,32 @@
       <translation>Méretezés</translation>
     </message>
     <message>
+      <source>拡大縮小：選択レイヤーの幅・高さと補間方式を設定</source>
+      <translation>Méretezés: a kijelölt réteg szélességének, magasságának és interpolációjának beállítása</translation>
+    </message>
+    <message>
       <source>整列</source>
       <translation>Igazítás</translation>
+    </message>
+    <message>
+      <source>整列：選択レイヤーをキャンバスに合わせて配置</source>
+      <translation>Igazítás: a kijelölt réteg igazítása a vászonhoz</translation>
     </message>
     <message>
       <source>文字</source>
       <translation>Szöveg</translation>
     </message>
     <message>
+      <source>文字「{text}」</source>
+      <translation>Szöveg „{text}”</translation>
+    </message>
+    <message>
       <source>文字色</source>
       <translation>Szövegszín</translation>
+    </message>
+    <message>
+      <source>文字：キャンバスをクリックして追加・編集</source>
+      <translation>Szöveg: kattintson a vászonra a hozzáadáshoz/szerkesztéshez</translation>
     </message>
     <message>
       <source>最近傍法</source>
@@ -219,8 +281,16 @@
       <translation>Vízszintes helyzet</translation>
     </message>
     <message>
+      <source>画像 ({patterns})</source>
+      <translation>Képek ({patterns})</translation>
+    </message>
+    <message>
       <source>画像…</source>
       <translation>Kép…</translation>
+    </message>
+    <message>
+      <source>画像を追加</source>
+      <translation>Kép hozzáadása</translation>
     </message>
     <message>
       <source>確定</source>
@@ -229,6 +299,10 @@
     <message>
       <source>移動</source>
       <translation>Mozgatás</translation>
+    </message>
+    <message>
+      <source>移動：選択レイヤーの位置を変更</source>
+      <translation>Mozgatás: a kijelölt réteg pozíciójának módosítása</translation>
     </message>
     <message>
       <source>範囲をドラッグして確定</source>
@@ -251,6 +325,16 @@
       <translation>Újramintavételezési mód</translation>
     </message>
     <message>
+      <source>補間方式
+最近傍法：ドット絵向け。バイリニア：軽量。バイキュービック：滑らか。
+Lanczos：細部を保持。BOX：平均化。HAMMING：輪郭を保った縮小。
+MKS2021：シャープさを調整。面積平均：縮小時のモアレを抑制</source>
+      <translation>Interpolációs módszer
+Legközelebbi szomszéd: pixel art. Bilineáris: könnyűsúlyú. Bikubikus: sima.
+Lanczos: részletmegőrző. BOX: átlagolás. HAMMING: élmegőrző kicsinyítés.
+MKS2021: élességállítás. Területátlag: csökkenti a moiré-hatást kicsinyítéskor</translation>
+    </message>
+    <message>
       <source>角度</source>
       <translation>Szög</translation>
     </message>
@@ -265,6 +349,30 @@
     <message>
       <source>適用</source>
       <translation>Alkalmazás</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの不透明度</source>
+      <translation>A kijelölt réteg átlátszatlansága</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの幅</source>
+      <translation>A kijelölt réteg szélessége</translation>
+    </message>
+    <message>
+      <source>選択レイヤーの高さ</source>
+      <translation>A kijelölt réteg magassága</translation>
+    </message>
+    <message>
+      <source>重なり順を上へ</source>
+      <translation>Réteg előrehozása</translation>
+    </message>
+    <message>
+      <source>重なり順を下へ</source>
+      <translation>Réteg hátraküldése</translation>
+    </message>
+    <message>
+      <source>重ねる画像を選択</source>
+      <translation>Átfedő kép kiválasztása</translation>
     </message>
     <message>
       <source>面積平均</source>

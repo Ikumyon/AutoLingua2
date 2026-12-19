@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="et-EE" sourcelanguage="ja">
-  <!--Language and territory names: Unicode CLDR via Babel; see CLDR-LICENSE.txt.-->
   <context>
     <name>LanguageNames</name>
     <message>
@@ -253,6 +252,7 @@
     </message>
     <message>
       <source>blt-VN</source>
+      <extracomment>Manual Japanese translation; not provided by CLDR.</extracomment>
       <translation>tai-dami (Vietnam)</translation>
     </message>
     <message>
@@ -341,6 +341,7 @@
     </message>
     <message>
       <source>cic-US</source>
+      <extracomment>Manual Japanese translation; not provided by CLDR.</extracomment>
       <translation>tšikasoo (Ameerika Ühendriigid)</translation>
     </message>
     <message>
@@ -1705,6 +1706,7 @@
     </message>
     <message>
       <source>lld-IT</source>
+      <extracomment>Manual Japanese translation; not provided by CLDR.</extracomment>
       <translation>ladiini (Itaalia)</translation>
     </message>
     <message>
@@ -2485,6 +2487,7 @@
     </message>
     <message>
       <source>trw-PK</source>
+      <extracomment>Manual Japanese translation; not provided by CLDR.</extracomment>
       <translation>torvali (Pakistan)</translation>
     </message>
     <message>

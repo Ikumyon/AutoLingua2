@@ -22,7 +22,7 @@ from autolingua2.ir.search_completion import (
     build_completions,
 )
 from autolingua2.ui.components.search_bar import SearchBar
-from autolingua2.ui.resources.i18n import tr
+from autolingua2.ui.resources.i18n import tr, translation_source
 from autolingua2.ui.ui_loader import load_ui, require_child
 
 MAX_SEARCH_HISTORY = 20
@@ -194,7 +194,7 @@ class SearchCompletionController(QObject):
         layout.addWidget(label)
         layout.addStretch(1)
 
-        if title == "最近の検索" and self._history:
+        if title == translation_source("MainWindow", "最近の検索") and self._history:
             clear_btn = QToolButton(container)
             clear_btn.setObjectName("buttonClearSearchHistory")
             clear_btn.setText(tr("MainWindow", "履歴をクリア"))
